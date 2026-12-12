@@ -1,0 +1,30 @@
+[
+ {
+  "enabled": true,
+  "name": "json",
+  "kind": "json",
+  "filename": "{order_no}.json"
+ },
+ {
+  "enabled": true,
+  "name": "csv",
+  "kind": "csv",
+  "filename": "{order_no}.csv"
+ },
+ {
+  "enabled": true,
+  "name": "tms-xml",
+  "kind": "tms_xml",
+  "filename": "{order_no}.xml"
+ },
+ {
+  "enabled": true,
+  "name": "iftmin",
+  "kind": "iftmin",
+  "filename": "{order_no}.edi",
+  "options": {
+   "sender": "CONTEXTDESK",
+   "recipient": "TMS"
+  }
+ }
+]

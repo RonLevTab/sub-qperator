@@ -1,0 +1,83 @@
+.results {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 18px 22px 40px;
+}
+
+.results__error {
+  margin: 18px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.tile {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+}
+
+.tile__label {
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+.tile__value {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.tile__note {
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 12px;
+}
+
+.chartcard {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 14px 14px 10px;
+}
+
+.chartcard__title {
+  font-weight: 600;
+}
+
+.chartcard__note {
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+.chartcard__data summary {
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+.chartcard__data .grid {
+  margin-top: 6px;
+}
+
+.results__table {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+}
+
+.results__scroll {
+  overflow: auto;
+}

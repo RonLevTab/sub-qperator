@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Order number="{{ order_no }}">
+  <Customer code="{{ customer_code }}" reference="{{ customer_reference }}"/>
+  <InvoiceTo code="{{ invoice_party_code }}"/>
+  <Handling office="{{ office_code }}" department="{{ department_code }}" load="{{ load_indicator }}" equipment="{{ equipment_type }}"/>
+  <Pickup site="{{ load_site_code }}" date="{{ load_date }}" time="{{ load_time }}" reference="{{ load_reference }}"/>
+  <Delivery site="{{ unload_site_code }}" date="{{ unload_date }}" time="{{ unload_time }}" reference="{{ unload_reference }}"/>
+  <Goods description="{{ goods_description }}" group="{{ product_group }}" package="{{ package_type }}" count="{{ package_count }}" weight_kg="{{ gross_weight_kg }}" loading_meters="{{ loading_meters }}"/>
+</Order>

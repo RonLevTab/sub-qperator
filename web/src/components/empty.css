@@ -1,0 +1,18 @@
+.empty {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--text-2);
+}
+
+.empty__title {
+  color: var(--text);
+  font-size: var(--fs-lg);
+  font-weight: 500;
+}
+
+.empty__body {
+  max-width: 46ch;
+}

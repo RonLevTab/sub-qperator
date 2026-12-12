@@ -1,0 +1,36 @@
+.loader {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 220px;
+  padding: 32px;
+  text-align: center;
+}
+
+.loader__ring {
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid var(--border);
+  border-top-color: var(--history);
+  border-radius: 50%;
+  animation: loader-spin 0.9s linear infinite;
+}
+
+.loader__text {
+  font-size: var(--fs-lg);
+  font-weight: 500;
+}
+
+.loader__detail {
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes loader-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}

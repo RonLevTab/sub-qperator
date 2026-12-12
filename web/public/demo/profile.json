@@ -1,0 +1,345 @@
+{
+ "name": "road-freight",
+ "version": 1,
+ "description": "Road transport orders. One order per mail, one cargo line.",
+ "order_no_prefix": "CD-",
+ "tables": [
+  {
+   "name": "orders",
+   "role": "history",
+   "file": "orders.csv",
+   "key": "order_no",
+   "customer": "customer_code",
+   "date": "order_date",
+   "description": "Every order the desk keyed, one row each, in the same fields and forms as the answer."
+  },
+  {
+   "name": "customers",
+   "role": "directory",
+   "file": "customers.csv",
+   "key": "code",
+   "domain": "email_domain",
+   "description": "The desk's customers and who invoices whom. email_domain is the domain their staff write from."
+  },
+  {
+   "name": "sites",
+   "role": "directory",
+   "file": "sites.csv",
+   "key": "code",
+   "description": "Loading and unloading places. A site may have an old and a new code; active says which is current."
+  },
+  {
+   "name": "offices",
+   "role": "directory",
+   "file": "offices.csv",
+   "key": "code",
+   "description": "The desk's own branches."
+  },
+  {
+   "name": "departments",
+   "role": "directory",
+   "file": "departments.csv",
+   "key": "code",
+   "description": "The desk's departments and what each handles."
+  }
+ ],
+ "fields": [
+  {
+   "key": "customer_code",
+   "label": "Customer",
+   "type": "code",
+   "table": "customers",
+   "group": "Order",
+   "required": true,
+   "role": "customer",
+   "fill": {
+    "name": "name",
+    "street": "street",
+    "postcode": "postcode",
+    "city": "city",
+    "country": "country"
+   },
+   "hint": "The company that orders the transport, as its code. Usually the sender's company; a warehouse or a colleague may write on its behalf."
+  },
+  {
+   "key": "invoice_party_code",
+   "label": "Invoice to",
+   "type": "code",
+   "table": "customers",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "role": "invoice_party",
+   "fill": {
+    "name": "name",
+    "street": "street",
+    "postcode": "postcode",
+    "city": "city",
+    "country": "country"
+   },
+   "hint": "Who is invoiced. Usually the customer itself; some customers are invoiced to their group's head office."
+  },
+  {
+   "key": "customer_reference",
+   "label": "Customer reference",
+   "type": "reference",
+   "max_length": 50,
+   "group": "Order",
+   "required": true,
+   "origin": "mail",
+   "role": "customer_reference",
+   "hint": "The customer's own order or PO number for this transport, as the mail prints it."
+  },
+  {
+   "key": "office_code",
+   "label": "Office",
+   "type": "code",
+   "table": "offices",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "role": "office",
+   "hint": "The branch that handles this customer."
+  },
+  {
+   "key": "department_code",
+   "label": "Department",
+   "type": "code",
+   "table": "departments",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "role": "department",
+   "hint": "The department that handles this movement."
+  },
+  {
+   "key": "load_indicator",
+   "label": "FTL / LTL",
+   "type": "enum",
+   "values": [
+    "FTL",
+    "LTL"
+   ],
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "role": "load_indicator",
+   "hint": "Full or part load."
+  },
+  {
+   "key": "equipment_type",
+   "label": "Equipment",
+   "type": "enum",
+   "group": "Order",
+   "required": true,
+   "role": "equipment",
+   "values": [
+    "13.6 TAUTLINER",
+    "13.6 MEGA",
+    "13.6 REEFER",
+    "45FT BOX",
+    "COIL TRAILER",
+    "WALKING FLOOR",
+    "BULK TIPPER",
+    "7.7 BOX"
+   ],
+   "hint": "The truck or trailer type the desk books."
+  },
+  {
+   "key": "load_site_code",
+   "label": "Load site",
+   "type": "code",
+   "table": "sites",
+   "group": "Load",
+   "required": true,
+   "role": "pickup.site",
+   "fill": {
+    "name": "name",
+    "street": "street",
+    "postcode": "postcode",
+    "city": "city",
+    "country": "country"
+   },
+   "hint": "Where the truck loads, as its site code."
+  },
+  {
+   "key": "load_date",
+   "label": "Load date",
+   "type": "date",
+   "group": "Load",
+   "required": true,
+   "origin": "mail",
+   "role": "pickup.date",
+   "hint": "The day of loading the mail gives."
+  },
+  {
+   "key": "load_time",
+   "label": "Load from",
+   "type": "time",
+   "group": "Load",
+   "role": "pickup.time",
+   "hint": "The time loading can start."
+  },
+  {
+   "key": "load_reference",
+   "label": "Load reference",
+   "type": "reference",
+   "max_length": 50,
+   "group": "Load",
+   "required": true,
+   "role": "pickup.reference",
+   "hint": "The reference the driver gives at loading."
+  },
+  {
+   "key": "unload_site_code",
+   "label": "Unload site",
+   "type": "code",
+   "table": "sites",
+   "group": "Unload",
+   "required": true,
+   "role": "delivery.site",
+   "fill": {
+    "name": "name",
+    "street": "street",
+    "postcode": "postcode",
+    "city": "city",
+    "country": "country"
+   },
+   "hint": "Where the truck unloads, as its site code."
+  },
+  {
+   "key": "unload_date",
+   "label": "Unload date",
+   "type": "date",
+   "group": "Unload",
+   "required": true,
+   "origin": "mail",
+   "role": "delivery.date",
+   "hint": "The day of delivery the mail gives."
+  },
+  {
+   "key": "unload_time",
+   "label": "Unload from",
+   "type": "time",
+   "group": "Unload",
+   "role": "delivery.time",
+   "hint": "The time unloading can start."
+  },
+  {
+   "key": "unload_reference",
+   "label": "Unload reference",
+   "type": "reference",
+   "max_length": 50,
+   "group": "Unload",
+   "role": "delivery.reference",
+   "hint": "The reference the driver gives at delivery."
+  },
+  {
+   "key": "goods_description",
+   "label": "Goods",
+   "type": "text",
+   "max_length": 100,
+   "group": "Goods",
+   "required": true,
+   "role": "goods.description",
+   "hint": "The goods, in the desk's own words for them."
+  },
+  {
+   "key": "product_group",
+   "label": "Product group",
+   "type": "enum",
+   "group": "Goods",
+   "origin": "habit",
+   "role": "goods.product_group",
+   "values": [
+    "FOOD",
+    "CHEMICALS",
+    "PAPER/PACK",
+    "STEEL",
+    "CONSTRUCT",
+    "RETAIL",
+    "AGRI",
+    "AUTOMOTIVE"
+   ],
+   "hint": "The desk's product group for these goods."
+  },
+  {
+   "key": "package_type",
+   "label": "Package",
+   "type": "enum",
+   "group": "Goods",
+   "role": "goods.package_type",
+   "values": [
+    "PLT",
+    "LOAD",
+    "BAG",
+    "BIGBAG",
+    "IBC",
+    "DRUM",
+    "COIL",
+    "ROLL",
+    "CRATE",
+    "PCS"
+   ],
+   "hint": "How the goods are packed, as the desk's package code."
+  },
+  {
+   "key": "package_count",
+   "label": "Count",
+   "type": "integer",
+   "min": 1,
+   "max": 999,
+   "group": "Goods",
+   "role": "goods.package_count",
+   "hint": "How many packages."
+  },
+  {
+   "key": "gross_weight_kg",
+   "label": "Gross weight",
+   "type": "weight",
+   "min": 1,
+   "max": 40000,
+   "group": "Goods",
+   "required": true,
+   "role": "goods.gross_weight_kg",
+   "hint": "The gross weight of the load in kilograms."
+  },
+  {
+   "key": "loading_meters",
+   "label": "Loading metres",
+   "type": "decimal",
+   "min": 0.4,
+   "max": 13.6,
+   "group": "Goods",
+   "origin": "habit",
+   "role": "goods.loading_meters",
+   "hint": "The trailer length the load takes."
+  }
+ ],
+ "outputs": [
+  {
+   "name": "json",
+   "kind": "json",
+   "filename": "{order_no}.json"
+  },
+  {
+   "name": "csv",
+   "kind": "csv",
+   "filename": "{order_no}.csv"
+  },
+  {
+   "name": "tms-xml",
+   "kind": "tms_xml",
+   "filename": "{order_no}.xml"
+  },
+  {
+   "name": "iftmin",
+   "kind": "iftmin",
+   "filename": "{order_no}.edi",
+   "options": {
+    "sender": "CONTEXTDESK",
+    "recipient": "TMS"
+   }
+  }
+ ]
+}

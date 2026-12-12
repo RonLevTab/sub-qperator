@@ -1,0 +1,40 @@
+.dialog {
+  width: min(560px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 16px 48px rgb(10 20 30 / 0.22);
+}
+
+.dialog::backdrop {
+  background: rgb(15 22 30 / 0.38);
+}
+
+.dialog__panel {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px 16px;
+}
+
+.dialog__title {
+  font-size: var(--fs-lg);
+}
+
+.dialog__body {
+  display: grid;
+  gap: 12px;
+}
+
+.dlabel {
+  display: grid;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

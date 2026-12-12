@@ -1,0 +1,69 @@
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 21px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status--review {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.status--running {
+  color: var(--text);
+}
+
+.status--running::before {
+  background: var(--history);
+  animation: status-pulse 1.4s ease-in-out infinite;
+}
+
+.status--approved {
+  color: var(--accent);
+}
+
+.status--held {
+  border-color: transparent;
+  background: var(--flag-soft);
+  color: var(--flag-ink);
+}
+
+.status--failed {
+  border-color: transparent;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.status--not_order,
+.status--queued {
+  color: var(--text-3);
+}
+
+.status--not_order::before {
+  background: transparent;
+  border: 1px solid currentColor;
+}
+
+@keyframes status-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}

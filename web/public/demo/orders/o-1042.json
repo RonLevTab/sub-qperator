@@ -1,0 +1,757 @@
+{
+ "id": "o-1042",
+ "status": "review",
+ "status_reason": null,
+ "order_no": null,
+ "summary": "Fresh Fields BV, Rotterdam to Verona: 33 pallets of fresh vegetables, loading 15-12",
+ "mail": {
+  "id": "m-1042",
+  "sender": "Marta Visser <m.visser@freshfields.example>",
+  "to": [
+   "orders@desk.example"
+  ],
+  "subject": "Transport request PO 45-1187 Rotterdam to Verona",
+  "received_at": "2026-12-11T08:42:00+01:00",
+  "text": "From: Marta Visser <m.visser@freshfields.example>\nTo: orders@desk.example\nDate: 2026-12-11T08:42:00+01:00\nSubject: Transport request PO 45-1187 Rotterdam to Verona\n\nGood morning,\n\nPlease book a reefer for the following load.\n\nPick-up: Fresh Fields DC Rotterdam, Waalhaven Z.z. 41, 3089 JH Rotterdam\nLoading date: Tuesday 15/12, from 8u30\nOur reference: PO 45-1187\n\nDelivery: Ortomercato Verona, Via Sommacampagna 63, 37137 Verona (IT)\nDelivery date: Thursday 17/12 before noon\n\nGoods: fresh vegetables, 33 pallets, approx. 24.000 kg gross\nTemperature +2/+4 °C, please.\n\nThank you,\nMarta Visser\nFresh Fields BV, Logistics",
+  "attachments": []
+ },
+ "fields": [
+  {
+   "key": "customer_code",
+   "label": "Customer",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "values": [],
+   "table": "customers",
+   "value": "FRESHNL01",
+   "model_value": "FRESHNL01",
+   "source": "directory",
+   "quote": "m.visser@freshfields.example",
+   "quote_span": [
+    20,
+    48
+   ],
+   "past_orders": [],
+   "note": "The sender's domain, freshfields.example, is Fresh Fields BV's.",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "name": "Fresh Fields BV",
+    "street": "Waalhaven Z.z. 41",
+    "postcode": "3089 JH",
+    "city": "Rotterdam",
+    "country": "NL"
+   },
+   "habit": []
+  },
+  {
+   "key": "invoice_party_code",
+   "label": "Invoice to",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "values": [],
+   "table": "customers",
+   "value": "FRESHHQ01",
+   "model_value": "FRESHHQ01",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "CD-26-0301",
+    "CD-26-0322",
+    "CD-26-0347",
+    "CD-26-0388"
+   ],
+   "note": "Every past order of Fresh Fields is invoiced to its head office.",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "name": "Fresh Fields Holding BV",
+    "street": "Catharijnesingel 12",
+    "postcode": "3511 GB",
+    "city": "Utrecht",
+    "country": "NL"
+   },
+   "habit": [
+    {
+     "value": "FRESHHQ01",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "customer_reference",
+   "label": "Customer reference",
+   "type": "reference",
+   "group": "Order",
+   "required": true,
+   "values": [],
+   "table": null,
+   "value": "PO 45-1187",
+   "model_value": "PO 45-1187",
+   "source": "mail",
+   "quote": "Our reference: PO 45-1187",
+   "quote_span": [
+    338,
+    363
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": []
+  },
+  {
+   "key": "office_code",
+   "label": "Office",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "values": [],
+   "table": "offices",
+   "value": "RTM",
+   "model_value": "RTM",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "CD-26-0347",
+    "CD-26-0388"
+   ],
+   "note": "The Rotterdam office handles Fresh Fields.",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "RTM",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "department_code",
+   "label": "Department",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "values": [],
+   "table": "departments",
+   "value": "FRESH",
+   "model_value": "FRESH",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "CD-26-0322",
+    "CD-26-0347",
+    "CD-26-0388"
+   ],
+   "note": "The fresh department keys this customer's reefer loads.",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "FRESH",
+     "count": 18
+    },
+    {
+     "value": "FOOD",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "load_indicator",
+   "label": "FTL / LTL",
+   "type": "enum",
+   "group": "Order",
+   "required": true,
+   "values": [
+    "FTL",
+    "LTL"
+   ],
+   "table": null,
+   "value": "FTL",
+   "model_value": "FTL",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "CD-26-0347",
+    "CD-26-0388"
+   ],
+   "note": "33 pallets fill a trailer.",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "FTL",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "equipment_type",
+   "label": "Equipment",
+   "type": "enum",
+   "group": "Order",
+   "required": true,
+   "values": [
+    "13.6 TAUTLINER",
+    "13.6 MEGA",
+    "13.6 REEFER",
+    "45FT BOX",
+    "COIL TRAILER",
+    "WALKING FLOOR",
+    "BULK TIPPER",
+    "7.7 BOX"
+   ],
+   "table": null,
+   "value": "13.6 REEFER",
+   "model_value": "13.6 REEFER",
+   "source": "mail",
+   "quote": "Please book a reefer",
+   "quote_span": [
+    180,
+    200
+   ],
+   "past_orders": [],
+   "note": "The mail asks for a reefer at +2/+4 °C.",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "13.6 REEFER",
+     "count": 17
+    },
+    {
+     "value": "13.6 TAUTLINER",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "key": "load_site_code",
+   "label": "Load site",
+   "type": "code",
+   "group": "Load",
+   "required": true,
+   "values": [],
+   "table": "sites",
+   "value": "RTM-FFDC",
+   "model_value": "RTM-FFDC",
+   "source": "directory",
+   "quote": "Fresh Fields DC Rotterdam, Waalhaven Z.z. 41, 3089 JH Rotterdam",
+   "quote_span": [
+    235,
+    298
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "name": "Fresh Fields DC Rotterdam",
+    "street": "Waalhaven Z.z. 41",
+    "postcode": "3089 JH",
+    "city": "Rotterdam",
+    "country": "NL"
+   },
+   "habit": []
+  },
+  {
+   "key": "load_date",
+   "label": "Load date",
+   "type": "date",
+   "group": "Load",
+   "required": true,
+   "values": [],
+   "table": null,
+   "value": "2026-12-15",
+   "model_value": "2026-12-15",
+   "source": "mail",
+   "quote": "Loading date: Tuesday 15/12",
+   "quote_span": [
+    299,
+    326
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": []
+  },
+  {
+   "key": "load_time",
+   "label": "Load from",
+   "type": "time",
+   "group": "Load",
+   "required": false,
+   "values": [],
+   "table": null,
+   "value": "08:30",
+   "model_value": "08:30",
+   "source": "mail",
+   "quote": "from 8u30",
+   "quote_span": [
+    328,
+    337
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "reformatted",
+     "message": "Written as '8u30', read as 08:30.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": []
+  },
+  {
+   "key": "load_reference",
+   "label": "Load reference",
+   "type": "reference",
+   "group": "Load",
+   "required": true,
+   "values": [],
+   "table": null,
+   "value": "PO 45-1187",
+   "model_value": "PO 45-1187",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "CD-26-0301",
+    "CD-26-0322",
+    "CD-26-0347"
+   ],
+   "note": "On this customer's orders the load reference repeats the customer reference.",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": []
+  },
+  {
+   "key": "unload_site_code",
+   "label": "Unload site",
+   "type": "code",
+   "group": "Unload",
+   "required": true,
+   "values": [],
+   "table": "sites",
+   "value": "VRN-ORTO",
+   "model_value": "VRN-ORTO",
+   "source": "directory",
+   "quote": "Ortomercato Verona, Via Sommacampagna 63, 37137 Verona (IT)",
+   "quote_span": [
+    375,
+    434
+   ],
+   "past_orders": [],
+   "note": "VRN-OM is the site's old code; VRN-ORTO is active.",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "name": "Ortomercato Verona",
+    "street": "Via Sommacampagna 63",
+    "postcode": "37137",
+    "city": "Verona",
+    "country": "IT"
+   },
+   "habit": []
+  },
+  {
+   "key": "unload_date",
+   "label": "Unload date",
+   "type": "date",
+   "group": "Unload",
+   "required": true,
+   "values": [],
+   "table": null,
+   "value": "2026-12-16",
+   "model_value": "2026-12-16",
+   "source": "mail",
+   "quote": "Delivery date: Thursday 17/12 before noon",
+   "quote_span": [
+    435,
+    476
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_disagrees",
+     "message": "The mail says 2026-12-17; the value is 2026-12-16.",
+     "level": "warn"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": []
+  },
+  {
+   "key": "unload_time",
+   "label": "Unload from",
+   "type": "time",
+   "group": "Unload",
+   "required": false,
+   "values": [],
+   "table": null,
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "Before noon is a deadline, not a time to start unloading.",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": []
+  },
+  {
+   "key": "unload_reference",
+   "label": "Unload reference",
+   "type": "reference",
+   "group": "Unload",
+   "required": false,
+   "values": [],
+   "table": null,
+   "value": "PO 45-1187",
+   "model_value": "PO 45-1187",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "CD-26-0322",
+    "CD-26-0347",
+    "CD-26-0388"
+   ],
+   "note": "Ortomercato takes deliveries under the customer's PO number.",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": []
+  },
+  {
+   "key": "goods_description",
+   "label": "Goods",
+   "type": "text",
+   "group": "Goods",
+   "required": true,
+   "values": [],
+   "table": null,
+   "value": "FRESH VEGETABLES",
+   "model_value": "FRESH VEGETABLES",
+   "source": "mail",
+   "quote": "fresh vegetables",
+   "quote_span": [
+    485,
+    501
+   ],
+   "past_orders": [],
+   "note": "The desk writes this customer's goods in capitals.",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": []
+  },
+  {
+   "key": "product_group",
+   "label": "Product group",
+   "type": "enum",
+   "group": "Goods",
+   "required": false,
+   "values": [
+    "FOOD",
+    "CHEMICALS",
+    "PAPER/PACK",
+    "STEEL",
+    "CONSTRUCT",
+    "RETAIL",
+    "AGRI",
+    "AUTOMOTIVE"
+   ],
+   "table": null,
+   "value": "FOOD",
+   "model_value": "FOOD",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "CD-26-0347",
+    "CD-26-0388"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "FOOD",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "package_type",
+   "label": "Package",
+   "type": "enum",
+   "group": "Goods",
+   "required": false,
+   "values": [
+    "PLT",
+    "LOAD",
+    "BAG",
+    "BIGBAG",
+    "IBC",
+    "DRUM",
+    "COIL",
+    "ROLL",
+    "CRATE",
+    "PCS"
+   ],
+   "table": null,
+   "value": "PLT",
+   "model_value": "PLT",
+   "source": "mail",
+   "quote": "33 pallets",
+   "quote_span": [
+    503,
+    513
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "PLT",
+     "count": 18
+    },
+    {
+     "value": "LOAD",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "package_count",
+   "label": "Count",
+   "type": "integer",
+   "group": "Goods",
+   "required": false,
+   "values": [],
+   "table": null,
+   "value": 33,
+   "model_value": 33,
+   "source": "mail",
+   "quote": "33 pallets",
+   "quote_span": [
+    503,
+    513
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": []
+  },
+  {
+   "key": "gross_weight_kg",
+   "label": "Gross weight",
+   "type": "weight",
+   "group": "Goods",
+   "required": true,
+   "values": [],
+   "table": null,
+   "value": 24000,
+   "model_value": 24000,
+   "source": "mail",
+   "quote": "approx. 24.000 kg gross",
+   "quote_span": [
+    515,
+    538
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": []
+  },
+  {
+   "key": "loading_meters",
+   "label": "Loading metres",
+   "type": "decimal",
+   "group": "Goods",
+   "required": false,
+   "values": [],
+   "table": null,
+   "value": 13.6,
+   "model_value": 13.6,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "CD-26-0322",
+    "CD-26-0347",
+    "CD-26-0388"
+   ],
+   "note": "A full reefer on this lane.",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "13.6",
+     "count": 19
+    },
+    {
+     "value": "12",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "evidence": {
+  "CD-26-0301": {
+   "order_no": "CD-26-0301",
+   "order_date": "2026-10-06",
+   "customer_code": "FRESHNL01",
+   "invoice_party_code": "FRESHHQ01",
+   "customer_reference": "PO 44-0931",
+   "office_code": "RTM",
+   "department_code": "FRESH",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 REEFER",
+   "load_site_code": "RTM-FFDC",
+   "load_date": "2026-10-10",
+   "load_time": "08:00",
+   "load_reference": "PO 44-0931",
+   "unload_site_code": "VRN-ORTO",
+   "unload_date": {
+    "unload_reference": "",
+    "unload_site_code": "MIL-VERDE"
+   },
+   "unload_time": "06:00",
+   "unload_reference": "PO 44-0931",
+   "goods_description": "FRESH VEGETABLES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 33,
+   "gross_weight_kg": 23500,
+   "loading_meters": 13.6
+  },
+  "CD-26-0322": {
+   "order_no": "CD-26-0322",
+   "order_date": "2026-10-20",
+   "customer_code": "FRESHNL01",
+   "invoice_party_code": "FRESHHQ01",
+   "customer_reference": "PO 44-1015",
+   "office_code": "RTM",
+   "department_code": "FRESH",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 REEFER",
+   "load_site_code": "RTM-FFDC",
+   "load_date": "2026-10-24",
+   "load_time": "08:00",
+   "load_reference": "PO 44-1015",
+   "unload_site_code": "VRN-ORTO",
+   "unload_date": {
+    "goods_description": "FRESH FRUIT",
+    "package_count": 26,
+    "gross_weight_kg": 21800
+   },
+   "unload_time": "06:00",
+   "unload_reference": "PO 44-1015",
+   "goods_description": "FRESH VEGETABLES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 33,
+   "gross_weight_kg": 23500,
+   "loading_meters": 13.6
+  },
+  "CD-26-0347": {
+   "order_no": "CD-26-0347",
+   "order_date": "2026-11-03",
+   "customer_code": "FRESHNL01",
+   "invoice_party_code": "FRESHHQ01",
+   "customer_reference": "PO 45-0102",
+   "office_code": "RTM",
+   "department_code": "FRESH",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 REEFER",
+   "load_site_code": "RTM-FFDC",
+   "load_date": "2026-11-07",
+   "load_time": "08:00",
+   "load_reference": "PO 45-0102",
+   "unload_site_code": "VRN-ORTO",
+   "unload_time": "06:00",
+   "unload_reference": "PO 45-0102",
+   "goods_description": "FRESH VEGETABLES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 33,
+   "gross_weight_kg": 23500,
+   "loading_meters": 13.6
+  },
+  "CD-26-0388": {
+   "order_no": "CD-26-0388",
+   "order_date": "2026-11-24",
+   "customer_code": "FRESHNL01",
+   "invoice_party_code": "FRESHHQ01",
+   "customer_reference": "PO 45-0871",
+   "office_code": "RTM",
+   "department_code": "FRESH",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 REEFER",
+   "load_site_code": "RTM-FFDC",
+   "load_date": "2026-11-28",
+   "load_time": "08:00",
+   "load_reference": "PO 45-0871",
+   "unload_site_code": "VRN-ORTO",
+   "unload_date": {
+    "load_reference": "PO 45-0871"
+   },
+   "unload_time": "06:00",
+   "unload_reference": "PO 45-0871",
+   "goods_description": "FRESH VEGETABLES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 33,
+   "gross_weight_kg": 23500,
+   "loading_meters": 13.6
+  }
+ },
+ "usage": {
+  "prompt_tokens": 1156416,
+  "cached_tokens": 1156224,
+  "completion_tokens": 9104,
+  "reasoning_tokens": 8302,
+  "latency_ms": 132400,
+  "cost_usd": 0.016133
+ },
+ "outputs": [],
+ "approved_at": null,
+ "rerun_note": null,
+ "triage": {
+  "decision": "order",
+  "reason": "A transport request with a pick-up and a delivery.",
+  "model": "subq-savant-1.4",
+  "latency_ms": 1900
+ }
+}

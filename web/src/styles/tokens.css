@@ -1,0 +1,95 @@
+/* Colour means provenance: mail, history, directory, empty. Amber means look here. Green means go. */
+:root {
+  color-scheme: light;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+
+  --fs-xs: 11.5px;
+  --fs-sm: 12.5px;
+  --fs-md: 13.5px;
+  --fs-lg: 15px;
+  --fs-xl: 18px;
+  --lh: 1.45;
+
+  --radius: 8px;
+  --radius-sm: 6px;
+  --control-h: 30px;
+  --topbar-h: 48px;
+  --gap: 16px;
+
+  --bg: #f2f4f6;
+  --surface: #ffffff;
+  --surface-2: #f7f8fa;
+  --border: #dde1e7;
+  --border-strong: #c3c9d1;
+  --text: #17202b;
+  --text-2: #56606e;
+  --text-3: #8a93a0;
+
+  --accent: #206a3c;
+  --accent-strong: #17552f;
+  --on-accent: #ffffff;
+
+  --mail: #1a4faf;
+  --history: #a47bf0;
+  --directory: #0f9b85;
+  --empty: #9aa2ae;
+  --flag: #b26b00;
+  --flag-ink: #8a5300;
+  --danger: #b4362a;
+  --tint: 13%;
+
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #13171d;
+  --surface: #1a1f27;
+  --surface-2: #1f252e;
+  --border: #2b323c;
+  --border-strong: #3c4551;
+  --text: #e3e7ed;
+  --text-2: #a2abb7;
+  --text-3: #78818e;
+
+  --accent: #4fae76;
+  --accent-strong: #67c28d;
+  --on-accent: #0b2215;
+
+  --mail: #6c9bf2;
+  --history: #8250dc;
+  --directory: #2aae98;
+  --empty: #6f7886;
+  --flag: #e0a13a;
+  --flag-ink: #f0b860;
+  --danger: #ef7a6b;
+  --tint: 24%;
+
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+}
+
+:root,
+[data-theme="dark"] {
+  --mail-soft: color-mix(in srgb, var(--mail) var(--tint), var(--surface));
+  --history-soft: color-mix(in srgb, var(--history) var(--tint), var(--surface));
+  --directory-soft: color-mix(in srgb, var(--directory) var(--tint), var(--surface));
+  --empty-soft: color-mix(in srgb, var(--empty) var(--tint), var(--surface));
+  --flag-soft: color-mix(in srgb, var(--flag) var(--tint), var(--surface));
+  --danger-soft: color-mix(in srgb, var(--danger) var(--tint), var(--surface));
+  --accent-soft: color-mix(in srgb, var(--accent) var(--tint), var(--surface));
+}

@@ -1,0 +1,66 @@
+{
+ "items": [
+  {
+   "id": "o-1044",
+   "status": "not_order",
+   "received_at": "2026-12-11T09:05:00+01:00",
+   "sender": "Harborline Accounts <accounts@harborline.example>",
+   "subject": "Invoice 2026-1142: payment reminder",
+   "customer_code": null,
+   "customer_name": null,
+   "order_no": null,
+   "flags": 0,
+   "habit_fields": 0,
+   "filled": 0,
+   "total": 21,
+   "prompt_tokens": null,
+   "cached_tokens": null,
+   "latency_s": null,
+   "cost_usd": null,
+   "triage_reason": "A payment reminder for an invoice; it books no transport."
+  },
+  {
+   "id": "o-1042",
+   "status": "review",
+   "received_at": "2026-12-11T08:42:00+01:00",
+   "sender": "Marta Visser <m.visser@freshfields.example>",
+   "subject": "Transport request PO 45-1187 Rotterdam to Verona",
+   "customer_code": "FRESHNL01",
+   "customer_name": "Fresh Fields BV",
+   "order_no": null,
+   "flags": 1,
+   "habit_fields": 8,
+   "filled": 20,
+   "total": 21,
+   "prompt_tokens": 1156416,
+   "cached_tokens": 1156224,
+   "latency_s": 132.4,
+   "cost_usd": 0.016133,
+   "triage_reason": null
+  },
+  {
+   "id": "o-1039",
+   "status": "approved",
+   "received_at": "2026-12-10T07:55:00+01:00",
+   "sender": "Dieter Krause <d.krause@nordstahl.example>",
+   "subject": "Coil pickup Duisburg week 51",
+   "customer_code": "NORDDE01",
+   "customer_name": "Nordstahl GmbH",
+   "order_no": "CD-26-0418",
+   "flags": 0,
+   "habit_fields": 9,
+   "filled": 21,
+   "total": 21,
+   "prompt_tokens": 1157102,
+   "cached_tokens": 1156224,
+   "latency_s": 141.8,
+   "cost_usd": 0.016755,
+   "triage_reason": null
+  }
+ ],
+ "counts": {
+  "review": 1,
+  "approved": 1,
+  "not_order": 1
+ }
+}
