@@ -1,0 +1,1 @@
+"""The synthetic desk benchmark."""

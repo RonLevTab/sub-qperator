@@ -1,0 +1,158 @@
+"""Raw MIME to ``Mail``: the one parser behind every connector (IMAP, webhooks, folder, upload).
+
+Text parts and forwarded messages become the body; PDFs and images are kept as bytes and go to
+Savant as file parts; CSV, JSON, XML and plain-text attachments are read inline.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import html
+import re
+from datetime import datetime, timezone
+from email import policy
+from email.message import EmailMessage, Message
+from email.parser import BytesParser
+from email.utils import getaddresses, parsedate_to_datetime
+
+from contextdesk.types import Attachment, Mail
+
+MODEL_TYPES = ("application/pdf", "image/png", "image/jpeg", "image/webp")
+TEXT_TYPES = ("text/plain", "text/csv", "text/tab-separated-values", "application/json", "text/xml", "application/xml", "text/markdown")
+MAX_INLINE_TEXT = 200_000
+
+
+def safe_name(name: str | None, fallback: str) -> str:
+    cleaned = re.sub(r"[\x00-\x1f\x7f/\\]+", " ", name or "").strip()
+    return re.sub(r"\s+", " ", cleaned)[:200] or fallback
+
+
+def html_to_text(markup: str) -> str:
+    text = re.sub(r"(?is)<(script|style|head)[^>]*>.*?</\1>", " ", markup)
+    text = re.sub(r"(?i)<br\s*/?>|</p>|</div>|</tr>|</h\d>|</li>", "\n", text)
+    text = re.sub(r"(?i)</t[dh]>", " | ", text)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(text)
+    text = re.sub(r"[ \t ]+", " ", text)
+    return re.sub(r"\n\s*\n\s*\n+", "\n\n", text).strip()
+
+
+def _addresses(values: list[str]) -> list[str]:
+    return [f"{name} <{addr}>" if name else addr for name, addr in getaddresses(values) if addr]
+
+
+def _date(message: Message) -> datetime:
+    raw = message.get("Date")
+    if raw:
+        try:
+            when = parsedate_to_datetime(str(raw))
+            return when if when.tzinfo else when.replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            pass
+    return datetime.now(timezone.utc)
+
+
+def _text_of(part: Message) -> str:
+    try:
+        content = part.get_content()  # type: ignore[attr-defined]
+    except (LookupError, AttributeError, UnicodeDecodeError):
+        payload = part.get_payload(decode=True) or b""
+        content = payload.decode("utf-8", errors="replace") if isinstance(payload, bytes) else str(payload)
+    return content if isinstance(content, str) else content.decode("utf-8", errors="replace")
+
+
+def _walk(message: Message, body: list[str], attachments: list[Attachment], blobs: dict[str, bytes], depth: int = 0) -> None:
+    if message.is_multipart():
+        subtype = message.get_content_subtype()
+        parts = message.get_payload()
+        if subtype == "alternative":
+            plain = [p for p in parts if p.get_content_type() == "text/plain"]
+            chosen = plain[0] if plain else parts[-1]
+            _walk(chosen, body, attachments, blobs, depth)
+            return
+        for part in parts:
+            _walk(part, body, attachments, blobs, depth)
+        return
+    ctype = message.get_content_type()
+    disposition = (message.get_content_disposition() or "").lower()
+    filename = message.get_filename()
+    if ctype == "message/rfc822" and depth < 2:
+        inner = message.get_payload()
+        inner_msg = inner[0] if isinstance(inner, list) else inner
+        body.append(
+            "\n---------- Forwarded message ----------\n"
+            f"From: {inner_msg.get('From', '')}\nDate: {inner_msg.get('Date', '')}\n"
+            f"Subject: {inner_msg.get('Subject', '')}\nTo: {inner_msg.get('To', '')}\n"
+        )
+        _walk(inner_msg, body, attachments, blobs, depth + 1)
+        return
+    if disposition != "attachment" and not filename and ctype in ("text/plain", "text/html"):
+        text = _text_of(message)
+        body.append(html_to_text(text) if ctype == "text/html" else text)
+        return
+    payload = message.get_payload(decode=True) or b""
+    if not isinstance(payload, bytes):
+        payload = str(payload).encode("utf-8")
+    digest = hashlib.sha256(payload).hexdigest()
+    name = safe_name(filename, f"attachment-{len(attachments) + 1}")
+    text = None
+    if ctype in TEXT_TYPES or name.lower().endswith((".csv", ".txt", ".json", ".xml", ".md", ".tsv")):
+        text = payload.decode("utf-8", errors="replace")[:MAX_INLINE_TEXT]
+    elif ctype == "text/html":
+        text = html_to_text(payload.decode("utf-8", errors="replace"))[:MAX_INLINE_TEXT]
+    to_model = ctype in MODEL_TYPES
+    if to_model:
+        blobs[digest] = payload
+    attachments.append(
+        Attachment(filename=name, content_type=ctype, size=len(payload), sha256=digest, text=text, to_model=to_model)
+    )
+
+
+def parse_mime(raw: bytes, connector: str = "upload") -> tuple[Mail, dict[str, bytes]]:
+    """A raw RFC 5322 message as a ``Mail`` and the bytes of the attachments Savant reads itself."""
+    message: EmailMessage = BytesParser(policy=policy.default).parsebytes(raw)  # type: ignore[assignment]
+    body: list[str] = []
+    attachments: list[Attachment] = []
+    blobs: dict[str, bytes] = {}
+    _walk(message, body, attachments, blobs)
+    message_id = (message.get("Message-ID") or "").strip() or None
+    references = re.findall(r"<[^>]+>", str(message.get("References") or ""))
+    mail = Mail(
+        id=hashlib.sha256(raw).hexdigest()[:16],
+        message_id=message_id,
+        in_reply_to=(str(message.get("In-Reply-To") or "").strip() or None),
+        references=references,
+        sender=", ".join(_addresses([str(message.get("From", ""))])) or str(message.get("From", "")),
+        to=_addresses([str(v) for v in message.get_all("To", [])]),
+        cc=_addresses([str(v) for v in message.get_all("Cc", [])]),
+        subject=str(message.get("Subject", "")),
+        received_at=_date(message),
+        body="\n".join(part.strip("\n") for part in body if part.strip()),
+        attachments=attachments,
+        connector=connector,
+    )
+    return mail, blobs
+
+
+def parse_text(text: str, sender: str = "", subject: str = "", connector: str = "paste") -> Mail:
+    """A pasted mail: plain text with optional header lines at the top."""
+    headers: dict[str, str] = {}
+    lines = text.splitlines()
+    while lines and re.match(r"^(From|To|Subject|Date|Cc):\s", lines[0], re.I):
+        key, _, value = lines.pop(0).partition(":")
+        headers[key.lower()] = value.strip()
+    received = datetime.now(timezone.utc)
+    if "date" in headers:
+        try:
+            received = parsedate_to_datetime(headers["date"])
+        except (TypeError, ValueError):
+            pass
+    return Mail(
+        id=hashlib.sha256(text.encode("utf-8")).hexdigest()[:16],
+        sender=headers.get("from", sender) or "unknown",
+        to=[headers["to"]] if "to" in headers else [],
+        subject=headers.get("subject", subject),
+        received_at=received if received.tzinfo else received.replace(tzinfo=timezone.utc),
+        body="\n".join(lines).strip(),
+        connector=connector,
+    )
