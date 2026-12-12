@@ -45,14 +45,18 @@ exists. Desk v1's test split stays unread.
   input tokens than the request that hung. The longest single answer on the dev splits was 27,761 tokens, so
   the cap binds on no answer seen. The mail arm's version-4 dev run had already run at 48,000; its longest
   answer was 22,357 tokens over two attempts.
-- Amendment, 12 Dec, 21:00, dev only, before any test call: on desk v2 dev at version 4, habit fields right:
+- Amendment, 12 Dec, 20:30, dev only, before any test call: on desk v2 dev at version 4, habit fields right:
   mail 33.2%, `bm25` 81.8% (two of its 30 answers broke: thirteen copies of one order, one order for a
   seven-load mail), `keyed` 90.1%, P 90.1% (P minus `keyed` +0.0 points, -2.4 to +2.2). P lost on big
   customers (82.4% against 89.8%, 11 orders): where the sender is not the customer, Savant cited a big
   customer's oldest orders, the first of its rows it met, for a habit that had changed since. Version 5
   prints the history grouped by customer with each customer's newest orders first, and its heading says so,
   in every arm. Dev is run again on version 5, every arm. Rule, written before the version-5 results: the
-  test uses version 5 if P's dev habit accuracy on it is at least 90.1%, else version 4.
+  test uses version 5 if P's dev habit accuracy on it is at least 90.1%, else version 4. Applied 12 Dec,
+  21:40: on version 5 dev P 90.8% (orders ready 21 of 57, against 17), so the test uses version 5. The same
+  run's other arms, read before the test: `bm25` 91.3%, mail 26.7%; `keyed` was still running. The checks
+  also changed before the test, not the request: a quote Savant read from a PDF the code cannot search is now
+  an info note rather than a warning; no score reads flags.
 - Unit of analysis: the mail. Intervals: paired bootstrap over mails, 2000 draws, seed 11; Wilson for rates;
   exact McNemar for orders ready. True and predicted orders of a mail are paired by the values that tell
   loads apart; a missed order scores every field empty, an extra order is counted apart.
