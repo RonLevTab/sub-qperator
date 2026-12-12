@@ -160,7 +160,7 @@ def mail_block(mail: Mail, note: str | None = None, previous: dict[str, Any] | N
 
 
 def file_parts(mail: Mail, blobs: dict[str, bytes] | None) -> list[dict[str, Any]]:
-    """PDF and image attachments travel as file parts, so Savant reads them itself."""
+    """PDF, Word and image attachments travel as file parts, so Savant reads them itself."""
     import base64
 
     parts: list[dict[str, Any]] = []
@@ -171,9 +171,7 @@ def file_parts(mail: Mail, blobs: dict[str, bytes] | None) -> list[dict[str, Any
         if a.content_type.startswith("image/"):
             parts.append({"type": "image_url", "image_url": {"url": f"data:{a.content_type};base64,{data}"}})
         else:
-            parts.append(
-                {"type": "file", "file": {"filename": a.filename, "file_data": f"data:{a.content_type};base64,{data}"}}
-            )
+            parts.append({"type": "file", "filename": a.filename, "file_data": data})
     return parts
 
 

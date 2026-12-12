@@ -50,7 +50,8 @@ class TokenGate:
 
     @property
     def in_flight(self) -> tuple[int, int]:
-        return self._requests, self._tokens
+        with self._cond:
+            return self._requests, self._tokens
 
 
 class BudgetExceeded(RuntimeError):
@@ -63,7 +64,7 @@ class BudgetGuard:
     While the API is free (``free``), calls are recorded but do not count against the cap."""
 
     ledger: Path
-    cap_usd: Decimal = Decimal("15")
+    cap_usd: Decimal = Decimal(15)
     free: bool = False
 
     def __post_init__(self) -> None:
@@ -72,8 +73,8 @@ class BudgetGuard:
 
     def spent(self) -> Decimal:
         if not self.ledger.exists():
-            return Decimal("0")
-        total = Decimal("0")
+            return Decimal(0)
+        total = Decimal(0)
         for line in self.ledger.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 row = json.loads(line)
@@ -85,8 +86,9 @@ class BudgetGuard:
         if self.free:
             return
         with self._lock:
-            if self.spent() + worst_case_usd > self.cap_usd:
-                raise BudgetExceeded(f"spent {self.spent()} of {self.cap_usd}; this call could cost {worst_case_usd}")
+            spent = self.spent()
+            if spent + worst_case_usd > self.cap_usd:
+                raise BudgetExceeded(f"spent {spent} of {self.cap_usd}; this call could cost {worst_case_usd}")
 
     def record(self, entry: dict[str, Any]) -> None:
         entry = {**entry, "free": self.free, "at": time.strftime("%Y-%m-%dT%H:%M:%S")}

@@ -69,6 +69,7 @@ def shape_field(
     codes: dict[str, dict[str, str]],
     orders: dict[str, dict[str, Any]],
     order: dict[str, Any],
+    own_ref_key: str | None = None,
 ) -> tuple[Any, Evidence]:
     flags: list[Flag] = []
     evidence = Evidence(
@@ -94,7 +95,7 @@ def shape_field(
         flags.append(Flag(code="no_source", message="A value with no source."))
 
     if value is not None and field.mail_only and answer.source == "history":
-        flags.append(Flag(code="date_from_history", message=f"{canonical(value)} came from the history; this field is the mail's only, so it stays empty."))
+        flags.append(Flag(code="mail_only_from_history", message=f"{canonical(value)} came from the history; this field is the mail's only, so it stays empty."))
         value = None
 
     if value is not None and field.type == "code" and field.table:
@@ -131,7 +132,7 @@ def shape_field(
             flags.append(Flag(code="no_evidence", message="From the history, but no past order is cited."))
         if unknown:
             flags.append(Flag(code="unknown_order", message=f"Not in the history: {', '.join(unknown[:5])}."))
-        carried = [o for o in cited if o in orders and _carries(field, orders[o], value, order)]
+        carried = [o for o in cited if o in orders and _carries(field, orders[o], value, order, own_ref_key)]
         if cited and not unknown and not carried:
             flags.append(Flag(code="orders_disagree", message="None of the cited orders carries this value."))
 
@@ -141,14 +142,14 @@ def shape_field(
     return value, evidence
 
 
-def _carries(field: FieldDef, row: dict[str, Any], value: Any, order: dict[str, Any]) -> bool:
+def _carries(field: FieldDef, row: dict[str, Any], value: Any, order: dict[str, Any], own_ref_key: str | None) -> bool:
     """Does a cited past order back this value? References follow a shape or a rule, not a copy."""
     past = row.get(field.key)
     if field.type == "reference":
         if past is not None and ref_shape(str(past)) == ref_shape(str(value)):
             return True
-        own_ref = row.get("customer_reference")
-        return own_ref is not None and past == own_ref and value == order.get("customer_reference")
+        own_ref = row.get(own_ref_key) if own_ref_key else None
+        return own_ref is not None and past == own_ref and own_ref_key is not None and value == order.get(own_ref_key)
     return _same(field, past, value)
 
 
@@ -189,6 +190,7 @@ def shape(profile: Profile, desk: Desk, mail: Mail, raw: RawAnswer, request: Req
     values: dict[str, Any] = {}
     evidence: dict[str, Evidence] = {}
     stated = {f.key: getattr(answer, f.key).value for f in profile.fields}
+    own_ref_key = next((f.key for f in profile.fields if f.role == "customer_reference"), None)
     for f in profile.fields:
         value, ev = shape_field(
             f,
@@ -198,6 +200,7 @@ def shape(profile: Profile, desk: Desk, mail: Mail, raw: RawAnswer, request: Req
             codes=codes,
             orders=orders,
             order=stated,
+            own_ref_key=own_ref_key,
         )
         values[f.key] = value
         evidence[f.key] = ev

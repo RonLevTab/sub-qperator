@@ -9,7 +9,7 @@ from __future__ import annotations
 import hashlib
 import html
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from email import policy
 from email.message import EmailMessage, Message
 from email.parser import BytesParser
@@ -17,9 +17,30 @@ from email.utils import getaddresses, parsedate_to_datetime
 
 from contextdesk.types import Attachment, Mail
 
-MODEL_TYPES = ("application/pdf", "image/png", "image/jpeg", "image/webp")
+DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+MODEL_TYPES = ("application/pdf", "image/png", "image/jpeg", "image/webp", "application/msword", DOCX)
 TEXT_TYPES = ("text/plain", "text/csv", "text/tab-separated-values", "application/json", "text/xml", "application/xml", "text/markdown")
 MAX_INLINE_TEXT = 200_000
+
+
+def xlsx_to_text(payload: bytes) -> str:
+    """Each sheet as CSV under its name; SubQ does not read Excel files itself."""
+    import csv
+    import io
+
+    from openpyxl import load_workbook
+
+    book = load_workbook(io.BytesIO(payload), read_only=True, data_only=True)
+    parts = []
+    for sheet in book.worksheets:
+        out = io.StringIO()
+        writer = csv.writer(out, lineterminator="\n")
+        for row in sheet.iter_rows(values_only=True):
+            if any(cell not in (None, "") for cell in row):
+                writer.writerow(["" if cell is None else cell for cell in row])
+        parts.append(f"--- sheet {sheet.title} ---\n{out.getvalue().strip()}")
+    return "\n\n".join(parts)[:MAX_INLINE_TEXT]
 
 
 def safe_name(name: str | None, fallback: str) -> str:
@@ -46,10 +67,10 @@ def _date(message: Message) -> datetime:
     if raw:
         try:
             when = parsedate_to_datetime(str(raw))
-            return when if when.tzinfo else when.replace(tzinfo=timezone.utc)
+            return when if when.tzinfo else when.replace(tzinfo=UTC)
         except (TypeError, ValueError):
             pass
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 def _text_of(part: Message) -> str:
@@ -62,6 +83,16 @@ def _text_of(part: Message) -> str:
 
 
 def _walk(message: Message, body: list[str], attachments: list[Attachment], blobs: dict[str, bytes], depth: int = 0) -> None:
+    if message.get_content_type() == "message/rfc822" and depth < 2:
+        inner = message.get_payload()
+        inner_msg = inner[0] if isinstance(inner, list) else inner
+        body.append(
+            "\n---------- Forwarded message ----------\n"
+            f"From: {inner_msg.get('From', '')}\nDate: {inner_msg.get('Date', '')}\n"
+            f"Subject: {inner_msg.get('Subject', '')}\nTo: {inner_msg.get('To', '')}\n"
+        )
+        _walk(inner_msg, body, attachments, blobs, depth + 1)
+        return
     if message.is_multipart():
         subtype = message.get_content_subtype()
         parts = message.get_payload()
@@ -76,16 +107,6 @@ def _walk(message: Message, body: list[str], attachments: list[Attachment], blob
     ctype = message.get_content_type()
     disposition = (message.get_content_disposition() or "").lower()
     filename = message.get_filename()
-    if ctype == "message/rfc822" and depth < 2:
-        inner = message.get_payload()
-        inner_msg = inner[0] if isinstance(inner, list) else inner
-        body.append(
-            "\n---------- Forwarded message ----------\n"
-            f"From: {inner_msg.get('From', '')}\nDate: {inner_msg.get('Date', '')}\n"
-            f"Subject: {inner_msg.get('Subject', '')}\nTo: {inner_msg.get('To', '')}\n"
-        )
-        _walk(inner_msg, body, attachments, blobs, depth + 1)
-        return
     if disposition != "attachment" and not filename and ctype in ("text/plain", "text/html"):
         text = _text_of(message)
         body.append(html_to_text(text) if ctype == "text/html" else text)
@@ -96,10 +117,20 @@ def _walk(message: Message, body: list[str], attachments: list[Attachment], blob
     digest = hashlib.sha256(payload).hexdigest()
     name = safe_name(filename, f"attachment-{len(attachments) + 1}")
     text = None
-    if ctype in TEXT_TYPES or name.lower().endswith((".csv", ".txt", ".json", ".xml", ".md", ".tsv")):
+    lower = name.lower()
+    if ctype in TEXT_TYPES or lower.endswith((".csv", ".txt", ".json", ".xml", ".md", ".tsv")):
         text = payload.decode("utf-8", errors="replace")[:MAX_INLINE_TEXT]
     elif ctype == "text/html":
         text = html_to_text(payload.decode("utf-8", errors="replace"))[:MAX_INLINE_TEXT]
+    elif ctype == XLSX or lower.endswith(".xlsx"):
+        try:
+            text = xlsx_to_text(payload)
+        except Exception as exc:  # noqa: BLE001 - a broken workbook must not lose the mail
+            text = f"(this workbook could not be read: {type(exc).__name__})"
+    elif lower.endswith(".pdf"):
+        ctype = "application/pdf"
+    elif lower.endswith(".docx"):
+        ctype = DOCX
     to_model = ctype in MODEL_TYPES
     if to_model:
         blobs[digest] = payload
@@ -138,10 +169,10 @@ def parse_text(text: str, sender: str = "", subject: str = "", connector: str = 
     """A pasted mail: plain text with optional header lines at the top."""
     headers: dict[str, str] = {}
     lines = text.splitlines()
-    while lines and re.match(r"^(From|To|Subject|Date|Cc):\s", lines[0], re.I):
+    while lines and re.match(r"^(From|To|Subject|Date|Cc):\s", lines[0], re.IGNORECASE):
         key, _, value = lines.pop(0).partition(":")
         headers[key.lower()] = value.strip()
-    received = datetime.now(timezone.utc)
+    received = datetime.now(UTC)
     if "date" in headers:
         try:
             received = parsedate_to_datetime(headers["date"])
@@ -152,7 +183,7 @@ def parse_text(text: str, sender: str = "", subject: str = "", connector: str = 
         sender=headers.get("from", sender) or "unknown",
         to=[headers["to"]] if "to" in headers else [],
         subject=headers.get("subject", subject),
-        received_at=received if received.tzinfo else received.replace(tzinfo=timezone.utc),
+        received_at=received if received.tzinfo else received.replace(tzinfo=UTC),
         body="\n".join(lines).strip(),
         connector=connector,
     )

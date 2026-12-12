@@ -11,7 +11,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass
-from datetime import date, time, timedelta
+from datetime import date, time
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
@@ -52,12 +52,12 @@ for _month, _names in enumerate(
 _MONTH_ALT = "|".join(sorted((re.escape(m) for m in _MONTHS), key=len, reverse=True))
 _ISO_DATE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})(?:[T ][\d:.+\-Z]*)?$")
 _NUM_DATE = re.compile(r"(?<!\d)(\d{1,2})[./-](\d{1,2})(?:[./-](\d{2,4}))?(?!\d)")
-_WORD_DATE = re.compile(rf"(?<!\d)(\d{{1,2}})(?:st|nd|rd|th|e|er|\.)?\s*(?:de\s+)?({_MONTH_ALT})\.?,?\s*(\d{{4}})?", re.I)
-_WORD_DATE_EN = re.compile(rf"\b({_MONTH_ALT})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s*(\d{{4}})?", re.I)
-_TIME = re.compile(r"(?<!\d)(\d{1,2})(?:[:.hHu](\d{2})|\s*(?:h|uur|uhr)\b)(?!\d)")
-_NUMBER = re.compile(r"\d+(?:[   .,]\d+)*")
-_UNIT_KG = re.compile(r"^\s*(?:kg|kgs|kilo|kilos|kilogram|kilogramm|kilogrammes?|chilogrammi)\b", re.I)
-_UNIT_T = re.compile(r"^\s*(?:t|to|ton|tons|tonne|tonnes|tonnen|tonnellate|mt)\b\.?", re.I)
+_WORD_DATE = re.compile(rf"(?<!\d)(\d{{1,2}})(?:st|nd|rd|th|e|er|\.)?\s*(?:de\s+)?({_MONTH_ALT})\b\.?,?\s*(\d{{4}})?", re.IGNORECASE)
+_WORD_DATE_EN = re.compile(rf"\b({_MONTH_ALT})\b\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s*(\d{{4}})?", re.IGNORECASE)
+_TIME = re.compile(r"(?<!\d)(\d{1,2})(?:[:.hHu](\d{2})|\s*(?:h|uur|uhr)\b)(?!\d)", re.IGNORECASE)
+_NUMBER = re.compile(r"\d+(?:[.,]\d+|[ \u00a0\u202f]\d{3}(?!\d))*")
+_UNIT_KG = re.compile(r"^\s*(?:kg|kgs|kilo|kilos|kilogram|kilogramm|kilogrammes?|chilogrammi)\b", re.IGNORECASE)
+_UNIT_T = re.compile(r"^\s*(?:t|to|ton|tons|tonne|tonnes|tonnen|tonnellate|mt)\b\.?", re.IGNORECASE)
 
 
 def _fold(text: str) -> str:
@@ -78,9 +78,7 @@ def _number(text: str, *, decimal_unit: bool = False) -> Decimal:
     elif "," in s or "." in s:
         sep = "," if "," in s else "."
         parts = s.split(sep)
-        if len(parts) > 2 and all(len(p) == 3 for p in parts[1:]):
-            s = "".join(parts)
-        elif len(parts) == 2 and len(parts[1]) == 3 and not decimal_unit and len(parts[0]) <= 3:
+        if len(parts) > 2 and all(len(p) == 3 for p in parts[1:]) or len(parts) == 2 and len(parts[1]) == 3 and not decimal_unit and len(parts[0]) <= 3:
             s = "".join(parts)
         elif len(parts) == 2:
             s = parts[0] + "." + parts[1]
@@ -116,7 +114,10 @@ def read_date(text: str, ref: date | None = None) -> date:
     s = _fold(text)
     m = _ISO_DATE.match(s)
     if m:
-        return date(int(m[1]), int(m[2]), int(m[3]))
+        try:
+            return date(int(m[1]), int(m[2]), int(m[3]))
+        except ValueError as exc:
+            raise Unreadable(text) from exc
     for pattern, order in ((_WORD_DATE, "dmy"), (_WORD_DATE_EN, "mdy"), (_NUM_DATE, "dmy")):
         for m in pattern.finditer(s):
             try:
@@ -205,10 +206,13 @@ def parse(field: FieldDef, raw: str, ref: date | None = None) -> Parsed:
     t = field.type
     canonical = _CANONICAL.get(t)
     exact = bool(canonical and canonical.match(s))
-    if t == "date":
-        return Parsed(date.fromisoformat(s) if exact else read_date(s, ref), not exact)
-    if t == "time":
-        return Parsed(time.fromisoformat(s) if exact else read_time(s), not exact)
+    try:
+        if t == "date":
+            return Parsed(date.fromisoformat(s) if exact else read_date(s, ref), not exact)
+        if t == "time":
+            return Parsed(time.fromisoformat(s) if exact else read_time(s), not exact)
+    except ValueError as exc:
+        raise Unreadable(s) from exc
     if t == "integer":
         return Parsed(int(s) if exact else read_integer(s), not exact)
     if t == "weight":
@@ -259,15 +263,10 @@ def read_surface(field: FieldDef, quote: str, ref: date | None = None) -> Any | 
     return None
 
 
-def days_between(a: date, b: date) -> int:
-    return (a - b).days
-
-
 __all__ = [
     "Parsed",
     "Unreadable",
     "canonical",
-    "days_between",
     "parse",
     "read_date",
     "read_decimal",
@@ -275,5 +274,4 @@ __all__ = [
     "read_surface",
     "read_time",
     "read_weight",
-    "timedelta",
 ]

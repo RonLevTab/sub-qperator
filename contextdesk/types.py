@@ -335,7 +335,7 @@ class Usage(Strict):
     latency_ms: int = 0
     attempts: int = 1
     finish_reason: str | None = None
-    cost_usd: Number = Decimal("0")
+    cost_usd: Number = Decimal(0)
 
 
 class RequestMeta(Strict):

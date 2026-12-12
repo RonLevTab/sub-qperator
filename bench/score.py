@@ -55,7 +55,7 @@ def verdict(f: FieldDef, got: Any, want: Any) -> str:
     if f.type == "reference":
         if _ref(str(got)) == _ref(str(want)):
             return "OK"
-        parts = lambda s: sorted(re.findall(r"[A-Z0-9]+", str(s).upper()))  # noqa: E731
+        parts = lambda s: sorted(re.findall(r"[A-Z0-9]+", str(s).upper()))
         return "NEAR" if parts(got) == parts(want) else "WRONG"
     if f.type == "decimal":
         return "OK" if abs(Decimal(str(got)) - Decimal(str(want))) <= Decimal("0.05") else "WRONG"
@@ -125,9 +125,9 @@ def load_run(run: str, data: Path) -> tuple[list[MailScore], dict[str, Any]]:
         raise SystemExit(f"no run {run}")
     meta: dict[str, Any] = {}
     records: dict[str, dict[str, Any]] = {}
-    for path in folder.glob("*.json"):
+    for path in sorted(folder.glob("*.json"), key=lambda p: p.name.endswith(".error.json")):
         rec = json.loads(path.read_text(encoding="utf-8"))
-        records[rec["mail_id"]] = rec if not path.name.endswith(".error.json") else records.get(rec["mail_id"], rec)
+        records.setdefault(rec["mail_id"], rec)
         meta = {k: rec[k] for k in ("arm", "split", "format", "effort", "rep")}
     profile = load_profile(ROOT / "profiles" / "road-freight.yaml")
     truths = [
@@ -240,7 +240,7 @@ def compare(a: list[MailScore], b: list[MailScore], profile: Profile) -> dict[st
 
 
 def print_summary(run: str, s: dict[str, Any]) -> None:
-    pct = lambda x: f"{100 * x:.1f}%" if x is not None else "-"  # noqa: E731
+    pct = lambda x: f"{100 * x:.1f}%" if x is not None else "-"
     print(f"\n== {run}: {s['mails']} mails ({s['failed']} failed)")
     print(f"orders ready as they are: {s['ready']['count']}/{s['mails']} ({pct(s['ready']['rate'])}); "
           f"mandatory all right: {s['pushable']['count']} ({pct(s['pushable']['rate'])}); "
