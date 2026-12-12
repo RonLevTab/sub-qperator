@@ -1,0 +1,69 @@
+"""Recorded readings: a benchmark run's answers, imported and replayed with no API key."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from appkit import USAGE, bench_run, eml
+from fastapi.testclient import TestClient
+
+from contextdesk.app.main import create_app
+from contextdesk.app.replay import ReplayClassifier, ReplayClient, import_replays, key_of
+from contextdesk.engine.prompt import mail_block
+from contextdesk.engine.triage import Triage, state_of
+from contextdesk.mail import parse_mime
+from contextdesk.types import Profile
+
+
+def test_import_writes_one_record_per_answered_mail(tmp_path: Path, profile: Profile):
+    run, mails = bench_run(tmp_path, profile)
+    report = import_replays(run, mails, tmp_path / "replays")
+    assert (report.written, report.missing, report.skipped) == (1, 1, 0)
+    mail, _ = parse_mime((mails / "dev-001.eml").read_bytes())
+    record = json.loads((tmp_path / "replays" / f"{key_of(mail_block(mail))}.json").read_text(encoding="utf-8"))
+    assert (record["mail_id"], record["run_id"], record["latency_ms"]) == ("dev-001", run.name, 41_000)
+
+
+def test_the_replay_client_returns_the_recorded_answer(tmp_path: Path, profile: Profile):
+    run, mails = bench_run(tmp_path, profile)
+    import_replays(run, mails, tmp_path / "replays")
+    client = ReplayClient(tmp_path / "replays")
+    mail, _ = parse_mime((mails / "dev-001.eml").read_bytes())
+    for block in (mail_block(mail), mail_block(mail, note="Check the weight.", previous={"x": 1})):
+        raw = client.complete([{"role": "user", "content": block}], response_format=None, effort="low",
+                              max_tokens=100, cache_key=None)
+        assert json.loads(raw.content or "")["customer_code"]["value"] == "ACME01"
+        assert raw.extra["replayed"] and raw.usage["prompt_tokens"] == USAGE["prompt_tokens"]
+    missing = client.complete([{"role": "user", "content": "## The mail\n<<<MAIL\nother\nMAIL>>>"}],
+                              response_format=None, effort="low", max_tokens=100, cache_key=None)
+    assert missing.error and missing.content is None
+
+
+def test_with_no_key_the_app_reads_from_the_recordings(tmp_path: Path, profile: Profile, data_dir: Path,
+                                                        monkeypatch):
+    run, mails = bench_run(tmp_path, profile)
+    import_replays(run, mails, tmp_path / "replays")
+    monkeypatch.setenv("CONTEXTDESK_REPLAYS", str(tmp_path / "replays"))
+    app = create_app(data_dir, start_threads=False)
+    with TestClient(app) as api:
+        assert api.get("/api/health").json()["llm"] == "replay"
+        order_id = api.post("/api/mails", files={"file": ("dev-001.eml", (mails / "dev-001.eml").read_bytes())}).json()["order_id"]
+        app.state.services.worker.drain()
+        detail = api.get(f"/api/orders/{order_id}").json()
+        assert detail["status"] == "review" and detail["usage"]["replayed"] is True
+        assert api.get("/api/usage").json()["replayed_calls"] == 1
+        assert api.get("/api/health").json()["budget"]["spent"] == 0
+
+
+def test_a_recorded_triage_is_replayed_and_an_unrecorded_mail_is_read(tmp_path: Path):
+    mail, _ = parse_mime(eml(subject="Our newsletter"))
+    folder = tmp_path / "triage"
+    folder.mkdir()
+    recorded = Triage(decision="not_order", category="newsletter_or_marketing", confidence=0.9,
+                      order_probability=0.02, reason="A newsletter.", model="subq-snap-1.3")
+    (folder / f"{key_of(state_of(mail))}.json").write_text(recorded.model_dump_json(), encoding="utf-8")
+    classifier = ReplayClassifier(folder)
+    assert classifier.classify(mail) == recorded
+    other, _ = parse_mime(eml(subject="An order"))
+    assert classifier.classify(other).decision == "order"

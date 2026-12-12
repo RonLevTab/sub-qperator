@@ -1,0 +1,4 @@
+code,name,email_domain,street,postcode,city,country
+ACME01,Acme Steel NV,acme.example,Industrieweg 12,3600,Genk,BE
+BOLT02,Bolt Foods BV,boltfoods.example,Havenstraat 4,5928,Venlo,NL
+CORA03,Cora Chemicals GmbH,cora-chem.example,Rheinallee 80,47059,Duisburg,DE

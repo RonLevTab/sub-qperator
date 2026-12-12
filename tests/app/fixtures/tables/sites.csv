@@ -1,0 +1,7 @@
+code,name,street,postcode,city,country,active
+S001,Acme Genk plant,Industrieweg 12,3600,Genk,BE,Y
+S002,Bolt Venlo warehouse,Havenstraat 4,5928,Venlo,NL,Y
+S003,Cora Duisburg works,Rheinallee 80,47059,Duisburg,DE,Y
+S004,Milan hub,Via Roma 1,20100,Milano,IT,Y
+S005,Lyon depot,Rue de Lyon 7,69007,Lyon,FR,Y
+S006,Old Milan hub,Via Roma 3,20100,Milano,IT,N

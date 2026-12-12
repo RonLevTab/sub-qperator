@@ -1,0 +1,122 @@
+"""The command line, on the same services as the app: serve, extract, estimate, import-replays, export-static."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from collections.abc import Callable
+from pathlib import Path
+
+from contextdesk.app.main import build_services, create_app
+from contextdesk.app.replay import import_replays
+from contextdesk.app.services.export import export_static
+from contextdesk.app.services.ingest import read_file
+from contextdesk.app.shared import logging
+from contextdesk.app.shared.config import ROOT, Config
+from contextdesk.app.shared.errors import Held
+from contextdesk.engine.client import load_env
+from contextdesk.engine.triage import SnapClassifier
+from contextdesk.fieldtypes import canonical
+from contextdesk.types import Extraction, Profile
+
+
+def serve(args: argparse.Namespace) -> None:
+    import uvicorn
+
+    uvicorn.run(create_app(args.data), host=args.host, port=args.port)
+
+
+def extract(args: argparse.Namespace) -> None:
+    services = build_services(Config.from_env(args.data))
+    mail, blobs = read_file(args.file.read_bytes(), args.file.name)
+    try:
+        extraction = services.reader.read_mail(mail, blobs, effort=args.effort)
+    except Held as exc:
+        sys.exit(exc.message)
+    show(services.setup.profile().profile, extraction)
+
+
+def show(profile: Profile, extraction: Extraction) -> None:
+    if extraction.error:
+        print(f"error: {extraction.error}")
+    print(extraction.summary)
+    for field in profile.fields:
+        evidence = extraction.evidence.get(field.key)
+        value = canonical(extraction.values.get(field.key)) or "-"
+        source = evidence.source if evidence else "empty"
+        basis = (f'"{evidence.quote}"' if evidence.quote else " ".join(evidence.past_orders[:3])) if evidence else ""
+        print(f"{field.key:<20} {value:<24} {source:<9} {basis}")
+        for flag in evidence.flags if evidence else []:
+            print(f"{'':<20} {flag.level}: {flag.code}: {flag.message}")
+    usage = extraction.usage
+    if usage is not None:
+        cached = usage.cached_tokens / usage.prompt_tokens if usage.prompt_tokens else 0
+        print(f"\n{usage.prompt_tokens:,} prompt tokens ({cached:.0%} cached), {usage.completion_tokens:,} out "
+              f"({usage.reasoning_tokens:,} reasoning), {usage.latency_ms / 1000:.1f} s, ${usage.cost_usd} at list price")
+
+
+def estimate(args: argparse.Namespace) -> None:
+    services = build_services(Config.from_env(args.data))
+    for table in services.tables.all():
+        print(f"{table.name:<14} {table.role:<10} {table.rows:>8,} rows  ~{table.est_tokens:>10,} tokens  {table.file}")
+    stats = services.health.desk_stats()
+    print(f"One request carries ~{stats.est_tokens:,} tokens before the mail: {stats.rows:,} history rows, "
+          f"{stats.recent} approved since the tables were loaded, {stats.corrections} corrections.")
+    print(", ".join(f"{part} ~{tokens:,}" for part, tokens in stats.blocks.model_dump().items()))
+
+
+def replays(args: argparse.Namespace) -> None:
+    out = args.out or Config.from_env().replays
+    report = import_replays(args.run, args.mails, out, SnapClassifier() if args.triage else None)
+    print(f"{report.written} readings recorded in {out}; {report.skipped} failed readings skipped, "
+          f"{report.missing} mails without a reading, {report.triaged} triaged.")
+
+
+def export(args: argparse.Namespace) -> None:
+    services = build_services(Config.from_env(args.data))
+    if args.process:
+        print(f"{services.worker.drain()} step(s) taken on the queue")
+    index = export_static(services, args.out)
+    print(f"Wrote {len(index)} files under {args.out}.")
+
+
+def parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="contextdesk", description="Order entry that reads the whole desk, on SubQ Savant.")
+    sub = p.add_subparsers(dest="command", required=True)
+    cmd = sub.add_parser("serve", help="run the app")
+    cmd.add_argument("--host", default="127.0.0.1")
+    cmd.add_argument("--port", type=int, default=8000)
+    cmd.add_argument("--data", type=Path)
+    cmd = sub.add_parser("extract", help="read one mail and print the order")
+    cmd.add_argument("file", type=Path)
+    cmd.add_argument("--data", type=Path)
+    cmd.add_argument("--effort", choices=["low", "high", "max"])
+    cmd = sub.add_parser("estimate", help="the desk's size in rows and tokens")
+    cmd.add_argument("--data", type=Path)
+    cmd = sub.add_parser("import-replays", help="recorded readings from a benchmark run")
+    cmd.add_argument("--run", type=Path, required=True)
+    cmd.add_argument("--mails", type=Path, required=True)
+    cmd.add_argument("--out", type=Path)
+    cmd.add_argument("--triage", action="store_true", help="also record a triage per mail (calls SubQ Snap)")
+    cmd = sub.add_parser("export-static", help="the read-only demo's data as files")
+    cmd.add_argument("--out", type=Path, default=Path("web/public/demo"))
+    cmd.add_argument("--data", type=Path)
+    cmd.add_argument("--process", action="store_true", help="first take every queued order through the worker")
+    return p
+
+
+COMMANDS: dict[str, Callable[[argparse.Namespace], None]] = {
+    "serve": serve, "extract": extract, "estimate": estimate, "import-replays": replays, "export-static": export,
+}
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = parser().parse_args(argv)
+    load_env(Path.cwd() / ".env")
+    load_env(ROOT / ".env")
+    logging.setup()
+    COMMANDS[args.command](args)
+
+
+if __name__ == "__main__":
+    main()
