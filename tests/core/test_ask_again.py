@@ -9,7 +9,7 @@ from _support import answer_dict, raw_answer, raw_json
 
 from contextdesk.engine import call_answered, read, worth_asking_again
 from contextdesk.engine.client import RawAnswer
-from contextdesk.engine.limits import BudgetExceeded, BudgetGuard, TokenGate, worst_case_usd
+from contextdesk.engine.limits import MAX_OUTPUT_TOKENS, BudgetExceeded, BudgetGuard, TokenGate, worst_case_usd
 from contextdesk.engine.prompt import Request
 
 REQUEST = Request(messages=[{"role": "user", "content": "mail"}], cache_key="cd-test", prompt_version="2", history_format="csv")
@@ -110,7 +110,7 @@ def test_read_holds_the_gate_and_the_worst_case_only_while_it_calls(profile, des
     gate, budget = TokenGate(), BudgetGuard(tmp_path / "ledger.jsonl", cap_usd=Decimal(10))
     client = Watching(raw_json(profile), gate, budget)
     _, _, request = read(profile, desk, mail, client, effort="low", gate=gate, budget=budget)
-    assert client.seen == [((1, request.est_tokens), worst_case_usd(request.est_tokens), 48_000)]
+    assert client.seen == [((1, request.est_tokens), worst_case_usd(request.est_tokens), MAX_OUTPUT_TOKENS)]
     assert gate.in_flight == (0, 0) and budget._reserved == 0
 
 

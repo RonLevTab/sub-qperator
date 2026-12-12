@@ -38,6 +38,13 @@ exists. Desk v1's test split stays unread.
   only: the date, reference and customer meanings moved from the system prompt to their field types and the
   customer field (prompt version 4, every arm). Desk v2 dev is run again on version 4, every arm; the test
   split uses prompt version 4.
+- Amendment, 12 Dec, before any test call: one reading may answer at most 40,000 output tokens (it was
+  48,000), for every arm. From about 17:15 that day SubQ gave no answer to a whole-desk request capped at
+  48,000 (three of three, over 15 minutes each) or 44,000 (one of one, 7 minutes), while the same dev-001
+  request capped at 16,000, 32,000 or 40,000 answered in two to four minutes, 40,000 also with 13,000 more
+  input tokens than the request that hung. The longest single answer on the dev splits was 27,761 tokens, so
+  the cap binds on no answer seen. The mail arm's version-4 dev run had already run at 48,000; its longest
+  answer was 22,357 tokens over two attempts.
 - Unit of analysis: the mail. Intervals: paired bootstrap over mails, 2000 draws, seed 11; Wilson for rates;
   exact McNemar for orders ready. True and predicted orders of a mail are paired by the values that tell
   loads apart; a missed order scores every field empty, an extra order is counted apart.

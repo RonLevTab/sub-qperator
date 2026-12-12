@@ -19,7 +19,7 @@ from typing import Any
 
 CHARS_PER_TOKEN = 1.77
 BYTES_PER_FILE_TOKEN = 3
-MAX_OUTPUT_TOKENS = 48_000  # what one reading may answer, so the worst case a call is priced at
+MAX_OUTPUT_TOKENS = 40_000  # SubQ answered no whole-desk call capped at 44k or 48k on 12 Dec; no answer seen passed 28k
 PRICES = {"input": Decimal("0.10"), "cached": Decimal("0.01"), "output": Decimal("0.50")}
 
 

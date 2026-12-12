@@ -106,7 +106,7 @@ def test_budget_free_is_noop_and_not_counted(tmp_path) -> None:
 
 
 def test_the_worst_case_is_uncached_input_and_the_longest_answer() -> None:
-    assert worst_case_usd(1_000_000) == Decimal("0.124000")
+    assert worst_case_usd(1_000_000) == Decimal("0.120000")
 
 
 def test_budget_record_appends_json_lines(tmp_path) -> None:

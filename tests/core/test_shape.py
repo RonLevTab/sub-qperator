@@ -7,7 +7,7 @@ from decimal import Decimal
 from _support import LABEL, SUMMARY, field_answer, order_dict, raw_answer, raw_json, raw_orders
 
 from contextdesk.engine import read
-from contextdesk.engine.limits import cost_usd
+from contextdesk.engine.limits import MAX_OUTPUT_TOKENS, cost_usd
 from contextdesk.engine.prompt import build_messages
 from contextdesk.engine.shape import shape
 
@@ -302,5 +302,5 @@ def test_read_returns_reading_raw_and_request(profile, desk, mail) -> None:
     assert len(reading.orders) == 2 and raw is client.raw
     assert reading.request.cache_key == request.cache_key
     [kw] = client.calls
-    assert kw["max_tokens"] == 48000
+    assert kw["max_tokens"] == MAX_OUTPUT_TOKENS
     assert kw["response_format"]["json_schema"]["name"] == "orders"
