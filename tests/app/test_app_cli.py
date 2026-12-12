@@ -28,10 +28,12 @@ def test_export_static_writes_every_page_and_the_order_files(api: TestClient, se
     cli.main(["export-static", "--out", str(out), "--data", str(data_dir)])
 
     index = json.loads((out / "index.json").read_text(encoding="utf-8"))
-    for page in ("/api/health", "/api/orders", f"/api/orders/{order_id}", "/api/profile", "/api/tables",
-                 "/api/tables/orders/rows", "/api/connectors", "/api/outputs", "/api/templates",
+    for page in ("/api/health", "/api/orders", f"/api/orders/{order_id}", "/api/profile", "/api/profile.yaml",
+                 "/api/tables", "/api/tables/orders/rows", "/api/connectors", "/api/outputs", "/api/templates",
                  "/api/templates/tms-order.xml.j2", "/api/settings", "/api/usage", "/api/results"):
         assert (out / index[page]).exists(), page
+    assert index["/api/profile.yaml"] == "api/profile.yaml"  # where web/src/api/static.ts looks for it
+    assert (out / "api" / "profile.yaml").read_text(encoding="utf-8") == api.get("/api/profile.yaml").text
     detail = json.loads((out / index[f"/api/orders/{order_id}"]).read_text(encoding="utf-8"))
     assert detail["order_no"] == "CD-1001" and detail["siblings"][0]["id"] == order_id
     assert "CD-1001" in (out / index[f"/api/orders/{order_id}/outputs/json"]).read_text(encoding="utf-8")

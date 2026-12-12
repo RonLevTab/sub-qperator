@@ -14,6 +14,7 @@ class Config:
     data: Path
     root: Path = ROOT
     demo: bool = False
+    demo_desk: str = "desk-v2"
     free: bool = False
     web: Path = ROOT / "web" / "dist"
     replays: Path = ROOT / "data" / "replays"
@@ -25,11 +26,17 @@ class Config:
         return cls(
             data=Path(data or env.get("CONTEXTDESK_DATA") or "var").resolve(),
             demo=env.get("CONTEXTDESK_DEMO") == "1",
+            demo_desk=env.get("CONTEXTDESK_DEMO_DESK") or cls.demo_desk,
             free=env.get("SUBQ_FREE") == "1",
             web=Path(env.get("CONTEXTDESK_WEB") or cls.web),
             replays=Path(env.get("CONTEXTDESK_REPLAYS") or cls.replays),
             results=Path(env.get("CONTEXTDESK_RESULTS") or cls.results),
         )
+
+    @property
+    def demo_folder(self) -> Path:
+        """The benchmark desk the demo starts from: its tables, and its dev mails when no demo set is chosen."""
+        return self.root / "data" / self.demo_desk
 
     @property
     def db(self) -> Path:

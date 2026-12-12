@@ -24,16 +24,17 @@ def prepare(config: Config) -> None:
             ConnectorDef(kind="folder", name="inbox", settings={"path": str(config.data / "inbox")}),
             ConnectorDef(kind="outbox", name="outbox", settings={"path": str(config.data / "outbox")}),
         ])
-    desk = config.root / "data" / "desk-v1" / "tables"
+    desk = config.demo_folder / "tables"
     if config.demo and desk.is_dir() and not any(config.tables.iterdir()):
         shutil.copytree(desk, config.tables, dirs_exist_ok=True)
 
 
 def demo_mails(config: Config) -> list[Path]:
+    """The chosen demo mails, else the first dev mails of the demo desk."""
     chosen = config.root / "data" / "demo" / "mails"
     if chosen.is_dir():
         return sorted(chosen.glob("*.eml"))
-    return sorted((config.root / "data" / "desk-v1" / "mails" / "dev").glob("*.eml"))[:DEMO_MAILS]
+    return sorted((config.demo_folder / "mails" / "dev").glob("*.eml"))[:DEMO_MAILS]
 
 
 def queue_demo(config: Config, ingest: Ingest) -> int:

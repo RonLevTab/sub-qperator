@@ -3,16 +3,20 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 from email.message import EmailMessage
 from pathlib import Path
 from typing import Any
+
+from jsonschema import Draft202012Validator
 
 from contextdesk.engine.client import RawAnswer
 from contextdesk.engine.triage import Triage
 from contextdesk.types import Mail, Profile
 
 TABLES = Path(__file__).parent / "fixtures" / "tables"
+SNAPSHOT = Path(__file__).resolve().parents[2] / "web" / "src" / "api" / "openapi.json"
 
 ORDER_BODY = """Hello desk,
 
@@ -163,6 +167,23 @@ def bench_run(folder: Path, profile: Profile, *, old: bool = False) -> tuple[Pat
     record = {"mail_id": "dev-001", "extraction" if old else "reading": body}
     (run / "dev-001.json").write_text(json.dumps(record), encoding="utf-8")
     return run, mails
+
+
+def export_problems(folder: Path) -> list[str]:
+    """What a static export gets wrong: a listed file missing, or a JSON page that is not what its route answers."""
+    spec = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+    routes = [(re.compile("^" + "[^/]+".join(map(re.escape, re.split(r"\{[^}]+\}", path))) + "$"), ops["get"])
+              for path, ops in spec["paths"].items() if "get" in ops]
+    problems = []
+    for api_path, file in json.loads((folder / "index.json").read_text(encoding="utf-8")).items():
+        content = next(op for pattern, op in routes if pattern.match(api_path))["responses"]["200"]["content"]
+        if not (folder / file).is_file():
+            problems.append(f"{api_path}: {file} is missing")
+        elif "application/json" in content:
+            schema = {**content["application/json"]["schema"], "components": spec["components"]}
+            data = json.loads((folder / file).read_text(encoding="utf-8"))
+            problems += [f"{api_path} {e.json_path}: {e.message}" for e in Draft202012Validator(schema).iter_errors(data)]
+    return problems
 
 
 def text_of(message: dict[str, Any]) -> str:

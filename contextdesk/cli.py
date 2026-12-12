@@ -76,9 +76,7 @@ def replays(args: argparse.Namespace) -> None:
 
 def export(args: argparse.Namespace) -> None:
     services = build_services(Config.from_env(args.data))
-    if args.process:
-        print(f"{services.worker.drain()} step(s) taken on the queue")
-    index = export_static(services, args.out)
+    index = export_static(services, args.out, process=args.process)
     print(f"Wrote {len(index)} files under {args.out}.")
 
 

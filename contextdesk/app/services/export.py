@@ -10,9 +10,12 @@ from pydantic_core import to_jsonable_python
 
 from contextdesk.app.models import FilePayload
 from contextdesk.app.shared.errors import DomainError
+from contextdesk.app.shared.logging import logger
 
 if TYPE_CHECKING:
     from contextdesk.app.container import Services
+
+log = logger("export")
 
 
 class StaticExport:
@@ -48,9 +51,12 @@ class StaticExport:
         self.index[api_path] = relative
 
 
-def export_static(services: Services, out: Path) -> dict[str, str]:
-    """Write every page's data and each order's files; the index maps each API path to its file."""
+def export_static(services: Services, out: Path, *, process: bool = False) -> dict[str, str]:
+    """Write every page's data and each order's files; the index maps each API path to its file.
+    With ``process``, every queued order is first taken through the worker."""
     s, export = services, StaticExport(out, services.config.data)
+    if process:
+        log.info("%d step(s) taken on the queue", s.worker.drain())
     export.json("/api/health", s.health.health())
     orders = s.queue.search(status=None, q=None, limit=100_000, offset=0)
     export.json("/api/orders", orders)
@@ -66,6 +72,7 @@ def export_static(services: Services, out: Path) -> dict[str, str]:
         for a in detail.mail.attachments:
             export.file(f"/api/mails/{detail.mail.id}/attachments/{a.n}", s.queue.attachment(detail.mail.id, a.n))
     export.json("/api/profile", s.setup.profile())
+    export.file("/api/profile.yaml", FilePayload("profile.yaml", "application/yaml", s.setup.profile_yaml().encode("utf-8")))
     tables = s.tables.all()
     export.json("/api/tables", tables)
     for table in (t for t in tables if t.exists):
@@ -78,5 +85,5 @@ def export_static(services: Services, out: Path) -> dict[str, str]:
     export.json("/api/settings", s.setup.settings())
     export.json("/api/usage", s.usage.summary())
     export.json("/api/results", s.results.summary())
-    (out / "index.json").write_text(json.dumps(export.index, indent=1), encoding="utf-8")
+    (out / "index.json").write_bytes(json.dumps(export.index, indent=1).encode("utf-8"))
     return export.index
