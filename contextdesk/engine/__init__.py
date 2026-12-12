@@ -23,7 +23,7 @@ log = logging.getLogger(__name__)
 
 def _call(profile: Profile, request: Request, client: LLMClient, effort: str) -> RawAnswer:
     try:
-        return client.complete(request.messages, response_format=response_format(profile), effort=effort,
+        return client.complete(request.messages, response_format=response_format(profile, request.codes), effort=effort,
                                max_tokens=MAX_OUTPUT_TOKENS, cache_key=request.cache_key)
     except Exception as exc:  # a failed call is an answer with an error, never a lost reading
         log.exception("model call failed")
@@ -31,15 +31,18 @@ def _call(profile: Profile, request: Request, client: LLMClient, effort: str) ->
 
 
 def worth_asking_again(raw: RawAnswer) -> bool:
-    """A cut-off, unreadable or empty answer. Not an error: the client already retried it."""
+    """A cut-off, unreadable or empty answer, or one whose orders disagree with its own count of loads.
+    Not an error: the client already retried it."""
     if raw.error:
         return False
     if raw.finish_reason == "length" or not raw.content:
         return True
     try:
-        return not json.loads(raw.content).get("orders")
+        answer = json.loads(raw.content)
+        orders, loads = answer.get("orders"), answer.get("loads")
     except (ValueError, AttributeError):
         return True
+    return not orders or (isinstance(loads, int) and loads > 0 and loads != len(orders))
 
 
 def _added(earlier: RawAnswer, again: RawAnswer) -> RawAnswer:
@@ -53,7 +56,7 @@ def _added(earlier: RawAnswer, again: RawAnswer) -> RawAnswer:
 
 def call_answered(profile: Profile, request: Request, client: LLMClient, *, effort: str = "low",
                   attempts: int = 2) -> RawAnswer:
-    """A mail that reaches Savant asks for at least one order, so a cut-off, unreadable or empty answer is asked again."""
+    """A mail that reaches Savant asks for at least one order, so an answer worth asking again is asked once more."""
     raw = _call(profile, request, client, effort)
     for _ in range(attempts - 1):
         if not worth_asking_again(raw):

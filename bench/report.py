@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 from pathlib import Path
 from typing import Any
 
@@ -91,11 +92,12 @@ def bar_svg(rows: list[tuple[str, float]], title: str, fmt: str = "percent") -> 
 
 def paired(run: str) -> list[list[Any]]:
     """The product method against each arm it was compared with, paired by mail (bench.score --compare)."""
-    rows = []
+    rows, names = [], dict(ARMS)
     for path in sorted((ROOT / "results" / "compare").glob(f"{run}-vs-*.json")):
         c = json.loads(path.read_text(encoding="utf-8"))
         d, r = c["habit_accuracy_diff"], c["ready"]
-        rows.append([c["a"], f"{100 * d['value']:+.1f}", f"{100 * d['lo']:+.1f} to {100 * d['hi']:+.1f}",
+        arm = re.search(r"(?:^|-)([a-z0-9_]+)-(?:dev|test)-", c["a"])
+        rows.append([names.get(arm.group(1), c["a"]) if arm else c["a"], f"{100 * d['value']:+.1f}", f"{100 * d['lo']:+.1f} to {100 * d['hi']:+.1f}",
                      f"{r['only_b']} / {r['only_a']}", f"{r['mcnemar_p']:.3f}"])
     return rows
 

@@ -61,6 +61,15 @@ exists. Desk v1's test split stays unread.
   exact McNemar for orders ready. True and predicted orders of a mail are paired by the values that tell
   loads apart; a missed order scores every field empty, an extra order is counted apart.
 
+- Post-hoc, 13 Dec, 00:30, after reading the test results and before any version-6 call: version 6 makes
+  three changes, each from errors read on the test: the customer and invoice party fields list the
+  customer codes in the schema, so a site code cannot land there (on one mail P wrote the loading site's
+  code as the customer on all seven orders); the answer states how many loads the mail asks for before
+  its orders, and an answer whose orders disagree with that count is read once more (P answered one order
+  for a six-load mail); the goods field's meaning says a general word in the mail names the kind of goods,
+  not the desk's name for them (most of P's 40 wrong goods names). Version 6 is run on dev, then on the
+  same test mails, and reported as post-hoc beside the pre-registered result, never in its place.
+
 ## Hypotheses (desk v2 test)
 
 - **H1 (primary).** Habit-field accuracy is higher for P than for `keyed`: the 95% interval of the paired

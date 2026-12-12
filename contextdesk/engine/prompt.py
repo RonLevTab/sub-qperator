@@ -16,11 +16,11 @@ from dataclasses import dataclass, field
 from typing import Any, Literal
 
 from contextdesk.engine.limits import BYTES_PER_FILE_TOKEN, estimate_tokens
-from contextdesk.engine.schema import value_form
+from contextdesk.engine.schema import Codes, listed_codes, value_form
 from contextdesk.fieldtypes import canonical
 from contextdesk.types import Attachment, Desk, Mail, Profile
 
-PROMPT_VERSION = "5"
+PROMPT_VERSION = "6"
 
 HistoryFormat = Literal["csv", "jsonl", "grouped"]
 
@@ -60,6 +60,7 @@ class Request:
     history_rows: int = 0
     est_tokens: int = 0
     moving_chars: dict[str, int] = field(default_factory=dict)  # recent, corrections, pointer
+    codes: Codes = field(default_factory=dict)  # the directories the answer schema lists
 
 
 def field_list(profile: Profile) -> str:
@@ -278,4 +279,5 @@ def build_messages(
         history_rows=len(desk.history),
         est_tokens=estimate_tokens(sum(chars.values())) + file_tokens,
         moving_chars=part_chars(moved),
+        codes=listed_codes(profile, desk),
     )

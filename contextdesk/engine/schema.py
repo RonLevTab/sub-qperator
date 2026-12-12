@@ -13,20 +13,30 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, create_model
 
+from contextdesk.desk import directory_keys
 from contextdesk.fieldtypes import TYPES
-from contextdesk.types import SOURCES, FieldAnswer, FieldDef, Profile
+from contextdesk.types import SOURCES, Desk, FieldAnswer, FieldDef, Profile
 
 ANSWER_PROPERTIES = ("value", "source", "quote", "past_orders", "note")
+MAX_LISTED_CODES = 500  # a bigger directory stays a string the checks hold to it
+
+Codes = dict[str, list[str]]
 
 
 def value_form(field: FieldDef) -> str:
     return TYPES[field.type].form.format(table=field.table)
 
 
-def field_schema(field: FieldDef) -> dict[str, Any]:
+def listed_codes(profile: Profile, desk: Desk) -> Codes:
+    """The codes of every directory small enough to list in the schema, so a code field takes no other."""
+    return {name: sorted(keys.values()) for name, keys in directory_keys(profile, desk).items() if len(keys) <= MAX_LISTED_CODES}
+
+
+def field_schema(field: FieldDef, codes: list[str] | None = None) -> dict[str, Any]:
     value: dict[str, Any] = {"type": "string", "description": f"{value_form(field)} Empty string when none."}
-    if field.type == "enum":
-        value["enum"] = [*field.values, ""]
+    allowed = field.values if field.type == "enum" else codes if field.type == "code" else None
+    if allowed is not None:
+        value["enum"] = [*allowed, ""]
     return {
         "type": "object",
         "description": f"{field.label}. {field.hint}".strip(),
@@ -46,8 +56,8 @@ def field_schema(field: FieldDef) -> dict[str, Any]:
     }
 
 
-def order_schema(profile: Profile) -> dict[str, Any]:
-    properties = {f.key: field_schema(f) for f in profile.fields}
+def order_schema(profile: Profile, codes: Codes | None = None) -> dict[str, Any]:
+    properties = {f.key: field_schema(f, (codes or {}).get(f.table or "")) for f in profile.fields}
     properties["label"] = {"type": "string", "description": "A few words that tell this load apart: route and day."}
     return {
         "type": "object",
@@ -57,26 +67,27 @@ def order_schema(profile: Profile) -> dict[str, Any]:
     }
 
 
-def answer_schema(profile: Profile) -> dict[str, Any]:
+def answer_schema(profile: Profile, codes: Codes | None = None) -> dict[str, Any]:
     return {
         "type": "object",
         "additionalProperties": False,
-        "required": ["summary", "orders"],
+        "required": ["summary", "loads", "orders"],
         "properties": {
             "summary": {"type": "string", "description": "One sentence: what the mail asks for."},
+            "loads": {"type": "integer", "description": "How many loads the mail asks you to book, counted before the orders are written."},
             "orders": {
                 "type": "array",
                 "description": "One order per load the mail asks for, in the mail's order.",
-                "items": order_schema(profile),
+                "items": order_schema(profile, codes),
             },
         },
     }
 
 
-def response_format(profile: Profile) -> dict[str, Any]:
+def response_format(profile: Profile, codes: Codes | None = None) -> dict[str, Any]:
     return {
         "type": "json_schema",
-        "json_schema": {"name": "orders", "strict": True, "schema": answer_schema(profile)},
+        "json_schema": {"name": "orders", "strict": True, "schema": answer_schema(profile, codes)},
     }
 
 
@@ -92,7 +103,8 @@ def answer_model(profile: Profile) -> type[BaseModel]:
         fields["label"] = (str, ...)
         order = create_model("OrderAnswer", __config__=ConfigDict(extra="forbid"), **fields)  # type: ignore[call-overload]
         model = create_model(
-            "Answer", __config__=ConfigDict(extra="forbid"), summary=(str, ...), orders=(list[order], ...)  # type: ignore[valid-type]
+            "Answer", __config__=ConfigDict(extra="forbid"), summary=(str, ...), loads=(int | None, None),
+            orders=(list[order], ...),  # type: ignore[valid-type]
         )
         _MODELS[signature] = model
     return model
