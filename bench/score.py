@@ -339,6 +339,9 @@ def main(argv: list[str] | None = None) -> None:
         print_summary(run, summary)
     if args.compare:
         c = compare(load_run(args.compare[0], data), load_run(args.compare[1], data), profile)
+        c.update(a=args.compare[0], b=args.compare[1])
+        (ROOT / "results" / "compare").mkdir(parents=True, exist_ok=True)
+        (ROOT / "results" / "compare" / f"{args.compare[1]}-vs-{args.compare[0]}.json").write_text(json.dumps(c, indent=1), encoding="utf-8")
         d = c["habit_accuracy_diff"]
         print(f"\n{args.compare[1]} minus {args.compare[0]} on {c['mails']} mails: habit accuracy "
               f"{100 * d['value']:+.1f} points [{100 * d['lo']:+.1f}, {100 * d['hi']:+.1f}]; ready {c['ready']}")

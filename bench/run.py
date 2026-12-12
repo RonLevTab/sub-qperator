@@ -19,13 +19,14 @@ from pathlib import Path
 from typing import Any
 
 from bench.arms import CANDIDATES, Retriever, window
+from bench.names import run_id
 from bench.truth import load_truth
 from contextdesk.desk import load_desk
 from contextdesk.engine import call_answered, shape
 from contextdesk.engine.client import SubQClient, load_env
 from contextdesk.engine.focus import focus_rows
 from contextdesk.engine.limits import BudgetExceeded, BudgetGuard, TokenGate, estimate_tokens
-from contextdesk.engine.prompt import PROMPT_VERSION, build_messages, stable_block
+from contextdesk.engine.prompt import build_messages, stable_block
 from contextdesk.engine.shape import PRICES
 from contextdesk.mail import parse_mime
 from contextdesk.profile import load_profile
@@ -44,11 +45,6 @@ SCOPES = {
 SELECTION = "a selection of the desk's orders chosen for this mail; other orders exist"
 ARMS = ("mail", "window60", "window180", "bm25", "keyed", "oracle", "full", "full_dist", "full_focus")
 SHARED_PREFIX = {"mail", "window60", "window180", "full", "full_dist", "full_focus"}
-
-
-def run_id(arm: str, split: str, fmt: str, effort: str, rep: int, desk: str = "desk-v1") -> str:
-    prefix = "" if desk == "desk-v1" else f"{desk.removeprefix('desk-')}-"
-    return f"{prefix}{arm}-{split}-{fmt}-{effort}-r{rep}-p{PROMPT_VERSION}"
 
 
 def load_mails(data: Path, split: str, limit: int | None, ids: list[str] | None) -> list[tuple[Mail, dict[str, bytes]]]:

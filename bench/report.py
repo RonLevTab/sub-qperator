@@ -1,6 +1,6 @@
 """Turn scored runs into the evidence: ``results/summary.json`` for the app and SVG charts for the README.
 
-    uv run python -m bench.report --split test --rep 1
+    uv run python -m bench.report --desk desk-v2 --split test --method full_focus
 """
 
 from __future__ import annotations
@@ -11,6 +11,8 @@ import math
 from pathlib import Path
 from typing import Any
 
+from bench.names import desk_prefix
+
 ROOT = Path(__file__).resolve().parents[1]
 ARMS = [
     ("mail", "Mail only"),
@@ -20,14 +22,15 @@ ARMS = [
     ("window60", "Last 60 days"),
     ("window180", "Last 180 days"),
     ("full", "Whole desk"),
+    ("full_focus", "Whole desk + pointer"),
     ("full_dist", "Whole desk + 200 customers"),
 ]
 
 
-def load(split: str, rep: int, fmt: str, effort: str) -> dict[str, dict[str, Any]]:
+def load(desk: str, split: str, rep: int, fmt: str, effort: str) -> dict[str, dict[str, Any]]:
     found = {}
     for arm, _ in ARMS:
-        candidates = sorted((ROOT / "results" / "runs").glob(f"{arm}-{split}-{fmt}-{effort}-r{rep}-p*.json"))
+        candidates = sorted((ROOT / "results" / "runs").glob(f"{desk_prefix(desk)}{arm}-{split}-{fmt}-{effort}-r{rep}-p*.json"))
         if candidates:
             found[arm] = json.loads(candidates[-1].read_text(encoding="utf-8"))
     return found
@@ -86,7 +89,18 @@ def bar_svg(rows: list[tuple[str, float]], title: str, fmt: str = "percent") -> 
     return "\n".join(parts)
 
 
-def summary(runs: dict[str, dict[str, Any]], tokens: dict[str, float]) -> dict[str, Any]:
+def paired(run: str) -> list[list[Any]]:
+    """The product method against each arm it was compared with, paired by mail (bench.score --compare)."""
+    rows = []
+    for path in sorted((ROOT / "results" / "compare").glob(f"{run}-vs-*.json")):
+        c = json.loads(path.read_text(encoding="utf-8"))
+        d, r = c["habit_accuracy_diff"], c["ready"]
+        rows.append([c["a"], f"{100 * d['value']:+.1f}", f"{100 * d['lo']:+.1f} to {100 * d['hi']:+.1f}",
+                     f"{r['only_b']} / {r['only_a']}", f"{r['mcnemar_p']:.3f}"])
+    return rows
+
+
+def summary(runs: dict[str, dict[str, Any]], tokens: dict[str, float], method: str) -> dict[str, Any]:
     names = dict(ARMS)
     present = [arm for arm, _ in ARMS if arm in runs]
     line = [{"name": "Fields the mail leaves out, right", "points": [[tokens[a], runs[a]["habit_accuracy"]["value"]] for a in present if tokens.get(a)]}]
@@ -98,21 +112,25 @@ def summary(runs: dict[str, dict[str, Any]], tokens: dict[str, float]) -> dict[s
             f"{s['ready']['rate']:.1%}", f"{s['pushable']['rate']:.1%}", f"{s['wrong_fills_per_100']:.1f}",
             f"{s.get('latency_s', {}).get('p50', 0):.0f}s", f"${s.get('cost_usd_per_order', 0):.4f}",
         ])
-    headline = []
-    if "full" in runs:
-        f = runs["full"]
-        headline.append({"label": "Fields the mail leaves out, filled right (whole desk)", "value": f"{f['habit_accuracy']['value']:.0%}",
+    headline, field_rows, tag_rows, paired_rows = [], [], [], []
+    if method in runs:
+        f = runs[method]
+        headline.append({"label": f"Fields the mail leaves out, filled right ({names[method].lower()})", "value": f"{f['habit_accuracy']['value']:.0%}",
                          "note": f"95% interval {f['habit_accuracy']['lo']:.0%} to {f['habit_accuracy']['hi']:.0%}"})
-        headline.append({"label": "Orders ready as they are", "value": f"{f['ready']['rate']:.0%}", "note": f"{f['ready']['count']} of {f['mails']}"})
-        headline.append({"label": "Tokens Savant reads per order", "value": f"{tokens.get('full', 0) / 1e6:.2f}M", "note": "the whole desk, one request"})
-    if "keyed" in runs and "full" in runs:
-        k = runs["keyed"]
-        headline.append({"label": "Best retrieval under 128k (same model)", "value": f"{k['habit_accuracy']['value']:.0%}", "note": "fields the mail leaves out"})
-    field_rows = []
-    if "full" in runs:
-        for key, v in sorted(runs["full"]["fields"].items(), key=lambda kv: (not kv[1]["mandatory"], kv[0])):
+        headline.append({"label": "Orders ready as they are", "value": f"{f['ready']['rate']:.0%}", "note": f"{f['ready']['count']} of {f['orders']}"})
+        headline.append({"label": "Tokens Savant reads per mail", "value": f"{tokens.get(method, 0) / 1e6:.2f}M", "note": "the whole desk, one request"})
+        if "keyed" in runs:
+            k = runs["keyed"]
+            headline.append({"label": "Best retrieval under 128k (same model)", "value": f"{k['habit_accuracy']['value']:.0%}", "note": "fields the mail leaves out"})
+        for key, v in sorted(f["fields"].items(), key=lambda kv: (not kv[1]["mandatory"], kv[0])):
             field_rows.append([("* " if v["mandatory"] else "") + key, v["right"], v["wrong"], v["empty"], v["spurious"],
                                f"{v['rate']:.0%}" if v["rate"] is not None else "-"])
+        shown = [a for a in (method, "keyed", "bm25", "mail") if a in runs]
+        for tag, c in f["challenges"].items():
+            tag_rows.append([tag, c["n"], *(f"{runs[a]['challenges'][tag]['habit_accuracy']:.0%}" if tag in runs[a]["challenges"] else "-" for a in shown)])
+        paired_rows = paired(f["run"])
+    else:
+        shown = []
     return {
         "headline": headline,
         "charts": [
@@ -123,23 +141,27 @@ def summary(runs: dict[str, dict[str, Any]], tokens: dict[str, float]) -> dict[s
         ],
         "tables": [
             {"id": "arms", "title": "Every arm on the same mails", "columns": ["Arm", "Tokens", "Habit fields", "Stated fields", "Ready", "Mandatory right", "Wrong fills /100", "p50", "Cost / order"], "rows": overview_rows},
-            {"id": "fields", "title": "Whole desk, field by field (* mandatory)", "columns": ["Field", "Right", "Wrong", "Empty", "Spurious", "Rate"], "rows": field_rows},
+            {"id": "paired", "title": f"{names.get(method, method)} against each arm, paired by mail", "columns": ["Against", "Habit points", "95% interval", "Ready only it / only other", "McNemar p"], "rows": paired_rows},
+            {"id": "challenges", "title": "Habit fields right, by what makes an order hard", "columns": ["Tag", "Orders", *(names[a] for a in shown)], "rows": tag_rows},
+            {"id": "fields", "title": f"{names.get(method, method)}, field by field (* mandatory)", "columns": ["Field", "Right", "Wrong", "Empty", "Spurious", "Rate"], "rows": field_rows},
         ],
     }
 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--desk", default="desk-v2")
+    parser.add_argument("--method", default="full_focus", help="the product's method, decided by the pre-registered rule")
     parser.add_argument("--split", default="test")
     parser.add_argument("--rep", type=int, default=1)
     parser.add_argument("--format", default="csv")
     parser.add_argument("--effort", default="low")
     args = parser.parse_args(argv)
-    runs = load(args.split, args.rep, args.format, args.effort)
+    runs = load(args.desk, args.split, args.rep, args.format, args.effort)
     if not runs:
         raise SystemExit("no scored runs: run bench.score first")
     tokens = {arm: s.get("mean_prompt_tokens", 0) for arm, s in runs.items()}
-    out = summary(runs, tokens)
+    out = summary(runs, tokens, args.method)
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results" / "summary.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     charts = ROOT / "docs" / "bench"
