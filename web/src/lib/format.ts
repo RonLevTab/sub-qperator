@@ -49,7 +49,16 @@ export function bytes(n: number): string {
   return n >= 1e3 ? `${Math.round(n / 1e3)} KB` : `${n} B`;
 }
 
-export const humanize = (key: string) => key.charAt(0).toUpperCase() + key.slice(1).replace(/_/g, " ");
+const ACRONYMS = new Set(["api", "csv", "edi", "http", "https", "id", "imap", "json", "smtp", "ssl", "starttls", "tls", "tms", "url", "xml"]);
+
+/** "base_url" reads as "Base URL": underscores as spaces, known acronyms in capitals. */
+export function humanize(key: string): string {
+  const text = key
+    .split("_")
+    .map((word) => (ACRONYMS.has(word.toLowerCase()) ? word.toUpperCase() : word))
+    .join(" ");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
 
 /** "Marta Visser <m.visser@example.com>" reads as "Marta Visser". */
 export const senderName = (sender: string) => sender.replace(/\s*<[^>]*>\s*$/, "").replace(/^"|"$/g, "") || sender;
