@@ -81,7 +81,7 @@ class Retriever:
                 if code:
                     names[code] = " ".join(str(r.get(c, "")) for c in ("name", "street", "postcode", "city", "email_domain"))
         self.rows = desk.history
-        self.bm25 = BM25([words(_row_text(r, names)) for r in self.rows])
+        self.index = BM25([words(_row_text(r, names)) for r in self.rows])
         self.domain_to_customers: dict[str, list[str]] = {}
         for r in desk.directories.get("customers", []):
             self.domain_to_customers.setdefault(str(r.get("email_domain", "")).lower(), []).append(str(r.get("code")))
@@ -97,7 +97,7 @@ class Retriever:
         if customers:
             chosen += self._newest(lambda r: r.get("customer_code") in customers)[:400]
         seen = set(chosen)
-        for i in self.bm25.top(words(mail_text), budget):
+        for i in self.index.top(words(mail_text), budget):
             if len(chosen) >= budget:
                 break
             if i not in seen:
@@ -127,7 +127,7 @@ class Retriever:
         sites = {s for s in (load_site, unload_site) if s}
         if sites:
             take(self._newest(lambda r: r.get("load_site_code") in sites or r.get("unload_site_code") in sites))
-        take(self.bm25.top(words(mail_text), budget))
+        take(self.index.top(words(mail_text), budget))
         return [self.rows[i] for i in chosen]
 
 
