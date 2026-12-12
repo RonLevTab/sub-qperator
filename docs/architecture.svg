@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-label="ContextDesk: mail from any source is parsed once, SubQ Snap sets aside what is not an order, and one SubQ Savant request reads the whole desk (instructions, your fields, the directories and all 19,500 past orders, cached, then what moved since, a pointer and the mail). The answer is shaped and checked, reviewed by a person, sent out in the TMS's format, and kept as desk memory for the next mail." font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#1f2328">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2f5bd3"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="700" fill="#ffffff"/>
+
+  <text x="16" y="38" font-size="20" font-weight="700">ContextDesk<tspan font-weight="400" fill="#57606a" font-size="16">   one Savant request reads the whole desk</tspan></text>
+
+  <!-- mail in -->
+  <rect x="16" y="64" width="190" height="244" rx="10" fill="#f4f5f7" stroke="#c3c9d2"/>
+  <text x="32" y="90" font-size="15" font-weight="700">Mail in</text>
+  <text x="32" y="116">Forwarding webhooks</text>
+  <text x="32" y="136" fill="#57606a">CloudMailin, Mailgun,</text>
+  <text x="32" y="156" fill="#57606a">SendGrid, Postmark</text>
+  <text x="32" y="182">IMAP: Microsoft 365,</text>
+  <text x="32" y="202" fill="#57606a">Google, any host</text>
+  <text x="32" y="228">Graph and Gmail APIs</text>
+  <text x="32" y="254">Folder, upload, paste</text>
+  <text x="32" y="280">Typed by hand</text>
+  <line x1="206" y1="142" x2="234" y2="142" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- parser and triage -->
+  <rect x="236" y="104" width="170" height="76" rx="10" fill="#ffffff" stroke="#c3c9d2"/>
+  <text x="252" y="130" font-size="15" font-weight="700">One MIME parser</text>
+  <text x="252" y="152" fill="#57606a">threads, attachments,</text>
+  <text x="252" y="170" fill="#57606a">duplicates</text>
+  <line x1="321" y1="180" x2="321" y2="206" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="236" y="208" width="170" height="76" rx="10" fill="#ffffff" stroke="#c3c9d2"/>
+  <text x="252" y="234" font-size="15" font-weight="700">SubQ Snap</text>
+  <text x="252" y="256">Is it an order?</text>
+  <text x="252" y="274" fill="#57606a">about 1.5 s</text>
+  <line x1="321" y1="284" x2="321" y2="310" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="330" y="302" font-size="12" fill="#57606a">no</text>
+  <rect x="236" y="312" width="170" height="58" rx="10" fill="#ffffff" stroke="#c3c9d2" stroke-dasharray="5 4"/>
+  <text x="252" y="336" font-size="15" font-weight="700">Set aside</text>
+  <text x="252" y="358" fill="#57606a">invoice, newsletter, ...</text>
+  <line x1="406" y1="246" x2="440" y2="246" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="408" y="238" font-size="12" fill="#57606a">order</text>
+
+  <!-- the request -->
+  <rect x="442" y="64" width="330" height="420" rx="12" fill="#ffffff" stroke="#2f5bd3" stroke-width="2"/>
+  <text x="458" y="90" font-size="15" font-weight="700">One Savant request</text>
+  <text x="756" y="90" text-anchor="end" font-weight="700" fill="#2f5bd3">about 2.1M tokens</text>
+  <rect x="458" y="104" width="298" height="34" rx="6" fill="#edf2ff" stroke="#c9d6f8"/>
+  <text x="472" y="126">Instructions: principles only</text>
+  <rect x="458" y="144" width="298" height="34" rx="6" fill="#edf2ff" stroke="#c9d6f8"/>
+  <text x="472" y="166">Your fields, as a strict JSON schema</text>
+  <rect x="458" y="184" width="298" height="34" rx="6" fill="#edf2ff" stroke="#c9d6f8"/>
+  <text x="472" y="206">Directories: customers, sites, offices</text>
+  <rect x="458" y="224" width="298" height="58" rx="6" fill="#edf2ff" stroke="#c9d6f8"/>
+  <text x="472" y="248" font-weight="700">History: all 19,500 past orders,</text>
+  <text x="472" y="268">by customer, newest first</text>
+  <text x="458" y="300" font-size="12" fill="#2f5bd3">cached: read from cache after the first mail</text>
+  <rect x="458" y="312" width="298" height="34" rx="6" fill="#f4f5f7" stroke="#d5dae1"/>
+  <text x="472" y="334">Approved since, corrections</text>
+  <rect x="458" y="352" width="298" height="34" rx="6" fill="#f4f5f7" stroke="#d5dae1"/>
+  <text x="472" y="374">Pointer: the 250 most similar orders</text>
+  <rect x="458" y="392" width="298" height="78" rx="6" fill="#ffffff" stroke="#c3c9d2"/>
+  <text x="472" y="416" font-weight="700">The mail, last</text>
+  <text x="472" y="438" fill="#57606a">with its files: PDF, Word, images;</text>
+  <text x="472" y="458" fill="#57606a">Excel sheets as CSV text</text>
+  <line x1="772" y1="258" x2="810" y2="258" stroke="#2f5bd3" stroke-width="2" marker-end="url(#arrow-accent)"/>
+
+  <!-- savant -->
+  <rect x="812" y="196" width="170" height="124" rx="12" fill="#2f5bd3"/>
+  <text x="828" y="226" font-size="15" font-weight="700" fill="#ffffff">SubQ Savant</text>
+  <text x="828" y="248" fill="#dfe7ff">subq-savant-1.4</text>
+  <text x="828" y="272" fill="#ffffff">4M-token context,</text>
+  <text x="828" y="292" fill="#ffffff">one call per mail</text>
+  <text x="812" y="342" font-size="12" fill="#57606a">about 2.5 min a mail,</text>
+  <text x="812" y="360" font-size="12" fill="#57606a">2 cents an order, cached;</text>
+  <text x="812" y="378" font-size="12" fill="#57606a">two reads at once (5M cap)</text>
+  <line x1="982" y1="258" x2="1024" y2="258" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="1003" y="250" font-size="12" fill="#57606a" text-anchor="middle">JSON</text>
+
+  <!-- shape, review, out -->
+  <rect x="1026" y="196" width="158" height="124" rx="10" fill="#ffffff" stroke="#c3c9d2"/>
+  <text x="1042" y="222" font-size="15" font-weight="700">Shape, check</text>
+  <text x="1042" y="246">typed values</text>
+  <text x="1042" y="266">a source per value:</text>
+  <text x="1042" y="284" fill="#57606a">quote, record, orders</text>
+  <text x="1042" y="306" fill="#57606a">flags, never drops</text>
+  <line x1="1105" y1="320" x2="1105" y2="370" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="1112" y="350" font-size="12" fill="#57606a">orders</text>
+
+  <rect x="1026" y="372" width="158" height="112" rx="10" fill="#ffffff" stroke="#c3c9d2"/>
+  <text x="1042" y="398" font-size="15" font-weight="700">Review</text>
+  <text x="1042" y="422">quotes lit in the mail,</text>
+  <text x="1042" y="442">PDF pages, past orders</text>
+  <text x="1042" y="466" fill="#57606a">edit, approve, run again</text>
+  <line x1="1105" y1="484" x2="1105" y2="530" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="1112" y="512" font-size="12" fill="#57606a">approved</text>
+
+  <rect x="1026" y="532" width="158" height="120" rx="10" fill="#ffffff" stroke="#c3c9d2"/>
+  <text x="1042" y="558" font-size="15" font-weight="700">Out</text>
+  <text x="1042" y="582">JSON, CSV, TMS XML,</text>
+  <text x="1042" y="602">IFTMIN, your template</text>
+  <text x="1042" y="626" fill="#57606a">to an outbox, a signed</text>
+  <text x="1042" y="644" fill="#57606a">webhook or a reply</text>
+
+  <!-- memory -->
+  <line x1="1026" y1="428" x2="984" y2="428" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="1005" y="420" font-size="12" fill="#57606a" text-anchor="middle">kept</text>
+  <rect x="812" y="392" width="170" height="92" rx="10" fill="#f4f5f7" stroke="#c3c9d2"/>
+  <text x="828" y="418" font-size="15" font-weight="700">Desk memory</text>
+  <text x="828" y="440">approved orders,</text>
+  <text x="828" y="458">corrections: read with</text>
+  <text x="828" y="476">the next mail</text>
+  <polyline points="812,438 792,438 792,329 758,329" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- your desk -->
+  <rect x="16" y="532" width="756" height="120" rx="12" fill="#f4f5f7" stroke="#c3c9d2"/>
+  <text x="32" y="558" font-size="15" font-weight="700">Your desk</text>
+  <rect x="32" y="572" width="356" height="64" rx="8" fill="#ffffff" stroke="#c3c9d2"/>
+  <text x="46" y="597">Your fields, in Settings or YAML:</text>
+  <text x="46" y="619" fill="#57606a">the schema, the form, the checks</text>
+  <rect x="400" y="572" width="356" height="64" rx="8" fill="#ffffff" stroke="#c3c9d2"/>
+  <text x="414" y="597">Your data: order history, directories</text>
+  <text x="414" y="619" fill="#57606a">CSV or JSONL, loaded once</text>
+  <line x1="600" y1="532" x2="600" y2="486" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="608" y="514" font-size="12" fill="#57606a">into the cached part</text>
+
+  <text x="16" y="686" font-size="12" fill="#57606a">One engine behind the API, the worker, the command line and the benchmark, so the benchmark measures the code the app runs.</text>
+</svg>
