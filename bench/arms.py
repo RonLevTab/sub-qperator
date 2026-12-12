@@ -19,7 +19,7 @@ from typing import Any
 
 from contextdesk.types import Desk, Profile
 
-ROW_BUDGET = 800  # rows that fit beside the directories in about 115k tokens (1.77 chars per token)
+CANDIDATES = 4000  # ranked rows offered; the runner keeps as many as fit a 128k model
 
 _WORD = re.compile(r"[0-9A-Za-zÀ-ÿ]{2,}")
 
@@ -91,20 +91,22 @@ class Retriever:
         idx.sort(key=lambda i: (self.rows[i].get("order_date") or date.min, str(self.rows[i].get("order_no"))), reverse=True)
         return idx
 
-    def bm25(self, mail_text: str, sender_domain: str, budget: int = ROW_BUDGET) -> list[dict[str, Any]]:
+    def bm25(self, mail_text: str, sender_domain: str, budget: int = CANDIDATES) -> list[dict[str, Any]]:
         chosen: list[int] = []
         customers = set(self.domain_to_customers.get(sender_domain, []))
         if customers:
-            chosen += self._newest(lambda r: r.get("customer_code") in customers)[: budget // 2]
+            chosen += self._newest(lambda r: r.get("customer_code") in customers)[:400]
+        seen = set(chosen)
         for i in self.bm25.top(words(mail_text), budget):
             if len(chosen) >= budget:
                 break
-            if i not in chosen:
+            if i not in seen:
+                seen.add(i)
                 chosen.append(i)
-        return [self.rows[i] for i in chosen[:budget]]
+        return [self.rows[i] for i in chosen]
 
     def keyed(
-        self, customer: str | None, load_site: str | None, unload_site: str | None, mail_text: str, budget: int = ROW_BUDGET
+        self, customer: str | None, load_site: str | None, unload_site: str | None, mail_text: str, budget: int = CANDIDATES
     ) -> list[dict[str, Any]]:
         chosen: list[int] = []
         seen: set[int] = set()

@@ -69,7 +69,7 @@ def test_every_format_has_every_order(profile, desk, fmt) -> None:
     text = stable_block(profile, desk, fmt)
     for row in desk.history:
         assert row["order_no"] in text
-    assert "## History: orders (3 orders)" in text
+    assert "## History: orders, every order the desk keyed (3 orders)" in text
 
 
 def test_grouped_format_groups_by_customer(profile, desk) -> None:

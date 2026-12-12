@@ -31,6 +31,15 @@ from contextdesk.profile import load_profile
 from contextdesk.types import Desk, Mail
 
 ROOT = Path(__file__).resolve().parents[1]
+RETRIEVAL_TOKENS = 120_000  # a 128k model's window, less room for the answer
+SCOPES = {
+    "mail": "no past orders",
+    "window60": "only the orders of the last 60 days; older orders exist",
+    "window180": "only the orders of the last 180 days; older orders exist",
+    "full": "every order the desk keyed",
+    "full_dist": "every order the desk keyed",
+}
+SELECTION = "a selection of the desk's orders chosen for this mail; other orders exist"
 ARMS = ("mail", "window60", "window180", "bm25", "keyed", "oracle", "full", "full_dist")
 SHARED_PREFIX = {"mail", "window60", "window180", "full", "full_dist"}
 
@@ -96,7 +105,7 @@ def main(argv: list[str] | None = None) -> None:
             "full": desk.history,
             "full_dist": desk.history,
         }[args.arm]
-        shared_desk = replace(desk, history=history)
+        shared_desk = replace(desk, history=history, history_scope=SCOPES[args.arm])
         stable = stable_block(profile, shared_desk, args.format)
         print(f"shared prefix: {len(history)} rows, {len(stable):,} chars, ~{estimate_tokens(len(stable)):,} tokens", flush=True)
     retriever = Retriever(profile, desk) if args.arm in ("bm25", "keyed", "oracle") else None
@@ -114,7 +123,17 @@ def main(argv: list[str] | None = None) -> None:
         else:
             truth = TruthRecord.model_validate_json((data / "truth" / args.split / f"{mail.id}.json").read_text(encoding="utf-8"))
             rows = retriever.keyed(truth.customer_code, truth.lane[0], truth.lane[1], text)
-        return replace(desk, history=rows)
+        return fit(rows, mail)
+
+    def fit(rows: list[dict[str, Any]], mail: Mail) -> Desk:
+        """Keep the best-ranked rows that fit a 128k model with everything else in the request."""
+        n = len(rows)
+        while True:
+            view = replace(desk, history=rows[:n], history_scope=SELECTION)
+            tokens = estimate_tokens(sum(build_messages(profile, view, mail, history_format=args.format).block_chars.values()))
+            if tokens <= RETRIEVAL_TOKENS or n == 0:
+                return view
+            n = max(0, min(n - 1, int(n * RETRIEVAL_TOKENS / tokens * 0.99)))
 
     if args.dry_run:
         sample = todo[0][0] if todo else None
