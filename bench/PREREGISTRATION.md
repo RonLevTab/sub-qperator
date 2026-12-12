@@ -28,7 +28,14 @@ exists. Desk v1's test split stays unread.
   - `full`: the whole desk;
   - `full_focus`: the whole desk, then the 250 past orders most like the mail just before it.
 - The product's method P is `full_focus` if it scored at least as well as `full` on desk v1 dev habit
-  accuracy, else `full`. (Rule written before the v1 `full_focus` result was read.)
+  accuracy, else `full`. (Rule written before the v1 `full_focus` result was read.) Applied 12 Dec, 17:10:
+  on all 40 v1 dev mails `full_focus` 92.6%, `full` 90.7%, so P is `full_focus`. (One mail had failed on the
+  concurrent-token limit and was read again from the same commit, its prompt cache key equal to the run's.)
+- Amendment, 12 Dec, dev only, before any test call: on desk v2 dev the unlabelled pointer lost to `bm25`
+  (84.2% vs 88.6%): one mail took a look-alike customer's code while quoting the right company, others kept
+  an older habit. The pointer now names the directory record the sender's address matches and lists that
+  customer's newest orders first, newest first, then the other rows (prompt version 3; the other arms'
+  prompts are unchanged). Desk v2 dev is run again with it; the test split uses prompt version 3.
 - Unit of analysis: the mail. Intervals: paired bootstrap over mails, 2000 draws, seed 11; Wilson for rates;
   exact McNemar for orders ready. True and predicted orders of a mail are paired by the values that tell
   loads apart; a missed order scores every field empty, an extra order is counted apart.
