@@ -6,7 +6,7 @@ from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile
 
 from contextdesk.app.routes.deps import ERRORS, FILE, Svc, file_response
-from contextdesk.app.schemas import MailCreated, PasteMail
+from contextdesk.app.schemas import MailCreated, PasteMail, TypedOrder
 from contextdesk.app.shared.errors import FieldError, Invalid
 
 router = APIRouter(prefix="/api/mails", tags=["mails"], responses=ERRORS)
@@ -20,7 +20,7 @@ ADD_MAIL_BODY = {
                 "schema": {
                     "type": "object",
                     "required": ["file"],
-                    "properties": {"file": {"type": "string", "format": "binary", "description": "A .eml or .txt file."}},
+                    "properties": {"file": {"type": "string", "format": "binary", "description": "A .eml or .txt mail, or a document: PDF, Word, Excel, an image, CSV."}},
                 }
             },
         },
@@ -30,7 +30,7 @@ ADD_MAIL_BODY = {
 
 @router.post("", openapi_extra=ADD_MAIL_BODY)
 async def add_mail(request: Request, svc: Svc) -> MailCreated:
-    """A mail as an uploaded .eml or .txt file, or pasted as JSON ``{text}``."""
+    """A mail as an uploaded .eml or .txt file, a document on its own (PDF, Word, Excel, an image, CSV), or pasted as JSON ``{text}``."""
     if request.headers.get("content-type", "").startswith("multipart/form-data"):
         upload = (await request.form()).get("file")
         if not isinstance(upload, UploadFile):
@@ -41,6 +41,12 @@ async def add_mail(request: Request, svc: Svc) -> MailCreated:
     except ValidationError as exc:
         raise Invalid.of(exc, "Send {text} as JSON, or a file as multipart form data.", ("body",)) from exc
     return await run_in_threadpool(svc.ingest.text, pasted.text, sender=pasted.sender, subject=pasted.subject)
+
+
+@router.post("/typed")
+def add_typed(body: TypedOrder, svc: Svc) -> MailCreated:
+    """An order typed by hand: the typed fields become the mail Savant reads, and it fills the rest."""
+    return svc.ingest.typed(body.values, body.note)
 
 
 @router.get("/{mail_id}/raw", response_class=Response, responses=FILE)

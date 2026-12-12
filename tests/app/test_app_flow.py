@@ -23,12 +23,12 @@ def field(detail: dict, key: str) -> dict:
 def test_a_pasted_mail_reaches_review_with_typed_fields_flags_and_quote_spans(api: TestClient, services: Services):
     order_id = paste(api)
     assert api.get(f"/api/orders/{order_id}").json()["started_at"] is None
-    assert services.worker.drain() == 2  # triage, then the reading
+    assert services.worker.drain() == 2  # queued without triage, then the reading
 
     detail = api.get(f"/api/orders/{order_id}").json()
     assert detail["status"] == "review" and detail["started_at"] is not None
     assert api.get(f"/api/mails/{detail['mail']['id']}/raw").status_code == 200
-    assert detail["triage"]["decision"] == "order"
+    assert detail["triage"] is None  # pasted by an operator: an order by intent, not triaged
     assert field(detail, "load_date")["value"] == "2026-12-08"
     assert field(detail, "gross_weight_kg")["value"] == 24000
     assert field(detail, "loading_meters")["value"] == 13.6
@@ -47,7 +47,7 @@ def test_a_pasted_mail_reaches_review_with_typed_fields_flags_and_quote_spans(ap
     item = listed["items"][0]
     assert (item["flags"], item["filled"], item["total"]) == (1, 19, 21)
     assert item["started_at"] == detail["started_at"]
-    assert item["triage_reason"] == "Asks the forwarder to transport goods."
+    assert item["triage_reason"] is None
     assert listed["counts"]["review"] == 1
     assert api.get("/api/orders", params={"q": "acme steel"}).json()["total"] == 1
     assert api.get("/api/orders", params={"q": "nobody"}).json()["total"] == 0
@@ -185,7 +185,7 @@ def test_health_and_usage(api: TestClient, services: Services):
     assert blocks["recent"] > 0 and blocks["corrections"] > 0 and blocks["mail"] > empty_mail
     assert blocks["focus"] > blocks["recent"]  # the sender's own orders and the best matches, up to 250 rows
     usage = api.get("/api/usage").json()
-    assert (usage["calls"], usage["triage_calls"], usage["replayed_calls"]) == (1, 1, 0)
+    assert (usage["calls"], usage["triage_calls"], usage["replayed_calls"]) == (1, 0, 0)
     assert usage["cached_share"] == round(58_000 / 61_000, 4)
     assert api.get("/api/results").json() == {}
 

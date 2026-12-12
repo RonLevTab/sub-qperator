@@ -16,6 +16,10 @@ from contextdesk.engine.triage import Classifier, Triage
 log = logger("triage")
 
 
+# what an operator adds by hand is an order by intent; triage is for mailboxes
+BY_HAND = frozenset({"paste", "typed", "document"})
+
+
 def failed(exc: Exception, model: str) -> Triage:
     return Triage(decision="order", category="unknown", confidence=0.0, order_probability=1.0,
                   reason=f"Triage failed ({type(exc).__name__}), so the mail is read.", model=model)
@@ -39,7 +43,7 @@ class Triager:
         stored = self.mails.get(order.mail_id) if order else None
         if order is None or stored is None or order.status != "received":
             return order.status if order else "failed"
-        if self.classifier is None or not self.settings.get().triage_enabled:
+        if self.classifier is None or not self.settings.get().triage_enabled or stored.mail.connector in BY_HAND:
             self.orders.save_triage(order_id, None, "queued")
             return "queued"
         started = self.clock()

@@ -6,7 +6,10 @@ import hashlib
 from collections.abc import Callable
 from datetime import UTC, datetime
 from email import policy
+from email.message import EmailMessage
 from email.parser import BytesParser
+from email.utils import format_datetime
+from pathlib import Path
 from typing import Any
 
 from contextdesk.app.models import StoredMail
@@ -25,12 +28,14 @@ from contextdesk.connectors import (
     verify_webhook,
     webhook_to_mime,
 )
-from contextdesk.mail import parse_mime, parse_text
-from contextdesk.types import ConnectorDef, Mail
+from contextdesk.mail import BY_SUFFIX, parse_mime, parse_text
+from contextdesk.types import ConnectorDef, Mail, Profile
 
 log = logger("ingest")
 
 PULL_KINDS = ("imap", "folder", "graph", "gmail")
+DOCUMENTS = {**BY_SUFFIX, ".csv": "text/csv", ".tsv": "text/tab-separated-values", ".json": "application/json",
+             ".xml": "application/xml", ".md": "text/markdown"}
 
 
 def is_pasted(filename: str) -> bool:
@@ -42,6 +47,31 @@ def read_file(data: bytes, filename: str) -> tuple[Mail, dict[str, bytes]]:
     if is_pasted(filename):
         return parse_text(data.decode("utf-8", errors="replace")), {}
     return parse_mime(data, connector="upload")
+
+
+def as_mail(data: bytes, filename: str, at: datetime) -> bytes:
+    """A document added on its own, wrapped as a mail that carries it, so it takes the mail's path."""
+    msg = EmailMessage()
+    msg["From"] = "Operator <operator@desk.invalid>"
+    msg["Subject"] = filename
+    msg["Date"] = format_datetime(at)
+    msg["Message-ID"] = f"<{hashlib.sha256(data).hexdigest()}@document.contextdesk>"
+    msg.set_content(f"The order is in the attached file {filename}.")
+    maintype, _, subtype = DOCUMENTS[Path(filename).suffix.lower()].partition("/")
+    msg.add_attachment(data, maintype=maintype, subtype=subtype, filename=filename)
+    return msg.as_bytes()
+
+
+def typed_text(profile: Profile, values: dict[str, str], note: str, at: datetime) -> str:
+    """An order typed by hand, as the mail Savant reads: one line per typed field, then the note."""
+    unknown = sorted(set(values) - {f.key for f in profile.fields})
+    if unknown:
+        raise Invalid(f"No such fields: {', '.join(unknown)}.")
+    lines = [f"{f.label}: {values[f.key].strip()}" for f in profile.fields if values.get(f.key, "").strip()]
+    if not lines and not note.strip():
+        raise Invalid("Type at least one field or a note.")
+    head = ["From: Operator", "Subject: Order typed by hand", f"Date: {format_datetime(at)}", "", "Typed by the operator at the desk."]
+    return "\n".join([*head, *lines, *(["", note.strip()] if note.strip() else [])])
 
 
 def attachment_bytes(raw: bytes, mail: Mail, blobs: dict[str, bytes]) -> dict[str, bytes]:
@@ -82,17 +112,22 @@ class Ingest:
             return self._duplicate(known)
         return self._store(mail, raw, "raw.eml", sha, attachment_bytes(raw, mail, blobs), ref)
 
-    def text(self, text: str, *, sender: str = "", subject: str = "") -> MailCreated:
+    def text(self, text: str, *, sender: str = "", subject: str = "", connector: str = "paste") -> MailCreated:
         raw = text.encode("utf-8")
         _check_size(raw)
         sha = hashlib.sha256(raw).hexdigest()
         if (known := self.mails.find(sha, None)) is not None:
             return self._duplicate(known)
-        return self._store(parse_text(text, sender, subject), raw, "raw.txt", sha, {}, None)
+        return self._store(parse_text(text, sender, subject, connector), raw, "raw.txt", sha, {}, None)
+
+    def typed(self, values: dict[str, str], note: str = "") -> MailCreated:
+        return self.text(typed_text(self.setup.profile(), values, note, self.clock()), connector="typed")
 
     def upload(self, data: bytes, filename: str) -> MailCreated:
         if is_pasted(filename):
             return self.text(data.decode("utf-8", errors="replace"))
+        if Path(filename).suffix.lower() in DOCUMENTS:
+            return self.raw(as_mail(data, filename, self.clock()), connector="document", ref=filename)
         return self.raw(data, connector="upload", ref=filename)
 
     def webhook(self, name: str, *, headers: dict[str, str], body: bytes, content_type: str,

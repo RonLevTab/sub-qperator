@@ -104,6 +104,11 @@ class PasteMail(BaseModel):
     subject: str = ""
 
 
+class TypedOrder(BaseModel):
+    values: dict[str, str] = Field(default_factory=dict, description="Field key to the value typed, in the field's own form.")
+    note: str = ""
+
+
 class MailCreated(BaseModel):
     mail_id: str
     order_id: int
