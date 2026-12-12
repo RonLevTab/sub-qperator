@@ -1,0 +1,184 @@
+{
+  "mail_id": "dev-003",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-01T10:31:45+01:00",
+  "sender": "Katrien Jansen <katrien.jansen@dekdijk-group.example>",
+  "customer_code": "DEKDIAGRGEE01",
+  "lane": [
+    "ESBCN002",
+    "BEANR002"
+  ],
+  "style": "short",
+  "language": "nl",
+  "template_ids": [
+    "nl.subject-plain.2",
+    "nl.load-line.1",
+    "nl.unload-line.3",
+    "nl.cargo-line.2",
+    "nl.release-line.2",
+    "nl.ref-line.2",
+    "nl.decoy.6",
+    "nl.closing.3"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "DEKDIAGRGEE01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "dekdijk-group.example"
+    },
+    "invoice_party_code": {
+      "expected": "DEKDIHQBRG01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "TR269845",
+      "basis": "mail",
+      "stated": true,
+      "surface": "TR269845"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "ESBCN002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Avenida del Puerto 123, 08040 Barcelona"
+    },
+    "load_date": {
+      "expected": "2026-12-02",
+      "basis": "mail",
+      "stated": true,
+      "surface": "2/12"
+    },
+    "load_time": {
+      "expected": "09:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "REL991458",
+      "basis": "mail",
+      "stated": true,
+      "surface": "REL991458"
+    },
+    "unload_site_code": {
+      "expected": "BEANR002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Leiebrug Warehousing, Antwerpen"
+    },
+    "unload_date": {
+      "expected": "2026-12-07",
+      "basis": "mail",
+      "stated": true,
+      "surface": "07-12-2026"
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "TR269845",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "NPK FERTILIZER 15-15-15",
+      "basis": "mail",
+      "stated": true,
+      "surface": "NPK FERTILIZER 15-15-15"
+    },
+    "product_group": {
+      "expected": "AGRI",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "BIGBAG",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "24",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "24000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "new_lane",
+    "reference_shape"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "address",
+        "candidates": [
+          "ESBCN002"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BEANR002"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "dekdijk-group.example",
+    "shared_domain": [
+      "DEKDIAGRGEE01",
+      "DEKDICHEWAW01"
+    ],
+    "lane_last_order": "",
+    "decoys": [
+      "J036652"
+    ]
+  }
+}

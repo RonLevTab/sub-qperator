@@ -1,0 +1,193 @@
+{
+  "mail_id": "dev-031",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T08:23:57+01:00",
+  "sender": "Thomas Koch <thomas.koch@siegwerth-polymere.example>",
+  "customer_code": "SIEGWCHEDUS01",
+  "lane": [
+    "DEDTM007",
+    "BELOM006"
+  ],
+  "style": "table",
+  "language": "de",
+  "template_ids": [
+    "de.package-bigbag.1",
+    "de.subject-route.2",
+    "de.label-load-site.3",
+    "de.label-load-date.1",
+    "de.label-unload-site.3",
+    "de.label-unload-date.2",
+    "de.label-unload-time.2",
+    "de.label-unload-reference.2",
+    "de.label-package.1",
+    "de.label-weight.2",
+    "de.greeting.4",
+    "de.intro.3",
+    "de.signoff.1",
+    "de.role.5",
+    "de.sig-tel.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "siegwerth-polymere.example"
+    },
+    "invoice_party_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 MEGA",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "DEDTM007",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Siegwerth Polymere Werk 3, Industriestraße 31, 44147 Dortmund"
+    },
+    "load_date": {
+      "expected": "2026-12-04",
+      "basis": "mail",
+      "stated": true,
+      "surface": "04.12.2026"
+    },
+    "load_time": {
+      "expected": "07:30",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BELOM006",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Oosdijk Distributie, Energieweg 163, 3920 Lommel"
+    },
+    "unload_date": {
+      "expected": "2026-12-07",
+      "basis": "mail",
+      "stated": true,
+      "surface": "07.12.2026"
+    },
+    "unload_time": {
+      "expected": "11:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "11:00 Uhr"
+    },
+    "unload_reference": {
+      "expected": "BL552580",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BL552580"
+    },
+    "goods_description": {
+      "expected": "PET RESIN BOTTLE GRADE",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "BIGBAG",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Big Bags"
+    },
+    "package_count": {
+      "expected": "22",
+      "basis": "mail",
+      "stated": true,
+      "surface": "22 Big Bags"
+    },
+    "gross_weight_kg": {
+      "expected": "22000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "22to"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "drifted_habit",
+    "new_lane"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "DEDTM007"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BELOM006"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "siegwerth-polymere.example",
+    "drift": [
+      {
+        "kind": "equipment_switch",
+        "field": "equipment_type",
+        "day": "2026-05-18",
+        "new": "13.6 MEGA",
+        "history_mode": "13.6 TAUTLINER"
+      }
+    ],
+    "lane_last_order": ""
+  }
+}

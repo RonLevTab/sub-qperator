@@ -78,6 +78,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--data", default="data/desk-v1")
     parser.add_argument("--workers", type=int, default=10)
     parser.add_argument("--cap", default="15")
+    parser.add_argument("--max-tokens", type=int, default=4_700_000, help="input tokens in flight (SubQ allows 5M)")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
 
@@ -145,7 +146,7 @@ def main(argv: list[str] | None = None) -> None:
         return
 
     client = SubQClient()
-    gate = TokenGate()
+    gate = TokenGate(max_tokens=args.max_tokens, max_requests=args.workers)
     budget = BudgetGuard(ROOT / "runs" / "ledger.jsonl", cap_usd=Decimal(args.cap), free=free)
 
     def one(mail: Mail, blobs: dict[str, bytes]) -> dict[str, Any]:

@@ -1,0 +1,200 @@
+{
+  "mail_id": "dev-025",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-02T13:09:32+01:00",
+  "sender": "Dirk Visser <dirk.visser@mervaart-distributie.example>",
+  "customer_code": "MERVARETBRE01",
+  "lane": [
+    "NLVEN001",
+    "BEBRU006"
+  ],
+  "style": "table",
+  "language": "en",
+  "template_ids": [
+    "en.goods-furniture.1",
+    "en.package-plt.2",
+    "en.subject-plain.2",
+    "en.label-load-site.1",
+    "en.label-load-date.2",
+    "en.label-load-reference.1",
+    "en.label-unload-site.2",
+    "en.label-unload-date.1",
+    "en.label-unload-reference.1",
+    "en.label-goods.1",
+    "en.label-package.2",
+    "en.label-weight.2",
+    "en.label-loading-meters.1",
+    "en.label-customer-reference.3",
+    "en.greeting.3",
+    "en.intro.4",
+    "en.signoff.1",
+    "en.role.1",
+    "en.sig-tel.2",
+    "en.sig-vat.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "MERVARETBRE01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "mervaart-distributie.example"
+    },
+    "invoice_party_code": {
+      "expected": "MERVARETBRE01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "B2026-3279",
+      "basis": "mail",
+      "stated": true,
+      "surface": "B2026-3279"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "45FT BOX",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "NLVEN001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Rijbrug Warehousing, Nijverheidsstraat 212, 5928 RC Venlo"
+    },
+    "load_date": {
+      "expected": "2026-12-04",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4/12"
+    },
+    "load_time": {
+      "expected": "08:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "PK65358172",
+      "basis": "mail",
+      "stated": true,
+      "surface": "PK65358172"
+    },
+    "unload_site_code": {
+      "expected": "BEBRU006",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Brussels"
+    },
+    "unload_date": {
+      "expected": "2026-12-07",
+      "basis": "mail",
+      "stated": true,
+      "surface": "07-12-26"
+    },
+    "unload_time": {
+      "expected": "07:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "BL594500",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BL594500"
+    },
+    "goods_description": {
+      "expected": "GARDEN FURNITURE EU",
+      "basis": "habit",
+      "stated": false,
+      "surface": "furniture"
+    },
+    "product_group": {
+      "expected": "RETAIL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "mail",
+      "stated": true,
+      "surface": "euro pallets"
+    },
+    "package_count": {
+      "expected": "33",
+      "basis": "mail",
+      "stated": true,
+      "surface": "33 euro pallets"
+    },
+    "gross_weight_kg": {
+      "expected": "7000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "7.000 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "mail",
+      "stated": true,
+      "surface": "13.6 LDM"
+    }
+  },
+  "challenges": [
+    "drifted_habit",
+    "ambiguous_site"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "NLVEN001"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "city",
+        "candidates": [
+          "BEBRU001",
+          "BEBRU006",
+          "BEBRU007"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "mervaart-distributie.example",
+    "drift": [
+      {
+        "kind": "goods_rename",
+        "field": "goods_description",
+        "day": "2026-07-23",
+        "new": "GARDEN FURNITURE EU",
+        "history_mode": "GARDEN FURNITURE"
+      }
+    ],
+    "lane_last_order": "2026-10-13"
+  }
+}

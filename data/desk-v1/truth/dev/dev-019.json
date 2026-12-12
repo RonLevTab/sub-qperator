@@ -1,0 +1,205 @@
+{
+  "mail_id": "dev-019",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-02T10:28:49+01:00",
+  "sender": "Katrien Verstraeten <katrien.verstraeten@linwijk-staal.example>",
+  "customer_code": "LINWISTEVEN01",
+  "lane": [
+    "NLVEN010",
+    "BELOM004"
+  ],
+  "style": "formal",
+  "language": "nl",
+  "template_ids": [
+    "nl.goods-steel.1",
+    "nl.package-pcs.1",
+    "nl.subject-ref.1",
+    "nl.greeting-formal.4",
+    "nl.intro.3",
+    "nl.label-load-site.2",
+    "nl.label-load-date.2",
+    "nl.label-unload-site.3",
+    "nl.label-goods.3",
+    "nl.label-package.1",
+    "nl.label-weight.2",
+    "nl.label-customer-reference.3",
+    "nl.decoy.2",
+    "nl.decoy.4",
+    "nl.closing.3",
+    "nl.signoff.2",
+    "nl.role.5",
+    "nl.sig-tel.2",
+    "nl.disclaimer.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "LINWISTEVEN01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "linwijk-staal.example"
+    },
+    "invoice_party_code": {
+      "expected": "LINWISTEVEN01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "ORD-37799",
+      "basis": "mail",
+      "stated": true,
+      "surface": "ORD-37799"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "NLVEN010",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Venlo"
+    },
+    "load_date": {
+      "expected": "2026-12-04",
+      "basis": "mail",
+      "stated": true,
+      "surface": "04-12-2026"
+    },
+    "load_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "ORD-37799",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BELOM004",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Walvaart Handelshuis, Kanaaldijk 240, 3920 Lommel"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "07:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "WELDED STEEL TUBES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "staal"
+    },
+    "product_group": {
+      "expected": "STEEL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PCS",
+      "basis": "mail",
+      "stated": true,
+      "surface": "stuks"
+    },
+    "package_count": {
+      "expected": "30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "30 stuks"
+    },
+    "gross_weight_kg": {
+      "expected": "22000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "22 t"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "drifted_habit",
+    "old_lane",
+    "ambiguous_site",
+    "reference_shape"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "city",
+        "candidates": [
+          "NLVEN008",
+          "NLVEN010"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BELOM004"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "linwijk-staal.example",
+    "drift": [
+      {
+        "kind": "site_migration",
+        "field": "load_site_code",
+        "day": "2026-07-01",
+        "new": "NLVEN010",
+        "history_mode": "NLVEN008"
+      }
+    ],
+    "lane_last_order": "2026-03-31",
+    "decoys": [
+      "AWB 793-72869539",
+      "Q-2026-6477",
+      "J936802"
+    ]
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "mail_id": "dev-023",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-02T11:52:03+01:00",
+  "sender": "Sofie Maes <sofie.maes@scheldt-forwarding.example>",
+  "customer_code": "DEKMAAUTGEE01",
+  "lane": [
+    "BEANR001",
+    "DEMUC003"
+  ],
+  "style": "forward:table",
+  "language": "nl",
+  "template_ids": [
+    "nl.goods-parts.2",
+    "nl.load-indicator-ftl.3",
+    "nl.subject-ref.3",
+    "nl.label-load-site.3",
+    "nl.label-load-date.1",
+    "nl.label-load-reference.1",
+    "nl.label-unload-site.1",
+    "nl.label-unload-date.1",
+    "nl.label-unload-reference.1",
+    "nl.label-goods.3",
+    "nl.label-load-indicator.2",
+    "nl.label-customer-reference.1",
+    "nl.greeting.2",
+    "nl.intro.3",
+    "nl.decoy.2",
+    "nl.decoy.6",
+    "nl.signoff.1",
+    "nl.role.1",
+    "nl.sig-tel.1",
+    "nl.forward-note.1",
+    "nl.forward-header.1",
+    "nl.fwd-prefix.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "DEKMAAUTGEE01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "dekmans-components.example"
+    },
+    "invoice_party_code": {
+      "expected": "DEKMAAUTGEE01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "4600760858",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4600760858"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "EXP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "FTL"
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEANR001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Merdonk Logistics (Antwerpen)"
+    },
+    "load_date": {
+      "expected": "2026-12-03",
+      "basis": "mail",
+      "stated": true,
+      "surface": "morgen"
+    },
+    "load_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "PU380803",
+      "basis": "mail",
+      "stated": true,
+      "surface": "PU380803"
+    },
+    "unload_site_code": {
+      "expected": "DEMUC003",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Ederrode Logistikzentrum, Bahnhofstraße 137, 80939 München, Duitsland"
+    },
+    "unload_date": {
+      "expected": "2026-12-04",
+      "basis": "mail",
+      "stated": true,
+      "surface": "04-12-2026"
+    },
+    "unload_time": {
+      "expected": "06:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "LS250620",
+      "basis": "mail",
+      "stated": true,
+      "surface": "LS250620"
+    },
+    "goods_description": {
+      "expected": "GEARBOXES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "auto-onderdelen"
+    },
+    "product_group": {
+      "expected": "AUTOMOTIVE",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "CRATE",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "26",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "14000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "reference_shape",
+    "relative_date"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BEANR001"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "DEMUC003"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": true,
+    "sender_domain": "scheldt-forwarding.example",
+    "lane_last_order": "2026-11-19",
+    "decoys": [
+      "K-1170/26",
+      "K-1147/26"
+    ]
+  }
+}

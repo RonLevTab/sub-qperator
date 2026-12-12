@@ -1,0 +1,184 @@
+{
+  "mail_id": "dev-040",
+  "split": "dev",
+  "booster": true,
+  "received_at": "2026-12-03T16:56:45+01:00",
+  "sender": "Antoine Bernard <antoine.bernard@beaulac.example>",
+  "customer_code": "BEAULCONCRL01",
+  "lane": [
+    "BELGG004",
+    "DEDUI008"
+  ],
+  "style": "form",
+  "language": "fr",
+  "template_ids": [
+    "fr.load-indicator-ftl.1",
+    "fr.subject-ref.4",
+    "fr.form-title.1",
+    "fr.label-load-site.3",
+    "fr.label-load-date.1",
+    "fr.label-load-time.2",
+    "fr.label-load-reference.1",
+    "fr.label-unload-site.2",
+    "fr.label-unload-date.2",
+    "fr.label-unload-reference.1",
+    "fr.label-goods.3",
+    "fr.label-load-indicator.1",
+    "fr.label-customer-reference.3",
+    "fr.signoff.2",
+    "fr.role.3",
+    "fr.sig-tel.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "BEAULCONCRL01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "beaulac.example"
+    },
+    "invoice_party_code": {
+      "expected": "BEAULCONCRL01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "B2026-7006",
+      "basis": "mail",
+      "stated": true,
+      "surface": "B2026-7006"
+    },
+    "office_code": {
+      "expected": "GNT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "EXP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "complet"
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BELGG004",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Montmont Logistique, 162 Rue de l'Industrie, 4000 Liège"
+    },
+    "load_date": {
+      "expected": "2026-12-11",
+      "basis": "mail",
+      "stated": true,
+      "surface": "11/12/2026"
+    },
+    "load_time": {
+      "expected": "07:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "7h00"
+    },
+    "load_reference": {
+      "expected": "PU418586",
+      "basis": "mail",
+      "stated": true,
+      "surface": "PU418586"
+    },
+    "unload_site_code": {
+      "expected": "DEDUI008",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Feldwald Logistikzentrum, Industriestraße 104, 47138 Duisburg, Allemagne"
+    },
+    "unload_date": {
+      "expected": "2026-12-14",
+      "basis": "mail",
+      "stated": true,
+      "surface": "lundi 14 décembre"
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "LS168555",
+      "basis": "mail",
+      "stated": true,
+      "surface": "LS168555"
+    },
+    "goods_description": {
+      "expected": "FACING BRICKS PREMIUM",
+      "basis": "mail",
+      "stated": true,
+      "surface": "FACING BRICKS PREMIUM"
+    },
+    "product_group": {
+      "expected": "CONSTRUCT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "22",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "26000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "old_lane"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BELGG004"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "DEDUI008"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "beaulac.example",
+    "lane_last_order": "2026-09-16"
+  }
+}

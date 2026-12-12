@@ -1,0 +1,168 @@
+{
+  "mail_id": "dev-006",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-01T10:46:51+01:00",
+  "sender": "Thomas Koch <thomas.koch@siegwerth-polymere.example>",
+  "customer_code": "SIEGWCHEDUS01",
+  "lane": [
+    "DEDUS012",
+    "ITVRN003"
+  ],
+  "style": "short",
+  "language": "de",
+  "template_ids": [
+    "de.goods-liquid.2",
+    "de.subject-ref.2",
+    "de.greeting.4",
+    "de.load-usual.2",
+    "de.unload-line.4",
+    "de.cargo-line.3",
+    "de.delivery-line.2",
+    "de.ref-line.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "siegwerth-polymere.example"
+    },
+    "invoice_party_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "DEL9619801",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DEL9619801"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "XTR",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "DEDUS012",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_date": {
+      "expected": "2026-12-02",
+      "basis": "mail",
+      "stated": true,
+      "surface": "02.12.2026"
+    },
+    "load_time": {
+      "expected": "10:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "ITVRN003",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Toriano Supermercati DC, Via Europa 44, 37135 Verona"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "BL870843",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BL870843"
+    },
+    "goods_description": {
+      "expected": "EPOXY RESIN LIQUID",
+      "basis": "habit",
+      "stated": false,
+      "surface": "Flüssigware"
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "IBC",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "18",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "18700",
+      "basis": "mail",
+      "stated": true,
+      "surface": "18.700 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [],
+  "challenge_detail": {
+    "sites": {
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "ITVRN003"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "siegwerth-polymere.example",
+    "lane_last_order": "2026-10-12"
+  }
+}

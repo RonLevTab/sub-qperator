@@ -1,0 +1,54 @@
+From: Davide De Luca <davide.deluca@lomari-automotive.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Wed, 02 Dec 2026 09:57:39 +0100
+Subject: Transport request
+Message-ID: <480d781607f344f18904@lomari-automotive.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==bc3efa92160b8d4f25f4e7de=="
+
+--==bc3efa92160b8d4f25f4e7de==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Dear Sir or Madam,
+
+Please find our new transport order below.
+
+Same delivery address as last time from 12:00.
+
+Loading place: Dekhout Opslag Terminal 9, Antwerpen
+Pick-up date: Thu 3 Dec
+Loading time: 09:00
+Goods: GEARBOXES
+Our reference: DEL3878580
+
+Many thanks for your help.
+
+Thanks,
+Davide De Luca
+Logistics Coordinator
+Lomari Automotive S.p.A.
+Via dell'Artigianato 50
+41122 Modena
+Italy
+Tel. +39 059 1510457
+VAT IT61876513916
+
+This e-mail and any attachments are confidential and intended only for the addressee. If you have received it by mistake, please inform the sender and delete it.
+
+--==bc3efa92160b8d4f25f4e7de==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body>
+<p>Dear Sir or Madam,</p>
+<p>Please find our new transport order below.</p>
+<p>Same delivery address as last time from 12:00.</p>
+<p>Loading place: Dekhout Opslag Terminal 9, Antwerpen<br>Pick-up date: Thu 3 Dec<br>Loading time: 09:00<br>Goods: GEARBOXES<br>Our reference: DEL3878580</p>
+<p>Many thanks for your help.</p>
+<p>Thanks,<br>Davide De Luca<br>Logistics Coordinator<br>Lomari Automotive S.p.A.<br>Via dell&#x27;Artigianato 50<br>41122 Modena<br>Italy<br>Tel. +39 059 1510457<br>VAT IT61876513916</p>
+<p>This e-mail and any attachments are confidential and intended only for the addressee. If you have received it by mistake, please inform the sender and delete it.</p>
+</body></html>
+
+--==bc3efa92160b8d4f25f4e7de==--

@@ -1,0 +1,180 @@
+{
+  "mail_id": "dev-035",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T10:54:10+01:00",
+  "sender": "Els De Vos <els.devos@scheldt-forwarding.example>",
+  "customer_code": "BRENBSTERTM01",
+  "lane": [
+    "NLRTM014",
+    "BEANR009"
+  ],
+  "style": "forward:short",
+  "language": "nl",
+  "template_ids": [
+    "nl.goods-steel.1",
+    "nl.subject-ref.1",
+    "nl.greeting.4",
+    "nl.load-line.4",
+    "nl.unload-line.2",
+    "nl.cargo-line.1",
+    "nl.ref-line.3",
+    "nl.closing.2",
+    "nl.forward-note.2",
+    "nl.forward-header.2",
+    "nl.fwd-prefix.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "BRENBSTERTM01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "brenberg-staal.example"
+    },
+    "invoice_party_code": {
+      "expected": "BRENBSTERTM01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "TR369875",
+      "basis": "mail",
+      "stated": true,
+      "surface": "TR369875"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "NLRTM014",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Brenberg Staal, Rotterdam"
+    },
+    "load_date": {
+      "expected": "2026-12-08",
+      "basis": "mail",
+      "stated": true,
+      "surface": "op dinsdag"
+    },
+    "load_time": {
+      "expected": "09:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "09:30"
+    },
+    "load_reference": {
+      "expected": "TR369875",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BEANR009",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Verbaut Retail DC NV, Oostkaai 49, 2000 Antwerpen"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "08:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "WELDED STEEL TUBES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "staal"
+    },
+    "product_group": {
+      "expected": "STEEL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PCS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "30",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "22000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "22 t"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "relative_date"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "NLRTM014"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BEANR009"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": true,
+    "sender_domain": "scheldt-forwarding.example",
+    "lane_last_order": "2026-11-11"
+  }
+}

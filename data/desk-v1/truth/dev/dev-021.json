@@ -1,0 +1,191 @@
+{
+  "mail_id": "dev-021",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-02T11:36:06+01:00",
+  "sender": "Sofie Maes <sofie.maes@scheldt-forwarding.example>",
+  "customer_code": "ALTWASTEDUI01",
+  "lane": [
+    "DEDUI013",
+    "FRSXB002"
+  ],
+  "style": "forward:form",
+  "language": "de",
+  "template_ids": [
+    "de.goods-coils.1",
+    "de.package-coil.1",
+    "de.subject-ref.2",
+    "de.form-title.3",
+    "de.label-load-site.3",
+    "de.label-load-date.2",
+    "de.label-load-time.2",
+    "de.label-unload-site.1",
+    "de.label-unload-date.2",
+    "de.label-unload-reference.2",
+    "de.label-goods.3",
+    "de.label-package.1",
+    "de.label-weight.1",
+    "de.label-customer-reference.2",
+    "de.signoff.1",
+    "de.role.5",
+    "de.sig-tel.2",
+    "de.sig-vat.1",
+    "nl.forward-note.2",
+    "nl.forward-header.1",
+    "nl.fwd-prefix.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "ALTWASTEDUI01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "altwald-stahlhandel.example"
+    },
+    "invoice_party_code": {
+      "expected": "ALTWASTEDUI01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "PO-385077",
+      "basis": "mail",
+      "stated": true,
+      "surface": "PO-385077"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "XTR",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "COIL TRAILER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "DEDUI013",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Duisburg"
+    },
+    "load_date": {
+      "expected": "2026-12-08",
+      "basis": "mail",
+      "stated": true,
+      "surface": "8.12."
+    },
+    "load_time": {
+      "expected": "10:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "10:00 Uhr"
+    },
+    "load_reference": {
+      "expected": "PO-385077",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "FRSXB002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Lorery Plateforme Logistique (Strasbourg)"
+    },
+    "unload_date": {
+      "expected": "2026-12-09",
+      "basis": "mail",
+      "stated": true,
+      "surface": "09.12.2026"
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "LS501541",
+      "basis": "mail",
+      "stated": true,
+      "surface": "LS501541"
+    },
+    "goods_description": {
+      "expected": "HOT ROLLED COILS",
+      "basis": "habit",
+      "stated": false,
+      "surface": "Coils"
+    },
+    "product_group": {
+      "expected": "STEEL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "COIL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Coil"
+    },
+    "package_count": {
+      "expected": "1",
+      "basis": "mail",
+      "stated": true,
+      "surface": "1 Coil"
+    },
+    "gross_weight_kg": {
+      "expected": "25450",
+      "basis": "mail",
+      "stated": true,
+      "surface": "25.450 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "ambiguous_site"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "city",
+        "candidates": [
+          "DEDUI010",
+          "DEDUI013"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "FRSXB002"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "scheldt-forwarding.example",
+    "lane_last_order": "2026-11-06"
+  }
+}

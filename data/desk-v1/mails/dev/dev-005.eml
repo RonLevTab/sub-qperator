@@ -1,0 +1,48 @@
+From:
+ =?utf-8?q?=C3=89lodie?= Dupont <elodie.dupont@marchamp-materiaux.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Tue, 01 Dec 2026 10:43:02 +0100
+Subject: Booking TR219128
+Message-ID: <a471a253c6d7541a2ba7@marchamp-materiaux.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==625299ef08e1b21accf4c369=="
+
+--==625299ef08e1b21accf4c369==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Dear colleagues,
+
+Please arrange the following transport for us:
+
+* Pick-up address: Lille
+* Pick-up date: 21-12-26
+* Delivery address: Marchamp Matériaux, Namur
+* Product: aggregates
+* Our reference: TR219128
+
+Many thanks for your help.
+
+Thanks,
+Élodie Dupont
+Shipping Department
+Marchamp Matériaux BV
+114 Boulevard de l'Europe
+5000 Namur
+Phone +32 81 881 10 91
+www.marchamp-materiaux.example
+
+--==625299ef08e1b21accf4c369==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body>
+<p>Dear colleagues,</p>
+<p>Please arrange the following transport for us:</p>
+<p>* Pick-up address: Lille<br>* Pick-up date: 21-12-26<br>* Delivery address: Marchamp Matériaux, Namur<br>* Product: aggregates<br>* Our reference: TR219128</p>
+<p>Many thanks for your help.</p>
+<p>Thanks,<br>Élodie Dupont<br>Shipping Department<br>Marchamp Matériaux BV<br>114 Boulevard de l&#x27;Europe<br>5000 Namur<br>Phone +32 81 881 10 91<br>www.marchamp-materiaux.example</p>
+</body></html>
+
+--==625299ef08e1b21accf4c369==--

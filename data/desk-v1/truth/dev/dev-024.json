@@ -1,0 +1,183 @@
+{
+  "mail_id": "dev-024",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-02T11:54:08+01:00",
+  "sender": "Dirk Visser <dirk.visser@mervaart-distributie.example>",
+  "customer_code": "MERVARETBRE01",
+  "lane": [
+    "NLBRE004",
+    "BEPUU003"
+  ],
+  "style": "short",
+  "language": "en",
+  "template_ids": [
+    "en.subject-plain.3",
+    "en.load-line.4",
+    "en.unload-line.3",
+    "en.pickup-line.1",
+    "en.delivery-line.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "MERVARETBRE01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "mervaart-distributie.example"
+    },
+    "invoice_party_code": {
+      "expected": "MERVARETBRE01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "45FT BOX",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "NLBRE004",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Dokweg 153, 4814 RM Breda"
+    },
+    "load_date": {
+      "expected": "2026-12-11",
+      "basis": "mail",
+      "stated": true,
+      "surface": "11.12.2026"
+    },
+    "load_time": {
+      "expected": "09:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "PK85555925",
+      "basis": "mail",
+      "stated": true,
+      "surface": "PK85555925"
+    },
+    "unload_site_code": {
+      "expected": "BEPUU003",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Holwijk Retail DC, Puurs"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "12:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "12:00"
+    },
+    "unload_reference": {
+      "expected": "BL507015",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BL507015"
+    },
+    "goods_description": {
+      "expected": "GARDEN FURNITURE EU",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "RETAIL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "16",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "3500",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "drifted_habit",
+    "old_lane"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "address",
+        "candidates": [
+          "NLBRE004"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BEPUU003"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "mervaart-distributie.example",
+    "drift": [
+      {
+        "kind": "goods_rename",
+        "field": "goods_description",
+        "day": "2026-07-23",
+        "new": "GARDEN FURNITURE EU",
+        "history_mode": "GARDEN FURNITURE"
+      }
+    ],
+    "lane_last_order": "2026-09-14"
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "mail_id": "dev-033",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T09:44:30+01:00",
+  "sender": "Hilde Claes <hilde.claes@zwalbrug-warehousing.example>",
+  "customer_code": "RIJVLPAPBRG01",
+  "lane": [
+    "BEZEE002",
+    "NLMOE002"
+  ],
+  "style": "warehouse",
+  "language": "nl",
+  "template_ids": [
+    "nl.goods-paper.2",
+    "nl.package-roll.2",
+    "nl.equipment-13-6-tautliner.2",
+    "nl.subject-route.2",
+    "nl.greeting-formal.4",
+    "nl.warehouse-named.1",
+    "nl.label-load-site.1",
+    "nl.label-load-date.1",
+    "nl.label-load-time.1",
+    "nl.label-unload-site.2",
+    "nl.label-unload-date.1",
+    "nl.label-unload-time.1",
+    "nl.label-unload-reference.1",
+    "nl.label-goods.1",
+    "nl.label-package.1",
+    "nl.label-weight.2",
+    "nl.label-equipment.1",
+    "nl.label-customer-reference.2",
+    "nl.dev-fewer.2",
+    "nl.ppe-line.1",
+    "nl.signoff.4",
+    "nl.role.2",
+    "nl.sig-tel.1",
+    "nl.sig-vat.2",
+    "nl.disclaimer.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "RIJVLPAPBRG01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Rijvliet Paper"
+    },
+    "invoice_party_code": {
+      "expected": "RIJVLPAPBRG01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "4600458788",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4600458788"
+    },
+    "office_code": {
+      "expected": "GNT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "EXP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "mail",
+      "stated": true,
+      "surface": "schuifzeil"
+    },
+    "load_site_code": {
+      "expected": "BEZEE002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Zwalbrug Warehousing, Distributieweg 136, 8380 Zeebrugge"
+    },
+    "load_date": {
+      "expected": "2026-12-04",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4/12"
+    },
+    "load_time": {
+      "expected": "07:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "7 uur"
+    },
+    "load_reference": {
+      "expected": "4600458788",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "NLMOE002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Moerdijk"
+    },
+    "unload_date": {
+      "expected": "2026-12-07",
+      "basis": "mail",
+      "stated": true,
+      "surface": "maandag 7 december"
+    },
+    "unload_time": {
+      "expected": "08:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "08:00"
+    },
+    "unload_reference": {
+      "expected": "DN1392732",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DN1392732"
+    },
+    "goods_description": {
+      "expected": "KRAFT PAPER REELS",
+      "basis": "habit",
+      "stated": false,
+      "surface": "papierrollen"
+    },
+    "product_group": {
+      "expected": "PAPER/PACK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "ROLL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "bobijnen"
+    },
+    "package_count": {
+      "expected": "11",
+      "basis": "mail",
+      "stated": true,
+      "surface": "11 bobijnen"
+    },
+    "gross_weight_kg": {
+      "expected": "12000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "12.000 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "old_lane",
+    "mail_overrides_habit"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BEZEE002"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "city",
+        "candidates": [
+          "NLMOE002"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "zwalbrug-warehousing.example",
+    "shared_domain": [
+      "RIJVLPAPBRG01",
+      "RIJVLPAPBRU01"
+    ],
+    "lane_last_order": "2025-06-20",
+    "overrides": {
+      "package_count": {
+        "stated": "11",
+        "habit": "22"
+      },
+      "gross_weight_kg": {
+        "stated": "12000",
+        "habit": "24000"
+      }
+    }
+  }
+}

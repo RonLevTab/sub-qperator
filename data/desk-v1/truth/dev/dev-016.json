@@ -1,0 +1,166 @@
+{
+  "mail_id": "dev-016",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-02T09:28:27+01:00",
+  "sender": "Davide Costa <davide.costa@fererio-chimica.example>",
+  "customer_code": "FERERCHESAS01",
+  "lane": [
+    "ITSAS005",
+    "BELGG008"
+  ],
+  "style": "forward:short",
+  "language": "it",
+  "template_ids": [
+    "it.goods-granulate.2",
+    "it.subject-ref.2",
+    "it.greeting.3",
+    "it.load-usual.3",
+    "it.unload-usual.1",
+    "it.cargo-line.1",
+    "it.ref-line.4",
+    "it.iphone.1",
+    "it.forward-note.2",
+    "it.forward-header.1",
+    "it.fwd-prefix.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "FERERCHESAS01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "fererio-chimica.example"
+    },
+    "invoice_party_code": {
+      "expected": "FERERCHESAS01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "VK220136",
+      "basis": "mail",
+      "stated": true,
+      "surface": "VK220136"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "ITSAS005",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_date": {
+      "expected": "2026-12-04",
+      "basis": "mail",
+      "stated": true,
+      "surface": "venerdì 4 dicembre"
+    },
+    "load_time": {
+      "expected": "10:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "VK220136",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BELGG008",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "10:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "PVC COMPOUND K67",
+      "basis": "habit",
+      "stated": false,
+      "surface": "granuli plastici"
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "BIGBAG",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "20",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "20000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "new_lane"
+  ],
+  "challenge_detail": {
+    "sites": {},
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "fererio-chimica.example",
+    "lane_last_order": ""
+  }
+}

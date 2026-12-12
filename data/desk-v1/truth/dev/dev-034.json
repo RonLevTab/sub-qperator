@@ -1,0 +1,190 @@
+{
+  "mail_id": "dev-034",
+  "split": "dev",
+  "booster": true,
+  "received_at": "2026-12-03T10:49:48+01:00",
+  "sender": "Piotr Wiśniewski <piotr.wisniewski@dekdijk-group.example>",
+  "customer_code": "DEKDICHEWAW01",
+  "lane": [
+    "BELGG010",
+    "PLPOZ001"
+  ],
+  "style": "formal",
+  "language": "en",
+  "template_ids": [
+    "en.subject-ref.1",
+    "en.greeting-formal.1",
+    "en.intro.3",
+    "en.label-load-site.3",
+    "en.label-load-date.1",
+    "en.label-unload-site.1",
+    "en.label-unload-date.1",
+    "en.label-weight.2",
+    "en.label-customer-reference.3",
+    "en.closing.1",
+    "en.signoff.1",
+    "en.role.2",
+    "en.sig-tel.2",
+    "en.sig-fax.1",
+    "en.sig-vat.1",
+    "en.disclaimer.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "DEKDICHEWAW01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "dekdijk-group.example"
+    },
+    "invoice_party_code": {
+      "expected": "DEKDIHQBRG01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "4600669311",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4600669311"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "EXP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BELGG010",
+      "basis": "directory",
+      "stated": true,
+      "surface": "SCD"
+    },
+    "load_date": {
+      "expected": "2026-12-04",
+      "basis": "mail",
+      "stated": true,
+      "surface": "04.12.2026"
+    },
+    "load_time": {
+      "expected": "07:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "4600669311",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "PLPOZ001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Warlan Handel (Poznan)"
+    },
+    "unload_date": {
+      "expected": "2026-12-07",
+      "basis": "mail",
+      "stated": true,
+      "surface": "7/12"
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "4600669311",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "EPOXY RESIN LIQUID",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "DRUM",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "80",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "18630",
+      "basis": "mail",
+      "stated": true,
+      "surface": "18.630 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "old_lane",
+    "ambiguous_site"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "abbrev",
+        "candidates": [
+          "BELGG010",
+          "BELGG011"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "PLPOZ001"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "dekdijk-group.example",
+    "shared_domain": [
+      "DEKDIAGRGEE01",
+      "DEKDICHEWAW01"
+    ],
+    "lane_last_order": "2026-07-20"
+  }
+}

@@ -1,0 +1,42 @@
+From: Thomas Koch <thomas.koch@siegwerth-polymere.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Thu, 03 Dec 2026 08:23:57 +0100
+Subject: Neue Ladung Dortmund > Lommel
+Message-ID: <c4be1d056d5075100c23@siegwerth-polymere.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==b63d3259dbfb3c0aea522c15=="
+
+--==b63d3259dbfb3c0aea522c15==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Moin,
+
+Anbei unser neuer Transportauftrag.
+
+Beladeort                                                     | Ladedatum  | Empfänger                                        | Entladedatum | Anlieferung ab | Lieferreferenz | Packstücke  | Gewicht
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Siegwerth Polymere Werk 3, Industriestraße 31, 44147 Dortmund | 04.12.2026 | Oosdijk Distributie, Energieweg 163, 3920 Lommel | 07.12.2026   | 11:00 Uhr      | BL552580       | 22 Big Bags | 22to
+
+Mit freundlichen Grüßen
+Thomas Koch
+Supply Chain Management
+Siegwerth Polymere GmbH
+Zum Güterbahnhof 106
+40221 Düsseldorf
+Deutschland
+Telefon +49 211 16673-54
+
+--==b63d3259dbfb3c0aea522c15==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><p>Moin,</p>
+<p>Anbei unser neuer Transportauftrag.</p>
+<table border="1" cellpadding="4"><tr><th>Beladeort</th><th>Ladedatum</th><th>Empfänger</th><th>Entladedatum</th><th>Anlieferung ab</th><th>Lieferreferenz</th><th>Packstücke</th><th>Gewicht</th></tr>
+<tr><td>Siegwerth Polymere Werk 3, Industriestraße 31, 44147 Dortmund</td><td>04.12.2026</td><td>Oosdijk Distributie, Energieweg 163, 3920 Lommel</td><td>07.12.2026</td><td>11:00 Uhr</td><td>BL552580</td><td>22 Big Bags</td><td>22to</td></tr></table>
+
+<p>Mit freundlichen Grüßen<br>Thomas Koch<br>Supply Chain Management<br>Siegwerth Polymere GmbH<br>Zum Güterbahnhof 106<br>40221 Düsseldorf<br>Deutschland<br>Telefon +49 211 16673-54</p></body></html>
+
+--==b63d3259dbfb3c0aea522c15==--

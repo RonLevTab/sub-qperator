@@ -1,0 +1,186 @@
+{
+  "mail_id": "dev-029",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-02T16:12:04+01:00",
+  "sender": "Els De Vos <els.devos@scheldt-forwarding.example>",
+  "customer_code": "MERVARETBRE01",
+  "lane": [
+    "NLBRE004",
+    "BEKRT004"
+  ],
+  "style": "forward:form",
+  "language": "en",
+  "template_ids": [
+    "en.goods-retail.1",
+    "en.package-plt.1",
+    "en.equipment-13-6-mega.2",
+    "en.load-indicator-ftl.3",
+    "en.subject-plain.3",
+    "en.form-title.3",
+    "en.load-usual.2",
+    "en.label-load-reference.1",
+    "en.label-unload-site.3",
+    "en.label-unload-date.1",
+    "en.label-unload-time.2",
+    "en.label-unload-reference.2",
+    "en.label-goods.3",
+    "en.label-package.2",
+    "en.label-weight.2",
+    "en.label-loading-meters.1",
+    "en.label-equipment.2",
+    "en.label-load-indicator.1",
+    "en.label-customer-reference.2",
+    "en.signoff.4",
+    "nl.forward-note.1",
+    "nl.forward-header.1",
+    "nl.fwd-prefix.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "MERVARETBRE01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "mervaart-distributie.example"
+    },
+    "invoice_party_code": {
+      "expected": "MERVARETBRE01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "B2026-1981",
+      "basis": "mail",
+      "stated": true,
+      "surface": "B2026-1981"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "FTL"
+    },
+    "equipment_type": {
+      "expected": "13.6 MEGA",
+      "basis": "mail",
+      "stated": true,
+      "surface": "mega"
+    },
+    "load_site_code": {
+      "expected": "NLBRE004",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_date": {
+      "expected": "2026-12-08",
+      "basis": "mail",
+      "stated": true,
+      "surface": "8/12"
+    },
+    "load_time": {
+      "expected": "09:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "PK92081311",
+      "basis": "mail",
+      "stated": true,
+      "surface": "PK92081311"
+    },
+    "unload_site_code": {
+      "expected": "BEKRT004",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Noorbrug Distributie BV, Kortrijk"
+    },
+    "unload_date": {
+      "expected": "2026-12-09",
+      "basis": "mail",
+      "stated": true,
+      "surface": "9/12"
+    },
+    "unload_time": {
+      "expected": "11:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "11:00"
+    },
+    "unload_reference": {
+      "expected": "BL091345",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BL091345"
+    },
+    "goods_description": {
+      "expected": "TOYS IN CARTONS",
+      "basis": "habit",
+      "stated": false,
+      "surface": "goods"
+    },
+    "product_group": {
+      "expected": "RETAIL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "mail",
+      "stated": true,
+      "surface": "pallets"
+    },
+    "package_count": {
+      "expected": "33",
+      "basis": "mail",
+      "stated": true,
+      "surface": "33 pallets"
+    },
+    "gross_weight_kg": {
+      "expected": "2000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "2 tons"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "mail",
+      "stated": true,
+      "surface": "13.6 ldm"
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "old_lane"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BEKRT004"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "scheldt-forwarding.example",
+    "lane_last_order": "2026-09-29"
+  }
+}

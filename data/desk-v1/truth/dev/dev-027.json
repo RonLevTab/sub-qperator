@@ -1,0 +1,194 @@
+{
+  "mail_id": "dev-027",
+  "split": "dev",
+  "booster": true,
+  "received_at": "2026-12-02T14:33:44+01:00",
+  "sender": "Hilde De Smet <hilde.desmet@holhout-bouwmaterialen.example>",
+  "customer_code": "HOLHOCONKAL01",
+  "lane": [
+    "BEKAL013",
+    "BELGG006"
+  ],
+  "style": "short",
+  "language": "nl",
+  "template_ids": [
+    "nl.alias-plant.2",
+    "nl.goods-bulk.2",
+    "nl.package-load.1",
+    "nl.subject-ref.1",
+    "nl.load-line.1",
+    "nl.unload-line.3",
+    "nl.cargo-line.2",
+    "nl.release-line.2",
+    "nl.ref-line.3",
+    "nl.decoy.2",
+    "nl.decoy.4",
+    "nl.unload-open.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "HOLHOCONKAL01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "holhout-bouwmaterialen.example"
+    },
+    "invoice_party_code": {
+      "expected": "HOLHOCONKAL01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "TR059225",
+      "basis": "mail",
+      "stated": true,
+      "surface": "TR059225"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "DOM",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "BULK TIPPER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEKAL013",
+      "basis": "directory",
+      "stated": true,
+      "surface": "ons depot in Kallo"
+    },
+    "load_date": {
+      "expected": "2026-12-03",
+      "basis": "mail",
+      "stated": true,
+      "surface": "morgen"
+    },
+    "load_time": {
+      "expected": "06:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "FR6761730",
+      "basis": "mail",
+      "stated": true,
+      "surface": "FR6761730"
+    },
+    "unload_site_code": {
+      "expected": "BELGG006",
+      "basis": "directory",
+      "stated": true,
+      "surface": "204 Rue des Usines, 4040 Luik"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "RIVER SAND 0/2",
+      "basis": "habit",
+      "stated": false,
+      "surface": "stortgoed"
+    },
+    "product_group": {
+      "expected": "CONSTRUCT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "LOAD",
+      "basis": "mail",
+      "stated": true,
+      "surface": "lading in bulk"
+    },
+    "package_count": {
+      "expected": "1",
+      "basis": "mail",
+      "stated": true,
+      "surface": "1 lading in bulk"
+    },
+    "gross_weight_kg": {
+      "expected": "13500",
+      "basis": "mail",
+      "stated": true,
+      "surface": "13.500 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "old_lane",
+    "mail_overrides_habit",
+    "reference_shape",
+    "relative_date"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "alias_city",
+        "candidates": [
+          "BEKAL013"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "address",
+        "candidates": [
+          "BELGG006"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": false,
+    "sender_domain": "holhout-bouwmaterialen.example",
+    "lane_last_order": "2026-05-19",
+    "overrides": {
+      "gross_weight_kg": {
+        "stated": "13500",
+        "habit": "27000"
+      }
+    },
+    "decoys": [
+      "K-1341/26",
+      "2026/17039",
+      "INV202641759"
+    ]
+  }
+}

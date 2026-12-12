@@ -1,0 +1,29 @@
+From: Sarah Evans <sarah.evans@lyndale.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Cc: Chris Jones <chris.jones@lyndale.example>
+Date: Wed, 02 Dec 2026 15:39:01 +0100
+Subject: Transport order 26-66739
+Message-ID: <48e2679a607c70b87420@lyndale.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Order form
+
+Loading place:    Lyndale Chemicals Leeds Works, Leeds
+Loading date:     tomorrow
+Delivery address: Valignac Plateforme Logistique SAS (Dunkirk)
+Delivery date:    07-12-26
+Unloading from:   6:30
+Commodity:        chemicals
+Packing:          26 pallets
+Weight:           18,000 kg
+Loading metres:   13.6 ldm
+Equipment:        tautliner
+PO number:        26-66739
+
+Previous delivery note WH-26-01087
+Contract no. WH-26-18849
+
+Regards,
+Sarah

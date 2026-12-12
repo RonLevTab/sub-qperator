@@ -1,0 +1,175 @@
+{
+  "mail_id": "dev-017",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-02T09:57:39+01:00",
+  "sender": "Davide De Luca <davide.deluca@lomari-automotive.example>",
+  "customer_code": "LOMARAUTMOD01",
+  "lane": [
+    "BEANR003",
+    "ITSAS003"
+  ],
+  "style": "formal",
+  "language": "en",
+  "template_ids": [
+    "en.subject-plain.1",
+    "en.greeting-formal.1",
+    "en.intro.4",
+    "en.unload-usual.2",
+    "en.label-load-site.1",
+    "en.label-load-date.2",
+    "en.label-load-time.1",
+    "en.label-goods.1",
+    "en.label-customer-reference.1",
+    "en.closing.3",
+    "en.signoff.4",
+    "en.role.1",
+    "en.sig-tel.1",
+    "en.sig-vat.1",
+    "en.disclaimer.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "LOMARAUTMOD01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "lomari-automotive.example"
+    },
+    "invoice_party_code": {
+      "expected": "LOMBAAUTANR01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "DEL3878580",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DEL3878580"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "EXP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEANR003",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Dekhout Opslag Terminal 9, Antwerpen"
+    },
+    "load_date": {
+      "expected": "2026-12-03",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Thu 3 Dec"
+    },
+    "load_time": {
+      "expected": "09:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "09:00"
+    },
+    "load_reference": {
+      "expected": "DEL3878580",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "ITSAS003",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "12:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "12:00"
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "GEARBOXES",
+      "basis": "mail",
+      "stated": true,
+      "surface": "GEARBOXES"
+    },
+    "product_group": {
+      "expected": "AUTOMOTIVE",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "CRATE",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "26",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "16000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BEANR003"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "lomari-automotive.example",
+    "lane_last_order": "2026-10-26"
+  }
+}

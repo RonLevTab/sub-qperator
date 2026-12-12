@@ -1,0 +1,205 @@
+{
+  "mail_id": "dev-014",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-01T16:50:19+01:00",
+  "sender": "Kris Janssens <kris.janssens@merhout.example>",
+  "customer_code": "MERHOCONGNK01",
+  "lane": [
+    "BEGNK014",
+    "ESVLC003"
+  ],
+  "style": "quoted:formal",
+  "language": "nl",
+  "template_ids": [
+    "nl.when-vague.2",
+    "nl.goods-tiles.1",
+    "nl.package-plt.1",
+    "nl.load-indicator-ftl.1",
+    "nl.subject-plain.2",
+    "nl.greeting-formal.3",
+    "nl.intro.2",
+    "nl.label-load-site.3",
+    "nl.label-load-date.2",
+    "nl.label-load-reference.2",
+    "nl.label-unload-site.1",
+    "nl.label-unload-date.1",
+    "nl.label-unload-time.2",
+    "nl.label-unload-reference.1",
+    "nl.label-goods.3",
+    "nl.label-package.1",
+    "nl.label-load-indicator.2",
+    "nl.closing.3",
+    "nl.signoff.2",
+    "nl.role.4",
+    "nl.sig-tel.1",
+    "nl.sig-fax.1",
+    "nl.subject-ref.2",
+    "nl.greeting.2",
+    "nl.load-line.1",
+    "nl.unload-line.4",
+    "nl.cargo-line.1",
+    "nl.ref-line.2",
+    "nl.quoted-intro.3",
+    "nl.reply-header.1",
+    "nl.re-prefix.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "MERHOCONGNK01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "merhout.example"
+    },
+    "invoice_party_code": {
+      "expected": "MERHOCONGNK01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "EXP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "volle vracht"
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEGNK014",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Merhout Bouwstoffen Fabriek Genk, Havenstraat 168, 3600 Genk"
+    },
+    "load_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": "zo snel mogelijk"
+    },
+    "load_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "4215478",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4215478"
+    },
+    "unload_site_code": {
+      "expected": "ESVLC003",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Soleña"
+    },
+    "unload_date": {
+      "expected": "2026-12-11",
+      "basis": "mail",
+      "stated": true,
+      "surface": "11-12-2026"
+    },
+    "unload_time": {
+      "expected": "07:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "7u30"
+    },
+    "unload_reference": {
+      "expected": "DN4773240",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DN4773240"
+    },
+    "goods_description": {
+      "expected": "CERAMIC WALL TILES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "tegels"
+    },
+    "product_group": {
+      "expected": "CONSTRUCT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "mail",
+      "stated": true,
+      "surface": "pallets"
+    },
+    "package_count": {
+      "expected": "19",
+      "basis": "mail",
+      "stated": true,
+      "surface": "19 pallets"
+    },
+    "gross_weight_kg": {
+      "expected": "27000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "old_lane",
+    "quoted_stale_order",
+    "date_is_week"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BEGNK014"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "abbrev",
+        "candidates": [
+          "ESVLC003"
+        ]
+      }
+    },
+    "load_date_kind": "vague",
+    "principal_named": false,
+    "sender_domain": "merhout.example",
+    "lane_last_order": "2026-09-01",
+    "stale_order": {
+      "order_no": "SF410673",
+      "customer_reference": "4600707927"
+    }
+  }
+}

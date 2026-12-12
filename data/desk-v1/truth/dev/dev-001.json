@@ -1,0 +1,201 @@
+{
+  "mail_id": "dev-001",
+  "split": "dev",
+  "booster": true,
+  "received_at": "2026-12-01T08:29:26+01:00",
+  "sender": "Lies Maes <lies.maes@rijbrug-warehousing.example>",
+  "customer_code": "MERVARETBRE01",
+  "lane": [
+    "NLVEN001",
+    "BENAM005"
+  ],
+  "style": "warehouse",
+  "language": "nl",
+  "template_ids": [
+    "nl.goods-furniture.1",
+    "nl.package-plt.1",
+    "nl.subject-route.1",
+    "nl.greeting-formal.4",
+    "nl.warehouse-unnamed.2",
+    "nl.label-load-site.3",
+    "nl.label-load-date.2",
+    "nl.label-load-time.2",
+    "nl.label-load-reference.2",
+    "nl.label-unload-site.1",
+    "nl.label-unload-date.2",
+    "nl.label-unload-time.1",
+    "nl.label-unload-reference.2",
+    "nl.label-goods.3",
+    "nl.label-package.1",
+    "nl.dock-line.1",
+    "nl.ppe-line.2",
+    "nl.announce-line.2",
+    "nl.signoff.1",
+    "nl.role.4",
+    "nl.sig-tel.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "MERVARETBRE01",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "invoice_party_code": {
+      "expected": "MERVARETBRE01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "45FT BOX",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "NLVEN001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Rijbrug Warehousing, Nijverheidsstraat 212, 5928 RC Venlo"
+    },
+    "load_date": {
+      "expected": "2026-12-02",
+      "basis": "mail",
+      "stated": true,
+      "surface": "woensdag 2 december"
+    },
+    "load_time": {
+      "expected": "10:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "10:00"
+    },
+    "load_reference": {
+      "expected": "PK05515728",
+      "basis": "mail",
+      "stated": true,
+      "surface": "PK05515728"
+    },
+    "unload_site_code": {
+      "expected": "BENAM005",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Saulmont Négoce, 222 Rue des Usines, 5000 Namur"
+    },
+    "unload_date": {
+      "expected": "2026-12-03",
+      "basis": "mail",
+      "stated": true,
+      "surface": "03-12-2026"
+    },
+    "unload_time": {
+      "expected": "06:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "6 uur"
+    },
+    "unload_reference": {
+      "expected": "BL913788",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BL913788"
+    },
+    "goods_description": {
+      "expected": "GARDEN FURNITURE EU",
+      "basis": "habit",
+      "stated": false,
+      "surface": "meubelen"
+    },
+    "product_group": {
+      "expected": "RETAIL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "mail",
+      "stated": true,
+      "surface": "pallets"
+    },
+    "package_count": {
+      "expected": "33",
+      "basis": "mail",
+      "stated": true,
+      "surface": "33 pallets"
+    },
+    "gross_weight_kg": {
+      "expected": "7000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "principal_unnamed",
+    "drifted_habit",
+    "old_lane"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "NLVEN001"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BENAM005"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "rijbrug-warehousing.example",
+    "drift": [
+      {
+        "kind": "goods_rename",
+        "field": "goods_description",
+        "day": "2026-07-23",
+        "new": "GARDEN FURNITURE EU",
+        "history_mode": "GARDEN FURNITURE"
+      }
+    ],
+    "lane_last_order": "2026-08-21"
+  }
+}

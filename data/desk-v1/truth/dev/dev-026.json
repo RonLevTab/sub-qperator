@@ -1,0 +1,195 @@
+{
+  "mail_id": "dev-026",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-02T13:32:36+01:00",
+  "sender": "Els De Vos <els.devos@scheldt-forwarding.example>",
+  "customer_code": "SIEGWCHEDUS01",
+  "lane": [
+    "DEDUS012",
+    "FRGNV005"
+  ],
+  "style": "forward:formal",
+  "language": "de",
+  "template_ids": [
+    "de.package-plt.1",
+    "de.subject-ref.1",
+    "de.greeting-formal.2",
+    "de.intro.4",
+    "de.load-usual.3",
+    "de.label-unload-site.3",
+    "de.label-unload-reference.1",
+    "de.label-goods.2",
+    "de.label-package.1",
+    "de.label-customer-reference.2",
+    "de.closing.4",
+    "de.signoff.4",
+    "de.role.3",
+    "de.sig-tel.2",
+    "de.disclaimer.1",
+    "nl.forward-note.4",
+    "nl.forward-header.2",
+    "nl.fwd-prefix.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "siegwerth-polymere.example"
+    },
+    "invoice_party_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "DEL7421517",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DEL7421517"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "XTR",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "DEDUS012",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_date": {
+      "expected": "2026-12-02",
+      "basis": "mail",
+      "stated": true,
+      "surface": "2.12."
+    },
+    "load_time": {
+      "expected": "10:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "FRGNV005",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Serois Plateforme Logistique SAS, 21 Rue du Canal, 92230 Gennevilliers"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "BL808762",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BL808762"
+    },
+    "goods_description": {
+      "expected": "WATER-BASED ADHESIVES",
+      "basis": "mail",
+      "stated": true,
+      "surface": "WATER-BASED ADHESIVES"
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Paletten"
+    },
+    "package_count": {
+      "expected": "26",
+      "basis": "mail",
+      "stated": true,
+      "surface": "26 Paletten"
+    },
+    "gross_weight_kg": {
+      "expected": "18000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "mail_overrides_habit"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "FRGNV005"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "scheldt-forwarding.example",
+    "lane_last_order": "2026-11-18",
+    "overrides": {
+      "goods_description": {
+        "stated": "WATER-BASED ADHESIVES",
+        "habit": "PET RESIN BOTTLE GRADE"
+      },
+      "package_type": {
+        "stated": "PLT",
+        "habit": "BIGBAG"
+      },
+      "package_count": {
+        "stated": "26",
+        "habit": "22"
+      }
+    }
+  }
+}

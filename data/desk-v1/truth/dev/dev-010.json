@@ -1,0 +1,193 @@
+{
+  "mail_id": "dev-010",
+  "split": "dev",
+  "booster": true,
+  "received_at": "2026-12-01T14:01:18+01:00",
+  "sender": "Jean Leroy <jean.leroy@scheldt-forwarding.example>",
+  "customer_code": "MERVARETBRE01",
+  "lane": [
+    "NLVEN005",
+    "BELOM003"
+  ],
+  "style": "forward:short",
+  "language": "en",
+  "template_ids": [
+    "en.goods-furniture.1",
+    "en.subject-plain.3",
+    "en.load-line.4",
+    "en.unload-line.2",
+    "en.cargo-line.2",
+    "en.pickup-line.2",
+    "en.delivery-line.1",
+    "en.ref-line.2",
+    "en.closing.1",
+    "en.iphone.1",
+    "fr.forward-note.4",
+    "fr.forward-header.1",
+    "fr.fwd-prefix.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "MERVARETBRE01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "mervaart-distributie.example"
+    },
+    "invoice_party_code": {
+      "expected": "MERVARETBRE01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "B2026-4605",
+      "basis": "mail",
+      "stated": true,
+      "surface": "B2026-4605"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "45FT BOX",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "NLVEN005",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Mervaart Distributie Site Venlo, Dokweg 32, 5928 RC Venlo"
+    },
+    "load_date": {
+      "expected": "2026-12-02",
+      "basis": "mail",
+      "stated": true,
+      "surface": "tomorrow"
+    },
+    "load_time": {
+      "expected": "06:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "PK89181221",
+      "basis": "mail",
+      "stated": true,
+      "surface": "PK89181221"
+    },
+    "unload_site_code": {
+      "expected": "BELOM003",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Vellaar Groothandel, Lommel"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "06:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "BL336029",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BL336029"
+    },
+    "goods_description": {
+      "expected": "GARDEN FURNITURE EU",
+      "basis": "habit",
+      "stated": false,
+      "surface": "furniture"
+    },
+    "product_group": {
+      "expected": "RETAIL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "33",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "7000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "drifted_habit",
+    "old_lane",
+    "relative_date"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "NLVEN005"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BELOM003"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": false,
+    "sender_domain": "scheldt-forwarding.example",
+    "drift": [
+      {
+        "kind": "goods_rename",
+        "field": "goods_description",
+        "day": "2026-07-23",
+        "new": "GARDEN FURNITURE EU",
+        "history_mode": "GARDEN FURNITURE"
+      }
+    ],
+    "lane_last_order": "2026-09-29"
+  }
+}

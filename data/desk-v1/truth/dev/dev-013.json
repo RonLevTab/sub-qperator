@@ -1,0 +1,175 @@
+{
+  "mail_id": "dev-013",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-01T15:17:21+01:00",
+  "sender": "Frank Becker <frank.becker@lippfeld.example>",
+  "customer_code": "LIPPFFOONSS01",
+  "lane": [
+    "DENSS008",
+    "ESMAD004"
+  ],
+  "style": "short",
+  "language": "en",
+  "template_ids": [
+    "en.goods-food.1",
+    "en.subject-route.1",
+    "en.greeting.3",
+    "en.load-line.2",
+    "en.unload-line.1",
+    "en.cargo-line.3",
+    "en.ref-line.3",
+    "en.closing.3",
+    "en.iphone.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "LIPPFFOONSS01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "lippfeld.example"
+    },
+    "invoice_party_code": {
+      "expected": "LIPPFFOONSS01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "26-55258",
+      "basis": "mail",
+      "stated": true,
+      "surface": "26-55258"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "XTR",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 REEFER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "DENSS008",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Lagerweg 36, 41460 Neuss"
+    },
+    "load_date": {
+      "expected": "2026-12-02",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Wed 2 Dec"
+    },
+    "load_time": {
+      "expected": "06:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "26-55258",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "ESMAD004",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Alcoz Logística, Avenida de Europa 226, 28021 Madrid"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "06:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "6:00"
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "MILK CHOCOLATE BARS",
+      "basis": "habit",
+      "stated": false,
+      "surface": "food products"
+    },
+    "product_group": {
+      "expected": "FOOD",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "33",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "16750",
+      "basis": "mail",
+      "stated": true,
+      "surface": "16,750 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "address",
+        "candidates": [
+          "DENSS008"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "ESMAD004"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "lippfeld.example",
+    "lane_last_order": "2026-10-02"
+  }
+}

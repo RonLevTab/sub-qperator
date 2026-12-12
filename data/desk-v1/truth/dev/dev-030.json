@@ -1,0 +1,187 @@
+{
+  "mail_id": "dev-030",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T07:42:47+01:00",
+  "sender": "Joris Peeters <joris.peeters@leiemans.example>",
+  "customer_code": "LEIEMPAPAAL01",
+  "lane": [
+    "BENAM001",
+    "FRVAL005"
+  ],
+  "style": "formal",
+  "language": "nl",
+  "template_ids": [
+    "nl.goods-board.2",
+    "nl.package-plt.2",
+    "nl.equipment-13-6-mega.1",
+    "nl.subject-ref.2",
+    "nl.greeting-formal.1",
+    "nl.intro.3",
+    "nl.label-load-site.1",
+    "nl.label-load-date.1",
+    "nl.label-unload-site.3",
+    "nl.label-unload-reference.1",
+    "nl.label-goods.1",
+    "nl.label-package.2",
+    "nl.label-equipment.2",
+    "nl.label-customer-reference.1",
+    "nl.unload-open.2",
+    "nl.closing.3",
+    "nl.signoff.1",
+    "nl.role.4",
+    "nl.sig-tel.1",
+    "nl.sig-vat.2",
+    "nl.disclaimer.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "LEIEMPAPAAL01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "leiemans.example"
+    },
+    "invoice_party_code": {
+      "expected": "LEIEMPAPAAL01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "DEL3793332",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DEL3793332"
+    },
+    "office_code": {
+      "expected": "GNT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 MEGA",
+      "basis": "mail",
+      "stated": true,
+      "surface": "megatrailer"
+    },
+    "load_site_code": {
+      "expected": "BENAM001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Namen"
+    },
+    "load_date": {
+      "expected": "2026-12-03",
+      "basis": "mail",
+      "stated": true,
+      "surface": "donderdag 3 december"
+    },
+    "load_time": {
+      "expected": "08:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "DEL3793332",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "FRVAL005",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Valoux Centrale d'Achat SAS, Valenciennes"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "80037857",
+      "basis": "mail",
+      "stated": true,
+      "surface": "80037857"
+    },
+    "goods_description": {
+      "expected": "CARDBOARD SHEETS",
+      "basis": "habit",
+      "stated": false,
+      "surface": "verpakkingsmateriaal"
+    },
+    "product_group": {
+      "expected": "PAPER/PACK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "mail",
+      "stated": true,
+      "surface": "europallets"
+    },
+    "package_count": {
+      "expected": "26",
+      "basis": "mail",
+      "stated": true,
+      "surface": "26 europallets"
+    },
+    "gross_weight_kg": {
+      "expected": "20000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "city",
+        "candidates": [
+          "BENAM001"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "FRVAL005"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "leiemans.example",
+    "lane_last_order": "2026-11-12"
+  }
+}

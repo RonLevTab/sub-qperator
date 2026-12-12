@@ -1,0 +1,187 @@
+{
+  "mail_id": "dev-018",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-02T10:02:38+01:00",
+  "sender": "Nicolas Masson <nicolas.masson@roslieu.example>",
+  "customer_code": "ROSLIPAPNAM01",
+  "lane": [
+    "BENAM006",
+    "BEANR018"
+  ],
+  "style": "short",
+  "language": "fr",
+  "template_ids": [
+    "fr.goods-board.1",
+    "fr.subject-plain.2",
+    "fr.greeting.1",
+    "fr.load-line.1",
+    "fr.unload-line.2",
+    "fr.cargo-line.3",
+    "fr.ldm-line.2",
+    "fr.pickup-line.3",
+    "fr.ref-line.4",
+    "fr.closing.4"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "ROSLIPAPNAM01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "roslieu.example"
+    },
+    "invoice_party_code": {
+      "expected": "ROSLIPAPNAM01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "4586032672",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4586032672"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BENAM006",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Roslieu"
+    },
+    "load_date": {
+      "expected": "2026-12-18",
+      "basis": "mail",
+      "stated": true,
+      "surface": "18/12"
+    },
+    "load_time": {
+      "expected": "08:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "08h00"
+    },
+    "load_reference": {
+      "expected": "PU548817",
+      "basis": "mail",
+      "stated": true,
+      "surface": "PU548817"
+    },
+    "unload_site_code": {
+      "expected": "BEANR018",
+      "basis": "directory",
+      "stated": true,
+      "surface": "RRD"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "06:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "CORRUGATED BOXES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "carton"
+    },
+    "product_group": {
+      "expected": "PAPER/PACK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "33",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "9120",
+      "basis": "mail",
+      "stated": true,
+      "surface": "9 120 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "mail",
+      "stated": true,
+      "surface": "13,6 lm"
+    }
+  },
+  "challenges": [
+    "drifted_habit"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "abbrev",
+        "candidates": [
+          "BENAM006"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "abbrev",
+        "candidates": [
+          "BEANR018"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "roslieu.example",
+    "drift": [
+      {
+        "kind": "equipment_switch",
+        "field": "equipment_type",
+        "day": "2026-08-21",
+        "new": "13.6 TAUTLINER",
+        "history_mode": "13.6 MEGA"
+      }
+    ],
+    "lane_last_order": "2026-11-26"
+  }
+}

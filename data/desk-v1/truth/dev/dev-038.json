@@ -1,0 +1,178 @@
+{
+  "mail_id": "dev-038",
+  "split": "dev",
+  "booster": true,
+  "received_at": "2026-12-03T13:08:27+01:00",
+  "sender": "Sofie Maes <sofie.maes@scheldt-forwarding.example>",
+  "customer_code": "BERVAPAPBRE01",
+  "lane": [
+    "NLWAA003",
+    "FRLIL004"
+  ],
+  "style": "forward:table",
+  "language": "nl",
+  "template_ids": [
+    "nl.goods-board.1",
+    "nl.subject-ref.2",
+    "nl.label-unload-site.1",
+    "nl.label-unload-date.1",
+    "nl.label-goods.1",
+    "nl.label-weight.2",
+    "nl.label-customer-reference.1",
+    "nl.greeting.4",
+    "nl.intro.4",
+    "nl.load-usual.1",
+    "nl.signoff.4",
+    "nl.role.2",
+    "nl.sig-tel.1",
+    "nl.forward-note.4",
+    "nl.forward-header.1",
+    "nl.fwd-prefix.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "BERVAPAPBRE01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "bervaart.example"
+    },
+    "invoice_party_code": {
+      "expected": "BERVAPAPBRE01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "SO/2026/64480",
+      "basis": "mail",
+      "stated": true,
+      "surface": "SO/2026/64480"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 MEGA",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "NLWAA003",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_date": {
+      "expected": "2026-12-17",
+      "basis": "mail",
+      "stated": true,
+      "surface": "17-12-2026"
+    },
+    "load_time": {
+      "expected": "08:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "08:00"
+    },
+    "load_reference": {
+      "expected": "SO/2026/64480",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "FRLIL004",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Lorière"
+    },
+    "unload_date": {
+      "expected": "2026-12-18",
+      "basis": "mail",
+      "stated": true,
+      "surface": "18-12-26"
+    },
+    "unload_time": {
+      "expected": "08:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "CORRUGATED BOXES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "karton"
+    },
+    "product_group": {
+      "expected": "PAPER/PACK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "33",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "8770",
+      "basis": "mail",
+      "stated": true,
+      "surface": "8.770 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "sender_not_customer"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "unload_site_code": {
+        "kind": "abbrev",
+        "candidates": [
+          "FRLIL004"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "scheldt-forwarding.example",
+    "lane_last_order": "2026-10-09"
+  }
+}

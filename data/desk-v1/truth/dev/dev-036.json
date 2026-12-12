@@ -1,0 +1,218 @@
+{
+  "mail_id": "dev-036",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T11:27:09+01:00",
+  "sender": "Simona Ricci <simona.ricci@faloni.example>",
+  "customer_code": "FALONAUTPCZ01",
+  "lane": [
+    "ITPCZ004",
+    "ITBLQ001"
+  ],
+  "style": "quoted:formal",
+  "language": "it",
+  "template_ids": [
+    "it.goods-tyres.1",
+    "it.package-pcs.1",
+    "it.subject-ref.1",
+    "it.greeting-formal.4",
+    "it.intro.3",
+    "it.load-usual.3",
+    "it.label-load-reference.2",
+    "it.label-unload-site.3",
+    "it.label-unload-time.1",
+    "it.label-goods.3",
+    "it.label-package.2",
+    "it.label-weight.1",
+    "it.label-customer-reference.2",
+    "it.decoy.3",
+    "it.decoy.2",
+    "it.unload-open.2",
+    "it.closing.3",
+    "it.signoff.1",
+    "it.role.3",
+    "it.sig-tel.1",
+    "it.sig-fax.1",
+    "it.disclaimer.1",
+    "it.subject-ref.3",
+    "it.greeting.3",
+    "it.load-line.4",
+    "it.unload-line.4",
+    "it.ref-line.4",
+    "it.quoted-intro.1",
+    "it.reply-header.1",
+    "it.re-prefix.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "FALONAUTPCZ01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "faloni.example"
+    },
+    "invoice_party_code": {
+      "expected": "FALONAUTPCZ01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "DEL8601085",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DEL8601085"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "XTR",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "ITPCZ004",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_date": {
+      "expected": "2026-12-09",
+      "basis": "mail",
+      "stated": true,
+      "surface": "9/12"
+    },
+    "load_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "PU185957",
+      "basis": "mail",
+      "stated": true,
+      "surface": "PU185957"
+    },
+    "unload_site_code": {
+      "expected": "ITBLQ001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Luaro Supermercati DC, Via del Porto 164, 40138 Bologna"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "05:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "5.30"
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "PASSENGER CAR TYRES FSC",
+      "basis": "habit",
+      "stated": false,
+      "surface": "pneumatici"
+    },
+    "product_group": {
+      "expected": "AUTOMOTIVE",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PCS",
+      "basis": "mail",
+      "stated": true,
+      "surface": "pezzi"
+    },
+    "package_count": {
+      "expected": "600",
+      "basis": "mail",
+      "stated": true,
+      "surface": "600 pezzi"
+    },
+    "gross_weight_kg": {
+      "expected": "4000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4 tonnellate"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "drifted_habit",
+    "reference_shape",
+    "quoted_stale_order"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "ITBLQ001"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "faloni.example",
+    "drift": [
+      {
+        "kind": "equipment_switch",
+        "field": "equipment_type",
+        "day": "2026-08-27",
+        "new": "13.6 TAUTLINER",
+        "history_mode": "13.6 MEGA"
+      },
+      {
+        "kind": "goods_rename",
+        "field": "goods_description",
+        "day": "2026-05-20",
+        "new": "PASSENGER CAR TYRES FSC",
+        "history_mode": "PASSENGER CAR TYRES"
+      }
+    ],
+    "lane_last_order": "2026-11-10",
+    "decoys": [
+      "Q-2026-3684",
+      "J384679"
+    ],
+    "stale_order": {
+      "order_no": "SF410267",
+      "customer_reference": "DEL1502201"
+    }
+  }
+}

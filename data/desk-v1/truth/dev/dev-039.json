@@ -1,0 +1,205 @@
+{
+  "mail_id": "dev-039",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T14:59:32+01:00",
+  "sender": "Silvia De Luca <silvia.deluca@berello-chimica.example>",
+  "customer_code": "BERELCHETRN01",
+  "lane": [
+    "ITTRN005",
+    "FRGNV002"
+  ],
+  "style": "form",
+  "language": "en",
+  "template_ids": [
+    "en.equipment-13-6-tautliner.2",
+    "en.subject-ref.3",
+    "en.form-title.1",
+    "en.unload-usual.2",
+    "en.label-load-site.1",
+    "en.label-load-date.1",
+    "en.label-goods.1",
+    "en.label-weight.1",
+    "en.label-equipment.2",
+    "en.label-customer-reference.2",
+    "en.dev-equipment.2",
+    "en.decoy.3",
+    "en.signoff.4"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "BERELCHETRN01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "berello-chimica.example"
+    },
+    "invoice_party_code": {
+      "expected": "BERELCHETRN01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "4600899621",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4600899621"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "mail",
+      "stated": true,
+      "surface": "curtainsider"
+    },
+    "load_site_code": {
+      "expected": "ITTRN005",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Berello Chimica, Via dei Trasporti 77, 10156 Turin, Italy"
+    },
+    "load_date": {
+      "expected": "2026-12-04",
+      "basis": "mail",
+      "stated": true,
+      "surface": "tomorrow"
+    },
+    "load_time": {
+      "expected": "10:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "BER-4600899621",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "FRGNV002",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_date": {
+      "expected": "2026-12-07",
+      "basis": "mail",
+      "stated": true,
+      "surface": "07-12-26"
+    },
+    "unload_time": {
+      "expected": "09:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "PET RESIN BOTTLE GRADE",
+      "basis": "mail",
+      "stated": true,
+      "surface": "PET RESIN BOTTLE GRADE"
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "BIGBAG",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "22",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "22000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "22 t"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "drifted_habit",
+    "ambiguous_site",
+    "mail_overrides_habit",
+    "reference_shape",
+    "relative_date"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "ITTRN003",
+          "ITTRN005"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": false,
+    "sender_domain": "berello-chimica.example",
+    "drift": [
+      {
+        "kind": "department_change",
+        "field": "department_code",
+        "day": "2026-07-02",
+        "new": "KA1",
+        "history_mode": "XTR"
+      },
+      {
+        "kind": "site_migration",
+        "field": "load_site_code",
+        "day": "2026-07-14",
+        "new": "ITTRN005",
+        "history_mode": "ITTRN003"
+      }
+    ],
+    "lane_last_order": "2026-11-10",
+    "overrides": {
+      "equipment_type": {
+        "stated": "13.6 TAUTLINER",
+        "habit": "45FT BOX"
+      }
+    },
+    "decoys": [
+      "2026/30428"
+    ]
+  }
+}

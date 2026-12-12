@@ -1,0 +1,208 @@
+{
+  "mail_id": "dev-022",
+  "split": "dev",
+  "booster": true,
+  "received_at": "2026-12-02T11:49:22+01:00",
+  "sender": "Kris Mertens <kris.mertens@rijdijk-logistics.example>",
+  "customer_code": "GUAANAGRZAZ01",
+  "lane": [
+    "BEBRG002",
+    "ESZAZ002"
+  ],
+  "style": "warehouse",
+  "language": "nl",
+  "template_ids": [
+    "nl.package-bigbag.1",
+    "nl.subject-ref.2",
+    "nl.greeting-formal.1",
+    "nl.warehouse-unnamed.1",
+    "nl.label-load-site.2",
+    "nl.label-load-date.1",
+    "nl.label-load-time.1",
+    "nl.label-unload-site.2",
+    "nl.label-unload-date.2",
+    "nl.label-goods.3",
+    "nl.label-package.2",
+    "nl.label-weight.2",
+    "nl.label-customer-reference.3",
+    "nl.dev-fewer.1",
+    "nl.ppe-line.2",
+    "nl.announce-line.1",
+    "nl.decoy.6",
+    "nl.decoy.4",
+    "nl.signoff.4",
+    "nl.role.2",
+    "nl.sig-tel.2",
+    "nl.disclaimer.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "GUAANAGRZAZ01",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "invoice_party_code": {
+      "expected": "GUAANAGRZAZ01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "4600538284",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4600538284"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "EXP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEBRG002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Rijdijk Logistics DC Brugge, Brugge"
+    },
+    "load_date": {
+      "expected": "2026-12-07",
+      "basis": "mail",
+      "stated": true,
+      "surface": "07-12-26"
+    },
+    "load_time": {
+      "expected": "09:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "09:30"
+    },
+    "load_reference": {
+      "expected": "GUA-4600538284",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "ESZAZ002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "GAP"
+    },
+    "unload_date": {
+      "expected": "2026-12-10",
+      "basis": "mail",
+      "stated": true,
+      "surface": "10-12-2026"
+    },
+    "unload_time": {
+      "expected": "06:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "SEED POTATOES",
+      "basis": "mail",
+      "stated": true,
+      "surface": "SEED POTATOES"
+    },
+    "product_group": {
+      "expected": "AGRI",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "BIGBAG",
+      "basis": "mail",
+      "stated": true,
+      "surface": "big bags"
+    },
+    "package_count": {
+      "expected": "16",
+      "basis": "mail",
+      "stated": true,
+      "surface": "16 big bags"
+    },
+    "gross_weight_kg": {
+      "expected": "16000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "16 t"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "principal_unnamed",
+    "mail_overrides_habit",
+    "reference_shape"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BEBRG002"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "abbrev",
+        "candidates": [
+          "ESZAZ002"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "rijdijk-logistics.example",
+    "lane_last_order": "2026-11-19",
+    "overrides": {
+      "package_count": {
+        "stated": "16",
+        "habit": "24"
+      },
+      "gross_weight_kg": {
+        "stated": "16000",
+        "habit": "24000"
+      }
+    },
+    "decoys": [
+      "WH-26-43312",
+      "J259268",
+      "WH-26-79208"
+    ]
+  }
+}

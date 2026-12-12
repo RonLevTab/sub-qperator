@@ -1,0 +1,41 @@
+From: =?utf-8?q?C=C3=A9line?= Moreau <celine.moreau@lavery-commerce.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Thu, 03 Dec 2026 11:57:59 +0100
+Subject: Demande de transport
+Message-ID: <7e88527b31fc6c82fa43@lavery-commerce.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==ee6aa57998f3414c82bb88d9=="
+
+--==ee6aa57998f3414c82bb88d9==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Bonjour à tous,
+
+Nous souhaitons réserver un camion pour le chargement ci-dessous.
+
+Lieu de chargement         | Date de chargement | Chargement à partir de | Lieu de livraison                    | Date de déchargement | Produit | Colis       | Poids    | Type de chargement
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Lavery Commerce, Charleroi | 07/12/2026         | 12h00                  | Zabmet Centrum Logistyczne, Varsovie | 09/12/2026           | meubles | 33 palettes | 6 980 kg | complet
+
+Bonne journée,
+Céline Moreau
+Expéditions
+Lavery Commerce NV
+26 Avenue de la Logistique
+6000 Charleroi
+Téléphone +32 71 498 61 92
+
+--==ee6aa57998f3414c82bb88d9==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><p>Bonjour à tous,</p>
+<p>Nous souhaitons réserver un camion pour le chargement ci-dessous.</p>
+<table border="1" cellpadding="4"><tr><th>Lieu de chargement</th><th>Date de chargement</th><th>Chargement à partir de</th><th>Lieu de livraison</th><th>Date de déchargement</th><th>Produit</th><th>Colis</th><th>Poids</th><th>Type de chargement</th></tr>
+<tr><td>Lavery Commerce, Charleroi</td><td>07/12/2026</td><td>12h00</td><td>Zabmet Centrum Logistyczne, Varsovie</td><td>09/12/2026</td><td>meubles</td><td>33 palettes</td><td>6 980 kg</td><td>complet</td></tr></table>
+
+<p>Bonne journée,<br>Céline Moreau<br>Expéditions<br>Lavery Commerce NV<br>26 Avenue de la Logistique<br>6000 Charleroi<br>Téléphone +32 71 498 61 92</p></body></html>
+
+--==ee6aa57998f3414c82bb88d9==--

@@ -1,0 +1,125 @@
+code,name,email_domain,street,postcode,city,country
+ALTBEAGRDTM01,Altbeck Agrar GmbH,altbeck.example,Gewerbering 179,44147,Dortmund,DE
+ALTBUFOODUS01,Altbusch Lebensmittel GmbH,altbusch.example,Industriestraße 40,40221,Düsseldorf,DE
+ALTWASTEDUI01,Altwald Stahlhandel GmbH,altwald-stahlhandel.example,Lagerweg 130,47059,Duisburg,DE
+ARDOCRETLGG01,Ardochamp Distribution NV,ardochamp-distribution.example,115 Allée des Transporteurs,4000,Liège,BE
+BEAUACHEDKK01,Beauange Chimie SAS,beauange.example,86 Quai des Usines,59640,Dunkerque,FR
+BEAULCONCRL01,Beaulac Matériaux BV,beaulac.example,157 Quai des Usines,6041,Charleroi,BE
+BEAUOCONVAL01,Beauoux Céramiques SAS,beauoux-ceramiques.example,118 Quai des Usines,59300,Valenciennes,FR
+BELACFOOLIL01,Belac Foods SAS,belac-foods.example,220 Rue du Canal,59000,Lille,FR
+BERANFOOMAD01,Berana Foods S.L.,berana.example,Calle del Comercio 52,28021,Madrid,ES
+BERELCHETRN01,Berello Chimica S.p.A.,berello-chimica.example,Via dei Trasporti 77,10156,Torino,IT
+BERVAPAPBRE01,Bervaart Paper BV,bervaart.example,Havenstraat 210,4814 RM,Breda,NL
+BRAMECHEZWD01,Bramere Polymers NV,bramere-polymers.example,Havenstraat 168,2070,Zwijndrecht,BE
+BRENBSTERTM01,Brenberg Staal BV,brenberg-staal.example,Industrieweg 154,3089 KM,Rotterdam,NL
+BRENNFOODTM01,Brenntal Feinkost GmbH,brenntal-group.example,Werkstraße 103,44147,Dortmund,DE
+BRENNFOODUI01,Brenntal Lebensmittel GmbH,brenntal-group.example,Gewerbering 54,47138,Duisburg,DE
+BRIELCHEORL01,Brielac Chimie SAS,brielac.example,219 Rue du Canal,45000,Orléans,FR
+BRIEVFOOLGG01,Brieval Alimentaire NV,brieval-alimentaire.example,17 Rue du Commerce,4000,Liège,BE
+BROOKAGRBHX01,Brookholm Agri Ltd,brookholm-agri.example,40 Enterprise Way,B6 7JU,Birmingham,GB
+CASILFOOMAD01,Casilla Foods S.L.,casilla-foods.example,Avenida de Europa 51,28021,Madrid,ES
+CASONAUTVLC01,Casonda Componentes S.L.,casonda-componentes.example,Calle de la Industria 168,46024,Valencia,ES
+CERANAGRPDV01,Ceranti Mangimi S.p.A.,ceranti-mangimi.example,Via del Lavoro 181,35127,Padova,IT
+CLAIRAUTLIL01,Claircourt Automobile SAS,claircourt-automobile.example,2 Rue du Commerce,59000,Lille,FR
+CLAIRSTELYS01,Clairac Aciers SAS,clairac-aciers.example,119 Rue de l'Industrie,69007,Lyon,FR
+DEKBEAUTZEE01,Dekberg Components BV,dekberg-components.example,Fabrieksstraat 105,8380,Zeebrugge,BE
+DEKDIAGRGEE01,Dekdijk Agri NV,dekdijk-group.example,Kanaalstraat 183,2440,Geel,BE
+DEKDICHEWAW01,Dekdijk Chemie Sp. z o.o.,dekdijk-group.example,ul. Magazynowa 114,02-285,Warszawa,PL
+DEKDIHQBRG01,Dekdijk Group BV,dekdijk-hq.example,Nijverheidsstraat 79,8000,Brugge,BE
+DEKMAAUTGEE01,Dekmans Components NV,dekmans-components.example,Distributieweg 133,2440,Geel,BE
+DEMERFOORTM01,Demerveld Foods BV,demerveld-foods.example,Noorderlaan 196,3089 KM,Rotterdam,NL
+DOMIECONLGG01,Domière Matériaux NV,domiere-materiaux.example,14 Rue de l'Artisanat,4040,Liège,BE
+DOMMOCONETZ01,Dommont Céramiques SAS,dommont-ceramiques.example,214 Rue de la Gare,57050,Metz,FR
+DORKAFOOVEN01,Dorkamp Voeding BV,dorkamp-voeding.example,Oostkaai 28,5928 RC,Venlo,NL
+DORSTPAPWAA01,Dorstede Verpakkingen BV,dorstede-verpakkingen.example,Noorderlaan 121,5145 PZ,Waalwijk,NL
+DUINMAUTHAG01,Duinmans Components BV,duinmans-components.example,Kanaalstraat 235,2491 AH,Den Haag,NL
+EDERBSTEDTM01,Ederbeck Stahlhandel GmbH,ederbeck.example,Bahnhofstraße 161,44147,Dortmund,DE
+EDERTHQKOE01,Edertal Holding GmbH,edertal-hq.example,Am Kanal 65,51149,Köln,DE
+EDERTSTELUD01,Edertal Stahlhandel GmbH,edertal.example,Rheinuferstraße 117,67063,Ludwigshafen,DE
+FALARRETMIL01,Falardi Commerciale S.p.A.,falardi.example,Via dell'Artigianato 61,20138,Milano,IT
+FALONAUTPCZ01,Faloni Componenti S.p.A.,faloni.example,Via dei Trasporti 90,29122,Piacenza,IT
+FERERCHESAS01,Fererio Chimica S.p.A.,fererio-chimica.example,Via del Lavoro 17,41049,Sassuolo,IT
+FONACCHELYS01,Fonac Chimie SAS,fonac.example,33 Rue du Canal,69120,Lyon,FR
+GUAANAGRZAZ01,Guaana Agro S.L.,guaana.example,Calle de la Industria 10,50197,Zaragoza,ES
+HALMECONBHX01,Halmere Ceramics Ltd,halmere-ceramics.example,30 Canal Street,B6 7JU,Birmingham,GB
+HARHOCHEROO01,Harhout Coatings BV,harhout-coatings.example,Spoorweglaan 52,4704 RK,Roosendaal,NL
+HARROFOOPUU01,Harrode Foods NV,harrode.example,Distributieweg 219,2870,Puurs,BE
+HEIRDCONGEE01,Heirdael Bouwstoffen BV,heirdael-bouwstoffen.example,Kanaaldijk 71,2440,Geel,BE
+HEIRKSTEGNK01,Heirkamp Steel NV,heirkamp-steel.example,Industrieweg 27,3600,Genk,BE
+HOLBEAGRMEC01,Holberg Agri NV,holberg-group.example,Dokweg 213,2800,Mechelen,BE
+HOLBEAGRZEE01,Holberg Futtermittel NV,holberg-group.example,Logistiekweg 150,8380,Zeebrugge,BE
+HOLBEHQGEE01,Holberg Group BV,holberg-hq.example,Distributieweg 190,2440,Geel,BE
+HOLHOCONKAL01,Holhout Bouwmaterialen BV,holhout-bouwmaterialen.example,Fabrieksstraat 222,9120,Kallo,BE
+HOLTHRETMOE01,Holthove Distributie BV,holthove-distributie.example,Havenstraat 98,4782 SB,Moerdijk,NL
+KEMBESTEBER01,Kemberg Steel BV,kemberg.example,Logistiekweg 86,3580,Beringen,BE
+KORBUCHEWAW01,Korbud Plast Sp. z o.o.,korbud.example,ul. Przemysłowa 114,02-285,Warszawa,PL
+KORSTCHEMEC01,Korstede Chemie BV,korstede-chemie.example,Spoorweglaan 85,2800,Mechelen,BE
+KRONIAGRHAJ01,Kroninger Agrar GmbH,kroninger.example,Speditionsstraße 39,30179,Hannover,DE
+LAHNRCONNUE01,Lahnrode Baustoffe GmbH,lahnrode-baustoffe.example,Rheinuferstraße 153,90451,Nürnberg,DE
+LAHNTCHEDUS01,Lahntal Polymere GmbH,lahntal-polymere.example,Bahnhofstraße 116,40221,Düsseldorf,DE
+LAVERRETCRL01,Lavery Commerce NV,lavery-commerce.example,26 Avenue de la Logistique,6000,Charleroi,BE
+LAVRISTELYS01,Lavrive Aciers SAS,lavrive.example,118 Rue du Canal,69007,Lyon,FR
+LAVVICHEGNV01,Lavville Polymères SAS,lavville-polymeres.example,186 Avenue de la Logistique,92230,Gennevilliers,FR
+LEIEMPAPAAL01,Leiemans Paper BV,leiemans.example,Zuidkaai 205,9300,Aalst,BE
+LINMECHEKRT01,Linmere Chemie BV,linmere.example,Fabrieksstraat 64,8500,Kortrijk,BE
+LINWISTEVEN01,Linwijk Staal BV,linwijk-staal.example,Logistiekweg 224,5928 RC,Venlo,NL
+LIPPBAUTKOE01,Lippbrink Automotive GmbH,lippbrink.example,Am Kanal 162,51149,Köln,DE
+LIPPFFOONSS01,Lippfeld Lebensmittel GmbH,lippfeld.example,Lagerweg 36,41460,Neuss,DE
+LOMARAUTMOD01,Lomari Automotive S.p.A.,lomari-automotive.example,Via dell'Artigianato 50,41122,Modena,IT
+LOMBAAUTANR01,Lombaut Automotive BV,lombaut-automotive.example,Transportweg 1,2060,Antwerpen,BE
+LOMDIFOOWIL01,Lomdijk Foods BV,lomdijk.example,Handelsweg 213,2830,Willebroek,BE
+LOMLACONVEN01,Lomlaar Bouwmaterialen BV,lomlaar-bouwmaterialen.example,Kanaaldijk 38,5928 PH,Venlo,NL
+LORANCHERHE01,Lorange Polymères SAS,lorange-polymeres.example,169 Rue des Usines,51100,Reims,FR
+LYNDACHELBA01,Lyndale Chemicals Ltd,lyndale.example,163 Station Road,LS9 0PS,Leeds,GB
+MARCHCONNAM01,Marchamp Matériaux BV,marchamp-materiaux.example,114 Boulevard de l'Europe,5000,Namur,BE
+MARERFOOMIL01,Mareri Food S.p.A.,mareri.example,Via dell'Industria 62,20151,Milano,IT
+MARINPAPTRN01,Marini Carta S.p.A.,marini-carta.example,Via Stazione 238,10156,Torino,IT
+MERHOCONGNK01,Merhout Bouwstoffen NV,merhout.example,Havenstraat 168,3600,Genk,BE
+MERVARETBRE01,Mervaart Distributie BV,mervaart-distributie.example,Dokweg 153,4814 RM,Breda,NL
+MONTECHEVAL01,Montelle Polymères SAS,montelle.example,125 Chemin de Halage,59300,Valenciennes,FR
+MONTIFOOLIL01,Montignac Alimentaire SAS,montignac-alimentaire.example,168 Avenue de la Logistique,59160,Lille,FR
+NARERCHENVR01,Nareri Chimica S.p.A.,nareri.example,Viale delle Industrie 38,28100,Novara,IT
+NETEWSTEVEN01,Netewijk Staal BV,netewijk.example,Ambachtsweg 124,5928 PH,Venlo,NL
+NIDDWAUTMUC01,Niddwald Fahrzeugteile GmbH,niddwald-fahrzeugteile.example,Werkstraße 3,80939,München,DE
+NOORHRETWIL01,Noorhoeve Distributie BV,noorhoeve-distributie.example,Ambachtsweg 91,2830,Willebroek,BE
+OSTFUCONKOE01,Ostfurt Keramik GmbH,ostfurt-keramik.example,Industriestraße 202,50829,Köln,DE
+OSTHACONBRM01,Osthagen Keramik GmbH,osthagen-keramik.example,Am Kanal 188,28197,Bremen,DE
+OSTROFOOWRO01,Ostrol Food Sp. z o.o.,ostrol.example,ul. Przemysłowa 41,54-614,Wrocław,PL
+POLELCHEBRS01,Polello Polimeri S.p.A.,polello-polimeri.example,Via Europa 209,25125,Brescia,IT
+RADTRCHEWAW01,Radtrans Plast Sp. z o.o.,radtrans-plast.example,ul. Magazynowa 38,02-285,Warszawa,PL
+RIJVECHEKAL01,Rijveld Polymers BV,rijveld.example,Kanaaldijk 143,9120,Kallo,BE
+RIJVLPAPBRG01,Rijvliet Paper BV,rijvliet-group.example,Fabrieksstraat 232,8000,Brugge,BE
+RIJVLPAPBRU01,Rijvliet Verpackung NV,rijvliet-group.example,Energieweg 5,1130,Brussel,BE
+ROSERCHELGG01,Rosery Polymères BV,rosery.example,118 Rue des Usines,4040,Liège,BE
+ROSERFOOMIL01,Roseri Alimentari S.p.A.,roseri-alimentari.example,Via del Commercio 204,20151,Milano,IT
+ROSLIPAPNAM01,Roslieu Papeterie BV,roslieu.example,50 Rue du Canal,5000,Namur,BE
+ROSNAAUTCRL01,Rosnay Équipements BV,rosnay.example,91 Avenue du Port,6041,Charleroi,BE
+RUHRHCHEAAH01,Ruhrhorst Chemie GmbH,ruhrhorst-chemie.example,Hansestraße 203,52068,Aachen,DE
+RUPELFOOTIL01,Rupellaar Voeding BV,rupellaar-voeding.example,Handelsweg 102,5047 TK,Tilburg,NL
+RUPELFOOWIL01,Rupelhout Foods BV,rupelhout-foods.example,Energieweg 14,2830,Willebroek,BE
+SABARFOOMOD01,Sabaro Alimentari S.p.A.,sabaro.example,Via dell'Artigianato 138,41122,Modena,IT
+SAULESTEGNV01,Sauleau Métal SAS,sauleau-metal.example,35 Avenue du Port,92230,Gennevilliers,FR
+SEROUCHELGG01,Seroux Polymères NV,seroux.example,192 Rue des Usines,4020,Liège,BE
+SIEGBRETKOE01,Siegbach Vertrieb GmbH,siegbach-vertrieb.example,Werkstraße 57,51149,Köln,DE
+SIEGHCONLUD01,Sieghagen Baustoffe GmbH,sieghagen-baustoffe.example,Werkstraße 195,67063,Ludwigshafen,DE
+SIEGKSTEDTM01,Siegkamp Stahlhandel GmbH,siegkamp.example,Logistikring 111,44147,Dortmund,DE
+SIEGWCHEDUS01,Siegwerth Polymere GmbH,siegwerth-polymere.example,Zum Güterbahnhof 106,40221,Düsseldorf,DE
+SOBMESTEWAW01,Sobmex Stal Sp. z o.o.,sobmex-stal.example,ul. Portowa 192,02-285,Warszawa,PL
+SOBTRRETWRO01,Sobtrans Dystrybucja Sp. z o.o.,sobtrans-dystrybucja.example,ul. Przemysłowa 114,54-614,Wrocław,PL
+SOLARFOOBCN01,Solar Alimentación S.L.,solar-alimentacion.example,Avenida del Puerto 119,08040,Barcelona,ES
+SOMMCCHECRL01,Sommcourt Polymères BV,sommcourt-group.example,62 Chemin de Halage,6000,Charleroi,BE
+SOMMCCHEKRT01,Sommcourt Chemie NV,sommcourt-group.example,Noorderlaan 155,8500,Kortrijk,BE
+SOMMCHQANR01,Sommcourt Group BV,sommcourt-hq.example,Industrieweg 155,2030,Antwerpen,BE
+STEINSTEBRM01,Steinkamp Stahl GmbH,steinkamp.example,Industriestraße 122,28197,Bremen,DE
+TORARAGRPCZ01,Torardi Agricola S.p.A.,torardi-agricola.example,Via del Lavoro 170,29122,Piacenza,IT
+VELHOCHEGNT01,Velhoeve Coatings NV,velhoeve.example,Handelsweg 10,9042,Gent,BE
+VERANPAPMIL01,Veranti Imballaggi S.p.A.,veranti-imballaggi.example,Via dell'Industria 155,20138,Milano,IT
+VERNAPAPLIL01,Vernay Emballages SAS,vernay-group.example,10 Rue du Canal,59160,Lille,FR
+VERNASTEWAA01,Vernay Stahlhandel BV,vernay-group.example,Kanaalstraat 83,5145 PZ,Waalwijk,NL
+VERONFOOPCZ01,Verone Food S.p.A.,verone-food.example,Via della Logistica 231,29122,Piacenza,IT
+WALDTFOONSS01,Waldtal Lebensmittel GmbH,waldtal.example,Zum Güterbahnhof 209,41460,Neuss,DE
+WERRACONNSS01,Werrastedt Baustoffe GmbH,werrastedt.example,Speditionsstraße 96,41460,Neuss,DE
+WERRAFOODTM01,Werramann Feinkost GmbH,werramann-feinkost.example,Werkstraße 154,44147,Dortmund,DE
+WESBRAUTMOE01,Wesbroek Components BV,wesbroek.example,Kanaaldijk 213,4782 PM,Moerdijk,NL
+WEXWOAGRBHX01,Wexworth Feeds Ltd,wexworth-feeds.example,176 Dock Road,B6 7JU,Birmingham,GB
+WHITHRETBHX01,Whitham Retail Ltd,whitham.example,187 Dock Road,B6 7JU,Birmingham,GB

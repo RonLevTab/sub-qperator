@@ -1,0 +1,43 @@
+From: Dirk Visser <dirk.visser@mervaart-distributie.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Wed, 02 Dec 2026 13:09:32 +0100
+Subject: New booking
+Message-ID: <d317094faa46d4d6efff@mervaart-distributie.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==6ac0cd57c6eb3ff581075564=="
+
+--==6ac0cd57c6eb3ff581075564==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Good morning,
+
+Please find our new transport order below.
+
+Loading place                                             | Pick-up date | Pickup no. | Unloading place | Delivery date | Delivery note | Goods     | Packing         | Weight   | Loading metres | Order no.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Rijbrug Warehousing, Nijverheidsstraat 212, 5928 RC Venlo | 4/12         | PK65358172 | Brussels        | 07-12-26      | BL594500      | furniture | 33 euro pallets | 7.000 kg | 13.6 LDM       | B2026-3279
+
+Kind regards,
+Dirk Visser
+Logistics Coordinator
+Mervaart Distributie BV
+Dokweg 153
+4814 RM Breda
+Netherlands
+Phone +31 76 293 3198
+VAT NL330062142B01
+
+--==6ac0cd57c6eb3ff581075564==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><p>Good morning,</p>
+<p>Please find our new transport order below.</p>
+<table border="1" cellpadding="4"><tr><th>Loading place</th><th>Pick-up date</th><th>Pickup no.</th><th>Unloading place</th><th>Delivery date</th><th>Delivery note</th><th>Goods</th><th>Packing</th><th>Weight</th><th>Loading metres</th><th>Order no.</th></tr>
+<tr><td>Rijbrug Warehousing, Nijverheidsstraat 212, 5928 RC Venlo</td><td>4/12</td><td>PK65358172</td><td>Brussels</td><td>07-12-26</td><td>BL594500</td><td>furniture</td><td>33 euro pallets</td><td>7.000 kg</td><td>13.6 LDM</td><td>B2026-3279</td></tr></table>
+
+<p>Kind regards,<br>Dirk Visser<br>Logistics Coordinator<br>Mervaart Distributie BV<br>Dokweg 153<br>4814 RM Breda<br>Netherlands<br>Phone +31 76 293 3198<br>VAT NL330062142B01</p></body></html>
+
+--==6ac0cd57c6eb3ff581075564==--

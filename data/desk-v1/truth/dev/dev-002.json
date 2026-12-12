@@ -1,0 +1,183 @@
+{
+  "mail_id": "dev-002",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-01T08:39:57+01:00",
+  "sender": "Pieter De Vos <pieter.devos@brenberg-staal.example>",
+  "customer_code": "BRENBSTERTM01",
+  "lane": [
+    "NLRTM014",
+    "PLWAW001"
+  ],
+  "style": "form",
+  "language": "nl",
+  "template_ids": [
+    "nl.goods-steel.1",
+    "nl.subject-plain.3",
+    "nl.form-title.2",
+    "nl.label-load-site.1",
+    "nl.label-load-date.1",
+    "nl.label-unload-site.2",
+    "nl.label-unload-time.2",
+    "nl.label-goods.3",
+    "nl.label-weight.1",
+    "nl.label-loading-meters.2",
+    "nl.label-customer-reference.3",
+    "nl.signoff.4",
+    "nl.role.4",
+    "nl.sig-tel.1",
+    "nl.sig-vat.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "BRENBSTERTM01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "brenberg-staal.example"
+    },
+    "invoice_party_code": {
+      "expected": "BRENBSTERTM01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "TR678021",
+      "basis": "mail",
+      "stated": true,
+      "surface": "TR678021"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "XTR",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "NLRTM014",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Brenberg Staal, Industrieweg 154, 3089 KM Rotterdam"
+    },
+    "load_date": {
+      "expected": "2026-12-04",
+      "basis": "mail",
+      "stated": true,
+      "surface": "04-12-2026"
+    },
+    "load_time": {
+      "expected": "10:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "TR678021",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "PLWAW001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Bialrol Dystrybucja, ul. Magazynowa 78, 02-285 Warschau, Polen"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "08:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "8u30"
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "WELDED STEEL TUBES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "staal"
+    },
+    "product_group": {
+      "expected": "STEEL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PCS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "30",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "22000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "22 ton"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "mail",
+      "stated": true,
+      "surface": "13,6 ldm"
+    }
+  },
+  "challenges": [
+    "new_lane"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "NLRTM014"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "PLWAW001"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "brenberg-staal.example",
+    "lane_last_order": ""
+  }
+}

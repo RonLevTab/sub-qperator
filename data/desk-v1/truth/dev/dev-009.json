@@ -1,0 +1,192 @@
+{
+  "mail_id": "dev-009",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-01T13:01:52+01:00",
+  "sender": "Jan Jansen <jan.jansen@merhout.example>",
+  "customer_code": "MERHOCONGNK01",
+  "lane": [
+    "BEGNK015",
+    "GBFXT003"
+  ],
+  "style": "formal",
+  "language": "nl",
+  "template_ids": [
+    "nl.goods-tiles.1",
+    "nl.package-plt.2",
+    "nl.subject-ref.3",
+    "nl.greeting-formal.3",
+    "nl.intro.4",
+    "nl.label-load-site.1",
+    "nl.label-load-date.2",
+    "nl.label-load-reference.2",
+    "nl.label-unload-site.2",
+    "nl.label-unload-reference.2",
+    "nl.label-goods.2",
+    "nl.label-package.1",
+    "nl.label-customer-reference.2",
+    "nl.decoy.1",
+    "nl.decoy.2",
+    "nl.closing.2",
+    "nl.signoff.4",
+    "nl.role.4",
+    "nl.sig-tel.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "MERHOCONGNK01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "merhout.example"
+    },
+    "invoice_party_code": {
+      "expected": "MERHOCONGNK01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "4600281719",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4600281719"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "EXP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEGNK015",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Merhout Bouwstoffen Plant 3, Genk"
+    },
+    "load_date": {
+      "expected": "2026-12-03",
+      "basis": "mail",
+      "stated": true,
+      "surface": "op donderdag"
+    },
+    "load_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "6625519",
+      "basis": "mail",
+      "stated": true,
+      "surface": "6625519"
+    },
+    "unload_site_code": {
+      "expected": "GBFXT003",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Felixstowe"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "07:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "DN7423749",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DN7423749"
+    },
+    "goods_description": {
+      "expected": "CERAMIC WALL TILES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "tegels"
+    },
+    "product_group": {
+      "expected": "CONSTRUCT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "mail",
+      "stated": true,
+      "surface": "europallets"
+    },
+    "package_count": {
+      "expected": "22",
+      "basis": "mail",
+      "stated": true,
+      "surface": "22 europallets"
+    },
+    "gross_weight_kg": {
+      "expected": "26000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "reference_shape",
+    "relative_date"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BEGNK015"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "city",
+        "candidates": [
+          "GBFXT003"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": true,
+    "sender_domain": "merhout.example",
+    "lane_last_order": "2026-11-27",
+    "decoys": [
+      "INV202621772",
+      "AWB 499-36295667"
+    ]
+  }
+}

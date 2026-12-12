@@ -1,0 +1,182 @@
+{
+  "mail_id": "dev-032",
+  "split": "dev",
+  "booster": true,
+  "received_at": "2026-12-03T09:04:48+01:00",
+  "sender": "Camille Michel <camille.michel@brieval-alimentaire.example>",
+  "customer_code": "BRIEVFOOLGG01",
+  "lane": [
+    "BELGG016",
+    "FRDKK004"
+  ],
+  "style": "formal",
+  "language": "fr",
+  "template_ids": [
+    "fr.subject-ref.2",
+    "fr.greeting-formal.4",
+    "fr.intro.3",
+    "fr.unload-usual.2",
+    "fr.label-load-site.2",
+    "fr.label-load-date.2",
+    "fr.label-unload-reference.1",
+    "fr.label-customer-reference.1",
+    "fr.decoy.6",
+    "fr.decoy.4",
+    "fr.closing.3",
+    "fr.signoff.1",
+    "fr.role.2",
+    "fr.sig-tel.2",
+    "fr.disclaimer.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "BRIEVFOOLGG01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "brieval-alimentaire.example"
+    },
+    "invoice_party_code": {
+      "expected": "BRIEVFOOLGG01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "4600924764",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4600924764"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BELGG016",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Liège"
+    },
+    "load_date": {
+      "expected": "2026-12-07",
+      "basis": "mail",
+      "stated": true,
+      "surface": "07/12/2026"
+    },
+    "load_time": {
+      "expected": "10:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "4600924764",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "FRDKK004",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "LS581170",
+      "basis": "mail",
+      "stated": true,
+      "surface": "LS581170"
+    },
+    "goods_description": {
+      "expected": "MINERAL WATER PET",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "FOOD",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "26",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "21000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "old_lane",
+    "reference_shape"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "city",
+        "candidates": [
+          "BELGG016"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "brieval-alimentaire.example",
+    "lane_last_order": "2026-09-21",
+    "decoys": [
+      "C-56065",
+      "K-3969/26"
+    ]
+  }
+}

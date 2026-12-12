@@ -1,0 +1,183 @@
+{
+  "mail_id": "dev-008",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-01T12:15:06+01:00",
+  "sender": "Chris Jones <chris.jones@lyndale.example>",
+  "customer_code": "LYNDACHELBA01",
+  "lane": [
+    "BEKRT002",
+    "GBLBA002"
+  ],
+  "style": "formal",
+  "language": "en",
+  "template_ids": [
+    "en.goods-liquid.2",
+    "en.subject-route.3",
+    "en.greeting-formal.2",
+    "en.intro.4",
+    "en.label-load-site.2",
+    "en.label-load-date.1",
+    "en.label-load-time.1",
+    "en.label-unload-site.2",
+    "en.label-goods.1",
+    "en.label-weight.2",
+    "en.label-customer-reference.3",
+    "en.closing.1",
+    "en.signoff.1",
+    "en.role.5",
+    "en.sig-tel.1",
+    "en.sig-vat.1",
+    "en.disclaimer.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "LYNDACHELBA01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "lyndale.example"
+    },
+    "invoice_party_code": {
+      "expected": "LYNDACHELBA01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "26-90601",
+      "basis": "mail",
+      "stated": true,
+      "surface": "26-90601"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEKRT002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Kortrijk"
+    },
+    "load_date": {
+      "expected": "2026-12-02",
+      "basis": "mail",
+      "stated": true,
+      "surface": "02-12-26"
+    },
+    "load_time": {
+      "expected": "07:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "7:30"
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "GBLBA002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Lyndale Chemicals Plant 1, 163 Station Road, LS9 0PS Leeds, United Kingdom"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "07:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "WATER-BASED ADHESIVES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "liquid chemicals"
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "26",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "18000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "18 tons"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "city",
+        "candidates": [
+          "BEKRT002"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "GBLBA002"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "lyndale.example",
+    "lane_last_order": "2026-11-30"
+  }
+}
