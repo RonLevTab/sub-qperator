@@ -205,6 +205,7 @@ class UsageOut(BaseModel):
     effort: str | None
     cache_key: str | None
     replayed: bool
+    shared_by: int = Field(description="The orders this one read of the mail served; the totals are the call's.")
 
 
 class DeliveryOut(BaseModel):

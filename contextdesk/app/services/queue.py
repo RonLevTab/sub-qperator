@@ -231,7 +231,7 @@ def _item(profile: Profile, names: dict[str, str], row: OrderSummary) -> OrderLi
         total=len(profile.keys), prompt_tokens=usage.prompt_tokens if usage else None,
         cached_tokens=usage.cached_tokens if usage else None,
         latency_s=round(usage.latency_ms / 1000, 1) if usage else None,
-        cost_usd=float(usage.cost_usd) if usage else None,
+        cost_usd=round(float(usage.cost_usd) / max(row.order_count, 1), 6) if usage else None,  # this order's share
         triage_reason=row.triage.reason if row.triage else None,
         triage_category=row.triage.category if row.triage else None,
         started_at=row.started_at,
@@ -257,6 +257,7 @@ def _usage(order: OrderRecord, replayed: bool) -> UsageOut | None:
         reasoning_tokens=u.reasoning_tokens, latency_ms=u.latency_ms, latency_s=round(u.latency_ms / 1000, 1),
         cost_usd=float(u.cost_usd), attempts=u.attempts, model=meta.model if meta else None,
         effort=meta.effort if meta else None, cache_key=meta.cache_key if meta else None, replayed=replayed,
+        shared_by=order.order_count,
     )
 
 

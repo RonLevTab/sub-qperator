@@ -39,6 +39,11 @@ def test_two_loads_become_two_orders_from_one_call(api: TestClient, services: Se
         (0, 2, first["label"]), (1, 2, second["label"])]
     assert len(fake.calls) == 1 and api.get("/api/usage").json()["calls"] == 1
 
+    call = detail["usage"]
+    assert call["shared_by"] == 2 and call["prompt_tokens"] == 61_000
+    assert all(i["cost_usd"] == round(call["cost_usd"] / 2, 6) and i["prompt_tokens"] == 61_000 for i in items)
+    assert api.get("/api/usage").json()["spent_list_price"] == round(call["cost_usd"], 6)
+
     approved = api.post(f"/api/orders/{second['id']}/approve", json={"values": {}})
     assert approved.json()["order_no"] == "CD-1001"
     assert api.get(f"/api/orders/{first['id']}").json()["status"] == "review"
