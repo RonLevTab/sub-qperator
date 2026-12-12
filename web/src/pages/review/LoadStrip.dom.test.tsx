@@ -35,3 +35,37 @@ it("leaves the page without an error when scrollIntoView returns a Promise", () 
   expect(errors).not.toHaveBeenCalled();
   host.remove();
 });
+
+function labelsAt(width: number) {
+  const original = globalThis.ResizeObserver;
+  globalThis.ResizeObserver = class {
+    constructor(private readonly callback: ResizeObserverCallback) {}
+    observe() {
+      this.callback([{ contentRect: { width } } as ResizeObserverEntry], this as unknown as ResizeObserver);
+    }
+    unobserve() {}
+    disconnect() {}
+  };
+  Element.prototype.scrollIntoView = vi.fn();
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  try {
+    act(() => root.render(<MemoryRouter><LoadStrip order={order} /></MemoryRouter>));
+    const tabs = [...host.querySelectorAll("a")];
+    return { text: tabs.map((a) => a.textContent), aria: tabs.map((a) => a.getAttribute("aria-label")) };
+  } finally {
+    act(() => root.unmount());
+    host.remove();
+    if (original) globalThis.ResizeObserver = original;
+    else delete (globalThis as { ResizeObserver?: unknown }).ResizeObserver;
+  }
+}
+
+it("names each tab Load N while the strip has room for every full label", () => {
+  expect(labelsAt(2 * 88)).toEqual({ text: ["Load 1", "Load 2"], aria: ["Load 1", "Load 2"] });
+});
+
+it("drops the word Load on a strip too narrow for the full labels, keeping it for screen readers", () => {
+  expect(labelsAt(2 * 88 - 1)).toEqual({ text: ["1", "2"], aria: ["Load 1", "Load 2"] });
+});

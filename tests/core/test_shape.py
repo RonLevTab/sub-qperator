@@ -10,6 +10,7 @@ from contextdesk.engine import read
 from contextdesk.engine.limits import MAX_OUTPUT_TOKENS, cost_usd
 from contextdesk.engine.prompt import build_messages
 from contextdesk.engine.shape import shape
+from contextdesk.types import Attachment
 
 
 def _read(profile, desk, mail, raw):
@@ -86,6 +87,22 @@ def test_quote_not_found(profile, desk, mail) -> None:
     ex = _shape(profile, desk, mail, raw_json(profile, goods_description=field_answer("Steel coils", "mail", "hot rolled coils")))
     assert "quote_not_found" in _codes(ex, "goods_description")
     assert ex.evidence["goods_description"].quote_span is None
+
+
+def test_a_quote_from_an_unread_file_is_a_note_not_counted(profile, desk, mail) -> None:
+    files = [Attachment(filename="plan.pdf", content_type="application/pdf", size=1, sha256="a", to_model=True),
+             Attachment(filename="plan.xlsx", content_type="application/vnd.ms-excel", size=1, sha256="b",
+                        text="read here", to_model=True),
+             Attachment(filename="logo.png", content_type="image/png", size=1, sha256="c")]
+    with_pdf = mail.model_copy(update={"attachments": files})
+    raw = raw_json(profile, goods_description=field_answer("Steel coils", "mail", "hot rolled coils"))
+    plain = _shape(profile, desk, mail, raw)
+    reading = shape(profile, desk, with_pdf, raw, build_messages(profile, desk, mail), effort="low")
+    ex = reading.orders[0]
+    [flag] = [f for f in ex.evidence["goods_description"].flags if f.code == "quote_in_file"]
+    assert flag.level == "info" and "plan.pdf" in flag.message and "xlsx" not in flag.message
+    assert "logo.png" not in flag.message and "quote_not_found" not in _codes(ex, "goods_description")
+    assert ex.flag_count == plain.flag_count - 1
 
 
 def test_quote_disagrees(profile, desk, mail) -> None:

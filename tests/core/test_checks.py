@@ -62,6 +62,17 @@ def test_quote_flags(profile) -> None:
     assert quote(weight, _answer(value="24000", source="mail", quote="24.000 kg"), 24000, (0, 9), day) is None
 
 
+def test_a_quote_not_in_the_text_is_a_note_when_a_file_went_unread(profile) -> None:
+    weight, day = profile.field("gross_weight_kg"), date(2026, 12, 1)
+    for source in ("mail", "directory"):
+        flag = quote(weight, _answer(source=source, quote="x"), None, None, day, ("plan.pdf", "scan.png"))
+        assert (flag.code, flag.level) == ("quote_in_file", "info")
+        assert "plan.pdf, scan.png" in flag.message
+    assert quote(weight, _answer(source="mail", quote="x"), None, None, day, ()).code == "quote_not_found"
+    assert quote(weight, _answer(source="history", quote="x"), None, None, day, ("plan.pdf",)) is None
+    assert quote(weight, _answer(source="history", quote="x"), None, None, day) is None
+
+
 def test_cited_orders(profile) -> None:
     basis = Basis(mail_text="", mail_date=date(2026, 12, 1), codes={}, orders={"O-1": {"office_code": "GNK"}})
     office = profile.field("office_code")

@@ -9,7 +9,7 @@ from appkit import USAGE, bench_run, eml
 from fastapi.testclient import TestClient
 
 from contextdesk.app.main import create_app
-from contextdesk.app.replay import ReplayClassifier, ReplayClient, import_replays, key_of
+from contextdesk.app.replay import ReplayClassifier, ReplayClient, ReplayRecord, import_replays, key_of
 from contextdesk.engine.prompt import mail_block
 from contextdesk.engine.triage import Triage, state_of
 from contextdesk.mail import parse_mime
@@ -47,6 +47,19 @@ def test_the_replay_client_returns_the_recorded_answer(tmp_path: Path, profile: 
     missing = client.complete([{"role": "user", "content": "## The mail\n<<<MAIL\nother\nMAIL>>>"}],
                               response_format=None, effort="low", max_tokens=100, cache_key=None)
     assert missing.error and missing.content is None
+
+
+def test_the_replay_client_names_the_model_of_its_first_recording(tmp_path: Path, profile: Profile):
+    assert ReplayClient(tmp_path / "missing").model == "replay"
+    (tmp_path / "empty").mkdir()
+    assert ReplayClient(tmp_path / "empty").model == "replay"
+    folder = tmp_path / "replays"
+    (folder / "triage").mkdir(parents=True)
+    (folder / "triage" / "0.json").write_text("not a reading", encoding="utf-8")
+    for name, model in (("b", "subq-later"), ("a", "subq-first")):
+        record = ReplayRecord(key=name, mail_id=name, run_id="r", content="{}", usage={}, model=model)
+        (folder / f"{name}.json").write_text(record.model_dump_json(), encoding="utf-8")
+    assert ReplayClient(folder).model == "subq-first"
 
 
 def test_with_no_key_the_app_reads_from_the_recordings(tmp_path: Path, profile: Profile, data_dir: Path,
