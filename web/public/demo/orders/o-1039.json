@@ -1,5 +1,9 @@
 {
  "id": "o-1039",
+ "order_index": 0,
+ "order_count": 1,
+ "label": "Duisburg to Genk, 14 Dec",
+ "mail_summary": "Nordstahl GmbH, Duisburg to Genk: 2 steel coils, 24,000 kg, loading 14-12",
  "status": "approved",
  "status_reason": null,
  "order_no": "CD-26-0418",
@@ -669,5 +673,13 @@
   "reason": "A collection with a delivery address and a booking number.",
   "model": "subq-savant-1.4",
   "latency_ms": 2050
- }
+ },
+ "siblings": [
+  {
+   "id": "o-1039",
+   "order_index": 0,
+   "status": "approved",
+   "label": "Duisburg to Genk, 14 Dec"
+  }
+ ]
 }

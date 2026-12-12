@@ -2,6 +2,9 @@
  "items": [
   {
    "id": "o-1044",
+   "order_index": 0,
+   "order_count": 1,
+   "label": null,
    "status": "not_order",
    "received_at": "2026-12-11T09:05:00+01:00",
    "sender": "Harborline Accounts <accounts@harborline.example>",
@@ -21,10 +24,13 @@
   },
   {
    "id": "o-1042",
+   "order_index": 0,
+   "order_count": 2,
+   "label": "Load 1: Rotterdam to Verona, 15 Dec",
    "status": "review",
    "received_at": "2026-12-11T08:42:00+01:00",
    "sender": "Marta Visser <m.visser@freshfields.example>",
-   "subject": "Transport request PO 45-1187 Rotterdam to Verona",
+   "subject": "Transport request PO 45-1187 and PO 45-1188, Rotterdam to Italy",
    "customer_code": "FRESHNL01",
    "customer_name": "Fresh Fields BV",
    "order_no": null,
@@ -34,12 +40,37 @@
    "total": 21,
    "prompt_tokens": 1156416,
    "cached_tokens": 1156224,
-   "latency_s": 132.4,
-   "cost_usd": 0.016133,
+   "latency_s": 151.2,
+   "cost_usd": 0.018491,
+   "triage_reason": null
+  },
+  {
+   "id": "o-1043",
+   "order_index": 1,
+   "order_count": 2,
+   "label": "Load 2: Rotterdam to Milano, 16 Dec",
+   "status": "review",
+   "received_at": "2026-12-11T08:42:00+01:00",
+   "sender": "Marta Visser <m.visser@freshfields.example>",
+   "subject": "Transport request PO 45-1187 and PO 45-1188, Rotterdam to Italy",
+   "customer_code": "FRESHNL01",
+   "customer_name": "Fresh Fields BV",
+   "order_no": null,
+   "flags": 0,
+   "habit_fields": 7,
+   "filled": 20,
+   "total": 21,
+   "prompt_tokens": 1156416,
+   "cached_tokens": 1156224,
+   "latency_s": 151.2,
+   "cost_usd": 0.018491,
    "triage_reason": null
   },
   {
    "id": "o-1039",
+   "order_index": 0,
+   "order_count": 1,
+   "label": "Duisburg to Genk, 14 Dec",
    "status": "approved",
    "received_at": "2026-12-10T07:55:00+01:00",
    "sender": "Dieter Krause <d.krause@nordstahl.example>",
@@ -59,7 +90,7 @@
   }
  ],
  "counts": {
-  "review": 1,
+  "review": 2,
   "approved": 1,
   "not_order": 1
  }

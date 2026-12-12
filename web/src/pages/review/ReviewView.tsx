@@ -10,6 +10,7 @@ import { scrollMotion, useGlobalKey, useNow } from "../../lib/hooks";
 import { ActionBar } from "./ActionBar";
 import { ApproveDialog, LeaveDialog, RerunDialog } from "./dialogs";
 import { fieldId } from "./FieldBlock";
+import { LoadStrip } from "./LoadStrip";
 import { MailPane, type MailTab } from "./MailPane";
 import { OrderForm } from "./OrderForm";
 import { ReviewHeader } from "./ReviewHeader";
@@ -113,6 +114,7 @@ export function ReviewView({ order, reload, replace }: Props) {
       <div className="review__split">
         <MailPane order={order} tab={tab} lit={hovered ?? focused} focused={focused} onTab={setTab} onPick={focusField} />
         <section className="review__side" aria-label="The order">
+          {order.order_count > 1 && <LoadStrip order={order} />}
           <div className="review__scroll">
             {reading ? (
               <Loader text="Savant is reading the whole desk" detail={<Elapsed since={order.started_at} />} />

@@ -22,6 +22,9 @@ export interface Health {
 
 export interface OrderListItem {
   id: string;
+  order_index: number;
+  order_count: number;
+  label: string | null;
   status: OrderStatus;
   received_at: string;
   started_at?: string | null;
@@ -129,9 +132,22 @@ export interface Triage {
 
 export type Row = Record<string, string | number | boolean | null>;
 
+export interface Sibling {
+  id: string;
+  order_index: number;
+  status: OrderStatus;
+  label: string | null;
+}
+
 export interface OrderDetail {
   id: string;
   mail_id?: string;
+  order_index: number;
+  order_count: number;
+  label: string | null;
+  mail_summary: string | null;
+  // Every order of the mail, this one included, by order_index.
+  siblings: Sibling[];
   status: OrderStatus;
   started_at?: string | null;
   status_reason: string | null;

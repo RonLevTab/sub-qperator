@@ -8,12 +8,13 @@ import "./review.css";
 
 export function ReviewPage() {
   const { id = "" } = useParams();
-  const order = useResource(() => api.order(id), [id]);
+  // `keep` holds the page while moving between the orders of one mail.
+  const order = useResource(() => api.order(id), [id], { keep: true });
   const o = order.data;
   useInterval(order.reload, o?.status === "queued" || o?.status === "running" ? 3000 : null);
 
-  if (!o)
-    return order.error ? <p className="alert review__error">{order.error.message}</p> : <Loader text="Opening the order" />;
+  if (order.error && String(o?.id) !== id) return <p className="alert review__error">{order.error.message}</p>;
+  if (!o) return <Loader text="Opening the order" />;
   if (o.status === "not_order") return <NotOrder order={o} reload={order.reload} />;
   return <ReviewView key={o.id} order={o} reload={order.reload} replace={order.set} />;
 }

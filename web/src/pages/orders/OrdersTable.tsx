@@ -69,10 +69,16 @@ function OrderRow({ order: o, fresh, now, deskTokens }: RowProps) {
       <td className="orow__clip" title={o.sender}>
         {senderName(o.sender)}
       </td>
-      <td className="orow__clip orow__subject">
+      <td className="orow__subject">
         <Link to={href} onClick={(e) => e.stopPropagation()}>
           {o.subject || "(no subject)"}
         </Link>
+        {o.order_count > 1 && (
+          <small>
+            {o.order_index + 1} of {o.order_count}
+            {o.label && ` · ${o.label}`}
+          </small>
+        )}
       </td>
       <td className="orow__clip" title={o.customer_code ?? undefined}>
         {o.customer_name ?? o.customer_code}

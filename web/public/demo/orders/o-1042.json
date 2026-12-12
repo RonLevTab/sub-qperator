@@ -1,20 +1,151 @@
 {
  "id": "o-1042",
+ "order_index": 0,
  "status": "review",
  "status_reason": null,
  "order_no": null,
- "summary": "Fresh Fields BV, Rotterdam to Verona: 33 pallets of fresh vegetables, loading 15-12",
+ "order_count": 2,
+ "mail_summary": "Fresh Fields BV, two reefer loads from Rotterdam: to Verona loading 15-12, to Milano loading 16-12",
  "mail": {
   "id": "m-1042",
   "sender": "Marta Visser <m.visser@freshfields.example>",
   "to": [
    "orders@desk.example"
   ],
-  "subject": "Transport request PO 45-1187 Rotterdam to Verona",
+  "subject": "Transport request PO 45-1187 and PO 45-1188, Rotterdam to Italy",
   "received_at": "2026-12-11T08:42:00+01:00",
-  "text": "From: Marta Visser <m.visser@freshfields.example>\nTo: orders@desk.example\nDate: 2026-12-11T08:42:00+01:00\nSubject: Transport request PO 45-1187 Rotterdam to Verona\n\nGood morning,\n\nPlease book a reefer for the following load.\n\nPick-up: Fresh Fields DC Rotterdam, Waalhaven Z.z. 41, 3089 JH Rotterdam\nLoading date: Tuesday 15/12, from 8u30\nOur reference: PO 45-1187\n\nDelivery: Ortomercato Verona, Via Sommacampagna 63, 37137 Verona (IT)\nDelivery date: Thursday 17/12 before noon\n\nGoods: fresh vegetables, 33 pallets, approx. 24.000 kg gross\nTemperature +2/+4 °C, please.\n\nThank you,\nMarta Visser\nFresh Fields BV, Logistics",
+  "text": "From: Marta Visser <m.visser@freshfields.example>\nTo: orders@desk.example\nDate: 2026-12-11T08:42:00+01:00\nSubject: Transport request PO 45-1187 and PO 45-1188, Rotterdam to Italy\n\nGood morning,\n\nPlease book two reefers for the following loads, both at +2/+4 °C.\n\nLoad 1\nPick-up: Fresh Fields DC Rotterdam, Waalhaven Z.z. 41, 3089 JH Rotterdam\nLoading date: Tuesday 15/12, from 8u30\nOur reference: PO 45-1187\nDelivery: Ortomercato Verona, Via Sommacampagna 63, 37137 Verona (IT)\nDelivery date: Thursday 17/12 before noon\nGoods: fresh vegetables, 33 pallets, approx. 24.000 kg gross\n\nLoad 2, same pick-up address\nLoading date: Wednesday 16/12, from 10u00\nOur reference: PO 45-1188\nDelivery: Verde Alimentari Milano, Via Mecenate 76, 20138 Milano (IT)\nDelivery date: Friday 18/12, 06:00\nGoods: fresh fruit, 26 pallets, approx. 21.800 kg gross\n\nThank you,\nMarta Visser\nFresh Fields BV, Logistics",
   "attachments": []
  },
+ "evidence": {
+  "CD-26-0301": {
+   "order_no": "CD-26-0301",
+   "order_date": "2026-10-06",
+   "customer_code": "FRESHNL01",
+   "invoice_party_code": "FRESHHQ01",
+   "customer_reference": "PO 44-0931",
+   "office_code": "RTM",
+   "department_code": "FRESH",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 REEFER",
+   "load_site_code": "RTM-FFDC",
+   "load_date": "2026-10-10",
+   "load_time": "08:00",
+   "load_reference": "PO 44-0931",
+   "unload_site_code": "VRN-ORTO",
+   "unload_date": {
+    "unload_reference": "",
+    "unload_site_code": "MIL-VERDE"
+   },
+   "unload_time": "06:00",
+   "unload_reference": "PO 44-0931",
+   "goods_description": "FRESH VEGETABLES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 33,
+   "gross_weight_kg": 23500,
+   "loading_meters": 13.6
+  },
+  "CD-26-0322": {
+   "order_no": "CD-26-0322",
+   "order_date": "2026-10-20",
+   "customer_code": "FRESHNL01",
+   "invoice_party_code": "FRESHHQ01",
+   "customer_reference": "PO 44-1015",
+   "office_code": "RTM",
+   "department_code": "FRESH",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 REEFER",
+   "load_site_code": "RTM-FFDC",
+   "load_date": "2026-10-24",
+   "load_time": "08:00",
+   "load_reference": "PO 44-1015",
+   "unload_site_code": "VRN-ORTO",
+   "unload_date": {
+    "goods_description": "FRESH FRUIT",
+    "package_count": 26,
+    "gross_weight_kg": 21800
+   },
+   "unload_time": "06:00",
+   "unload_reference": "PO 44-1015",
+   "goods_description": "FRESH VEGETABLES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 33,
+   "gross_weight_kg": 23500,
+   "loading_meters": 13.6
+  },
+  "CD-26-0347": {
+   "order_no": "CD-26-0347",
+   "order_date": "2026-11-03",
+   "customer_code": "FRESHNL01",
+   "invoice_party_code": "FRESHHQ01",
+   "customer_reference": "PO 45-0102",
+   "office_code": "RTM",
+   "department_code": "FRESH",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 REEFER",
+   "load_site_code": "RTM-FFDC",
+   "load_date": "2026-11-07",
+   "load_time": "08:00",
+   "load_reference": "PO 45-0102",
+   "unload_site_code": "VRN-ORTO",
+   "unload_time": "06:00",
+   "unload_reference": "PO 45-0102",
+   "goods_description": "FRESH VEGETABLES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 33,
+   "gross_weight_kg": 23500,
+   "loading_meters": 13.6
+  },
+  "CD-26-0388": {
+   "order_no": "CD-26-0388",
+   "order_date": "2026-11-24",
+   "customer_code": "FRESHNL01",
+   "invoice_party_code": "FRESHHQ01",
+   "customer_reference": "PO 45-0871",
+   "office_code": "RTM",
+   "department_code": "FRESH",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 REEFER",
+   "load_site_code": "RTM-FFDC",
+   "load_date": "2026-11-28",
+   "load_time": "08:00",
+   "load_reference": "PO 45-0871",
+   "unload_site_code": "VRN-ORTO",
+   "unload_date": {
+    "load_reference": "PO 45-0871"
+   },
+   "unload_time": "06:00",
+   "unload_reference": "PO 45-0871",
+   "goods_description": "FRESH VEGETABLES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 33,
+   "gross_weight_kg": 23500,
+   "loading_meters": 13.6
+  }
+ },
+ "usage": {
+  "prompt_tokens": 1156416,
+  "cached_tokens": 1156224,
+  "completion_tokens": 13820,
+  "reasoning_tokens": 12406,
+  "latency_ms": 151200,
+  "cost_usd": 0.018491
+ },
+ "outputs": [],
+ "approved_at": null,
+ "rerun_note": null,
+ "triage": {
+  "decision": "order",
+  "reason": "A transport request for two loads, each with a pick-up and a delivery.",
+  "model": "subq-savant-1.4",
+  "latency_ms": 1900
+ },
+ "label": "Load 1: Rotterdam to Verona, 15 Dec",
+ "summary": "Fresh Fields BV, two reefer loads from Rotterdam: to Verona loading 15-12, to Milano loading 16-12",
  "fields": [
   {
    "key": "customer_code",
@@ -94,8 +225,8 @@
    "source": "mail",
    "quote": "Our reference: PO 45-1187",
    "quote_span": [
-    338,
-    363
+    382,
+    407
    ],
    "past_orders": [],
    "note": "",
@@ -216,13 +347,13 @@
    "value": "13.6 REEFER",
    "model_value": "13.6 REEFER",
    "source": "mail",
-   "quote": "Please book a reefer",
+   "quote": "Please book two reefers",
    "quote_span": [
-    180,
-    200
+    195,
+    218
    ],
    "past_orders": [],
-   "note": "The mail asks for a reefer at +2/+4 °C.",
+   "note": "The mail asks for reefers at +2/+4 °C.",
    "flags": [],
    "edited": false,
    "master": null,
@@ -250,8 +381,8 @@
    "source": "directory",
    "quote": "Fresh Fields DC Rotterdam, Waalhaven Z.z. 41, 3089 JH Rotterdam",
    "quote_span": [
-    235,
-    298
+    279,
+    342
    ],
    "past_orders": [],
    "note": "",
@@ -279,8 +410,8 @@
    "source": "mail",
    "quote": "Loading date: Tuesday 15/12",
    "quote_span": [
-    299,
-    326
+    343,
+    370
    ],
    "past_orders": [],
    "note": "",
@@ -302,8 +433,8 @@
    "source": "mail",
    "quote": "from 8u30",
    "quote_span": [
-    328,
-    337
+    372,
+    381
    ],
    "past_orders": [],
    "note": "",
@@ -355,8 +486,8 @@
    "source": "directory",
    "quote": "Ortomercato Verona, Via Sommacampagna 63, 37137 Verona (IT)",
    "quote_span": [
-    375,
-    434
+    418,
+    477
    ],
    "past_orders": [],
    "note": "VRN-OM is the site's old code; VRN-ORTO is active.",
@@ -384,8 +515,8 @@
    "source": "mail",
    "quote": "Delivery date: Thursday 17/12 before noon",
    "quote_span": [
-    435,
-    476
+    478,
+    519
    ],
    "past_orders": [],
    "note": "",
@@ -457,8 +588,8 @@
    "source": "mail",
    "quote": "fresh vegetables",
    "quote_span": [
-    485,
-    501
+    527,
+    543
    ],
    "past_orders": [],
    "note": "The desk writes this customer's goods in capitals.",
@@ -528,8 +659,8 @@
    "source": "mail",
    "quote": "33 pallets",
    "quote_span": [
-    503,
-    513
+    545,
+    555
    ],
    "past_orders": [],
    "note": "",
@@ -560,8 +691,8 @@
    "source": "mail",
    "quote": "33 pallets",
    "quote_span": [
-    503,
-    513
+    545,
+    555
    ],
    "past_orders": [],
    "note": "",
@@ -583,8 +714,8 @@
    "source": "mail",
    "quote": "approx. 24.000 kg gross",
    "quote_span": [
-    515,
-    538
+    557,
+    580
    ],
    "past_orders": [],
    "note": "",
@@ -627,131 +758,18 @@
    ]
   }
  ],
- "evidence": {
-  "CD-26-0301": {
-   "order_no": "CD-26-0301",
-   "order_date": "2026-10-06",
-   "customer_code": "FRESHNL01",
-   "invoice_party_code": "FRESHHQ01",
-   "customer_reference": "PO 44-0931",
-   "office_code": "RTM",
-   "department_code": "FRESH",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 REEFER",
-   "load_site_code": "RTM-FFDC",
-   "load_date": "2026-10-10",
-   "load_time": "08:00",
-   "load_reference": "PO 44-0931",
-   "unload_site_code": "VRN-ORTO",
-   "unload_date": {
-    "unload_reference": "",
-    "unload_site_code": "MIL-VERDE"
-   },
-   "unload_time": "06:00",
-   "unload_reference": "PO 44-0931",
-   "goods_description": "FRESH VEGETABLES",
-   "product_group": "FOOD",
-   "package_type": "PLT",
-   "package_count": 33,
-   "gross_weight_kg": 23500,
-   "loading_meters": 13.6
+ "siblings": [
+  {
+   "id": "o-1042",
+   "order_index": 0,
+   "status": "review",
+   "label": "Load 1: Rotterdam to Verona, 15 Dec"
   },
-  "CD-26-0322": {
-   "order_no": "CD-26-0322",
-   "order_date": "2026-10-20",
-   "customer_code": "FRESHNL01",
-   "invoice_party_code": "FRESHHQ01",
-   "customer_reference": "PO 44-1015",
-   "office_code": "RTM",
-   "department_code": "FRESH",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 REEFER",
-   "load_site_code": "RTM-FFDC",
-   "load_date": "2026-10-24",
-   "load_time": "08:00",
-   "load_reference": "PO 44-1015",
-   "unload_site_code": "VRN-ORTO",
-   "unload_date": {
-    "goods_description": "FRESH FRUIT",
-    "package_count": 26,
-    "gross_weight_kg": 21800
-   },
-   "unload_time": "06:00",
-   "unload_reference": "PO 44-1015",
-   "goods_description": "FRESH VEGETABLES",
-   "product_group": "FOOD",
-   "package_type": "PLT",
-   "package_count": 33,
-   "gross_weight_kg": 23500,
-   "loading_meters": 13.6
-  },
-  "CD-26-0347": {
-   "order_no": "CD-26-0347",
-   "order_date": "2026-11-03",
-   "customer_code": "FRESHNL01",
-   "invoice_party_code": "FRESHHQ01",
-   "customer_reference": "PO 45-0102",
-   "office_code": "RTM",
-   "department_code": "FRESH",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 REEFER",
-   "load_site_code": "RTM-FFDC",
-   "load_date": "2026-11-07",
-   "load_time": "08:00",
-   "load_reference": "PO 45-0102",
-   "unload_site_code": "VRN-ORTO",
-   "unload_time": "06:00",
-   "unload_reference": "PO 45-0102",
-   "goods_description": "FRESH VEGETABLES",
-   "product_group": "FOOD",
-   "package_type": "PLT",
-   "package_count": 33,
-   "gross_weight_kg": 23500,
-   "loading_meters": 13.6
-  },
-  "CD-26-0388": {
-   "order_no": "CD-26-0388",
-   "order_date": "2026-11-24",
-   "customer_code": "FRESHNL01",
-   "invoice_party_code": "FRESHHQ01",
-   "customer_reference": "PO 45-0871",
-   "office_code": "RTM",
-   "department_code": "FRESH",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 REEFER",
-   "load_site_code": "RTM-FFDC",
-   "load_date": "2026-11-28",
-   "load_time": "08:00",
-   "load_reference": "PO 45-0871",
-   "unload_site_code": "VRN-ORTO",
-   "unload_date": {
-    "load_reference": "PO 45-0871"
-   },
-   "unload_time": "06:00",
-   "unload_reference": "PO 45-0871",
-   "goods_description": "FRESH VEGETABLES",
-   "product_group": "FOOD",
-   "package_type": "PLT",
-   "package_count": 33,
-   "gross_weight_kg": 23500,
-   "loading_meters": 13.6
+  {
+   "id": "o-1043",
+   "order_index": 1,
+   "status": "review",
+   "label": "Load 2: Rotterdam to Milano, 16 Dec"
   }
- },
- "usage": {
-  "prompt_tokens": 1156416,
-  "cached_tokens": 1156224,
-  "completion_tokens": 9104,
-  "reasoning_tokens": 8302,
-  "latency_ms": 132400,
-  "cost_usd": 0.016133
- },
- "outputs": [],
- "approved_at": null,
- "rerun_note": null,
- "triage": {
-  "decision": "order",
-  "reason": "A transport request with a pick-up and a delivery.",
-  "model": "subq-savant-1.4",
-  "latency_ms": 1900
- }
+ ]
 }

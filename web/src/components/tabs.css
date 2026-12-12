@@ -17,6 +17,7 @@
   background: none;
   color: var(--text-2);
   font-weight: 500;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -24,7 +25,8 @@
   color: var(--text);
 }
 
-.tabs__tab[aria-selected="true"] {
+.tabs__tab[aria-selected="true"],
+.tabs__tab[aria-current="page"] {
   border-bottom-color: var(--text);
   color: var(--text);
 }

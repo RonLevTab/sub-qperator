@@ -39,6 +39,9 @@ describe("staticUrl", () => {
 
 const item = (id: string, status: OrderListItem["status"], subject: string): OrderListItem => ({
   id,
+  order_index: 0,
+  order_count: 1,
+  label: null,
   status,
   subject,
   received_at: "2026-12-08T09:00:00Z",

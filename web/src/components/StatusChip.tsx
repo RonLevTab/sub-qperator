@@ -18,3 +18,7 @@ export function StatusChip({ status, reason }: { status: OrderStatus; reason?: s
     </span>
   );
 }
+
+export const StatusDot = ({ status }: { status: OrderStatus }) => (
+  <span className={`sdot sdot--${status}`} aria-hidden="true" />
+);

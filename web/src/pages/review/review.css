@@ -61,12 +61,18 @@
   font-weight: 500;
 }
 
+.rhead__load,
 .rhead__fact,
 .rhead__note,
 .rhead__reason {
   padding-left: 40px;
   color: var(--text-2);
   font-size: var(--fs-sm);
+}
+
+.rhead__load {
+  color: var(--text);
+  font-weight: 500;
 }
 
 .rhead__fact strong {
@@ -283,6 +289,17 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
+}
+
+.loads {
+  flex-shrink: 0;
+  overflow-x: auto;
+  background: var(--surface);
+  scrollbar-width: thin;
+}
+
+.loads .tabs {
+  min-width: max-content;
 }
 
 .review__scroll {

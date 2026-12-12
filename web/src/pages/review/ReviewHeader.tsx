@@ -6,6 +6,7 @@ import { compact, formatInt, seconds, share, usd } from "../../lib/format";
 import { WINDOW_TOKENS } from "../../lib/savant";
 
 export function ReviewHeader({ order }: { order: OrderDetail }) {
+  const several = order.order_count > 1;
   return (
     <header className="rhead">
       <div className="rhead__line">
@@ -13,9 +14,12 @@ export function ReviewHeader({ order }: { order: OrderDetail }) {
           <Icon name="arrowLeft" />
         </Link>
         <StatusChip status={order.status} reason={order.status_reason ?? order.triage?.reason} />
-        <h1 className="rhead__title">{order.summary || order.mail.subject || "(no subject)"}</h1>
+        <h1 className="rhead__title">
+          {(several && order.mail_summary) || order.summary || order.mail.subject || "(no subject)"}
+        </h1>
         {order.order_no && <span className="rhead__no">{order.order_no}</span>}
       </div>
+      {several && order.label && <p className="rhead__load">{order.label}</p>}
       {order.usage && order.usage.prompt_tokens > 0 && <ReadingFact usage={order.usage} />}
       {order.rerun_note && <p className="rhead__note">Read again with the note: {order.rerun_note}</p>}
       {order.status_reason && order.status !== "not_order" && <p className="rhead__reason">{order.status_reason}</p>}
