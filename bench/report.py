@@ -44,7 +44,7 @@ def line_svg(points: list[tuple[str, float, float, float, float]], title: str) -
     width, height = 760, 360
     xs = [p[1] for p in points]
     lo_x, hi_x = min(xs) / 1.5, max(xs) * 1.5
-    y = lambda v: 300 - v * 240  # noqa: E731
+    y = lambda v: 300 - v * 240
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" font-family="system-ui, sans-serif" font-size="12">',
              '<rect width="100%" height="100%" fill="white"/>',
              f'<text x="60" y="24" font-size="15" font-weight="600">{title}</text>']
