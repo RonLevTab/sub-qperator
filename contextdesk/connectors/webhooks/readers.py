@@ -10,6 +10,42 @@ from typing import Any
 
 from contextdesk.connectors.base import WebhookError
 
+_SURROGATE = re.compile("[\ud800-\udfff]")
+
+
+def valid_unicode(value: Any) -> Any:
+    """Text or parsed JSON with each lone surrogate (a ``\\ud800`` escape with no partner) replaced by U+FFFD.
+
+    Lists and dicts change in place, walked without recursion: JSON nests deeper than Python recurses.
+    """
+    if isinstance(value, str):
+        return _replaced(value)
+    pending = [value]
+    while pending:
+        node = pending.pop()
+        if isinstance(node, dict):
+            if any(_SURROGATE.search(key) for key in node):
+                items = list(node.items())
+                node.clear()
+                node.update((_replaced(key), item) for key, item in items)
+            entries = list(node.items())
+        elif isinstance(node, list):
+            entries = list(enumerate(node))
+        else:
+            continue
+        for key, item in entries:
+            if isinstance(item, str):
+                node[key] = _replaced(item)
+            else:
+                pending.append(item)
+    return value
+
+
+def _replaced(found: str) -> str:
+    if not _SURROGATE.search(found):
+        return found
+    return found.encode("utf-16", "surrogatepass").decode("utf-16", "replace")
+
 
 def text(value: object) -> str | None:
     """The value as text, or None when it is empty, a dict or a list."""
@@ -48,7 +84,7 @@ def json_value(found: str | None) -> Any:
     if not found:
         return None
     try:
-        return json.loads(found)
+        return valid_unicode(json.loads(found))
     except ValueError:
         return None
 

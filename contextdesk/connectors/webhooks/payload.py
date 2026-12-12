@@ -13,6 +13,7 @@ from typing import Any
 from urllib.parse import parse_qsl
 
 from contextdesk.connectors.base import WebhookError
+from contextdesk.connectors.webhooks.readers import valid_unicode
 
 FileField = tuple[str, str, bytes]
 
@@ -88,7 +89,7 @@ class Payload:
             raise WebhookError(f"the payload is not valid JSON: {exc}") from None
         if not isinstance(data, dict):
             raise WebhookError("the JSON payload is not an object")
-        return data
+        return valid_unicode(data)
 
     def form(self) -> Form:
         if self._form is None:
@@ -105,7 +106,9 @@ def read_form(body: bytes, content_type: str, form: dict[str, str] | None, files
             return parsed
     if body and media == "application/x-www-form-urlencoded":
         return _urlencoded(body)
-    return Form({k: str(v).encode("utf-8") for k, v in (form or {}).items()}, dict(files or {}))
+    fields = {k: valid_unicode(str(v)).encode("utf-8") for k, v in (form or {}).items()}
+    uploads = {k: (valid_unicode(name), kind, data) for k, (name, kind, data) in (files or {}).items()}
+    return Form(fields, uploads)
 
 
 def _urlencoded(body: bytes) -> Form:
@@ -164,10 +167,10 @@ def _add(form: Form, headers: Message, content: bytes) -> None:
     name = headers.get_param("name", header="content-disposition")
     if not name:
         return
-    name = collapse_rfc2231_value(name)  # type: ignore[arg-type]
+    name = valid_unicode(collapse_rfc2231_value(name))  # type: ignore[arg-type]
     filename = headers.get_filename()
     if filename is not None:
-        form.files.setdefault(name, (filename, headers.get_content_type(), content))
+        form.files.setdefault(name, (valid_unicode(filename), headers.get_content_type(), content))
         return
     form.fields.setdefault(name, content)
     charset = headers.get_content_charset()
@@ -177,6 +180,7 @@ def _add(form: Form, headers: Message, content: bytes) -> None:
 
 def _decode(data: bytes, charset: str | None) -> str:
     try:
-        return data.decode(charset or "utf-8", errors="replace")
+        decoded = data.decode(charset or "utf-8", errors="replace")
     except LookupError:
-        return data.decode("utf-8", errors="replace")
+        decoded = data.decode("utf-8", errors="replace")
+    return valid_unicode(decoded)  # a declared charset such as utf-7 can still give lone surrogates

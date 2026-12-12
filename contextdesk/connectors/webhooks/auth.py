@@ -14,6 +14,7 @@ from typing import Any
 
 from contextdesk.connectors.base import ConnectorConfigError, int_setting, secret, text_setting
 from contextdesk.connectors.webhooks.payload import media_type, read_form
+from contextdesk.connectors.webhooks.readers import valid_unicode
 from contextdesk.types import ConnectorDef
 
 _SIGNED = ("timestamp", "token", "signature")
@@ -93,7 +94,7 @@ def _signed_fields(headers: dict[str, str], body: bytes, form: dict[str, str] | 
 
 
 def _picked(values: Mapping[str, object]) -> dict[str, str]:
-    return {k: str(values.get(k) or "") for k in _SIGNED}
+    return {k: valid_unicode(str(values.get(k) or "")) for k in _SIGNED}
 
 
 def _json_signature(body: bytes) -> dict[str, Any] | None:

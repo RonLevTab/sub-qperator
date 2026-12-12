@@ -11,6 +11,7 @@ from email.parser import BytesParser
 
 import pytest
 from connector_samples import (
+    BOUNDARY,
     CC,
     DATE,
     FROM,
@@ -355,6 +356,109 @@ def test_a_header_no_7bit_mail_can_hold_is_left_out_not_the_mail(caplog: pytest.
     assert "dropped a From header" in caplog.text
 
 
+# --- lone surrogates ---------------------------------------------------------------------------------------
+
+LONE = "\ud800"  # half a pair: JSON can escape it, utf-7 can decode to it, no encoding can write it
+TRUCK = "\U0001f69a"  # a whole pair: JSON escapes it as two halves, which must come through as one character
+SEEN = "\N{REPLACEMENT CHARACTER}"
+
+
+def lone_cases() -> dict[str, tuple[str, dict, dict]]:
+    """Each adapter with a lone surrogate where it reads text, and the mail as it must read."""
+    cloud = cloudmailin_json()
+    cloud["headers"].update(
+        {
+            "from": f"Anna {LONE}Müller <{SENDER}>",
+            "cc": f"Ops <ops{LONE}@acme.example>",
+            "subject": f"Auftrag {LONE}{TRUCK}",
+        }
+    )
+    cloud.update({"plain": f"Guten Tag{LONE}"})
+    cloud["attachments"][0]["file_name"] = f"Lieferschein{LONE} {TRUCK}.pdf"
+    mark = postmark_json()
+    mark.update({"FromName": f"Anna {LONE}Müller", "Cc": f"Ops <ops{LONE}@acme.example>"})
+    mark.update({"Subject": f"Auftrag {LONE}{TRUCK}", "TextBody": f"Guten Tag{LONE}"})
+    mark["FromFull"]["Name"] = f"Anna {LONE}Müller"
+    mark["Attachments"][0]["Name"] = f"Lieferschein{LONE} {TRUCK}.pdf"
+    from_json = {  # an address with one is left out: no 7-bit header can hold it
+        "sender": f"Anna {SEEN}Müller <{SENDER}>",
+        "cc": [],
+        "subject": f"Auftrag {SEEN}{TRUCK}",
+        "body": f"Guten Tag{SEEN}",
+        "files": [f"Lieferschein{SEEN} {TRUCK}.pdf"],
+    }
+    utf7 = {"subject": b"Auftrag +2AA-", "text": b"Guten Tag+2AA-"}  # +2AA- is utf-7 for \ud800 alone
+    grid = sendgrid_fields()[0]
+    grid = [(n, utf7.get(n, v)) for n, v in grid if n not in ("charsets", "attachment-info")] + [
+        ("charsets", json.dumps({"subject": "utf-7", "text": "utf-7"})),
+        ("attachment-info", json.dumps({"attachment1": {"filename": f"Lieferschein{LONE}.pdf"}})),
+    ]
+    grid_body, grid_type = multipart(grid, [("attachment1", "", "application/pdf", PDF)])
+    gun = [
+        (n, json.dumps([["Subject", f"Auftrag {LONE}"]]) if n == "message-headers" else v)
+        for n, v in mailgun_fields()[0]
+    ]
+    gun_body, gun_type = multipart([(n, v) for n, v in gun if n != "subject"], mailgun_fields()[1])
+    cloud_form = (
+        (
+            f'--{BOUNDARY}\r\nContent-Disposition: form-data; name="headers[Subject]"\r\n'
+            f"Content-Type: text/plain; charset=utf-7\r\n\r\nAuftrag +2AA-\r\n"
+            f'--{BOUNDARY}\r\nContent-Disposition: form-data; name="plain"\r\n\r\nGuten Tag\r\n'
+            f"--{BOUNDARY}\r\nContent-Disposition: form-data; name=\"attachments[0]\"; filename*=utf-7''Lieferschein+2AA-.pdf\r\n"
+            f"Content-Type: application/pdf\r\n\r\n"
+        ).encode()
+        + PDF
+        + f"\r\n--{BOUNDARY}--\r\n".encode()
+    )
+    typed = {"subject": f"Auftrag {LONE}", "text": f"Guten Tag{LONE}"}
+    framework = as_framework(
+        [(n, typed.get(n, v)) for n, v in sendgrid_fields()[0]], [("attachment1", f"Lieferschein{LONE}.pdf", "", PDF)]
+    )
+    from_form = {"subject": f"Auftrag {SEEN}", "files": [f"Lieferschein{SEEN}.pdf"]}
+    return {
+        "cloudmailin-json": (
+            "cloudmailin",
+            {"body": json.dumps(cloud).encode(), "content_type": "application/json"},
+            from_json,
+        ),
+        "postmark-json": (
+            "postmark",
+            {"body": json.dumps(mark).encode(), "content_type": "application/json"},
+            from_json,
+        ),
+        "sendgrid-utf7-charset": (
+            "sendgrid",
+            {"body": grid_body, "content_type": grid_type},
+            {**from_form, "body": f"Guten Tag{SEEN}"},
+        ),
+        "mailgun-json-field": (
+            "mailgun",
+            {"body": gun_body, "content_type": gun_type},
+            {"subject": f"Auftrag {SEEN}", "files": [PDF_NAME]},
+        ),
+        "cloudmailin-rfc2231-utf7": ("cloudmailin", {"body": cloud_form, "content_type": grid_type}, from_form),
+        "sendgrid-framework": (
+            "sendgrid",
+            {"body": b"", "content_type": grid_type, "form": framework[0], "files": framework[1]},
+            {**from_form, "body": f"Guten Tag{SEEN}"},
+        ),
+    }
+
+
+LONE_CASES = lone_cases()
+
+
+@pytest.mark.parametrize("case", sorted(LONE_CASES))
+def test_a_lone_surrogate_reads_as_a_replacement_character(case: str) -> None:
+    provider, kwargs, expected = LONE_CASES[case]
+    raw = webhook_to_mime(provider, **kwargs)
+    assert raw.isascii()
+    mail, _ = parse_mime(raw)
+    read = {"sender": mail.sender, "cc": mail.cc, "subject": mail.subject, "body": mail.body}
+    read["files"] = [a.filename for a in mail.attachments]
+    assert {key: read[key] for key in expected} == expected
+
+
 # --- authentication -------------------------------------------------------------------------------------
 
 
@@ -450,6 +554,14 @@ def test_mailgun_refuses_an_old_signature() -> None:
     assert not verify_webhook(
         "mailgun", hook("mailgun", {"signing_key": "CD_TEST_MAILGUN_KEY"}), headers={}, body=b"", form=form
     )
+
+
+@pytest.mark.usefixtures("secrets")
+def test_a_lone_surrogate_in_a_mailgun_signature_is_refused_not_raised() -> None:
+    signed = {"signature": {"timestamp": str(int(time.time())), "token": LONE, "signature": "0" * 64}}
+    defn = hook("mailgun", {"signing_key": "CD_TEST_MAILGUN_KEY"})
+    headers = {"content-type": "application/json"}
+    assert not verify_webhook("mailgun", defn, headers=headers, body=json.dumps(signed).encode())
 
 
 @pytest.mark.usefixtures("secrets")
