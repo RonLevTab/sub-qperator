@@ -20,7 +20,7 @@ from contextdesk.engine.schema import value_form
 from contextdesk.fieldtypes import canonical
 from contextdesk.types import Attachment, Desk, Mail, Profile
 
-PROMPT_VERSION = "4"
+PROMPT_VERSION = "5"
 
 HistoryFormat = Literal["csv", "jsonl", "grouped"]
 
@@ -104,11 +104,11 @@ def history_columns(profile: Profile) -> list[str]:
 
 
 def sorted_history(profile: Profile, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Grouped by customer, each customer's newest orders first, as a desk reads a customer's file."""
     table = profile.history
     assert table is not None
-    return sorted(
-        rows, key=lambda r: (str(r.get(table.customer) or ""), canonical(r.get(table.date)), str(r.get(table.key)))
-    )
+    newest = sorted(rows, key=lambda r: (canonical(r.get(table.date)), str(r.get(table.key))), reverse=True)
+    return sorted(newest, key=lambda r: str(r.get(table.customer) or ""))
 
 
 def render_history(profile: Profile, rows: list[dict[str, Any]], fmt: HistoryFormat) -> str:
@@ -154,7 +154,8 @@ def stable_parts(profile: Profile, desk: Desk, fmt: HistoryFormat = "csv") -> li
     history = profile.history
     if history is not None:
         if desk.history:
-            title = f"## History: {history.name}, {desk.history_scope} ({len(desk.history)} orders)"
+            title = (f"## History: {history.name}, {desk.history_scope} ({len(desk.history)} orders), "
+                     "grouped by customer, newest first")
             parts.append(("history", f"{title}\n{history.description}\n{render_history(profile, desk.history, fmt)}"))
         else:
             parts.append(("history", f"## History: {history.name}\nNo past orders are given for this mail."))
