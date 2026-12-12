@@ -1,0 +1,177 @@
+[
+  {
+    "mail_id": "test-034",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-08T10:30:27+01:00",
+    "sender": "Francesca Bianchi <francesca.bianchi@berozzi.example>",
+    "customer_code": "BEROZAUTPDV01",
+    "lane": [
+      "ITSAS006",
+      "GBBHX006"
+    ],
+    "style": "short",
+    "language": "it",
+    "template_ids": [
+      "it.goods-parts.1",
+      "it.package-crate.2",
+      "it.subject-plain.3",
+      "it.load-line.3",
+      "it.unload-line.1",
+      "it.cargo-line.4",
+      "it.iphone.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "BEROZAUTPDV01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "berozzi.example"
+      },
+      "invoice_party_code": {
+        "expected": "BEROZAUTPDV01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "XTR",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "ITSAS006",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Sassuolo"
+      },
+      "load_date": {
+        "expected": "2026-12-09",
+        "basis": "mail",
+        "stated": true,
+        "surface": "09/12/2026"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "GBBHX006",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Fernton Retail DC, 27 Enterprise Way, B6 7JU Birmingham, Regno Unito"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "09:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "ENGINE PARTS",
+        "basis": "habit",
+        "stated": false,
+        "surface": "ricambi"
+      },
+      "product_group": {
+        "expected": "AUTOMOTIVE",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "CRATE",
+        "basis": "mail",
+        "stated": true,
+        "surface": "gabbie"
+      },
+      "package_count": {
+        "expected": "30",
+        "basis": "mail",
+        "stated": true,
+        "surface": "30 gabbie"
+      },
+      "gross_weight_kg": {
+        "expected": "14000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "ITSAS006"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "GBBHX006"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "sender_domain": "berozzi.example",
+      "lane_last_order": "2026-11-13"
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

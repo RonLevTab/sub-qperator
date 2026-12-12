@@ -1,0 +1,47 @@
+From: Stefan Schneider <stefan.schneider@niddloh-agrar.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Fri, 11 Dec 2026 09:46:42 +0100
+Subject: Pick-up request B2026-1080
+Message-ID: <a6cb465f22400d88e214@niddloh-agrar.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==6bd4aa3cce90f7f0a2fdb42b=="
+
+--==6bd4aa3cce90f7f0a2fdb42b==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hi team,
+
+Kindly organise the following transport.
+
+Delivery note | Packages       | PO number
+------------------------------------------
+80154091      | 1 load in bulk | B2026-1080
+
+Loading at the usual place on 24/12.
+Delivery to the usual address.
+
+Thanks,
+Stefan Schneider
+Shipping Department
+Niddloh Agrar GmbH
+Logistikring 182
+20457 Hamburg
+Germany
+Tel. +49 40 89426-76
+Fax +49 40 39969-50
+
+--==6bd4aa3cce90f7f0a2fdb42b==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><p>Hi team,</p>
+<p>Kindly organise the following transport.</p>
+<table border="1" cellpadding="4"><tr><th>Delivery note</th><th>Packages</th><th>PO number</th></tr>
+<tr><td>80154091</td><td>1 load in bulk</td><td>B2026-1080</td></tr></table>
+<p>Loading at the usual place on 24/12.</p>
+<p>Delivery to the usual address.</p>
+<p>Thanks,<br>Stefan Schneider<br>Shipping Department<br>Niddloh Agrar GmbH<br>Logistikring 182<br>20457 Hamburg<br>Germany<br>Tel. +49 40 89426-76<br>Fax +49 40 39969-50</p></body></html>
+
+--==6bd4aa3cce90f7f0a2fdb42b==--

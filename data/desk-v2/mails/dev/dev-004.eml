@@ -1,0 +1,43 @@
+From: Tomasz Lewandowski <tomasz.lewandowski@wismet.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Tue, 01 Dec 2026 10:29:50 +0100
+Subject: New load Lodz > Rotterdam
+Message-ID: <ff812c5717fb9db25154@wismet.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==95f6dac008cb96b630fdfbb5=="
+
+--==95f6dac008cb96b630fdfbb5==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hi team,
+
+Kindly organise the following transport.
+
+Loading | Loading date | Loading reference | Consignee                                                                         | Delivery date | Delivery ref. | Commodity      | Gross weight
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Łódź    | Mon 14 Dec   | 4196047           | Velbroek Logistiek Centrum, Nijverheidsstraat 101, 3199 LN Rotterdam, Netherlands | 16.12.2026    | 80486656      | steel products | 12,340 kg
+
+Regards,
+Tomasz Lewandowski
+Customer Service
+Wismet Stal Sp. z o.o.
+ul. Logistyczna 34
+92-506 Łódź
+Poland
+Tel. +48 42 451 61 24
+Fax +48 42 262 64 62
+
+--==95f6dac008cb96b630fdfbb5==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><p>Hi team,</p>
+<p>Kindly organise the following transport.</p>
+<table border="1" cellpadding="4"><tr><th>Loading</th><th>Loading date</th><th>Loading reference</th><th>Consignee</th><th>Delivery date</th><th>Delivery ref.</th><th>Commodity</th><th>Gross weight</th></tr>
+<tr><td>Łódź</td><td>Mon 14 Dec</td><td>4196047</td><td>Velbroek Logistiek Centrum, Nijverheidsstraat 101, 3199 LN Rotterdam, Netherlands</td><td>16.12.2026</td><td>80486656</td><td>steel products</td><td>12,340 kg</td></tr></table>
+
+<p>Regards,<br>Tomasz Lewandowski<br>Customer Service<br>Wismet Stal Sp. z o.o.<br>ul. Logistyczna 34<br>92-506 Łódź<br>Poland<br>Tel. +48 42 451 61 24<br>Fax +48 42 262 64 62</p></body></html>
+
+--==95f6dac008cb96b630fdfbb5==--

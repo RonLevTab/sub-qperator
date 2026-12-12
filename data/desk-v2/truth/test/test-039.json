@@ -1,0 +1,190 @@
+[
+  {
+    "mail_id": "test-039",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-08T11:39:56+01:00",
+    "sender": "Koen Mulder <koen.mulder@berbrug.example>",
+    "customer_code": "BERBRAUTWAA01",
+    "lane": [
+      "NLWAA012",
+      "FRORL007"
+    ],
+    "style": "short",
+    "language": "nl",
+    "template_ids": [
+      "nl.subject-route.2",
+      "nl.load-line.1",
+      "nl.unload-line.1",
+      "nl.ref-line.4"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "BERBRAUTWAA01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "berbrug.example"
+      },
+      "invoice_party_code": {
+        "expected": "BERBRAUTWAA01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "B2026-9042",
+        "basis": "mail",
+        "stated": true,
+        "surface": "B2026-9042"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "XTR",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 MEGA",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "NLWAA012",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Distributieweg 200, 5145 PZ Waalwijk"
+      },
+      "load_date": {
+        "expected": "2026-12-08",
+        "basis": "mail",
+        "stated": true,
+        "surface": "8/12"
+      },
+      "load_time": {
+        "expected": "07:30",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "B2026-9042",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "FRORL007",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Saullac Grossiste SAS (Orléans)"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "08:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "B2026-9042",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "EXHAUST SYSTEMS PLUS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "AUTOMOTIVE",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "CRATE",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "30",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "5500",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "drifted_habit",
+      "unseen_template"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "address",
+          "candidates": [
+            "NLWAA012"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "FRORL007"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": false,
+      "sender_domain": "berbrug.example",
+      "drift": [
+        {
+          "kind": "weight_change",
+          "field": "gross_weight_kg",
+          "day": "2026-07-28",
+          "new": "5500",
+          "history_mode": "6000"
+        }
+      ],
+      "lane_last_order": "2026-11-25",
+      "unseen_ids": [
+        "nl.ref-line.4",
+        "nl.unload-line.1"
+      ]
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

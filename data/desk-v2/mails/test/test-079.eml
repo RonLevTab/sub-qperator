@@ -1,0 +1,55 @@
+From: Rachel Hughes <rachel.hughes@ashfield-automotive.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Fri, 11 Dec 2026 15:22:07 +0100
+Subject: Pick-up request TR749894
+Message-ID: <f71e39d441a920ba40c8@ashfield-automotive.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==2701bce07271c9996b16fa80=="
+
+--==2701bce07271c9996b16fa80==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Dear colleagues,
+
+Please arrange the following transport for us:
+
+Collection as always on Mon 14 Dec.
+
+• Loading reference: FR7056051
+• Delivery address: Ashfield Automotive Plant 1 (Manchester)
+• Unloading date: 16/12
+• Packing: 32 crates
+• PO number: TR749894
+
+Quotation C-37042
+Quotation Q-2026-1957
+Job no. J103585
+
+Thanks in advance.
+
+Kind regards,
+Rachel Hughes
+Logistics Coordinator
+Ashfield Automotive Ltd
+60 Distribution Park
+M17 1DP Manchester
+United Kingdom
+Tel. +44 161 496 0799
+
+--==2701bce07271c9996b16fa80==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body>
+<p>Dear colleagues,</p>
+<p>Please arrange the following transport for us:</p>
+<p>Collection as always on Mon 14 Dec.</p>
+<p>• Loading reference: FR7056051<br>• Delivery address: Ashfield Automotive Plant 1 (Manchester)<br>• Unloading date: 16/12<br>• Packing: 32 crates<br>• PO number: TR749894</p>
+<p>Quotation C-37042<br>Quotation Q-2026-1957<br>Job no. J103585</p>
+<p>Thanks in advance.</p>
+<p>Kind regards,<br>Rachel Hughes<br>Logistics Coordinator<br>Ashfield Automotive Ltd<br>60 Distribution Park<br>M17 1DP Manchester<br>United Kingdom<br>Tel. +44 161 496 0799</p>
+</body></html>
+
+--==2701bce07271c9996b16fa80==--

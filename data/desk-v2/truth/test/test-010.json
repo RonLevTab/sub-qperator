@@ -1,0 +1,809 @@
+[
+  {
+    "mail_id": "test-010",
+    "split": "test",
+    "booster": true,
+    "received_at": "2026-12-04T11:21:57+01:00",
+    "sender": "Nicolas Dupont <nicolas.dupont@ardoange-materiaux.example>",
+    "customer_code": "ARDOACONLYS01",
+    "lane": [
+      "FRLYS039",
+      "BEANR015"
+    ],
+    "style": "list:xlsx",
+    "language": "fr",
+    "template_ids": [
+      "fr.package-crate.1",
+      "fr.load-indicator-ftl.3",
+      "fr.package-crate.2",
+      "fr.load-indicator-ftl.1",
+      "fr.label-customer-reference.1",
+      "fr.label-load-date.1",
+      "fr.label-load-time.2",
+      "fr.label-load-site.1",
+      "fr.label-unload-site.2",
+      "fr.label-load-reference.2",
+      "fr.label-goods.1",
+      "fr.label-package.2",
+      "fr.label-weight.2",
+      "fr.label-load-indicator.1",
+      "fr.list-attached.3",
+      "fr.file-word.2",
+      "fr.list-title.1",
+      "fr.list-close.1",
+      "fr.greeting.4",
+      "fr.signoff.2",
+      "fr.role.4",
+      "fr.sig-tel.2",
+      "fr.sig-vat.2",
+      "fr.subject-list.3"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "ARDOACONLYS01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "ardoange-materiaux.example"
+      },
+      "invoice_party_code": {
+        "expected": "ARDOACONLYS01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4600908010",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4600908010"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "mail",
+        "stated": true,
+        "surface": "FTL"
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "FRLYS039",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Ardoange Matériaux, 170 Rue de l'Artisanat, 69120 Lyon, France"
+      },
+      "load_date": {
+        "expected": "2026-12-07",
+        "basis": "mail",
+        "stated": true,
+        "surface": "07/12/2026"
+      },
+      "load_time": {
+        "expected": "12:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "12h00"
+      },
+      "load_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "BEANR015",
+        "basis": "directory",
+        "stated": true,
+        "surface": "SLC"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "CERAMIC WALL TILES",
+        "basis": "mail",
+        "stated": true,
+        "surface": "CERAMIC WALL TILES"
+      },
+      "product_group": {
+        "expected": "CONSTRUCT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "CRATE",
+        "basis": "mail",
+        "stated": true,
+        "surface": "caisses grillagées"
+      },
+      "package_count": {
+        "expected": "20",
+        "basis": "mail",
+        "stated": true,
+        "surface": "20 caisses grillagées"
+      },
+      "gross_weight_kg": {
+        "expected": "23640",
+        "basis": "mail",
+        "stated": true,
+        "surface": "23 640 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "unseen_template",
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "FRLYS039"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "abbrev",
+          "candidates": [
+            "BEANR015"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "xlsx",
+      "sender_domain": "ardoange-materiaux.example",
+      "lane_last_order": "2026-11-25",
+      "unseen_ids": [
+        "fr.greeting.4"
+      ]
+    },
+    "order_index": 0,
+    "order_count": 4
+  },
+  {
+    "mail_id": "test-010",
+    "split": "test",
+    "booster": true,
+    "received_at": "2026-12-04T11:21:57+01:00",
+    "sender": "Nicolas Dupont <nicolas.dupont@ardoange-materiaux.example>",
+    "customer_code": "ARDOACONLYS01",
+    "lane": [
+      "FRLYS039",
+      "BEMEC013"
+    ],
+    "style": "list:xlsx",
+    "language": "fr",
+    "template_ids": [
+      "fr.package-crate.1",
+      "fr.load-indicator-ftl.3",
+      "fr.package-crate.2",
+      "fr.load-indicator-ftl.1",
+      "fr.label-customer-reference.1",
+      "fr.label-load-date.1",
+      "fr.label-load-time.2",
+      "fr.label-load-site.1",
+      "fr.label-unload-site.2",
+      "fr.label-load-reference.2",
+      "fr.label-goods.1",
+      "fr.label-package.2",
+      "fr.label-weight.2",
+      "fr.label-load-indicator.1",
+      "fr.list-attached.3",
+      "fr.file-word.2",
+      "fr.list-title.1",
+      "fr.list-close.1",
+      "fr.greeting.4",
+      "fr.signoff.2",
+      "fr.role.4",
+      "fr.sig-tel.2",
+      "fr.sig-vat.2",
+      "fr.subject-list.3"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "ARDOACONLYS01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "ardoange-materiaux.example"
+      },
+      "invoice_party_code": {
+        "expected": "ARDOACONLYS01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4600903684",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4600903684"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "mail",
+        "stated": true,
+        "surface": "FTL"
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "FRLYS039",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Ardoange Matériaux, 170 Rue de l'Artisanat, 69120 Lyon, France"
+      },
+      "load_date": {
+        "expected": "2026-12-07",
+        "basis": "mail",
+        "stated": true,
+        "surface": "07/12/2026"
+      },
+      "load_time": {
+        "expected": "08:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "8h00"
+      },
+      "load_reference": {
+        "expected": "PU819813",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PU819813"
+      },
+      "unload_site_code": {
+        "expected": "BEMEC013",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Malines"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "CERAMIC WALL TILES",
+        "basis": "mail",
+        "stated": true,
+        "surface": "CERAMIC WALL TILES"
+      },
+      "product_group": {
+        "expected": "CONSTRUCT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "CRATE",
+        "basis": "mail",
+        "stated": true,
+        "surface": "caisses grillagées"
+      },
+      "package_count": {
+        "expected": "22",
+        "basis": "mail",
+        "stated": true,
+        "surface": "22 caisses grillagées"
+      },
+      "gross_weight_kg": {
+        "expected": "26270",
+        "basis": "mail",
+        "stated": true,
+        "surface": "26 270 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "ambiguous_site",
+      "unseen_template",
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "FRLYS039"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "city",
+          "candidates": [
+            "BEMEC006",
+            "BEMEC013"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "xlsx",
+      "sender_domain": "ardoange-materiaux.example",
+      "lane_last_order": "2026-11-27",
+      "unseen_ids": [
+        "fr.greeting.4"
+      ]
+    },
+    "order_index": 1,
+    "order_count": 4
+  },
+  {
+    "mail_id": "test-010",
+    "split": "test",
+    "booster": true,
+    "received_at": "2026-12-04T11:21:57+01:00",
+    "sender": "Nicolas Dupont <nicolas.dupont@ardoange-materiaux.example>",
+    "customer_code": "ARDOACONLYS01",
+    "lane": [
+      "FRLYS039",
+      "BEANR015"
+    ],
+    "style": "list:xlsx",
+    "language": "fr",
+    "template_ids": [
+      "fr.package-crate.1",
+      "fr.load-indicator-ftl.3",
+      "fr.package-crate.2",
+      "fr.load-indicator-ftl.1",
+      "fr.label-customer-reference.1",
+      "fr.label-load-date.1",
+      "fr.label-load-time.2",
+      "fr.label-load-site.1",
+      "fr.label-unload-site.2",
+      "fr.label-load-reference.2",
+      "fr.label-goods.1",
+      "fr.label-package.2",
+      "fr.label-weight.2",
+      "fr.label-load-indicator.1",
+      "fr.list-attached.3",
+      "fr.file-word.2",
+      "fr.list-title.1",
+      "fr.list-close.1",
+      "fr.greeting.4",
+      "fr.signoff.2",
+      "fr.role.4",
+      "fr.sig-tel.2",
+      "fr.sig-vat.2",
+      "fr.subject-list.3"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "ARDOACONLYS01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "ardoange-materiaux.example"
+      },
+      "invoice_party_code": {
+        "expected": "ARDOACONLYS01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4600270968",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4600270968"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "mail",
+        "stated": true,
+        "surface": "complet"
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "FRLYS039",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Ardoange Matériaux, 170 Rue de l'Artisanat, 69120 Lyon, France"
+      },
+      "load_date": {
+        "expected": "2026-12-10",
+        "basis": "mail",
+        "stated": true,
+        "surface": "10/12/2026"
+      },
+      "load_time": {
+        "expected": "11:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "11h00"
+      },
+      "load_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "BEANR015",
+        "basis": "directory",
+        "stated": true,
+        "surface": "SLC"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "CERAMIC WALL TILES",
+        "basis": "mail",
+        "stated": true,
+        "surface": "CERAMIC WALL TILES"
+      },
+      "product_group": {
+        "expected": "CONSTRUCT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "CRATE",
+        "basis": "mail",
+        "stated": true,
+        "surface": "caisses grillagées"
+      },
+      "package_count": {
+        "expected": "19",
+        "basis": "mail",
+        "stated": true,
+        "surface": "19 caisses grillagées"
+      },
+      "gross_weight_kg": {
+        "expected": "22450",
+        "basis": "mail",
+        "stated": true,
+        "surface": "22 450 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "mail_overrides_habit",
+      "unseen_template",
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "FRLYS039"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "abbrev",
+          "candidates": [
+            "BEANR015"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "xlsx",
+      "sender_domain": "ardoange-materiaux.example",
+      "lane_last_order": "2026-11-25",
+      "overrides": {
+        "gross_weight_kg": {
+          "stated": "22450",
+          "habit": "26000"
+        }
+      },
+      "unseen_ids": [
+        "fr.greeting.4"
+      ]
+    },
+    "order_index": 2,
+    "order_count": 4
+  },
+  {
+    "mail_id": "test-010",
+    "split": "test",
+    "booster": true,
+    "received_at": "2026-12-04T11:21:57+01:00",
+    "sender": "Nicolas Dupont <nicolas.dupont@ardoange-materiaux.example>",
+    "customer_code": "ARDOACONLYS01",
+    "lane": [
+      "FRLYS039",
+      "BEMEC013"
+    ],
+    "style": "list:xlsx",
+    "language": "fr",
+    "template_ids": [
+      "fr.package-crate.1",
+      "fr.load-indicator-ftl.3",
+      "fr.package-crate.2",
+      "fr.load-indicator-ftl.1",
+      "fr.label-customer-reference.1",
+      "fr.label-load-date.1",
+      "fr.label-load-time.2",
+      "fr.label-load-site.1",
+      "fr.label-unload-site.2",
+      "fr.label-load-reference.2",
+      "fr.label-goods.1",
+      "fr.label-package.2",
+      "fr.label-weight.2",
+      "fr.label-load-indicator.1",
+      "fr.list-attached.3",
+      "fr.file-word.2",
+      "fr.list-title.1",
+      "fr.list-close.1",
+      "fr.greeting.4",
+      "fr.signoff.2",
+      "fr.role.4",
+      "fr.sig-tel.2",
+      "fr.sig-vat.2",
+      "fr.subject-list.3"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "ARDOACONLYS01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "ardoange-materiaux.example"
+      },
+      "invoice_party_code": {
+        "expected": "ARDOACONLYS01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4600623626",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4600623626"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "mail",
+        "stated": true,
+        "surface": "FTL"
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "FRLYS039",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Ardoange Matériaux, 170 Rue de l'Artisanat, 69120 Lyon, France"
+      },
+      "load_date": {
+        "expected": "2026-12-11",
+        "basis": "mail",
+        "stated": true,
+        "surface": "11/12/2026"
+      },
+      "load_time": {
+        "expected": "09:30",
+        "basis": "mail",
+        "stated": true,
+        "surface": "9h30"
+      },
+      "load_reference": {
+        "expected": "PU767955",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PU767955"
+      },
+      "unload_site_code": {
+        "expected": "BEMEC013",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Malines"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "CERAMIC WALL TILES",
+        "basis": "mail",
+        "stated": true,
+        "surface": "CERAMIC WALL TILES"
+      },
+      "product_group": {
+        "expected": "CONSTRUCT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "CRATE",
+        "basis": "mail",
+        "stated": true,
+        "surface": "caisses grillagées"
+      },
+      "package_count": {
+        "expected": "21",
+        "basis": "mail",
+        "stated": true,
+        "surface": "21 caisses grillagées"
+      },
+      "gross_weight_kg": {
+        "expected": "24820",
+        "basis": "mail",
+        "stated": true,
+        "surface": "24 820 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "ambiguous_site",
+      "unseen_template",
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "FRLYS039"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "city",
+          "candidates": [
+            "BEMEC006",
+            "BEMEC013"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "xlsx",
+      "sender_domain": "ardoange-materiaux.example",
+      "lane_last_order": "2026-11-27",
+      "unseen_ids": [
+        "fr.greeting.4"
+      ]
+    },
+    "order_index": 3,
+    "order_count": 4
+  }
+]

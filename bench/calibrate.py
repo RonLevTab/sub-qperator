@@ -1,4 +1,4 @@
-"""The generated desk against its targets: uv run python -m bench.calibrate data/desk-v1."""
+"""The generated desk against its targets: uv run python -m bench.calibrate data/desk-v1 (or data/desk-v2)."""
 
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from bench.generate import HARD
-from bench.truth import load_truths
+from bench.generate import BIG_TOKENS, CHARS_PER_TOKEN, HARD
+from bench.truth import TruthRecord, load_truths
 
 LAST_SIX_MONTHS = "2026-06-01"
 LANE_FIELDS = ("goods_description", "product_group", "equipment_type", "load_indicator", "package_type",
@@ -55,6 +55,22 @@ def history_stats(orders: list[dict[str, str]]) -> dict[str, Any]:
             "load_time": load_time / n, "unload_time": unload_time / n, "buckets": buckets}
 
 
+def customer_sizes(folder: Path, orders: list[dict[str, str]]) -> list[tuple[str, int, int]]:
+    """Each customer's orders and history tokens (its rows of orders.csv), biggest first."""
+    lines = (folder / "tables" / "orders.csv").read_text(encoding="utf-8").splitlines(keepends=True)[1:]
+    chars: Counter = Counter()
+    count: Counter = Counter()
+    for line, row in zip(lines, orders, strict=True):
+        chars[row["customer_code"]] += len(line)
+        count[row["customer_code"]] += 1
+    return sorted(((c, count[c], round(n / CHARS_PER_TOKEN)) for c, n in chars.items()), key=lambda x: (-x[2], x[0]))
+
+
+def fields_of(modes: dict[str, Any], t: TruthRecord) -> dict[str, Any]:
+    entry = modes[t.mail_id]
+    return entry["fields"] if "fields" in entry else entry["orders"][t.order_index]["fields"]
+
+
 def _days(a: str, b: str) -> int:
     return (date.fromisoformat(b) - date.fromisoformat(a)).days
 
@@ -77,20 +93,30 @@ def lane_baseline(truths: list[Any], orders: list[dict[str, str]]) -> dict[str, 
     return out
 
 
-def mail_stats(folder: Path, split: str, modes: dict[str, Any], orders: list[dict[str, str]]) -> dict[str, Any]:
+def mail_stats(folder: Path, split: str, modes: dict[str, Any], orders: list[dict[str, str]],
+               big: set[str]) -> dict[str, Any]:
     truths = load_truths(folder / "truth" / split)
-    natural = [t for t in truths if not t.booster]
+    mails: dict[str, list[TruthRecord]] = defaultdict(list)
+    for t in truths:
+        mails[t.mail_id].append(t)
+    natural = [ts for ts in mails.values() if not ts[0].booster]
     basis = Counter(f.basis for t in truths for f in t.fields.values() if not f.stated)
-    ceiling = [m for t in truths for k, m in modes[t.mail_id]["fields"].items() if not m["stated"]
-               and m["basis"] == "habit"]
-    whole = [sum(1 for m in modes[t.mail_id]["fields"].values() if m["hit"]) / len(t.fields) for t in truths]
+    ceiling = [m for t in truths for m in fields_of(modes, t).values() if not m["stated"] and m["basis"] == "habit"]
+    whole = [sum(1 for m in fields_of(modes, t).values() if m["hit"]) / len(t.fields) for t in truths]
+
+    def tags(group: list[list[TruthRecord]]) -> Counter:
+        return Counter(c for ts in group for c in {c for t in ts for c in t.challenges})
+
     return {
-        "mails": len(truths), "boosters": len(truths) - len(natural),
-        "tags": Counter(c for t in truths for c in t.challenges),
-        "natural_tags": Counter(c for t in natural for c in t.challenges),
+        "mails": len(mails), "orders": len(truths), "boosters": len(mails) - len(natural),
+        "tags": tags(list(mails.values())), "natural_tags": tags(natural),
+        "order_tags": Counter(c for t in truths for c in t.challenges),
+        "loads": Counter(len(ts) for ts in mails.values()), "big_orders": sum(t.customer_code in big for t in truths),
+        "layouts": Counter(ts[0].style.rsplit(":", 1)[-1] for ts in mails.values() if len(ts) > 1),
         "unstated": sum(basis.values()) / len(truths),
         "unstated_by_basis": {k: v / len(truths) for k, v in sorted(basis.items())},
-        "languages": Counter(t.language for t in truths), "styles": Counter(t.style.split(":")[0] for t in truths),
+        "languages": Counter(ts[0].language for ts in mails.values()),
+        "styles": Counter(ts[0].style.split(":")[0] for ts in mails.values()),
         "ceiling_p": sum(m["p"] for m in ceiling) / len(ceiling), "ceiling_hit": sum(m["hit"] for m in ceiling)
         / len(ceiling), "ceiling_order": sum(whole) / len(whole), "ceiling_fields": len(ceiling),
         "baseline": lane_baseline(truths, orders),
@@ -123,12 +149,25 @@ def report(folder: Path) -> str:
             cells.append(f"{pct(c['orders'] / total) if total else '-':>7} right {pct(c['right'] / c['orders']) if c['orders'] else '-':>6}")
         lines.append(f"{f:18} " + " ".join(f"{x:>22}" for x in cells))
     lines.append(f"{'target':18} {'stable right ~97%':>22} {'':>22} {'mixed right 20-60%':>22}")
+    sizes = customer_sizes(folder, orders)
+    total = sum(n for _, n, _ in sizes)
+    big = {c for c, _, tokens in sizes if tokens > BIG_TOKENS}
+    top10, top40 = (sum(n for _, n, _ in sizes[:k]) / total for k in (10, 40))
+    lines += ["", (f"Customers: {len(sizes)} ordering; the top 10 send {pct(top10)} of the orders, the top 40 "
+                   f"{pct(top40)}; {len(big)} have more than {BIG_TOKENS // 1000}k tokens of history"), "",
+              f"  {'rank':>4} {'customer':15} {'orders':>7} {'tokens':>8}"]
+    lines += [f"  {i:>4} {c:15} {n:>7} {tokens:>8}" for i, (c, n, tokens) in enumerate(sizes[:20], 1)]
     for split in ("dev", "test"):
         if not (folder / "truth" / split).exists():
             continue
-        m = mail_stats(folder, split, modes, orders)
-        lines += ["", f"Mails, {split}: {m['mails']} ({m['boosters']} boosters)",
-                  f"  unstated fields per mail {m['unstated']:.1f} of 21 ("
+        m = mail_stats(folder, split, modes, orders, big)
+        lines += ["", f"Mails, {split}: {m['mails']} ({m['boosters']} boosters), {m['orders']} orders",
+                  "  mails per number of loads " + ", ".join(f"{k}: {v}" for k, v in sorted(m["loads"].items()))
+                  + (" (lists as " + ", ".join(f"{k} {v}" for k, v in m["layouts"].most_common()) + ")"
+                     if m["layouts"] else ""),
+                  (f"  orders whose customer has more than {BIG_TOKENS // 1000}k tokens of history: {m['big_orders']} "
+                   f"of {m['orders']} ({pct(m['big_orders'] / m['orders'])})"),
+                  f"  unstated fields per order {m['unstated']:.1f} of 21 ("
                   + ", ".join(f"{k} {v:.1f}" for k, v in m["unstated_by_basis"].items()) + "; target ~9 from history)",
                   (f"  Bayes ceiling on history-filled fields: mean p {pct(m['ceiling_p'])}, mode right "
                    f"{pct(m['ceiling_hit'])} of {m['ceiling_fields']}; whole order {pct(m['ceiling_order'])} of fields"),
@@ -136,10 +175,10 @@ def report(folder: Path) -> str:
                       f"{f} {pct(sum(v) / len(v))} of {len(v)}" for f, v in m["baseline"].items()),
                   "  languages " + ", ".join(f"{k} {v}" for k, v in m["languages"].most_common()),
                   "  styles " + ", ".join(f"{k} {v}" for k, v in m["styles"].most_common()),
-                  f"  {'tag':22} {'all':>5} {'natural':>8}"]
+                  f"  {'tag (mails)':22} {'all':>5} {'natural':>8} {'orders':>7}"]
         for tag in sorted(m["tags"], key=lambda t: (t not in HARD, t)):
             mark = " (hard)" if tag in HARD else ""
-            lines.append(f"  {tag:22} {m['tags'][tag]:>5} {m['natural_tags'][tag]:>8}{mark}")
+            lines.append(f"  {tag:22} {m['tags'][tag]:>5} {m['natural_tags'][tag]:>8} {m['order_tags'][tag]:>7}{mark}")
     return "\n".join(lines)
 
 

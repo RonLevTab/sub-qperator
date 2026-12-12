@@ -1,0 +1,1342 @@
+[
+  {
+    "mail_id": "test-040",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-08T11:44:00+01:00",
+    "sender": "Camille Dubois <camille.dubois@fonignac.example>",
+    "customer_code": "FONIGAGRRHE01",
+    "lane": [
+      "FRRHE007",
+      "BEMEC009"
+    ],
+    "style": "list:lines",
+    "language": "fr",
+    "template_ids": [
+      "fr.alias-plant.2",
+      "fr.goods-fertilizer.1",
+      "fr.label-customer-reference.2",
+      "fr.label-load-date.2",
+      "fr.label-load-site.1",
+      "fr.label-unload-site.3",
+      "fr.label-unload-reference.1",
+      "fr.label-goods.1",
+      "fr.list-intro.3",
+      "fr.list-close.2",
+      "fr.greeting.1",
+      "fr.signoff.1",
+      "fr.role.2",
+      "fr.sig-tel.1",
+      "fr.sig-vat.2",
+      "fr.subject-list.4"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "FONIGAGRRHE01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "fonignac.example"
+      },
+      "invoice_party_code": {
+        "expected": "FONIGAGRRHE01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "B2026-9988",
+        "basis": "mail",
+        "stated": true,
+        "surface": "B2026-9988"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "FRRHE007",
+        "basis": "directory",
+        "stated": true,
+        "surface": "notre site de Reims"
+      },
+      "load_date": {
+        "expected": "2026-12-14",
+        "basis": "mail",
+        "stated": true,
+        "surface": "14/12"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "FON-B2026-9988",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "BEMEC009",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Lomvliet Handelshuis, Mechelen"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "80868027",
+        "basis": "mail",
+        "stated": true,
+        "surface": "80868027"
+      },
+      "goods_description": {
+        "expected": "NPK FERTILIZER 15-15-15",
+        "basis": "habit",
+        "stated": false,
+        "surface": "engrais"
+      },
+      "product_group": {
+        "expected": "AGRI",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "BIGBAG",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "18",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "18000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "new_lane",
+      "unseen_template",
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "alias_city",
+          "candidates": [
+            "FRRHE007"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "BEMEC009"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "lines",
+      "sender_domain": "fonignac.example",
+      "lane_last_order": "",
+      "unseen_ids": [
+        "fr.subject-list.4"
+      ]
+    },
+    "order_index": 0,
+    "order_count": 7
+  },
+  {
+    "mail_id": "test-040",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-08T11:44:00+01:00",
+    "sender": "Camille Dubois <camille.dubois@fonignac.example>",
+    "customer_code": "FONIGAGRRHE01",
+    "lane": [
+      "FRRHE007",
+      "BEANR056"
+    ],
+    "style": "list:lines",
+    "language": "fr",
+    "template_ids": [
+      "fr.alias-plant.2",
+      "fr.goods-fertilizer.1",
+      "fr.label-customer-reference.2",
+      "fr.label-load-date.2",
+      "fr.label-load-site.1",
+      "fr.label-unload-site.3",
+      "fr.label-unload-reference.1",
+      "fr.label-goods.1",
+      "fr.list-intro.3",
+      "fr.list-close.2",
+      "fr.greeting.1",
+      "fr.signoff.1",
+      "fr.role.2",
+      "fr.sig-tel.1",
+      "fr.sig-vat.2",
+      "fr.subject-list.4"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "FONIGAGRRHE01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "fonignac.example"
+      },
+      "invoice_party_code": {
+        "expected": "FONIGAGRRHE01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "B2026-7090",
+        "basis": "mail",
+        "stated": true,
+        "surface": "B2026-7090"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "FRRHE007",
+        "basis": "directory",
+        "stated": true,
+        "surface": "notre site de Reims"
+      },
+      "load_date": {
+        "expected": "2026-12-15",
+        "basis": "mail",
+        "stated": true,
+        "surface": "15/12"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "FON-B2026-7090",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "BEANR056",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Verrode Groothandel, Logistiekweg 38, 2018 Antwerpen"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "06:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "B2026-7090",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "NPK FERTILIZER 15-15-15",
+        "basis": "habit",
+        "stated": false,
+        "surface": "engrais"
+      },
+      "product_group": {
+        "expected": "AGRI",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "BIGBAG",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "24",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "24000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "unseen_template",
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "alias_city",
+          "candidates": [
+            "FRRHE007"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEANR056"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "lines",
+      "sender_domain": "fonignac.example",
+      "lane_last_order": "2026-10-12",
+      "unseen_ids": [
+        "fr.subject-list.4"
+      ]
+    },
+    "order_index": 1,
+    "order_count": 7
+  },
+  {
+    "mail_id": "test-040",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-08T11:44:00+01:00",
+    "sender": "Camille Dubois <camille.dubois@fonignac.example>",
+    "customer_code": "FONIGAGRRHE01",
+    "lane": [
+      "FRRHE007",
+      "BEMEC009"
+    ],
+    "style": "list:lines",
+    "language": "fr",
+    "template_ids": [
+      "fr.alias-plant.2",
+      "fr.goods-fertilizer.1",
+      "fr.label-customer-reference.2",
+      "fr.label-load-date.2",
+      "fr.label-load-site.1",
+      "fr.label-unload-site.3",
+      "fr.label-unload-reference.1",
+      "fr.label-goods.1",
+      "fr.list-intro.3",
+      "fr.list-close.2",
+      "fr.greeting.1",
+      "fr.signoff.1",
+      "fr.role.2",
+      "fr.sig-tel.1",
+      "fr.sig-vat.2",
+      "fr.subject-list.4"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "FONIGAGRRHE01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "fonignac.example"
+      },
+      "invoice_party_code": {
+        "expected": "FONIGAGRRHE01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "B2026-4959",
+        "basis": "mail",
+        "stated": true,
+        "surface": "B2026-4959"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "FRRHE007",
+        "basis": "directory",
+        "stated": true,
+        "surface": "notre site de Reims"
+      },
+      "load_date": {
+        "expected": "2026-12-16",
+        "basis": "mail",
+        "stated": true,
+        "surface": "16/12"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "FON-B2026-4959",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "BEMEC009",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Lomvliet Handelshuis, Mechelen"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "80541694",
+        "basis": "mail",
+        "stated": true,
+        "surface": "80541694"
+      },
+      "goods_description": {
+        "expected": "NPK FERTILIZER 15-15-15",
+        "basis": "habit",
+        "stated": false,
+        "surface": "engrais"
+      },
+      "product_group": {
+        "expected": "AGRI",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "BIGBAG",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "18",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "18000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "new_lane",
+      "unseen_template",
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "alias_city",
+          "candidates": [
+            "FRRHE007"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "BEMEC009"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "lines",
+      "sender_domain": "fonignac.example",
+      "lane_last_order": "",
+      "unseen_ids": [
+        "fr.subject-list.4"
+      ]
+    },
+    "order_index": 2,
+    "order_count": 7
+  },
+  {
+    "mail_id": "test-040",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-08T11:44:00+01:00",
+    "sender": "Camille Dubois <camille.dubois@fonignac.example>",
+    "customer_code": "FONIGAGRRHE01",
+    "lane": [
+      "FRRHE007",
+      "ITVRN008"
+    ],
+    "style": "list:lines",
+    "language": "fr",
+    "template_ids": [
+      "fr.alias-plant.2",
+      "fr.goods-fertilizer.1",
+      "fr.label-customer-reference.2",
+      "fr.label-load-date.2",
+      "fr.label-load-site.1",
+      "fr.label-unload-site.3",
+      "fr.label-unload-reference.1",
+      "fr.label-goods.1",
+      "fr.list-intro.3",
+      "fr.list-close.2",
+      "fr.greeting.1",
+      "fr.signoff.1",
+      "fr.role.2",
+      "fr.sig-tel.1",
+      "fr.sig-vat.2",
+      "fr.subject-list.4"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "FONIGAGRRHE01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "fonignac.example"
+      },
+      "invoice_party_code": {
+        "expected": "FONIGAGRRHE01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "B2026-1461",
+        "basis": "mail",
+        "stated": true,
+        "surface": "B2026-1461"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "XTR",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "BULK TIPPER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "FRRHE007",
+        "basis": "directory",
+        "stated": true,
+        "surface": "notre site de Reims"
+      },
+      "load_date": {
+        "expected": "2026-12-16",
+        "basis": "mail",
+        "stated": true,
+        "surface": "16/12"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "B2026-1461",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "ITVRN008",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Verona"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "B2026-1461",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "NPK FERTILIZER 15-15-15",
+        "basis": "habit",
+        "stated": false,
+        "surface": "engrais"
+      },
+      "product_group": {
+        "expected": "AGRI",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "LOAD",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "1",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "27000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "unseen_template",
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "alias_city",
+          "candidates": [
+            "FRRHE007"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "city",
+          "candidates": [
+            "ITVRN008"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "lines",
+      "sender_domain": "fonignac.example",
+      "lane_last_order": "2026-11-16",
+      "unseen_ids": [
+        "fr.subject-list.4"
+      ]
+    },
+    "order_index": 3,
+    "order_count": 7
+  },
+  {
+    "mail_id": "test-040",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-08T11:44:00+01:00",
+    "sender": "Camille Dubois <camille.dubois@fonignac.example>",
+    "customer_code": "FONIGAGRRHE01",
+    "lane": [
+      "FRRHE007",
+      "BEMEC009"
+    ],
+    "style": "list:lines",
+    "language": "fr",
+    "template_ids": [
+      "fr.alias-plant.2",
+      "fr.goods-fertilizer.1",
+      "fr.label-customer-reference.2",
+      "fr.label-load-date.2",
+      "fr.label-load-site.1",
+      "fr.label-unload-site.3",
+      "fr.label-unload-reference.1",
+      "fr.label-goods.1",
+      "fr.list-intro.3",
+      "fr.list-close.2",
+      "fr.greeting.1",
+      "fr.signoff.1",
+      "fr.role.2",
+      "fr.sig-tel.1",
+      "fr.sig-vat.2",
+      "fr.subject-list.4"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "FONIGAGRRHE01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "fonignac.example"
+      },
+      "invoice_party_code": {
+        "expected": "FONIGAGRRHE01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "B2026-1593",
+        "basis": "mail",
+        "stated": true,
+        "surface": "B2026-1593"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "FRRHE007",
+        "basis": "directory",
+        "stated": true,
+        "surface": "notre site de Reims"
+      },
+      "load_date": {
+        "expected": "2026-12-17",
+        "basis": "mail",
+        "stated": true,
+        "surface": "17/12"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "FON-B2026-1593",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "BEMEC009",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Lomvliet Handelshuis, Mechelen"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "80225092",
+        "basis": "mail",
+        "stated": true,
+        "surface": "80225092"
+      },
+      "goods_description": {
+        "expected": "NPK FERTILIZER 15-15-15",
+        "basis": "habit",
+        "stated": false,
+        "surface": "engrais"
+      },
+      "product_group": {
+        "expected": "AGRI",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "BIGBAG",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "12",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "12000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "new_lane",
+      "unseen_template",
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "alias_city",
+          "candidates": [
+            "FRRHE007"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "BEMEC009"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "lines",
+      "sender_domain": "fonignac.example",
+      "lane_last_order": "",
+      "unseen_ids": [
+        "fr.subject-list.4"
+      ]
+    },
+    "order_index": 4,
+    "order_count": 7
+  },
+  {
+    "mail_id": "test-040",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-08T11:44:00+01:00",
+    "sender": "Camille Dubois <camille.dubois@fonignac.example>",
+    "customer_code": "FONIGAGRRHE01",
+    "lane": [
+      "FRRHE007",
+      "ITVRN008"
+    ],
+    "style": "list:lines",
+    "language": "fr",
+    "template_ids": [
+      "fr.alias-plant.2",
+      "fr.goods-fertilizer.1",
+      "fr.label-customer-reference.2",
+      "fr.label-load-date.2",
+      "fr.label-load-site.1",
+      "fr.label-unload-site.3",
+      "fr.label-unload-reference.1",
+      "fr.label-goods.1",
+      "fr.list-intro.3",
+      "fr.list-close.2",
+      "fr.greeting.1",
+      "fr.signoff.1",
+      "fr.role.2",
+      "fr.sig-tel.1",
+      "fr.sig-vat.2",
+      "fr.subject-list.4"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "FONIGAGRRHE01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "fonignac.example"
+      },
+      "invoice_party_code": {
+        "expected": "FONIGAGRRHE01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "B2026-9860",
+        "basis": "mail",
+        "stated": true,
+        "surface": "B2026-9860"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "XTR",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "FRRHE007",
+        "basis": "directory",
+        "stated": true,
+        "surface": "notre site de Reims"
+      },
+      "load_date": {
+        "expected": "2026-12-17",
+        "basis": "mail",
+        "stated": true,
+        "surface": "17/12"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "B2026-9860",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "ITVRN008",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Verona"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "B2026-9860",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "NPK FERTILIZER 15-15-15",
+        "basis": "habit",
+        "stated": false,
+        "surface": "engrais"
+      },
+      "product_group": {
+        "expected": "AGRI",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "BIGBAG",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "24",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "24000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "unseen_template",
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "alias_city",
+          "candidates": [
+            "FRRHE007"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "city",
+          "candidates": [
+            "ITVRN008"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "lines",
+      "sender_domain": "fonignac.example",
+      "lane_last_order": "2026-11-16",
+      "unseen_ids": [
+        "fr.subject-list.4"
+      ]
+    },
+    "order_index": 5,
+    "order_count": 7
+  },
+  {
+    "mail_id": "test-040",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-08T11:44:00+01:00",
+    "sender": "Camille Dubois <camille.dubois@fonignac.example>",
+    "customer_code": "FONIGAGRRHE01",
+    "lane": [
+      "FRRHE007",
+      "ITVRN008"
+    ],
+    "style": "list:lines",
+    "language": "fr",
+    "template_ids": [
+      "fr.alias-plant.2",
+      "fr.goods-fertilizer.1",
+      "fr.label-customer-reference.2",
+      "fr.label-load-date.2",
+      "fr.label-load-site.1",
+      "fr.label-unload-site.3",
+      "fr.label-unload-reference.1",
+      "fr.label-goods.1",
+      "fr.list-intro.3",
+      "fr.list-close.2",
+      "fr.greeting.1",
+      "fr.signoff.1",
+      "fr.role.2",
+      "fr.sig-tel.1",
+      "fr.sig-vat.2",
+      "fr.subject-list.4"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "FONIGAGRRHE01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "fonignac.example"
+      },
+      "invoice_party_code": {
+        "expected": "FONIGAGRRHE01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "B2026-7783",
+        "basis": "mail",
+        "stated": true,
+        "surface": "B2026-7783"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "XTR",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "FRRHE007",
+        "basis": "directory",
+        "stated": true,
+        "surface": "notre site de Reims"
+      },
+      "load_date": {
+        "expected": "2026-12-18",
+        "basis": "mail",
+        "stated": true,
+        "surface": "18/12"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "B2026-7783",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "ITVRN008",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Verona"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "B2026-7783",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "NPK FERTILIZER 15-15-15",
+        "basis": "habit",
+        "stated": false,
+        "surface": "engrais"
+      },
+      "product_group": {
+        "expected": "AGRI",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "BIGBAG",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "24",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "24000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "unseen_template",
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "alias_city",
+          "candidates": [
+            "FRRHE007"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "city",
+          "candidates": [
+            "ITVRN008"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "lines",
+      "sender_domain": "fonignac.example",
+      "lane_last_order": "2026-11-16",
+      "unseen_ids": [
+        "fr.subject-list.4"
+      ]
+    },
+    "order_index": 6,
+    "order_count": 7
+  }
+]

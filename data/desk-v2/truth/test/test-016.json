@@ -1,0 +1,204 @@
+[
+  {
+    "mail_id": "test-016",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-07T07:57:48+01:00",
+    "sender": "Uwe Richter <uwe.richter@niddwald-verpackung.example>",
+    "customer_code": "NIDDWPAPKOE01",
+    "lane": [
+      "DEKOE023",
+      "GBLBA001"
+    ],
+    "style": "quoted:table",
+    "language": "en",
+    "template_ids": [
+      "en.alias-plant.1",
+      "en.goods-board.2",
+      "en.package-plt.1",
+      "en.load-indicator-ftl.1",
+      "en.subject-ref.1",
+      "en.label-load-site.3",
+      "en.label-load-date.1",
+      "en.label-unload-site.2",
+      "en.label-unload-date.1",
+      "en.label-unload-reference.1",
+      "en.label-goods.2",
+      "en.label-package.1",
+      "en.label-load-indicator.2",
+      "en.label-customer-reference.1",
+      "en.greeting.4",
+      "en.intro.3",
+      "en.signoff.1",
+      "en.role.4",
+      "en.sig-tel.1",
+      "en.subject-plain.2",
+      "en.goods-board.1",
+      "en.load-line.4",
+      "en.unload-line.3",
+      "en.cargo-line.2",
+      "en.ref-line.2",
+      "en.quoted-intro.2",
+      "en.reply-header.2",
+      "en.re-prefix.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "NIDDWPAPKOE01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "niddwald-verpackung.example"
+      },
+      "invoice_party_code": {
+        "expected": "NIDDWPAPKOE01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "DEL1794870",
+        "basis": "mail",
+        "stated": true,
+        "surface": "DEL1794870"
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "XTR",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "mail",
+        "stated": true,
+        "surface": "full truck load"
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "DEKOE023",
+        "basis": "directory",
+        "stated": true,
+        "surface": "our plant in Cologne"
+      },
+      "load_date": {
+        "expected": "2026-12-08",
+        "basis": "mail",
+        "stated": true,
+        "surface": "8 December 2026"
+      },
+      "load_time": {
+        "expected": "07:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "NID-DEL1794870",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "GBLBA001",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Redfield Distribution, Leeds"
+      },
+      "unload_date": {
+        "expected": "2026-12-10",
+        "basis": "mail",
+        "stated": true,
+        "surface": "10-12-26"
+      },
+      "unload_time": {
+        "expected": "06:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "DN1482015",
+        "basis": "mail",
+        "stated": true,
+        "surface": "DN1482015"
+      },
+      "goods_description": {
+        "expected": "FOLDING BOXBOARD",
+        "basis": "habit",
+        "stated": false,
+        "surface": "packaging material"
+      },
+      "product_group": {
+        "expected": "PAPER/PACK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "pallets"
+      },
+      "package_count": {
+        "expected": "24",
+        "basis": "mail",
+        "stated": true,
+        "surface": "24 pallets"
+      },
+      "gross_weight_kg": {
+        "expected": "22000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "quoted_stale_order"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "alias_city",
+          "candidates": [
+            "DEKOE023"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "GBLBA001"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": false,
+      "sender_domain": "niddwald-verpackung.example",
+      "lane_last_order": "2026-11-25",
+      "stale_order": {
+        "order_no": "SF419258",
+        "customer_reference": "DEL9613690"
+      }
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

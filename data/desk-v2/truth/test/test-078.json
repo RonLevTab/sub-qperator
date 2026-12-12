@@ -1,0 +1,190 @@
+[
+  {
+    "mail_id": "test-078",
+    "split": "test",
+    "booster": true,
+    "received_at": "2026-12-11T13:31:59+01:00",
+    "sender": "Nele Visser <nele.visser@berbaut-distributie.example>",
+    "customer_code": "BERBARETANR01",
+    "lane": [
+      "BEANR074",
+      "DEHAM012"
+    ],
+    "style": "form",
+    "language": "en",
+    "template_ids": [
+      "en.package-plt.1",
+      "en.load-indicator-ftl.3",
+      "en.subject-ref.1",
+      "en.form-title.1",
+      "en.unload-usual.1",
+      "en.label-load-site.3",
+      "en.label-load-date.2",
+      "en.label-goods.2",
+      "en.label-package.1",
+      "en.label-weight.1",
+      "en.label-load-indicator.1",
+      "en.label-customer-reference.1",
+      "en.signoff.1",
+      "en.role.1",
+      "en.sig-tel.1",
+      "en.sig-fax.1",
+      "en.sig-vat.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "BERBARETANR01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "berbaut-distributie.example"
+      },
+      "invoice_party_code": {
+        "expected": "BERBARETANR01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "PO-921435",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PO-921435"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "EXP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "mail",
+        "stated": true,
+        "surface": "FTL"
+      },
+      "equipment_type": {
+        "expected": "13.6 MEGA",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEANR074",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Berbaut Distributie, Noorderlaan 200, 2000 Antwerp"
+      },
+      "load_date": {
+        "expected": "2026-12-17",
+        "basis": "mail",
+        "stated": true,
+        "surface": "17.12.2026"
+      },
+      "load_time": {
+        "expected": "08:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "PO-921435",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "DEHAM012",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_date": {
+        "expected": "2026-12-18",
+        "basis": "mail",
+        "stated": true,
+        "surface": "18/12"
+      },
+      "unload_time": {
+        "expected": "06:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "06:00"
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "DIY ARTICLES",
+        "basis": "mail",
+        "stated": true,
+        "surface": "DIY ARTICLES"
+      },
+      "product_group": {
+        "expected": "RETAIL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "pallets"
+      },
+      "package_count": {
+        "expected": "29",
+        "basis": "mail",
+        "stated": true,
+        "surface": "29 pallets"
+      },
+      "gross_weight_kg": {
+        "expected": "8790",
+        "basis": "mail",
+        "stated": true,
+        "surface": "8.790 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "old_lane",
+      "mail_overrides_habit"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEANR074"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": false,
+      "sender_domain": "berbaut-distributie.example",
+      "lane_last_order": "2026-09-08",
+      "overrides": {
+        "gross_weight_kg": {
+          "stated": "8790",
+          "habit": "12000"
+        }
+      }
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

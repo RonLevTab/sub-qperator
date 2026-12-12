@@ -1,0 +1,204 @@
+[
+  {
+    "mail_id": "test-050",
+    "split": "test",
+    "booster": true,
+    "received_at": "2026-12-09T11:36:58+01:00",
+    "sender": "Sophie Masson <sophie.masson@scheldt-forwarding.example>",
+    "customer_code": "HEIRDCHEMST01",
+    "lane": [
+      "NLUTR008",
+      "BEGNT015"
+    ],
+    "style": "forward:formal",
+    "language": "en",
+    "template_ids": [
+      "en.goods-liquid.1",
+      "en.package-ibc.1",
+      "en.subject-route.1",
+      "en.greeting-formal.3",
+      "en.intro.1",
+      "en.label-load-site.2",
+      "en.label-load-date.1",
+      "en.label-unload-site.1",
+      "en.label-unload-reference.2",
+      "en.label-goods.2",
+      "en.label-package.2",
+      "en.label-loading-meters.2",
+      "en.label-customer-reference.1",
+      "en.closing.3",
+      "en.signoff.3",
+      "en.role.2",
+      "en.sig-tel.2",
+      "en.disclaimer.1",
+      "fr.forward-note.3",
+      "fr.forward-header.1",
+      "fr.fwd-prefix.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "HEIRDCHEMST01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "heirdijk-chemie.example"
+      },
+      "invoice_party_code": {
+        "expected": "HEIRDCHEMST01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "VK654840",
+        "basis": "mail",
+        "stated": true,
+        "surface": "VK654840"
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "NLUTR008",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Kanaaldijk 7, 3542 DE Utrecht"
+      },
+      "load_date": {
+        "expected": "2026-12-15",
+        "basis": "mail",
+        "stated": true,
+        "surface": "Tue 15 Dec"
+      },
+      "load_time": {
+        "expected": "10:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "VK654840",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "BEGNT015",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Zwalkamp Logistiek Centrum NV (Ghent)"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "80829875",
+        "basis": "mail",
+        "stated": true,
+        "surface": "80829875"
+      },
+      "goods_description": {
+        "expected": "CAUSTIC SODA 50%",
+        "basis": "habit",
+        "stated": false,
+        "surface": "chemicals"
+      },
+      "product_group": {
+        "expected": "CHEMICALS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "IBC",
+        "basis": "mail",
+        "stated": true,
+        "surface": "IBCs"
+      },
+      "package_count": {
+        "expected": "16",
+        "basis": "mail",
+        "stated": true,
+        "surface": "16 IBCs"
+      },
+      "gross_weight_kg": {
+        "expected": "21000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "mail",
+        "stated": true,
+        "surface": "13.6 lm"
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "drifted_habit",
+      "new_lane"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "address",
+          "candidates": [
+            "NLUTR008"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "BEGNT015"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": false,
+      "sender_domain": "scheldt-forwarding.example",
+      "drift": [
+        {
+          "kind": "weight_change",
+          "field": "gross_weight_kg",
+          "day": "2026-09-30",
+          "new": "21000",
+          "history_mode": "24000"
+        }
+      ],
+      "lane_last_order": ""
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

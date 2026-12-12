@@ -1,0 +1,206 @@
+[
+  {
+    "mail_id": "dev-012",
+    "split": "dev",
+    "booster": false,
+    "received_at": "2026-12-02T10:22:21+01:00",
+    "sender": "Hilde Mertens <hilde.mertens@demervliet-warehousing.example>",
+    "customer_code": "EDERHCONHAM01",
+    "lane": [
+      "BEBRU003",
+      "DEFRA001"
+    ],
+    "style": "warehouse",
+    "language": "nl",
+    "template_ids": [
+      "nl.package-plt.2",
+      "nl.equipment-13-6-tautliner.1",
+      "nl.subject-plain.2",
+      "nl.greeting-formal.4",
+      "nl.warehouse-unnamed.2",
+      "nl.label-load-site.1",
+      "nl.label-load-date.2",
+      "nl.label-load-time.2",
+      "nl.label-load-reference.2",
+      "nl.label-unload-site.2",
+      "nl.label-goods.2",
+      "nl.label-package.2",
+      "nl.label-equipment.1",
+      "nl.signoff.4",
+      "nl.role.2",
+      "nl.sig-tel.1",
+      "nl.sig-fax.1",
+      "nl.disclaimer.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "EDERHCONHAM01",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "invoice_party_code": {
+        "expected": "EDERHCONHAM01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "mail",
+        "stated": true,
+        "surface": "huifwagen"
+      },
+      "load_site_code": {
+        "expected": "BEBRU003",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Demervliet Warehousing (Brussel)"
+      },
+      "load_date": {
+        "expected": "2026-12-03",
+        "basis": "mail",
+        "stated": true,
+        "surface": "morgen"
+      },
+      "load_time": {
+        "expected": "07:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "7 uur"
+      },
+      "load_reference": {
+        "expected": "PK69263557",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PK69263557"
+      },
+      "unload_site_code": {
+        "expected": "DEFRA001",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Steinfurt"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "CEMENT CEM II IN BAGS",
+        "basis": "mail",
+        "stated": true,
+        "surface": "CEMENT CEM II IN BAGS"
+      },
+      "product_group": {
+        "expected": "CONSTRUCT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "europallets"
+      },
+      "package_count": {
+        "expected": "26",
+        "basis": "mail",
+        "stated": true,
+        "surface": "26 europallets"
+      },
+      "gross_weight_kg": {
+        "expected": "26000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "principal_unnamed",
+      "drifted_habit",
+      "ambiguous_site",
+      "relative_date",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "BEBRU002",
+            "BEBRU003",
+            "BEBRU023"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "abbrev",
+          "candidates": [
+            "DEFRA001"
+          ]
+        }
+      },
+      "load_date_kind": "relative",
+      "principal_named": false,
+      "sender_domain": "demervliet-warehousing.example",
+      "drift": [
+        {
+          "kind": "department_change",
+          "field": "department_code",
+          "day": "2026-05-29",
+          "new": "KA1",
+          "history_mode": "EXP"
+        }
+      ],
+      "lane_last_order": "2026-11-27"
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

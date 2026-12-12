@@ -1,0 +1,196 @@
+[
+  {
+    "mail_id": "test-027",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-07T13:25:45+01:00",
+    "sender": "Jan Aerts <jan.aerts@scheldt-forwarding.example>",
+    "customer_code": "DOMIGCHELGG01",
+    "lane": [
+      "BELGG038",
+      "FRDKK011"
+    ],
+    "style": "forward:formal",
+    "language": "fr",
+    "template_ids": [
+      "fr.goods-liquid.2",
+      "fr.subject-plain.3",
+      "fr.greeting-formal.1",
+      "fr.intro.3",
+      "fr.label-load-site.2",
+      "fr.label-load-date.2",
+      "fr.label-unload-site.3",
+      "fr.label-goods.1",
+      "fr.label-customer-reference.2",
+      "fr.unload-open.2",
+      "fr.closing.2",
+      "fr.signoff.1",
+      "fr.role.4",
+      "fr.sig-tel.2",
+      "fr.disclaimer.1",
+      "nl.forward-note.3",
+      "nl.forward-header.2",
+      "nl.fwd-prefix.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "DOMIGCHELGG01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "domignac-polymeres.example"
+      },
+      "invoice_party_code": {
+        "expected": "DOMIGCHELGG01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "2026490790",
+        "basis": "mail",
+        "stated": true,
+        "surface": "2026490790"
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "EXP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BELGG038",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Domignac Polymères Site 1, 149 Quai des Usines, 4000 Liège"
+      },
+      "load_date": {
+        "expected": "2026-12-08",
+        "basis": "mail",
+        "stated": true,
+        "surface": "mardi 8 décembre"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "2026490790",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "FRDKK011",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Serac Entrepôts, 64 Rue des Entrepôts, 59640 Dunkerque"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "06:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "EPOXY RESIN LIQUID",
+        "basis": "habit",
+        "stated": false,
+        "surface": "liquides"
+      },
+      "product_group": {
+        "expected": "CHEMICALS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "DRUM",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "80",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "15600",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "old_lane",
+      "unseen_template"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BELGG038"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "FRDKK011"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": false,
+      "sender_domain": "scheldt-forwarding.example",
+      "lane_last_order": "2026-07-02",
+      "unseen_ids": [
+        "fr.greeting-formal.1",
+        "nl.forward-note.3"
+      ]
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

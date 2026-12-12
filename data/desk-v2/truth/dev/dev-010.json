@@ -1,0 +1,189 @@
+[
+  {
+    "mail_id": "dev-010",
+    "split": "dev",
+    "booster": false,
+    "received_at": "2026-12-02T07:51:08+01:00",
+    "sender": "Wim Willems <wim.willems@scheldt-forwarding.example>",
+    "customer_code": "MARERFOOLIL01",
+    "lane": [
+      "FRLIL035",
+      "BEMEC009"
+    ],
+    "style": "forward:short",
+    "language": "fr",
+    "template_ids": [
+      "fr.goods-food.1",
+      "fr.package-plt.2",
+      "fr.subject-ref.2",
+      "fr.greeting.1",
+      "fr.load-line.4",
+      "fr.unload-usual.2",
+      "fr.cargo-line.3",
+      "fr.release-line.2",
+      "fr.delivery-line.2",
+      "fr.ref-line.1",
+      "fr.decoy.5",
+      "fr.decoy.6",
+      "fr.decoy.1",
+      "nl.forward-note.4",
+      "nl.forward-header.2",
+      "nl.fwd-prefix.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "MARERFOOLIL01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "marery-foods.example"
+      },
+      "invoice_party_code": {
+        "expected": "MARERFOOLIL01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "TR365212",
+        "basis": "mail",
+        "stated": true,
+        "surface": "TR365212"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "FRLIL035",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Marery Foods Site 1 (Lille)"
+      },
+      "load_date": {
+        "expected": "2026-12-02",
+        "basis": "mail",
+        "stated": true,
+        "surface": "02/12/2026"
+      },
+      "load_time": {
+        "expected": "08:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "8h"
+      },
+      "load_reference": {
+        "expected": "FR6169689",
+        "basis": "mail",
+        "stated": true,
+        "surface": "FR6169689"
+      },
+      "unload_site_code": {
+        "expected": "BEMEC009",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_date": {
+        "expected": "2026-12-03",
+        "basis": "mail",
+        "stated": true,
+        "surface": "03/12/2026"
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "DN6070420",
+        "basis": "mail",
+        "stated": true,
+        "surface": "DN6070420"
+      },
+      "goods_description": {
+        "expected": "DRY PET FOOD",
+        "basis": "habit",
+        "stated": false,
+        "surface": "denrées"
+      },
+      "product_group": {
+        "expected": "FOOD",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "europalettes"
+      },
+      "package_count": {
+        "expected": "33",
+        "basis": "mail",
+        "stated": true,
+        "surface": "33 europalettes"
+      },
+      "gross_weight_kg": {
+        "expected": "22000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "old_lane",
+      "reference_shape"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "FRLIL035"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": false,
+      "sender_domain": "scheldt-forwarding.example",
+      "lane_last_order": "2026-09-17",
+      "decoys": [
+        "J571441",
+        "K-0645/26",
+        "Q-2026-4472"
+      ]
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

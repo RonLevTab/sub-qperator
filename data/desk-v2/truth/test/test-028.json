@@ -1,0 +1,221 @@
+[
+  {
+    "mail_id": "test-028",
+    "split": "test",
+    "booster": true,
+    "received_at": "2026-12-07T14:01:28+01:00",
+    "sender": "Julien Martin <julien.martin@belmont.example>",
+    "customer_code": "BELMOSTECRL01",
+    "lane": [
+      "BECRL013",
+      "ITMIL013"
+    ],
+    "style": "quoted:form",
+    "language": "fr",
+    "template_ids": [
+      "fr.package-coil.2",
+      "fr.subject-plain.2",
+      "fr.form-title.3",
+      "fr.label-load-site.3",
+      "fr.label-load-date.2",
+      "fr.label-unload-site.2",
+      "fr.label-unload-date.1",
+      "fr.label-unload-time.2",
+      "fr.label-unload-reference.1",
+      "fr.label-package.2",
+      "fr.label-weight.2",
+      "fr.label-customer-reference.1",
+      "fr.signoff.1",
+      "fr.role.3",
+      "fr.sig-tel.2",
+      "fr.subject-ref.3",
+      "fr.goods-coils.1",
+      "fr.greeting.1",
+      "fr.load-line.1",
+      "fr.unload-line.2",
+      "fr.cargo-line.4",
+      "fr.ref-line.4",
+      "fr.closing.2",
+      "fr.quoted-intro.2",
+      "fr.reply-header.1",
+      "fr.re-prefix.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "BELMOSTECRL01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "belmont.example"
+      },
+      "invoice_party_code": {
+        "expected": "BELMOSTECRL01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4518734474",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4518734474"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "COIL TRAILER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BECRL013",
+        "basis": "directory",
+        "stated": true,
+        "surface": "BAS"
+      },
+      "load_date": {
+        "expected": "2026-12-14",
+        "basis": "mail",
+        "stated": true,
+        "surface": "14/12/2026"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "4518734474",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "ITMIL013",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Boreri Commerciale, Via dell'Artigianato 125, 20138 Milan"
+      },
+      "unload_date": {
+        "expected": "2026-12-17",
+        "basis": "mail",
+        "stated": true,
+        "surface": "jeudi 17 décembre"
+      },
+      "unload_time": {
+        "expected": "06:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "6h"
+      },
+      "unload_reference": {
+        "expected": "BL792297",
+        "basis": "mail",
+        "stated": true,
+        "surface": "BL792297"
+      },
+      "goods_description": {
+        "expected": "COLD ROLLED COILS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "STEEL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "COIL",
+        "basis": "mail",
+        "stated": true,
+        "surface": "coils"
+      },
+      "package_count": {
+        "expected": "2",
+        "basis": "mail",
+        "stated": true,
+        "surface": "2 coils"
+      },
+      "gross_weight_kg": {
+        "expected": "23990",
+        "basis": "mail",
+        "stated": true,
+        "surface": "23 990 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "drifted_habit",
+      "ambiguous_site",
+      "quoted_stale_order",
+      "unseen_template",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "abbrev",
+          "candidates": [
+            "BEBRG003",
+            "BECRL013",
+            "BECRL014",
+            "BEKAL013"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "ITMIL013"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "sender_domain": "belmont.example",
+      "drift": [
+        {
+          "kind": "department_change",
+          "field": "department_code",
+          "day": "2026-06-10",
+          "new": "KA1",
+          "history_mode": "EXP"
+        }
+      ],
+      "lane_last_order": "2026-11-26",
+      "stale_order": {
+        "order_no": "SF419278",
+        "customer_reference": "4600227890"
+      },
+      "unseen_ids": [
+        "fr.subject-ref.3"
+      ]
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

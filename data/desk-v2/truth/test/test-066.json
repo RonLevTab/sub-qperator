@@ -1,0 +1,1089 @@
+[
+  {
+    "mail_id": "test-066",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-11T09:34:23+01:00",
+    "sender": "Inge Verhoeven <inge.verhoeven@wesdonk-opslag.example>",
+    "customer_code": "BELMOSTECRL01",
+    "lane": [
+      "BEGNT012",
+      "ITMIL013"
+    ],
+    "style": "warehouse_list:xlsx",
+    "language": "nl",
+    "template_ids": [
+      "nl.goods-steel.1",
+      "nl.package-plt.1",
+      "nl.package-plt.2",
+      "nl.goods-building.1",
+      "nl.label-principal.3",
+      "nl.label-load-date.2",
+      "nl.label-load-time.2",
+      "nl.label-load-site.2",
+      "nl.label-unload-site.2",
+      "nl.label-load-reference.2",
+      "nl.label-goods.1",
+      "nl.label-package.2",
+      "nl.label-weight.1",
+      "nl.list-attached.2",
+      "nl.file-word.1",
+      "nl.list-title.1",
+      "nl.list-close.1",
+      "nl.greeting.1",
+      "nl.signoff.2",
+      "nl.role.1",
+      "nl.sig-tel.1",
+      "nl.sig-fax.1",
+      "nl.subject-list.2"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "BELMOSTECRL01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Belmont Aciers"
+      },
+      "invoice_party_code": {
+        "expected": "BELMOSTECRL01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 MEGA",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEGNT012",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Gent"
+      },
+      "load_date": {
+        "expected": "2026-12-14",
+        "basis": "mail",
+        "stated": true,
+        "surface": "14-12-26"
+      },
+      "load_time": {
+        "expected": "07:30",
+        "basis": "mail",
+        "stated": true,
+        "surface": "07:30"
+      },
+      "load_reference": {
+        "expected": "PU347031",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PU347031"
+      },
+      "unload_site_code": {
+        "expected": "ITMIL013",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Boreri Commerciale, Via dell'Artigianato 125, 20138 Milano"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "08:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "STEEL SHEETS 2MM",
+        "basis": "habit",
+        "stated": false,
+        "surface": "staal"
+      },
+      "product_group": {
+        "expected": "STEEL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "europallets"
+      },
+      "package_count": {
+        "expected": "12",
+        "basis": "mail",
+        "stated": true,
+        "surface": "12 europallets"
+      },
+      "gross_weight_kg": {
+        "expected": "24000",
+        "basis": "mail",
+        "stated": true,
+        "surface": "24.000 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "drifted_habit",
+      "ambiguous_site",
+      "multi_load",
+      "multi_principal",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "BEGNT010",
+            "BEGNT012",
+            "BEGNT030"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "ITMIL013"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "xlsx",
+      "sender_domain": "wesdonk-opslag.example",
+      "drift": [
+        {
+          "kind": "equipment_switch",
+          "field": "equipment_type",
+          "day": "2026-09-28",
+          "new": "13.6 MEGA",
+          "history_mode": "13.6 TAUTLINER"
+        },
+        {
+          "kind": "department_change",
+          "field": "department_code",
+          "day": "2026-06-10",
+          "new": "KA1",
+          "history_mode": "EXP"
+        }
+      ],
+      "lane_last_order": "2026-11-26"
+    },
+    "order_index": 0,
+    "order_count": 5
+  },
+  {
+    "mail_id": "test-066",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-11T09:34:23+01:00",
+    "sender": "Inge Verhoeven <inge.verhoeven@wesdonk-opslag.example>",
+    "customer_code": "THORNCONBHX01",
+    "lane": [
+      "BEGNT012",
+      "BEANR039"
+    ],
+    "style": "warehouse_list:xlsx",
+    "language": "nl",
+    "template_ids": [
+      "nl.goods-steel.1",
+      "nl.package-plt.1",
+      "nl.package-plt.2",
+      "nl.goods-building.1",
+      "nl.label-principal.3",
+      "nl.label-load-date.2",
+      "nl.label-load-time.2",
+      "nl.label-load-site.2",
+      "nl.label-unload-site.2",
+      "nl.label-load-reference.2",
+      "nl.label-goods.1",
+      "nl.label-package.2",
+      "nl.label-weight.1",
+      "nl.list-attached.2",
+      "nl.file-word.1",
+      "nl.list-title.1",
+      "nl.list-close.1",
+      "nl.greeting.1",
+      "nl.signoff.2",
+      "nl.role.1",
+      "nl.sig-tel.1",
+      "nl.sig-fax.1",
+      "nl.subject-list.2"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "THORNCONBHX01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Thorndale Building Products"
+      },
+      "invoice_party_code": {
+        "expected": "THORNCONBHX01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "DOM",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 MEGA",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEGNT012",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Gent"
+      },
+      "load_date": {
+        "expected": "2026-12-16",
+        "basis": "mail",
+        "stated": true,
+        "surface": "16-12-26"
+      },
+      "load_time": {
+        "expected": "10:30",
+        "basis": "mail",
+        "stated": true,
+        "surface": "10:30"
+      },
+      "load_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "BEANR039",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Noorderlaan 119, 2018 Antwerpen"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "MINERAL WOOL PANELS",
+        "basis": "habit",
+        "stated": false,
+        "surface": "bouwmaterialen"
+      },
+      "product_group": {
+        "expected": "CONSTRUCT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "europallets"
+      },
+      "package_count": {
+        "expected": "30",
+        "basis": "mail",
+        "stated": true,
+        "surface": "30 europallets"
+      },
+      "gross_weight_kg": {
+        "expected": "6000",
+        "basis": "mail",
+        "stated": true,
+        "surface": "6.000 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "old_lane",
+      "multi_load",
+      "multi_principal"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "BEGNT012"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "address",
+          "candidates": [
+            "BEANR039"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "xlsx",
+      "sender_domain": "wesdonk-opslag.example",
+      "lane_last_order": "2026-07-02"
+    },
+    "order_index": 1,
+    "order_count": 5
+  },
+  {
+    "mail_id": "test-066",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-11T09:34:23+01:00",
+    "sender": "Inge Verhoeven <inge.verhoeven@wesdonk-opslag.example>",
+    "customer_code": "BELMOSTECRL01",
+    "lane": [
+      "BEGNT012",
+      "ITMIL013"
+    ],
+    "style": "warehouse_list:xlsx",
+    "language": "nl",
+    "template_ids": [
+      "nl.goods-steel.1",
+      "nl.package-plt.1",
+      "nl.package-plt.2",
+      "nl.goods-building.1",
+      "nl.label-principal.3",
+      "nl.label-load-date.2",
+      "nl.label-load-time.2",
+      "nl.label-load-site.2",
+      "nl.label-unload-site.2",
+      "nl.label-load-reference.2",
+      "nl.label-goods.1",
+      "nl.label-package.2",
+      "nl.label-weight.1",
+      "nl.list-attached.2",
+      "nl.file-word.1",
+      "nl.list-title.1",
+      "nl.list-close.1",
+      "nl.greeting.1",
+      "nl.signoff.2",
+      "nl.role.1",
+      "nl.sig-tel.1",
+      "nl.sig-fax.1",
+      "nl.subject-list.2"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "BELMOSTECRL01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Belmont Aciers"
+      },
+      "invoice_party_code": {
+        "expected": "BELMOSTECRL01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 MEGA",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEGNT012",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Gent"
+      },
+      "load_date": {
+        "expected": "2026-12-16",
+        "basis": "mail",
+        "stated": true,
+        "surface": "16-12-26"
+      },
+      "load_time": {
+        "expected": "08:30",
+        "basis": "mail",
+        "stated": true,
+        "surface": "08:30"
+      },
+      "load_reference": {
+        "expected": "PU519021",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PU519021"
+      },
+      "unload_site_code": {
+        "expected": "ITMIL013",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Boreri Commerciale, Via dell'Artigianato 125, 20138 Milano"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "08:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "STEEL SHEETS 2MM",
+        "basis": "habit",
+        "stated": false,
+        "surface": "staal"
+      },
+      "product_group": {
+        "expected": "STEEL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "europallets"
+      },
+      "package_count": {
+        "expected": "12",
+        "basis": "mail",
+        "stated": true,
+        "surface": "12 europallets"
+      },
+      "gross_weight_kg": {
+        "expected": "24160",
+        "basis": "mail",
+        "stated": true,
+        "surface": "24.160 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "drifted_habit",
+      "ambiguous_site",
+      "multi_load",
+      "multi_principal",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "BEGNT010",
+            "BEGNT012",
+            "BEGNT030"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "ITMIL013"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "xlsx",
+      "sender_domain": "wesdonk-opslag.example",
+      "drift": [
+        {
+          "kind": "equipment_switch",
+          "field": "equipment_type",
+          "day": "2026-09-28",
+          "new": "13.6 MEGA",
+          "history_mode": "13.6 TAUTLINER"
+        },
+        {
+          "kind": "department_change",
+          "field": "department_code",
+          "day": "2026-06-10",
+          "new": "KA1",
+          "history_mode": "EXP"
+        }
+      ],
+      "lane_last_order": "2026-11-26"
+    },
+    "order_index": 2,
+    "order_count": 5
+  },
+  {
+    "mail_id": "test-066",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-11T09:34:23+01:00",
+    "sender": "Inge Verhoeven <inge.verhoeven@wesdonk-opslag.example>",
+    "customer_code": "BELMOSTECRL01",
+    "lane": [
+      "BEGNT012",
+      "ITMIL013"
+    ],
+    "style": "warehouse_list:xlsx",
+    "language": "nl",
+    "template_ids": [
+      "nl.goods-steel.1",
+      "nl.package-plt.1",
+      "nl.package-plt.2",
+      "nl.goods-building.1",
+      "nl.label-principal.3",
+      "nl.label-load-date.2",
+      "nl.label-load-time.2",
+      "nl.label-load-site.2",
+      "nl.label-unload-site.2",
+      "nl.label-load-reference.2",
+      "nl.label-goods.1",
+      "nl.label-package.2",
+      "nl.label-weight.1",
+      "nl.list-attached.2",
+      "nl.file-word.1",
+      "nl.list-title.1",
+      "nl.list-close.1",
+      "nl.greeting.1",
+      "nl.signoff.2",
+      "nl.role.1",
+      "nl.sig-tel.1",
+      "nl.sig-fax.1",
+      "nl.subject-list.2"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "BELMOSTECRL01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Belmont Aciers"
+      },
+      "invoice_party_code": {
+        "expected": "BELMOSTECRL01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 MEGA",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEGNT012",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Gent"
+      },
+      "load_date": {
+        "expected": "2026-12-17",
+        "basis": "mail",
+        "stated": true,
+        "surface": "17-12-26"
+      },
+      "load_time": {
+        "expected": "12:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "12:00"
+      },
+      "load_reference": {
+        "expected": "PU823525",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PU823525"
+      },
+      "unload_site_code": {
+        "expected": "ITMIL013",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Boreri Commerciale, Via dell'Artigianato 125, 20138 Milano"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "08:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "STEEL SHEETS 2MM",
+        "basis": "habit",
+        "stated": false,
+        "surface": "staal"
+      },
+      "product_group": {
+        "expected": "STEEL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "europallets"
+      },
+      "package_count": {
+        "expected": "9",
+        "basis": "mail",
+        "stated": true,
+        "surface": "9 europallets"
+      },
+      "gross_weight_kg": {
+        "expected": "18000",
+        "basis": "mail",
+        "stated": true,
+        "surface": "18.000 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "drifted_habit",
+      "ambiguous_site",
+      "mail_overrides_habit",
+      "multi_load",
+      "multi_principal",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "BEGNT010",
+            "BEGNT012",
+            "BEGNT030"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "ITMIL013"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "xlsx",
+      "sender_domain": "wesdonk-opslag.example",
+      "drift": [
+        {
+          "kind": "equipment_switch",
+          "field": "equipment_type",
+          "day": "2026-09-28",
+          "new": "13.6 MEGA",
+          "history_mode": "13.6 TAUTLINER"
+        },
+        {
+          "kind": "department_change",
+          "field": "department_code",
+          "day": "2026-06-10",
+          "new": "KA1",
+          "history_mode": "EXP"
+        }
+      ],
+      "lane_last_order": "2026-11-26",
+      "overrides": {
+        "package_count": {
+          "stated": "9",
+          "habit": "12"
+        },
+        "gross_weight_kg": {
+          "stated": "18000",
+          "habit": "24000"
+        }
+      }
+    },
+    "order_index": 3,
+    "order_count": 5
+  },
+  {
+    "mail_id": "test-066",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-11T09:34:23+01:00",
+    "sender": "Inge Verhoeven <inge.verhoeven@wesdonk-opslag.example>",
+    "customer_code": "BELMOSTECRL01",
+    "lane": [
+      "BEGNT012",
+      "ITMIL013"
+    ],
+    "style": "warehouse_list:xlsx",
+    "language": "nl",
+    "template_ids": [
+      "nl.goods-steel.1",
+      "nl.package-plt.1",
+      "nl.package-plt.2",
+      "nl.goods-building.1",
+      "nl.label-principal.3",
+      "nl.label-load-date.2",
+      "nl.label-load-time.2",
+      "nl.label-load-site.2",
+      "nl.label-unload-site.2",
+      "nl.label-load-reference.2",
+      "nl.label-goods.1",
+      "nl.label-package.2",
+      "nl.label-weight.1",
+      "nl.list-attached.2",
+      "nl.file-word.1",
+      "nl.list-title.1",
+      "nl.list-close.1",
+      "nl.greeting.1",
+      "nl.signoff.2",
+      "nl.role.1",
+      "nl.sig-tel.1",
+      "nl.sig-fax.1",
+      "nl.subject-list.2"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "BELMOSTECRL01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Belmont Aciers"
+      },
+      "invoice_party_code": {
+        "expected": "BELMOSTECRL01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 MEGA",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEGNT012",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Gent"
+      },
+      "load_date": {
+        "expected": "2026-12-18",
+        "basis": "mail",
+        "stated": true,
+        "surface": "18-12-26"
+      },
+      "load_time": {
+        "expected": "13:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "13:00"
+      },
+      "load_reference": {
+        "expected": "PU133204",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PU133204"
+      },
+      "unload_site_code": {
+        "expected": "ITMIL013",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Boreri Commerciale, Via dell'Artigianato 125, 20138 Milano"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "08:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "STEEL SHEETS 2MM",
+        "basis": "habit",
+        "stated": false,
+        "surface": "staal"
+      },
+      "product_group": {
+        "expected": "STEEL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "europallets"
+      },
+      "package_count": {
+        "expected": "10",
+        "basis": "mail",
+        "stated": true,
+        "surface": "10 europallets"
+      },
+      "gross_weight_kg": {
+        "expected": "20000",
+        "basis": "mail",
+        "stated": true,
+        "surface": "20.000 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "drifted_habit",
+      "ambiguous_site",
+      "mail_overrides_habit",
+      "multi_load",
+      "multi_principal",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "BEGNT010",
+            "BEGNT012",
+            "BEGNT030"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "ITMIL013"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "xlsx",
+      "sender_domain": "wesdonk-opslag.example",
+      "drift": [
+        {
+          "kind": "equipment_switch",
+          "field": "equipment_type",
+          "day": "2026-09-28",
+          "new": "13.6 MEGA",
+          "history_mode": "13.6 TAUTLINER"
+        },
+        {
+          "kind": "department_change",
+          "field": "department_code",
+          "day": "2026-06-10",
+          "new": "KA1",
+          "history_mode": "EXP"
+        }
+      ],
+      "lane_last_order": "2026-11-26",
+      "overrides": {
+        "package_count": {
+          "stated": "10",
+          "habit": "12"
+        },
+        "gross_weight_kg": {
+          "stated": "20000",
+          "habit": "24000"
+        }
+      }
+    },
+    "order_index": 4,
+    "order_count": 5
+  }
+]

@@ -1,0 +1,191 @@
+[
+  {
+    "mail_id": "test-020",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-07T09:34:54+01:00",
+    "sender": "Jan Visser <jan.visser@linmans.example>",
+    "customer_code": "LINMAAUTEIN01",
+    "lane": [
+      "NLEIN008",
+      "BELGG014"
+    ],
+    "style": "table",
+    "language": "nl",
+    "template_ids": [
+      "nl.when-vague.4",
+      "nl.package-crate.1",
+      "nl.subject-plain.2",
+      "nl.label-unload-site.1",
+      "nl.label-goods.1",
+      "nl.label-package.2",
+      "nl.label-weight.1",
+      "nl.label-loading-meters.1",
+      "nl.label-customer-reference.2",
+      "nl.greeting.1",
+      "nl.intro.1",
+      "nl.load-usual.4",
+      "nl.signoff.4",
+      "nl.role.3",
+      "nl.sig-tel.2",
+      "nl.sig-fax.1",
+      "nl.sig-vat.2"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "LINMAAUTEIN01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "linmans.example"
+      },
+      "invoice_party_code": {
+        "expected": "LINMAAUTEIN01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4585155047",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4585155047"
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "NLEIN008",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": "asap"
+      },
+      "load_time": {
+        "expected": "08:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "LIN-4585155047",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "BELGG014",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Liège"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "10:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "ENGINE PARTS",
+        "basis": "mail",
+        "stated": true,
+        "surface": "ENGINE PARTS"
+      },
+      "product_group": {
+        "expected": "AUTOMOTIVE",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "CRATE",
+        "basis": "mail",
+        "stated": true,
+        "surface": "kisten"
+      },
+      "package_count": {
+        "expected": "30",
+        "basis": "mail",
+        "stated": true,
+        "surface": "30 kisten"
+      },
+      "gross_weight_kg": {
+        "expected": "9980",
+        "basis": "mail",
+        "stated": true,
+        "surface": "9.980 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "mail",
+        "stated": true,
+        "surface": "13,6 lm"
+      }
+    },
+    "challenges": [
+      "ambiguous_site",
+      "date_is_week",
+      "unseen_template"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "unload_site_code": {
+          "kind": "city",
+          "candidates": [
+            "BELGG014",
+            "BELGG017",
+            "BELGG024"
+          ]
+        }
+      },
+      "load_date_kind": "vague",
+      "principal_named": false,
+      "sender_domain": "linmans.example",
+      "lane_last_order": "2026-10-13",
+      "unseen_ids": [
+        "nl.intro.1",
+        "nl.role.3"
+      ]
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

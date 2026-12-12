@@ -1,0 +1,189 @@
+[
+  {
+    "mail_id": "test-030",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-07T16:32:11+01:00",
+    "sender": "Kris Mulder <kris.mulder@rupelbaut-polymers.example>",
+    "customer_code": "RUPELCHEBRE01",
+    "lane": [
+      "NLBRE009",
+      "FRDKK007"
+    ],
+    "style": "short",
+    "language": "nl",
+    "template_ids": [
+      "nl.package-bag.1",
+      "nl.subject-plain.3",
+      "nl.load-line.2",
+      "nl.unload-usual.1",
+      "nl.cargo-line.3",
+      "nl.ref-line.1",
+      "nl.decoy.3",
+      "nl.closing.3"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "RUPELCHEBRE01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "rupelbaut-polymers.example"
+      },
+      "invoice_party_code": {
+        "expected": "RUPELCHEBRE01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "PO-741364",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PO-741364"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "XTR",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "NLBRE009",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Rupelbaut Polymers Plant 1, Breda"
+      },
+      "load_date": {
+        "expected": "2026-12-08",
+        "basis": "mail",
+        "stated": true,
+        "surface": "morgen"
+      },
+      "load_time": {
+        "expected": "13:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "PO-741364",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "FRDKK007",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "PO-741364",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "TITANIUM DIOXIDE RUTILE",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "CHEMICALS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "BAG",
+        "basis": "mail",
+        "stated": true,
+        "surface": "zakken"
+      },
+      "package_count": {
+        "expected": "768",
+        "basis": "mail",
+        "stated": true,
+        "surface": "768 zakken"
+      },
+      "gross_weight_kg": {
+        "expected": "19200",
+        "basis": "mail",
+        "stated": true,
+        "surface": "19.200 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "mail_overrides_habit",
+      "reference_shape",
+      "relative_date"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "NLBRE009"
+          ]
+        }
+      },
+      "load_date_kind": "relative",
+      "principal_named": true,
+      "sender_domain": "rupelbaut-polymers.example",
+      "lane_last_order": "2026-11-23",
+      "overrides": {
+        "package_count": {
+          "stated": "768",
+          "habit": "960"
+        },
+        "gross_weight_kg": {
+          "stated": "19200",
+          "habit": "24000"
+        }
+      },
+      "decoys": [
+        "WH-26-54498"
+      ]
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

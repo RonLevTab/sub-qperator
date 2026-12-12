@@ -107,6 +107,31 @@ phrases:
   label_loading_meters: ["Mètres de plancher", "LDM"]
   label_equipment: ["Véhicule", "Type de véhicule"]
   label_load_indicator: ["Type de chargement", "Complet/groupage"]
+  # desk v2 : listes de chargements, devis qui deviennent des réservations
+  list_intro: ["Veuillez trouver ci-dessous notre planning de chargement pour la semaine {week} :",
+               "Ci-dessous les chargements de la semaine prochaine :", "Planning semaine {week} :",
+               "Nos enlèvements pour les prochains jours :"]
+  list_attached: ["Veuillez trouver en pièce jointe notre planning de chargement semaine {week}.",
+                  "Ci-joint le planning de la semaine prochaine, merci de confirmer.",
+                  "Voir la liste des chargements en pièce jointe.", "Nos enlèvements de la semaine {week} sont en pièce jointe."]
+  list_title: ["Planning chargements semaine {week}", "Planning transport", "Enlèvements semaine {week}"]
+  list_close: ["Merci de confirmer les camions.", "Merci de nous prévenir si quelque chose n'est pas possible.",
+               "Merci pour la planification."]
+  principals_intro: ["Merci d'enlever les commandes suivantes dans notre entrepôt :",
+                     "Enlèvements dans notre entrepôt pour nos clients :", "Les chargements suivants sont prêts sur notre site :",
+                     "Merci d'organiser ces enlèvements depuis notre entrepôt :"]
+  label_principal: ["Donneur d'ordre", "Client", "Mandant"]
+  quote_request: ["Pouvez-vous nous faire un prix pour le transport suivant ?", "Merci de nous envoyer votre meilleur tarif pour :",
+                  "Combien coûterait un camion pour ce chargement ?", "Pouvez-vous nous chiffrer le transport ci-dessous ?"]
+  rate_reply: ["Merci pour votre demande. Notre tarif est de EUR {price} par camion, tout compris.",
+               "Nous pouvons proposer EUR {price} par camion, tout compris, valable jusqu'à la fin du mois.",
+               "Notre prix pour ce transport : EUR {price} tout compris."]
+  booking_ok: ["OK, merci de réserver :", "Merci, nous confirmons. Merci de planifier :", "D'accord, merci de planifier ceci :",
+               "C'est bon pour nous, vous pouvez y aller :"]
+  subject_quote: ["Demande de prix {load} - {unload}", "Demande de tarif", "Devis {load} > {unload}"]
+  subject_list: ["Planning semaine {week}", "Chargements semaine {week}", "Enlèvements semaine prochaine",
+                 "Planning transport semaine {week}"]
+  file_word: ["planning_chargements", "planning"]
 vocab:
   equipment:
     13.6 TAUTLINER: ["bâche", "semi bâchée", "tautliner"]

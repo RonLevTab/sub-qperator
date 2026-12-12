@@ -1,0 +1,184 @@
+[
+  {
+    "mail_id": "test-045",
+    "split": "test",
+    "booster": true,
+    "received_at": "2026-12-08T14:02:43+01:00",
+    "sender": "Jean Martin <jean.martin@marery-foods.example>",
+    "customer_code": "MARERFOOLIL01",
+    "lane": [
+      "FRLIL035",
+      "NLEIN003"
+    ],
+    "style": "short",
+    "language": "fr",
+    "template_ids": [
+      "fr.when-vague.4",
+      "fr.goods-food.2",
+      "fr.package-plt.1",
+      "fr.subject-ref.4",
+      "fr.greeting.1",
+      "fr.load-line.4",
+      "fr.unload-line.2",
+      "fr.cargo-line.3",
+      "fr.release-line.1",
+      "fr.ref-line.1",
+      "fr.closing.4"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "MARERFOOLIL01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "marery-foods.example"
+      },
+      "invoice_party_code": {
+        "expected": "MARERFOOLIL01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "TR774991",
+        "basis": "mail",
+        "stated": true,
+        "surface": "TR774991"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "XTR",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "FRLIL035",
+        "basis": "directory",
+        "stated": true,
+        "surface": "MFS"
+      },
+      "load_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": "asap"
+      },
+      "load_time": {
+        "expected": "08:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "FR0284733",
+        "basis": "mail",
+        "stated": true,
+        "surface": "FR0284733"
+      },
+      "unload_site_code": {
+        "expected": "NLEIN003",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Eindhoven"
+      },
+      "unload_date": {
+        "expected": "2026-12-10",
+        "basis": "mail",
+        "stated": true,
+        "surface": "10/12"
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "DRY PET FOOD",
+        "basis": "habit",
+        "stated": false,
+        "surface": "produits alimentaires"
+      },
+      "product_group": {
+        "expected": "FOOD",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "palettes"
+      },
+      "package_count": {
+        "expected": "32",
+        "basis": "mail",
+        "stated": true,
+        "surface": "32 palettes"
+      },
+      "gross_weight_kg": {
+        "expected": "22000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "old_lane",
+      "date_is_week"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "abbrev",
+          "candidates": [
+            "FRLIL035"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "city",
+          "candidates": [
+            "NLEIN003"
+          ]
+        }
+      },
+      "load_date_kind": "vague",
+      "principal_named": true,
+      "sender_domain": "marery-foods.example",
+      "lane_last_order": "2026-07-10"
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

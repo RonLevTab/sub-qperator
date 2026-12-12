@@ -1,4 +1,4 @@
-"""Write one RFC 5322 message: text/plain, with an html alternative when there is one."""
+"""Write one RFC 5322 message: text/plain, an html alternative when there is one, and attached files."""
 
 from __future__ import annotations
 
@@ -16,7 +16,8 @@ def address(name: str, email: str) -> Address:
 
 
 def message_bytes(*, sender: Address, to: list[Address], cc: list[Address], date: datetime, subject: str,
-                  message_id: str, plain: str, html: str = "", in_reply_to: str = "") -> bytes:
+                  message_id: str, plain: str, html: str = "", in_reply_to: str = "",
+                  attachments: tuple[tuple[str, str, bytes], ...] = ()) -> bytes:
     msg = EmailMessage()
     msg["From"] = sender
     msg["To"] = to
@@ -32,4 +33,11 @@ def message_bytes(*, sender: Address, to: list[Address], cc: list[Address], date
     if html:
         msg.add_alternative(html, subtype="html", cte="8bit")
         msg.set_boundary("==" + hashlib.sha256(message_id.encode()).hexdigest()[:24] + "==")
+    for name, mime, data in attachments:
+        maintype, _, subtype = mime.partition("/")
+        msg.add_attachment(data, maintype=maintype, subtype=subtype, filename=name)
+    if attachments:
+        tag = hashlib.sha256(message_id.encode()).hexdigest()[:24]
+        for n, part in enumerate(p for p in msg.walk() if p.is_multipart()):
+            part.set_boundary(f"=={tag}.{n}==")
     return msg.as_bytes(policy=policy.default)

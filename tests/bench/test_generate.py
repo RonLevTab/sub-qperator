@@ -1,10 +1,11 @@
-"""Self-checks of the synthetic desk in data/desk-v1: every tag, surface and cell is recomputed from the files."""
+"""Self-checks of the synthetic desks in data/: every tag, surface and cell is recomputed from the files."""
 
 from __future__ import annotations
 
 import csv
 import hashlib
 import json
+import os
 import re
 from collections import Counter, defaultdict
 from datetime import date
@@ -16,14 +17,16 @@ from typing import Any
 import pytest
 
 from bench import deskmodel as dm
-from bench.generate import HARD, SPLITS, build, differs, install
+from bench.generate import BIG_TOKENS, CHARS_PER_TOKEN, HARD, SETUPS, Setup, build, differs, install
 from bench.mailgen.lexicon import load_lexicons
-from bench.truth import TruthRecord, load_truths
+from bench.mailgen.lists import XLSX, pdf_strings
+from bench.truth import TruthRecord, load_truth
 from contextdesk.fieldtypes import canonical, parse, read_surface
+from contextdesk.mail import xlsx_to_text
 from contextdesk.profile import load_profile
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "data" / "desk-v1"
+DATA_ROOT = Path(os.environ.get("BENCH_DATA", ROOT / "data"))  # another folder of desks, e.g. a scratch build
 PROFILE = load_profile(ROOT / "profiles" / "road-freight.yaml")
 FIELDS = {f.key: f for f in PROFILE.fields}
 TYPED = ("date", "time", "weight", "integer", "decimal")
@@ -31,8 +34,8 @@ CUSTOMER_CODES = ("customer_code", "invoice_party_code")
 SITE_CODES = ("load_site_code", "unload_site_code")
 # Frozen flaw of desk-v1: three renamed group companies invoice to their old code, absent from customers.csv.
 ORPHAN_INVOICE = {"BRENNFOODUI01": "NIDDKFOODUI01", "VERNASTEWAA01": "VERBRSTEWAA01", "RIJVLPAPBRU01": "SCHELPAPBRU01"}
-
-pytestmark = pytest.mark.skipif(not (DATA / "manifest.json").exists(), reason="run bench.generate first")
+DESKS = {"desk-v1": (SETUPS["v1"], ORPHAN_INVOICE), "desk-v2": (SETUPS["v2"], {})}
+MAX_PRINCIPAL_MAILS = 5
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
@@ -40,33 +43,59 @@ def read_csv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(f))
 
 
-@pytest.fixture(scope="module")
-def desk() -> dict[str, Any]:
-    latent = json.loads((DATA / "latent" / "habits.json").read_text(encoding="utf-8"))
+def read_mail(raw: bytes) -> tuple[str, str, bool]:
+    """The mail as a reader gets it (headers, body, attachments as text), its body alone, and whether a PDF came with it."""
+    msg = BytesParser(policy=policy.default).parsebytes(raw)
+    head = "\n".join(f"{h}: {msg[h]}" for h in ("From", "To", "Cc", "Subject") if msg[h])
+    body = msg.get_body(("plain",)).get_content()
+    files, pdf = [], False
+    for part in msg.iter_attachments():
+        data = part.get_content()
+        if part.get_content_type() == XLSX:
+            files.append(xlsx_to_text(data))
+        elif part.get_content_type() == "application/pdf":
+            files.append("\n".join(pdf_strings(data)))
+            pdf = True
+    return "\n".join([head + "\n\n" + body, *files]), body, pdf
+
+
+@pytest.fixture(scope="module", params=sorted(DESKS))
+def desk(request: pytest.FixtureRequest) -> dict[str, Any]:
+    data = DATA_ROOT / request.param
+    if not (data / "manifest.json").exists():
+        pytest.skip(f"run bench.generate for {request.param} first")
+    setup, orphans = DESKS[request.param]
+    latent = json.loads((data / "latent" / "habits.json").read_text(encoding="utf-8"))
     canon = {e["old"]: e["new"] for e in latent["drift"] if e["kind"] == "site_migration"}
-    orders = read_csv(DATA / "tables" / "orders.csv")
+    orders = read_csv(data / "tables" / "orders.csv")
     lanes: dict[tuple[str, str, str], list[dict[str, str]]] = defaultdict(list)
+    used: dict[str, set[str]] = defaultdict(set)
     for row in orders:
         lanes[(row["customer_code"], canon.get(row["load_site_code"], row["load_site_code"]),
                canon.get(row["unload_site_code"], row["unload_site_code"]))].append(row)
+        used[row["customer_code"]].update(row[k] for k in SITE_CODES)
+    mails = {}
+    for split in ("dev", "test"):
+        for path in sorted((data / "truth" / split).glob("*.json")):
+            text, body, pdf = read_mail((data / "mails" / split / f"{path.stem}.eml").read_bytes())
+            mails[path.stem] = {"truths": load_truth(path), "text": text, "body": body, "pdf": pdf}
     return {
-        "orders": orders, "lanes": lanes, "canon": canon, "latent": latent,
-        "customers": {r["code"]: r for r in read_csv(DATA / "tables" / "customers.csv")},
-        "sites": {r["code"]: r for r in read_csv(DATA / "tables" / "sites.csv")},
-        "modes": json.loads((DATA / "latent" / "test_modes.json").read_text(encoding="utf-8")),
+        "name": request.param, "data": data, "setup": setup, "orphans": orphans, "mails": mails,
+        "orders": orders, "lanes": lanes, "used": used, "canon": canon, "latent": latent,
+        "manifest": json.loads((data / "manifest.json").read_text(encoding="utf-8")),
+        "customers": {r["code"]: r for r in read_csv(data / "tables" / "customers.csv")},
+        "sites": {r["code"]: r for r in read_csv(data / "tables" / "sites.csv")},
+        "modes": json.loads((data / "latent" / "test_modes.json").read_text(encoding="utf-8")),
     }
 
 
-@pytest.fixture(scope="module")
-def mails() -> dict[str, tuple[TruthRecord, str]]:
-    out = {}
-    for split in ("dev", "test"):
-        for truth in load_truths(DATA / "truth" / split):
-            raw = (DATA / "mails" / split / f"{truth.mail_id}.eml").read_bytes()
-            msg = BytesParser(policy=policy.default).parsebytes(raw)
-            head = "\n".join(f"{h}: {msg[h]}" for h in ("From", "To", "Cc", "Subject") if msg[h])
-            out[truth.mail_id] = (truth, head + "\n\n" + msg.get_body(("plain",)).get_content())
-    return out
+def records(desk: dict[str, Any]) -> list[tuple[TruthRecord, str]]:
+    return [(t, m["text"]) for m in desk["mails"].values() for t in m["truths"]]
+
+
+def modes_of(desk: dict[str, Any], truth: TruthRecord) -> dict[str, Any]:
+    entry = desk["modes"][truth.mail_id]
+    return entry["fields"] if "fields" in entry else entry["orders"][truth.order_index]["fields"]
 
 
 def short_name(name: str) -> str:
@@ -74,12 +103,16 @@ def short_name(name: str) -> str:
     return next((name[: -len(f) - 1] for f in forms if name.endswith(f" {f}")), name)
 
 
+def extra_folders(desk: dict[str, Any]) -> list[str]:
+    return ["distractors"] if desk["setup"].distractors else []
+
+
 # --- files -----------------------------------------------------------------------------------------
 
 
-def test_eml_files_are_well_formed() -> None:
-    for split, plan in (("dev", SPLITS[0]), ("test", SPLITS[1])):
-        files = sorted((DATA / "mails" / split).glob("*.eml"))
+def test_eml_files_are_well_formed(desk: dict[str, Any]) -> None:
+    for plan in desk["setup"].splits:
+        files = sorted((desk["data"] / "mails" / plan.name).glob("*.eml"))
         assert len(files) == plan.natural + plan.boosters
         for path in files:
             raw = path.read_bytes()
@@ -89,8 +122,13 @@ def test_eml_files_are_well_formed() -> None:
             assert msg.get_body(("plain",)) is not None
 
 
-def test_truths_validate_with_every_field(desk: dict[str, Any], mails: dict[str, tuple[TruthRecord, str]]) -> None:
-    for truth, _ in mails.values():
+def test_truths_validate_with_every_field(desk: dict[str, Any]) -> None:
+    for mail_id, mail in desk["mails"].items():
+        truths = mail["truths"]
+        assert [t.order_index for t in truths] == list(range(len(truths)))
+        assert {t.order_count for t in truths} == {len(truths)} and {t.mail_id for t in truths} == {mail_id}
+        assert len({(t.sender, t.style, t.received_at, t.booster) for t in truths}) == 1
+    for truth, _ in records(desk):
         assert list(truth.fields) == list(PROFILE.keys)
         assert truth.customer_code in desk["customers"]
         for key, ft in truth.fields.items():
@@ -103,10 +141,11 @@ def test_truths_validate_with_every_field(desk: dict[str, Any], mails: dict[str,
             assert ft.basis != "mail" or ft.stated
 
 
-def test_splits_lie_after_the_history(desk: dict[str, Any], mails: dict[str, tuple[TruthRecord, str]]) -> None:
+def test_splits_lie_after_the_history(desk: dict[str, Any]) -> None:
     refs = {r[k] for r in desk["orders"] for k in ("customer_reference", "load_reference", "unload_reference")}
-    plans = {p.name: p for p in SPLITS}
-    for truth, _ in mails.values():
+    plans = {p.name: p for p in desk["setup"].splits}
+    seen: set[str] = set()
+    for truth, _ in records(desk):
         plan = plans[truth.split]
         assert plan.first <= truth.received_at.date() <= plan.last
         for key in ("load_date", "unload_date"):
@@ -114,22 +153,36 @@ def test_splits_lie_after_the_history(desk: dict[str, Any], mails: dict[str, tup
                 assert date.fromisoformat(truth.fields[key].expected) > dm.HISTORY_END
         for key in ("customer_reference", "load_reference", "unload_reference"):
             assert not truth.fields[key].expected or truth.fields[key].expected not in refs
+        ref = truth.fields["customer_reference"].expected
+        assert not ref or ref not in seen, (truth.mail_id, ref)
+        seen.add(ref)
 
 
 # --- what the mail says ------------------------------------------------------------------------------
 
 
-def test_stated_surfaces_appear_and_read_back(mails: dict[str, tuple[TruthRecord, str]]) -> None:
-    for truth, text in mails.values():
+def test_stated_surfaces_appear_and_read_back(desk: dict[str, Any]) -> None:
+    for truth, text in records(desk):
         for key, ft in truth.fields.items():
             if not ft.stated:
                 continue
-            assert ft.surface and ft.surface in text, (truth.mail_id, key, ft.surface)
+            assert ft.surface and ft.surface in text, (truth.mail_id, truth.order_index, key, ft.surface)
             field = FIELDS[key]
             relative = key == "load_date" and truth.challenge_detail["load_date_kind"] == "relative"
             if field.type in TYPED and not relative:
                 value = read_surface(field, ft.surface, truth.received_at.date())
-                assert canonical(value) == ft.expected, (truth.mail_id, key, ft.surface)
+                assert canonical(value) == ft.expected, (truth.mail_id, truth.order_index, key, ft.surface)
+
+
+def test_each_load_of_a_list_has_its_own_row(desk: dict[str, Any]) -> None:
+    for mail in desk["mails"].values():
+        truths = mail["truths"]
+        if len(truths) < 2:
+            continue
+        rows = {(t.customer_code, t.lane, t.fields["load_date"].expected) for t in truths}
+        assert len(rows) == len(truths), truths[0].mail_id
+        assert len({t.lane for t in truths}) >= 2 or len({t.customer_code for t in truths}) >= 2
+        assert len({t.fields["load_date"].expected for t in truths}) >= 2
 
 
 def written_weights(kg: int) -> set[str]:
@@ -137,15 +190,15 @@ def written_weights(kg: int) -> set[str]:
     return {str(kg), grouped, grouped.replace(",", "."), grouped.replace(",", " "), grouped.replace(",", " ")}
 
 
-def test_unstated_distinctive_values_stay_out(desk: dict[str, Any], mails: dict[str, tuple[TruthRecord, str]]) -> None:
-    for truth, text in mails.values():
+def test_unstated_distinctive_values_stay_out(desk: dict[str, Any]) -> None:
+    for truth, text in records(desk):
         f = truth.fields
         stated_ref = f["customer_reference"].expected if f["customer_reference"].stated else None
         for key in ("load_reference", "unload_reference"):
             if f[key].expected and not f[key].stated and f[key].expected != stated_ref:
                 assert f[key].expected not in text, (truth.mail_id, key)
         weight = f["gross_weight_kg"]
-        habit = desk["modes"][truth.mail_id]["fields"]["gross_weight_kg"]["habit_mode"]
+        habit = modes_of(desk, truth)["gross_weight_kg"]["habit_mode"]
         if not weight.stated and weight.expected != habit and int(weight.expected) >= 1000:
             for form in written_weights(int(weight.expected)):
                 assert not re.search(rf"(?<![\d.,]){re.escape(form)}(?!\d)", text), (truth.mail_id, form)
@@ -154,41 +207,45 @@ def test_unstated_distinctive_values_stay_out(desk: dict[str, Any], mails: dict[
 # --- tables ------------------------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("folder", ["tables", "distractors"])
-def test_order_cells_are_valid(folder: str, desk: dict[str, Any]) -> None:
-    customers = set(desk["customers"]) | {r["code"] for r in read_csv(DATA / "distractors" / "customers.csv")}
-    sites = set(desk["sites"]) | {r["code"] for r in read_csv(DATA / "distractors" / "sites.csv")}
-    with (DATA / folder / "orders.csv").open(encoding="utf-8", newline="") as f:
-        reader = csv.DictReader(f)
-        assert reader.fieldnames == ["order_no", "order_date", *PROFILE.keys]
-        for row in reader:
-            assert dm.HISTORY_START.isoformat() <= row["order_date"] <= dm.HISTORY_END.isoformat()
-            for key in PROFILE.keys:
-                if row[key]:
-                    assert not parse(FIELDS[key], row[key]).reformatted, (row["order_no"], key, row[key])
-            assert row["customer_code"] in customers
-            assert row["invoice_party_code"] in customers or ORPHAN_INVOICE.get(row["customer_code"]) == row[
-                "invoice_party_code"], row["order_no"]
-            assert row["load_site_code"] in sites and row["unload_site_code"] in sites
+def test_order_cells_are_valid(desk: dict[str, Any]) -> None:
+    folders = ["tables", *extra_folders(desk)]
+    customers = {r["code"] for f in folders for r in read_csv(desk["data"] / f / "customers.csv")}
+    sites = {r["code"] for f in folders for r in read_csv(desk["data"] / f / "sites.csv")}
+    start = desk["manifest"]["history"]["start"]
+    for folder in folders:
+        with (desk["data"] / folder / "orders.csv").open(encoding="utf-8", newline="") as f:
+            reader = csv.DictReader(f)
+            assert reader.fieldnames == ["order_no", "order_date", *PROFILE.keys]
+            for row in reader:
+                assert start <= row["order_date"] <= dm.HISTORY_END.isoformat()
+                for key in PROFILE.keys:
+                    if row[key]:
+                        assert not parse(FIELDS[key], row[key]).reformatted, (row["order_no"], key, row[key])
+                assert row["customer_code"] in customers
+                assert row["invoice_party_code"] in customers or desk["orphans"].get(row["customer_code"]) == row[
+                    "invoice_party_code"], row["order_no"]
+                assert row["load_site_code"] in sites and row["unload_site_code"] in sites
 
 
-def test_codes_and_names_are_unique() -> None:
-    customers = read_csv(DATA / "tables" / "customers.csv") + read_csv(DATA / "distractors" / "customers.csv")
-    sites = read_csv(DATA / "tables" / "sites.csv") + read_csv(DATA / "distractors" / "sites.csv")
+def test_codes_and_names_are_unique(desk: dict[str, Any]) -> None:
+    folders = ["tables", *extra_folders(desk)]
+    customers = [r for f in folders for r in read_csv(desk["data"] / f / "customers.csv")]
+    sites = [r for f in folders for r in read_csv(desk["data"] / f / "sites.csv")]
     assert len({c["code"] for c in customers}) == len(customers)
     assert len({c["name"] for c in customers}) == len(customers)
     assert len({s["code"] for s in sites}) == len(sites)
-    orders = read_csv(DATA / "tables" / "orders.csv") + read_csv(DATA / "distractors" / "orders.csv")
+    orders = [r for f in folders for r in read_csv(desk["data"] / f / "orders.csv")]
     assert len({o["order_no"] for o in orders}) == len(orders)
 
 
-def test_no_real_company_names(mails: dict[str, tuple[TruthRecord, str]]) -> None:
-    texts = [r["name"] for f in ("tables", "distractors") for r in read_csv(DATA / f / "customers.csv")]
-    texts += [r["name"] for f in ("tables", "distractors") for r in read_csv(DATA / f / "sites.csv")]
-    texts += [text for _, text in mails.values()]
+def test_no_real_company_names(desk: dict[str, Any]) -> None:
+    folders = ["tables", *extra_folders(desk)]
+    texts = [r["name"] for f in folders for r in read_csv(desk["data"] / f / "customers.csv")]
+    texts += [r["name"] for f in folders for r in read_csv(desk["data"] / f / "sites.csv")]
+    texts += [m["text"] for m in desk["mails"].values()]
     hits = [(word, t[:60]) for t in texts if (word := dm.blocked(t))]
     assert not hits
-    domains = [r["email_domain"] for f in ("tables", "distractors") for r in read_csv(DATA / f / "customers.csv")]
+    domains = [r["email_domain"] for f in folders for r in read_csv(desk["data"] / f / "customers.csv")]
     assert all(d.endswith(".example") for d in domains)
 
 
@@ -198,7 +255,7 @@ def test_no_real_company_names(mails: dict[str, tuple[TruthRecord, str]]) -> Non
 def candidates(desk: dict[str, Any], truth: TruthRecord, key: str, kind: str, surface: str) -> list[str]:
     target = desk["sites"][truth.fields[key].expected]
     latent = desk["latent"]["sites"]
-    used = {r[k] for r in desk["orders"] if r["customer_code"] == truth.customer_code for k in SITE_CODES}
+    used = desk["used"][truth.customer_code]
 
     def place(s: dict[str, str]) -> tuple[str, str, str]:
         return dm.fold(s["street"]).lower(), s["postcode"], s["city"]
@@ -227,8 +284,18 @@ def history_mode(desk: dict[str, Any], truth: TruthRecord, key: str) -> str:
     return dm.mode_of([r[key] for r in rows])[0]
 
 
-def recompute_tags(desk: dict[str, Any], truth: TruthRecord, text: str) -> set[str]:
-    f, detail, tags = truth.fields, truth.challenge_detail, set()
+def customer_tokens(desk: dict[str, Any]) -> Counter:
+    if "tokens" not in desk:
+        lines = (desk["data"] / "tables" / "orders.csv").read_text(encoding="utf-8").splitlines(keepends=True)
+        chars: Counter = Counter()
+        for line, row in zip(lines[1:], desk["orders"], strict=True):
+            chars[row["customer_code"]] += len(line)
+        desk["tokens"] = Counter({c: round(n / CHARS_PER_TOKEN) for c, n in chars.items()})
+    return desk["tokens"]
+
+
+def recompute_tags(desk: dict[str, Any], truth: TruthRecord, mail: dict[str, Any]) -> set[str]:
+    f, detail, tags, text = truth.fields, truth.challenge_detail, set(), mail["text"]
     customer = desk["customers"][truth.customer_code]
     sender = re.search(r"From: .*<[^@>]+@([^>]+)>", text)[1]
     if sender != customer["email_domain"]:
@@ -246,7 +313,7 @@ def recompute_tags(desk: dict[str, Any], truth: TruthRecord, text: str) -> set[s
         assert candidates(desk, truth, key, site["kind"], f[key].surface) == site["candidates"], (truth.mail_id, key)
     if any(len(s["candidates"]) >= 2 for s in sites.values()):
         tags.add("ambiguous_site")
-    modes = desk["modes"][truth.mail_id]["fields"]
+    modes = modes_of(desk, truth)
     if any(f[k].stated and differs(k, f[k].expected, modes[k]["habit_mode"]) for k in dm.PROFILE_FIELDS):
         tags.add("mail_overrides_habit")
     for e in desk["latent"]["drift"]:
@@ -271,25 +338,50 @@ def recompute_tags(desk: dict[str, Any], truth: TruthRecord, text: str) -> set[s
         tags.add("relative_date")
     if not load.stated and load.surface:
         tags.add("date_is_week")
+    stated = [ft.surface for k, ft in f.items() if ft.stated and k != "customer_code"]
+    if mail["pdf"] and any(s not in mail["body"] for s in stated):
+        tags.add("pdf_only")
     test_only = {i for lex in load_lexicons().values() for i in lex.test_only}
     if set(truth.template_ids) & test_only:
         tags.add("unseen_template")
+    if desk["setup"].config.name != "v1":
+        truths = mail["truths"]
+        if len(truths) > 1:
+            tags.add("multi_load")
+        if len({t.customer_code for t in truths}) > 1:
+            tags.add("multi_principal")
+        if customer_tokens(desk)[truth.customer_code] > BIG_TOKENS:
+            tags.add("big_customer")
     return tags
 
 
-def test_challenge_tags_match_the_files(desk: dict[str, Any], mails: dict[str, tuple[TruthRecord, str]]) -> None:
-    for truth, text in mails.values():
-        assert recompute_tags(desk, truth, text) == set(truth.challenges), truth.mail_id
+def test_challenge_tags_match_the_files(desk: dict[str, Any]) -> None:
+    for mail in desk["mails"].values():
+        for truth in mail["truths"]:
+            assert recompute_tags(desk, truth, mail) == set(truth.challenges), (truth.mail_id, truth.order_index)
 
 
-def test_hard_tags_reach_their_minimum(mails: dict[str, tuple[TruthRecord, str]]) -> None:
-    for plan in SPLITS:
-        truths = [t for t, _ in mails.values() if t.split == plan.name]
-        counts = Counter(c for t in truths for c in t.challenges)
+def test_hard_tags_reach_their_minimum(desk: dict[str, Any]) -> None:
+    setup: Setup = desk["setup"]
+    for plan in setup.splits:
+        mails = [m["truths"] for m in desk["mails"].values() if m["truths"][0].split == plan.name]
+        counts = Counter(c for truths in mails for c in {c for t in truths for c in t.challenges})
         assert {t: counts[t] for t in HARD if counts[t] < plan.minimum} == {}
-        assert sum(t.booster for t in truths) == plan.boosters
+        assert sum(truths[0].booster for truths in mails) == plan.boosters
         if plan.name == "dev":
             assert "unseen_template" not in counts
+        if plan.principals:
+            assert plan.principals <= counts["multi_principal"] <= MAX_PRINCIPAL_MAILS
+            share = sum(len(truths) > 1 for truths in mails) / len(mails)
+            assert abs(share - plan.lists) < 0.05, share
+
+
+def test_big_customers_need_more_than_a_window(desk: dict[str, Any]) -> None:
+    if desk["setup"].config.name == "v1":
+        pytest.skip("desk v1 has no big customers")
+    tokens = customer_tokens(desk)
+    assert desk["manifest"]["counts"]["big_customers"] == sum(n > BIG_TOKENS for n in tokens.values()) >= 3
+    assert 1_950_000 <= desk["manifest"]["tokens"]["core_history"] <= 2_250_000
 
 
 # --- the generator -----------------------------------------------------------------------------------
@@ -306,9 +398,9 @@ def test_install_never_rewrites_frozen_files(tmp_path: Path) -> None:
     assert (out / "tables" / "orders.csv").read_text(encoding="utf-8") == "b\n"
 
 
-def test_same_seed_gives_the_same_bytes(tmp_path: Path) -> None:
-    manifest = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))
-    build(tmp_path, manifest["seed"], DATA.name)
-    assert (tmp_path / "manifest.json").read_bytes() == (DATA / "manifest.json").read_bytes()
+def test_same_seed_gives_the_same_bytes(desk: dict[str, Any], tmp_path: Path) -> None:
+    manifest = desk["manifest"]
+    build(tmp_path, manifest["seed"], desk["name"], desk["setup"])
+    assert (tmp_path / "manifest.json").read_bytes() == (desk["data"] / "manifest.json").read_bytes()
     for name, entry in manifest["files"].items():
-        assert entry["sha256"] == hashlib.sha256((DATA / name).read_bytes()).hexdigest(), name
+        assert entry["sha256"] == hashlib.sha256((desk["data"] / name).read_bytes()).hexdigest(), name

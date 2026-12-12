@@ -1,0 +1,198 @@
+[
+  {
+    "mail_id": "test-017",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-07T09:16:36+01:00",
+    "sender": "Lies De Smet <lies.desmet@scheldt-forwarding.example>",
+    "customer_code": "BRENNAGRAAH01",
+    "lane": [
+      "DEAAH012",
+      "ITPCZ002"
+    ],
+    "style": "forward:table",
+    "language": "en",
+    "template_ids": [
+      "en.goods-potatoes.1",
+      "en.package-bigbag.2",
+      "en.subject-ref.4",
+      "en.label-load-site.2",
+      "en.label-load-date.2",
+      "en.label-load-time.2",
+      "en.label-unload-site.3",
+      "en.label-unload-date.1",
+      "en.label-goods.3",
+      "en.label-package.2",
+      "en.label-weight.1",
+      "en.label-customer-reference.2",
+      "en.greeting.2",
+      "en.intro.1",
+      "en.signoff.2",
+      "en.role.1",
+      "en.sig-tel.1",
+      "nl.forward-note.4",
+      "nl.forward-header.1",
+      "nl.fwd-prefix.2"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "BRENNAGRAAH01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "brennfurt-futtermittel.example"
+      },
+      "invoice_party_code": {
+        "expected": "BRENNAGRAAH01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "26591101",
+        "basis": "mail",
+        "stated": true,
+        "surface": "26591101"
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "XTR",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 REEFER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "DEAAH012",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Hafenstraße 151, 52068 Aachen"
+      },
+      "load_date": {
+        "expected": "2026-12-11",
+        "basis": "mail",
+        "stated": true,
+        "surface": "11-12-26"
+      },
+      "load_time": {
+        "expected": "06:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "6:00"
+      },
+      "load_reference": {
+        "expected": "26591101",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "ITPCZ002",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Falello Supermercati DC, Piacenza"
+      },
+      "unload_date": {
+        "expected": "2026-12-14",
+        "basis": "mail",
+        "stated": true,
+        "surface": "14.12.2026"
+      },
+      "unload_time": {
+        "expected": "06:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "SEED POTATOES",
+        "basis": "habit",
+        "stated": false,
+        "surface": "potatoes"
+      },
+      "product_group": {
+        "expected": "AGRI",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "BIGBAG",
+        "basis": "mail",
+        "stated": true,
+        "surface": "FIBCs"
+      },
+      "package_count": {
+        "expected": "24",
+        "basis": "mail",
+        "stated": true,
+        "surface": "24 FIBCs"
+      },
+      "gross_weight_kg": {
+        "expected": "24000",
+        "basis": "mail",
+        "stated": true,
+        "surface": "24,000 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "new_lane",
+      "unseen_template"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "address",
+          "candidates": [
+            "DEAAH012"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "ITPCZ002"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": false,
+      "sender_domain": "scheldt-forwarding.example",
+      "lane_last_order": "",
+      "unseen_ids": [
+        "en.greeting.2",
+        "en.signoff.2"
+      ]
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

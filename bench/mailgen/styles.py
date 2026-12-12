@@ -289,6 +289,11 @@ def reply_wrap(intro: str, current: list[str], lex: Lexicon, pick: Picker, heade
     return [intro, ""] + current + [""] + head + quote(old)
 
 
+def quoted_below(lines: list[str], lex: Lexicon, pick: Picker, header: dict[str, str], old: list[str]) -> list[str]:
+    """A message with the one it answers quoted below it."""
+    return lines + [""] + pick(lex, "reply_header").format(**header).split("\n") + quote(old)
+
+
 def subject_line(lex: Lexicon, pick: Picker, cref: str, route: tuple[str, str] | None) -> str:
     rng = pick.rng
     if cref and rng.random() < 0.6:
@@ -296,3 +301,30 @@ def subject_line(lex: Lexicon, pick: Picker, cref: str, route: tuple[str, str] |
     if route and rng.random() < 0.5:
         return pick(lex, "subject_route").format(load=route[0], unload=route[1])
     return pick(lex, "subject_plain")
+
+
+def quote_request(c: Content, lex: Lexicon, pick: Picker, sig: Signature, when_of) -> list[str]:
+    lines = [pick(lex, "greeting"), "", pick(lex, "quote_request"),
+             leg_sentence(c.load, lex, pick, False, when_of), leg_sentence(c.unload, lex, pick, True, when_of)]
+    lines += detail_sentences(c, lex, pick)
+    return lines + ["", pick(lex, "signoff")] + signature_lines(sig, lex, pick, full=False)
+
+
+def rate_reply(lex: Lexicon, pick: Picker, price: str, colleague: Signature, desk: str) -> list[str]:
+    return [pick(lex, "greeting"), "", pick(lex, "rate_reply").format(price=price), "", pick(lex, "signoff"),
+            colleague.name, desk]
+
+
+def booking(c: Content, lex: Lexicon, pick: Picker, sig: Signature) -> list[str]:
+    lines = [pick(lex, "booking_ok"), ""]
+    lines += [f"- {label}: {value}" for label, value in labelled(c, lex, pick)]
+    lines += [pick(lex, "decoy").format(v=d) for d in c.decoys]
+    if c.unload_open:
+        lines.append(pick(lex, "unload_open"))
+    return lines + ["", pick(lex, "closing"), "", pick(lex, "signoff")] + signature_lines(sig, lex, pick, full=True)
+
+
+def list_mail(intro: list[str], table: list[str], close: str, lex: Lexicon, pick: Picker, sig: Signature) -> list[str]:
+    lines = [pick(lex, "greeting"), "", *intro, ""]
+    lines += [*table, ""] if table else []
+    return lines + [close, "", pick(lex, "signoff")] + signature_lines(sig, lex, pick, full=True)

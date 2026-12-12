@@ -1,0 +1,197 @@
+[
+  {
+    "mail_id": "test-076",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-11T13:20:58+01:00",
+    "sender": "Sergio López <sergio.lopez@alcoz.example>",
+    "customer_code": "ALCOZCHEZAZ01",
+    "lane": [
+      "ESZAZ011",
+      "ESBCN011"
+    ],
+    "style": "form",
+    "language": "en",
+    "template_ids": [
+      "en.package-plt.2",
+      "en.subject-route.2",
+      "en.form-title.3",
+      "en.label-load-site.2",
+      "en.label-load-date.2",
+      "en.label-unload-site.1",
+      "en.label-unload-date.1",
+      "en.label-package.1",
+      "en.label-weight.1",
+      "en.label-customer-reference.2",
+      "en.signoff.2"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "ALCOZCHEZAZ01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "alcoz.example"
+      },
+      "invoice_party_code": {
+        "expected": "ALCOZCHEZAZ01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "71546070",
+        "basis": "mail",
+        "stated": true,
+        "surface": "71546070"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "ESZAZ011",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Alcoz Química Planta 2 (Saragossa)"
+      },
+      "load_date": {
+        "expected": "2026-12-14",
+        "basis": "mail",
+        "stated": true,
+        "surface": "on Monday"
+      },
+      "load_time": {
+        "expected": "13:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "71546070",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "ESBCN011",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Guaar Comercial (Barcelona)"
+      },
+      "unload_date": {
+        "expected": "2026-12-15",
+        "basis": "mail",
+        "stated": true,
+        "surface": "15 December 2026"
+      },
+      "unload_time": {
+        "expected": "07:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "71546070",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "WATER-BASED ADHESIVES",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "CHEMICALS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "euro pallets"
+      },
+      "package_count": {
+        "expected": "26",
+        "basis": "mail",
+        "stated": true,
+        "surface": "26 euro pallets"
+      },
+      "gross_weight_kg": {
+        "expected": "15440",
+        "basis": "mail",
+        "stated": true,
+        "surface": "15.440 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "drifted_habit",
+      "relative_date",
+      "unseen_template"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "ESZAZ011"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "ESBCN011"
+          ]
+        }
+      },
+      "load_date_kind": "relative",
+      "principal_named": true,
+      "sender_domain": "alcoz.example",
+      "drift": [
+        {
+          "kind": "department_change",
+          "field": "department_code",
+          "day": "2026-05-11",
+          "new": "KA1",
+          "history_mode": "XTR"
+        }
+      ],
+      "lane_last_order": "2026-10-15",
+      "unseen_ids": [
+        "en.signoff.2"
+      ]
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

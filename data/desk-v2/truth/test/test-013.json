@@ -1,0 +1,198 @@
+[
+  {
+    "mail_id": "test-013",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-04T13:24:24+01:00",
+    "sender": "Céline Lambert <celine.lambert@fonlac.example>",
+    "customer_code": "FONLACHEGNV01",
+    "lane": [
+      "FRGNV014",
+      "BEANR043"
+    ],
+    "style": "formal",
+    "language": "fr",
+    "template_ids": [
+      "fr.goods-liquid.2",
+      "fr.equipment-13-6-tautliner.1",
+      "fr.subject-plain.3",
+      "fr.greeting-formal.4",
+      "fr.intro.2",
+      "fr.load-usual.4",
+      "fr.label-load-reference.2",
+      "fr.label-unload-site.2",
+      "fr.label-unload-reference.2",
+      "fr.label-goods.3",
+      "fr.label-weight.2",
+      "fr.label-equipment.1",
+      "fr.label-customer-reference.1",
+      "fr.decoy.3",
+      "fr.decoy.4",
+      "fr.closing.3",
+      "fr.signoff.4",
+      "fr.role.1",
+      "fr.sig-tel.1",
+      "fr.disclaimer.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "FONLACHEGNV01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "fonlac.example"
+      },
+      "invoice_party_code": {
+        "expected": "FONLACHEGNV01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "SO/2026/56573",
+        "basis": "mail",
+        "stated": true,
+        "surface": "SO/2026/56573"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "mail",
+        "stated": true,
+        "surface": "bâche"
+      },
+      "load_site_code": {
+        "expected": "FRGNV014",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_date": {
+        "expected": "2026-12-08",
+        "basis": "mail",
+        "stated": true,
+        "surface": "08/12/2026"
+      },
+      "load_time": {
+        "expected": "09:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "REL719945",
+        "basis": "mail",
+        "stated": true,
+        "surface": "REL719945"
+      },
+      "unload_site_code": {
+        "expected": "BEANR043",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Spoorweglaan 167, 2000 Anvers"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "08:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "LS317429",
+        "basis": "mail",
+        "stated": true,
+        "surface": "LS317429"
+      },
+      "goods_description": {
+        "expected": "EPOXY RESIN LIQUID",
+        "basis": "habit",
+        "stated": false,
+        "surface": "liquides"
+      },
+      "product_group": {
+        "expected": "CHEMICALS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "IBC",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "18",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "15400",
+        "basis": "mail",
+        "stated": true,
+        "surface": "15 400 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "old_lane",
+      "mail_overrides_habit",
+      "reference_shape"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "unload_site_code": {
+          "kind": "address",
+          "candidates": [
+            "BEANR043"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "sender_domain": "fonlac.example",
+      "lane_last_order": "2026-09-18",
+      "overrides": {
+        "gross_weight_kg": {
+          "stated": "15400",
+          "habit": "19800"
+        }
+      },
+      "decoys": [
+        "C-17645",
+        "INV202647303"
+      ]
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

@@ -1,0 +1,206 @@
+[
+  {
+    "mail_id": "test-023",
+    "split": "test",
+    "booster": true,
+    "received_at": "2026-12-07T10:25:12+01:00",
+    "sender": "Agnieszka Nowak <agnieszka.nowak@gortrans-steel.example>",
+    "customer_code": "GORTRSTEWAW01",
+    "lane": [
+      "PLWAW004",
+      "PLPOZ009"
+    ],
+    "style": "quoted:formal",
+    "language": "en",
+    "template_ids": [
+      "en.subject-plain.3",
+      "en.greeting-formal.2",
+      "en.intro.3",
+      "en.label-load-site.2",
+      "en.label-load-date.2",
+      "en.label-load-time.1",
+      "en.label-load-reference.2",
+      "en.label-unload-site.2",
+      "en.label-unload-date.1",
+      "en.label-unload-time.1",
+      "en.label-goods.2",
+      "en.label-weight.1",
+      "en.label-loading-meters.2",
+      "en.label-customer-reference.3",
+      "en.closing.4",
+      "en.signoff.3",
+      "en.role.1",
+      "en.sig-tel.1",
+      "en.sig-vat.1",
+      "en.disclaimer.2",
+      "en.subject-ref.1",
+      "en.goods-coils.2",
+      "en.load-line.2",
+      "en.unload-line.1",
+      "en.cargo-line.4",
+      "en.ref-line.2",
+      "en.quoted-intro.1",
+      "en.reply-header.1",
+      "en.re-prefix.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "GORTRSTEWAW01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "gortrans-steel.example"
+      },
+      "invoice_party_code": {
+        "expected": "GORTRSTEWAW01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4600056962",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4600056962"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "XTR",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "COIL TRAILER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "PLWAW004",
+        "basis": "directory",
+        "stated": true,
+        "surface": "ul. Magazynowa 98, 02-285 Warszawa"
+      },
+      "load_date": {
+        "expected": "2026-12-08",
+        "basis": "mail",
+        "stated": true,
+        "surface": "Tue 8 Dec"
+      },
+      "load_time": {
+        "expected": "08:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "08:00"
+      },
+      "load_reference": {
+        "expected": "RLS-572057",
+        "basis": "mail",
+        "stated": true,
+        "surface": "RLS-572057"
+      },
+      "unload_site_code": {
+        "expected": "PLPOZ009",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Ostbud Handel, ul. Portowa 163, 61-016 Poznan"
+      },
+      "unload_date": {
+        "expected": "2026-12-09",
+        "basis": "mail",
+        "stated": true,
+        "surface": "9/12"
+      },
+      "unload_time": {
+        "expected": "08:30",
+        "basis": "mail",
+        "stated": true,
+        "surface": "08:30"
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "COLD ROLLED COILS BIO",
+        "basis": "mail",
+        "stated": true,
+        "surface": "COLD ROLLED COILS BIO"
+      },
+      "product_group": {
+        "expected": "STEEL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "COIL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "2",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "24920",
+        "basis": "mail",
+        "stated": true,
+        "surface": "24.920 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "mail",
+        "stated": true,
+        "surface": "13.6 lm"
+      }
+    },
+    "challenges": [
+      "new_lane",
+      "quoted_stale_order"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "address",
+          "candidates": [
+            "PLWAW004"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "PLPOZ009"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": false,
+      "sender_domain": "gortrans-steel.example",
+      "lane_last_order": "",
+      "stale_order": {
+        "order_no": "SF419459",
+        "customer_reference": "26-98550"
+      }
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

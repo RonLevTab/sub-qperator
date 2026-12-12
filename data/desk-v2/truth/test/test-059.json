@@ -1,0 +1,213 @@
+[
+  {
+    "mail_id": "test-059",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-10T10:55:41+01:00",
+    "sender": "Sophie Masson <sophie.masson@scheldt-forwarding.example>",
+    "customer_code": "BELMOSTECRL01",
+    "lane": [
+      "ITVCE002",
+      "BEZEE006"
+    ],
+    "style": "forward:form",
+    "language": "fr",
+    "template_ids": [
+      "fr.package-coil.2",
+      "fr.subject-plain.3",
+      "fr.form-title.3",
+      "fr.label-load-site.1",
+      "fr.label-load-date.1",
+      "fr.label-unload-site.1",
+      "fr.label-unload-time.2",
+      "fr.label-goods.1",
+      "fr.label-package.1",
+      "fr.label-weight.2",
+      "fr.label-loading-meters.2",
+      "fr.label-customer-reference.3",
+      "fr.signoff.4",
+      "fr.role.1",
+      "fr.sig-tel.2",
+      "fr.sig-vat.2",
+      "fr.forward-note.2",
+      "fr.forward-header.1",
+      "fr.fwd-prefix.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "BELMOSTECRL01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "belmont.example"
+      },
+      "invoice_party_code": {
+        "expected": "BELMOSTECRL01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4600988280",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4600988280"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "COIL TRAILER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "ITVCE002",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Venezia"
+      },
+      "load_date": {
+        "expected": "2026-12-14",
+        "basis": "mail",
+        "stated": true,
+        "surface": "14/12/2026"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "4600988280",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "BEZEE006",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Saulchamp Logistique Terminal 3, Dokweg 208, 8380 Zeebruges"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "11:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "11h"
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "HOT ROLLED COILS PLUS",
+        "basis": "mail",
+        "stated": true,
+        "surface": "HOT ROLLED COILS PLUS"
+      },
+      "product_group": {
+        "expected": "STEEL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "COIL",
+        "basis": "mail",
+        "stated": true,
+        "surface": "coil"
+      },
+      "package_count": {
+        "expected": "1",
+        "basis": "mail",
+        "stated": true,
+        "surface": "1 coil"
+      },
+      "gross_weight_kg": {
+        "expected": "22390",
+        "basis": "mail",
+        "stated": true,
+        "surface": "22 390 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "mail",
+        "stated": true,
+        "surface": "13,6 ldm"
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "ambiguous_site",
+      "mail_overrides_habit",
+      "unseen_template",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "ITVCE002",
+            "ITVCE004"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEZEE006"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "sender_domain": "scheldt-forwarding.example",
+      "lane_last_order": "2026-11-17",
+      "overrides": {
+        "goods_description": {
+          "stated": "HOT ROLLED COILS PLUS",
+          "habit": "STEEL SHEETS 2MM"
+        },
+        "package_type": {
+          "stated": "COIL",
+          "habit": "PLT"
+        },
+        "package_count": {
+          "stated": "1",
+          "habit": "12"
+        }
+      },
+      "unseen_ids": [
+        "fr.forward-note.2"
+      ]
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

@@ -1,0 +1,589 @@
+[
+  {
+    "mail_id": "test-056",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-10T09:10:28+01:00",
+    "sender": "Élodie Simon <elodie.simon@ardoois-aciers.example>",
+    "customer_code": "ARDOOSTELYS01",
+    "lane": [
+      "BEKRT008",
+      "BEANR016"
+    ],
+    "style": "list:xlsx",
+    "language": "en",
+    "template_ids": [
+      "en.package-plt.1",
+      "en.package-plt.2",
+      "en.label-load-date.2",
+      "en.label-load-time.1",
+      "en.label-load-site.3",
+      "en.label-unload-site.2",
+      "en.label-load-reference.1",
+      "en.label-unload-reference.1",
+      "en.label-goods.2",
+      "en.label-package.1",
+      "en.label-weight.1",
+      "en.list-attached.2",
+      "en.file-word.1",
+      "en.list-title.1",
+      "en.list-close.2",
+      "en.greeting.4",
+      "en.signoff.3",
+      "en.role.4",
+      "en.sig-tel.2",
+      "en.sig-fax.1",
+      "en.subject-list.4"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "ARDOOSTELYS01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "ardoois-aciers.example"
+      },
+      "invoice_party_code": {
+        "expected": "ARDOOSTELYS01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "DOM",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEKRT008",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Kortrijk"
+      },
+      "load_date": {
+        "expected": "2026-12-14",
+        "basis": "mail",
+        "stated": true,
+        "surface": "2026-12-14 00:00:00"
+      },
+      "load_time": {
+        "expected": "11:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "11:00:00"
+      },
+      "load_reference": {
+        "expected": "PK56147994",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PK56147994"
+      },
+      "unload_site_code": {
+        "expected": "BEANR016",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Demermere Retail DC BV (Antwerpen)"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "09:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "80910794",
+        "basis": "mail",
+        "stated": true,
+        "surface": "80910794"
+      },
+      "goods_description": {
+        "expected": "STEEL SHEETS 2MM",
+        "basis": "mail",
+        "stated": true,
+        "surface": "STEEL SHEETS 2MM"
+      },
+      "product_group": {
+        "expected": "STEEL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "euro pallets"
+      },
+      "package_count": {
+        "expected": "12",
+        "basis": "mail",
+        "stated": true,
+        "surface": "12 euro pallets"
+      },
+      "gross_weight_kg": {
+        "expected": "24000",
+        "basis": "mail",
+        "stated": true,
+        "surface": "24000"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "BEKRT008"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "BEANR016"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "xlsx",
+      "sender_domain": "ardoois-aciers.example",
+      "lane_last_order": "2026-10-19"
+    },
+    "order_index": 0,
+    "order_count": 3
+  },
+  {
+    "mail_id": "test-056",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-10T09:10:28+01:00",
+    "sender": "Élodie Simon <elodie.simon@ardoois-aciers.example>",
+    "customer_code": "ARDOOSTELYS01",
+    "lane": [
+      "FRLYS034",
+      "BEBER001"
+    ],
+    "style": "list:xlsx",
+    "language": "en",
+    "template_ids": [
+      "en.package-plt.1",
+      "en.package-plt.2",
+      "en.label-load-date.2",
+      "en.label-load-time.1",
+      "en.label-load-site.3",
+      "en.label-unload-site.2",
+      "en.label-load-reference.1",
+      "en.label-unload-reference.1",
+      "en.label-goods.2",
+      "en.label-package.1",
+      "en.label-weight.1",
+      "en.list-attached.2",
+      "en.file-word.1",
+      "en.list-title.1",
+      "en.list-close.2",
+      "en.greeting.4",
+      "en.signoff.3",
+      "en.role.4",
+      "en.sig-tel.2",
+      "en.sig-fax.1",
+      "en.subject-list.4"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "ARDOOSTELYS01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "ardoois-aciers.example"
+      },
+      "invoice_party_code": {
+        "expected": "ARDOOSTELYS01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "FRLYS034",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Lyon"
+      },
+      "load_date": {
+        "expected": "2026-12-17",
+        "basis": "mail",
+        "stated": true,
+        "surface": "2026-12-17 00:00:00"
+      },
+      "load_time": {
+        "expected": "07:30",
+        "basis": "mail",
+        "stated": true,
+        "surface": "07:30:00"
+      },
+      "load_reference": {
+        "expected": "PK66172054",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PK66172054"
+      },
+      "unload_site_code": {
+        "expected": "BEBER001",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Scheldonk"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "08:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "STEEL SHEETS 2MM",
+        "basis": "mail",
+        "stated": true,
+        "surface": "STEEL SHEETS 2MM"
+      },
+      "product_group": {
+        "expected": "STEEL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "euro pallets"
+      },
+      "package_count": {
+        "expected": "12",
+        "basis": "mail",
+        "stated": true,
+        "surface": "12 euro pallets"
+      },
+      "gross_weight_kg": {
+        "expected": "23760",
+        "basis": "mail",
+        "stated": true,
+        "surface": "23760"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "FRLYS034"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "abbrev",
+          "candidates": [
+            "BEBER001"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "xlsx",
+      "sender_domain": "ardoois-aciers.example",
+      "lane_last_order": "2026-10-29"
+    },
+    "order_index": 1,
+    "order_count": 3
+  },
+  {
+    "mail_id": "test-056",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-10T09:10:28+01:00",
+    "sender": "Élodie Simon <elodie.simon@ardoois-aciers.example>",
+    "customer_code": "ARDOOSTELYS01",
+    "lane": [
+      "BEKRT008",
+      "BEANR016"
+    ],
+    "style": "list:xlsx",
+    "language": "en",
+    "template_ids": [
+      "en.package-plt.1",
+      "en.package-plt.2",
+      "en.label-load-date.2",
+      "en.label-load-time.1",
+      "en.label-load-site.3",
+      "en.label-unload-site.2",
+      "en.label-load-reference.1",
+      "en.label-unload-reference.1",
+      "en.label-goods.2",
+      "en.label-package.1",
+      "en.label-weight.1",
+      "en.list-attached.2",
+      "en.file-word.1",
+      "en.list-title.1",
+      "en.list-close.2",
+      "en.greeting.4",
+      "en.signoff.3",
+      "en.role.4",
+      "en.sig-tel.2",
+      "en.sig-fax.1",
+      "en.subject-list.4"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "ARDOOSTELYS01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "ardoois-aciers.example"
+      },
+      "invoice_party_code": {
+        "expected": "ARDOOSTELYS01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "DOM",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEKRT008",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Kortrijk"
+      },
+      "load_date": {
+        "expected": "2026-12-18",
+        "basis": "mail",
+        "stated": true,
+        "surface": "2026-12-18 00:00:00"
+      },
+      "load_time": {
+        "expected": "11:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "11:00:00"
+      },
+      "load_reference": {
+        "expected": "PK54496693",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PK54496693"
+      },
+      "unload_site_code": {
+        "expected": "BEANR016",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Demermere Retail DC BV (Antwerpen)"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "09:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "80470956",
+        "basis": "mail",
+        "stated": true,
+        "surface": "80470956"
+      },
+      "goods_description": {
+        "expected": "STEEL SHEETS 2MM",
+        "basis": "mail",
+        "stated": true,
+        "surface": "STEEL SHEETS 2MM"
+      },
+      "product_group": {
+        "expected": "STEEL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "euro pallets"
+      },
+      "package_count": {
+        "expected": "8",
+        "basis": "mail",
+        "stated": true,
+        "surface": "8 euro pallets"
+      },
+      "gross_weight_kg": {
+        "expected": "16000",
+        "basis": "mail",
+        "stated": true,
+        "surface": "16000"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "mail_overrides_habit",
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "BEKRT008"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "BEANR016"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "xlsx",
+      "sender_domain": "ardoois-aciers.example",
+      "lane_last_order": "2026-10-19",
+      "overrides": {
+        "package_count": {
+          "stated": "8",
+          "habit": "12"
+        },
+        "gross_weight_kg": {
+          "stated": "16000",
+          "habit": "24000"
+        }
+      }
+    },
+    "order_index": 2,
+    "order_count": 3
+  }
+]

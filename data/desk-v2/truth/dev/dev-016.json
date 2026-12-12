@@ -1,0 +1,195 @@
+[
+  {
+    "mail_id": "dev-016",
+    "split": "dev",
+    "booster": false,
+    "received_at": "2026-12-02T12:11:39+01:00",
+    "sender": "Wim Smets <wim.smets@bramans-logistics.example>",
+    "customer_code": "RIJKASTELOM01",
+    "lane": [
+      "BEANR003",
+      "NLAMS011"
+    ],
+    "style": "warehouse",
+    "language": "nl",
+    "template_ids": [
+      "nl.goods-steel.2",
+      "nl.subject-ref.2",
+      "nl.greeting-formal.3",
+      "nl.warehouse-named.2",
+      "nl.label-load-site.1",
+      "nl.label-load-date.1",
+      "nl.label-load-reference.1",
+      "nl.label-unload-site.3",
+      "nl.label-unload-date.1",
+      "nl.label-unload-reference.2",
+      "nl.label-goods.3",
+      "nl.label-weight.1",
+      "nl.label-customer-reference.3",
+      "nl.dock-line.1",
+      "nl.decoy.3",
+      "nl.signoff.2",
+      "nl.role.5",
+      "nl.sig-tel.2",
+      "nl.disclaimer.2"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "RIJKASTELOM01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Rijkamp Steel"
+      },
+      "invoice_party_code": {
+        "expected": "RIJKASTELOM01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "DEL7295035",
+        "basis": "mail",
+        "stated": true,
+        "surface": "DEL7295035"
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "EXP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEANR003",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Bramans Logistics (Antwerpen)"
+      },
+      "load_date": {
+        "expected": "2026-12-04",
+        "basis": "mail",
+        "stated": true,
+        "surface": "04-12-2026"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "FR9793830",
+        "basis": "mail",
+        "stated": true,
+        "surface": "FR9793830"
+      },
+      "unload_site_code": {
+        "expected": "NLAMS011",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Holbrug Handelshuis (Amsterdam)"
+      },
+      "unload_date": {
+        "expected": "2026-12-07",
+        "basis": "mail",
+        "stated": true,
+        "surface": "07-12-2026"
+      },
+      "unload_time": {
+        "expected": "07:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "LS285720",
+        "basis": "mail",
+        "stated": true,
+        "surface": "LS285720"
+      },
+      "goods_description": {
+        "expected": "STEEL BEAMS HEA",
+        "basis": "habit",
+        "stated": false,
+        "surface": "staalproducten"
+      },
+      "product_group": {
+        "expected": "STEEL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PCS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "20",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "25000",
+        "basis": "mail",
+        "stated": true,
+        "surface": "25.000 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "reference_shape"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "BEANR003"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "NLAMS011"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "sender_domain": "bramans-logistics.example",
+      "lane_last_order": "2026-11-23",
+      "decoys": [
+        "C-00312"
+      ]
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

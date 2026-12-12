@@ -1,0 +1,616 @@
+[
+  {
+    "mail_id": "test-064",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-11T08:43:32+01:00",
+    "sender": "Kate Roberts <kate.roberts@ashbridge-food-group.example>",
+    "customer_code": "ASHBRFOOFXT01",
+    "lane": [
+      "GBFXT011",
+      "BELGG012"
+    ],
+    "style": "list:lines",
+    "language": "en",
+    "template_ids": [
+      "en.goods-food.1",
+      "en.equipment-13-6-tautliner.2",
+      "en.goods-chilled.1",
+      "en.equipment-13-6-reefer.2",
+      "en.goods-chilled.2",
+      "en.equipment-13-6-reefer.1",
+      "en.label-customer-reference.2",
+      "en.label-load-date.2",
+      "en.label-load-site.1",
+      "en.label-unload-site.1",
+      "en.label-unload-date.1",
+      "en.label-load-reference.2",
+      "en.label-unload-reference.1",
+      "en.label-goods.1",
+      "en.label-weight.1",
+      "en.label-loading-meters.2",
+      "en.label-equipment.1",
+      "en.list-intro.2",
+      "en.list-close.1",
+      "en.greeting.4",
+      "en.signoff.4",
+      "en.role.4",
+      "en.sig-tel.2",
+      "en.sig-fax.1",
+      "en.subject-list.3"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "ASHBRFOOFXT01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "ashbridge-food-group.example"
+      },
+      "invoice_party_code": {
+        "expected": "ASHBRFOOFXT01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4600337162",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4600337162"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "mail",
+        "stated": true,
+        "surface": "curtainsider"
+      },
+      "load_site_code": {
+        "expected": "GBFXT011",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Felixstowe"
+      },
+      "load_date": {
+        "expected": "2026-12-15",
+        "basis": "mail",
+        "stated": true,
+        "surface": "15.12.2026"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "PK65134840",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PK65134840"
+      },
+      "unload_site_code": {
+        "expected": "BELGG012",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Saulcourt Entrepôts, 109 Rue de l'Industrie, 4040 Liège"
+      },
+      "unload_date": {
+        "expected": "2026-12-17",
+        "basis": "mail",
+        "stated": true,
+        "surface": "17.12.2026"
+      },
+      "unload_time": {
+        "expected": "06:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "MILK CHOCOLATE BARS FSC",
+        "basis": "habit",
+        "stated": false,
+        "surface": "food products"
+      },
+      "product_group": {
+        "expected": "FOOD",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "33",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "16000",
+        "basis": "mail",
+        "stated": true,
+        "surface": "16,000 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "mail",
+        "stated": true,
+        "surface": "13.6 ldm"
+      }
+    },
+    "challenges": [
+      "drifted_habit",
+      "old_lane",
+      "ambiguous_site",
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "GBFXT003",
+            "GBFXT011"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BELGG012"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "lines",
+      "sender_domain": "ashbridge-food-group.example",
+      "drift": [
+        {
+          "kind": "goods_rename",
+          "field": "goods_description",
+          "day": "2026-06-23",
+          "new": "MILK CHOCOLATE BARS FSC",
+          "history_mode": "MILK CHOCOLATE BARS"
+        }
+      ],
+      "lane_last_order": "2026-07-10"
+    },
+    "order_index": 0,
+    "order_count": 3
+  },
+  {
+    "mail_id": "test-064",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-11T08:43:32+01:00",
+    "sender": "Kate Roberts <kate.roberts@ashbridge-food-group.example>",
+    "customer_code": "ASHBRFOOFXT01",
+    "lane": [
+      "GBFXT011",
+      "BEAAL004"
+    ],
+    "style": "list:lines",
+    "language": "en",
+    "template_ids": [
+      "en.goods-food.1",
+      "en.equipment-13-6-tautliner.2",
+      "en.goods-chilled.1",
+      "en.equipment-13-6-reefer.2",
+      "en.goods-chilled.2",
+      "en.equipment-13-6-reefer.1",
+      "en.label-customer-reference.2",
+      "en.label-load-date.2",
+      "en.label-load-site.1",
+      "en.label-unload-site.1",
+      "en.label-unload-date.1",
+      "en.label-load-reference.2",
+      "en.label-unload-reference.1",
+      "en.label-goods.1",
+      "en.label-weight.1",
+      "en.label-loading-meters.2",
+      "en.label-equipment.1",
+      "en.list-intro.2",
+      "en.list-close.1",
+      "en.greeting.4",
+      "en.signoff.4",
+      "en.role.4",
+      "en.sig-tel.2",
+      "en.sig-fax.1",
+      "en.subject-list.3"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "ASHBRFOOFXT01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "ashbridge-food-group.example"
+      },
+      "invoice_party_code": {
+        "expected": "ASHBRFOOFXT01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4600570756",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4600570756"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 REEFER",
+        "basis": "mail",
+        "stated": true,
+        "surface": "fridge trailer"
+      },
+      "load_site_code": {
+        "expected": "GBFXT011",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Felixstowe"
+      },
+      "load_date": {
+        "expected": "2026-12-17",
+        "basis": "mail",
+        "stated": true,
+        "surface": "17.12.2026"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "PK11695411",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PK11695411"
+      },
+      "unload_site_code": {
+        "expected": "BEAAL004",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Noordael Handelshuis, Aalst"
+      },
+      "unload_date": {
+        "expected": "2026-12-21",
+        "basis": "mail",
+        "stated": true,
+        "surface": "21.12.2026"
+      },
+      "unload_time": {
+        "expected": "10:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "DN9268527",
+        "basis": "mail",
+        "stated": true,
+        "surface": "DN9268527"
+      },
+      "goods_description": {
+        "expected": "CHILLED DAIRY DESSERTS",
+        "basis": "habit",
+        "stated": false,
+        "surface": "chilled goods"
+      },
+      "product_group": {
+        "expected": "FOOD",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "33",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "17580",
+        "basis": "mail",
+        "stated": true,
+        "surface": "17,580 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "mail",
+        "stated": true,
+        "surface": "13.6 ldm"
+      }
+    },
+    "challenges": [
+      "new_lane",
+      "ambiguous_site",
+      "mail_overrides_habit",
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "GBFXT003",
+            "GBFXT011"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "BEAAL004"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "lines",
+      "sender_domain": "ashbridge-food-group.example",
+      "lane_last_order": "",
+      "overrides": {
+        "gross_weight_kg": {
+          "stated": "17580",
+          "habit": "20000"
+        }
+      }
+    },
+    "order_index": 1,
+    "order_count": 3
+  },
+  {
+    "mail_id": "test-064",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-11T08:43:32+01:00",
+    "sender": "Kate Roberts <kate.roberts@ashbridge-food-group.example>",
+    "customer_code": "ASHBRFOOFXT01",
+    "lane": [
+      "GBFXT011",
+      "BEKAL006"
+    ],
+    "style": "list:lines",
+    "language": "en",
+    "template_ids": [
+      "en.goods-food.1",
+      "en.equipment-13-6-tautliner.2",
+      "en.goods-chilled.1",
+      "en.equipment-13-6-reefer.2",
+      "en.goods-chilled.2",
+      "en.equipment-13-6-reefer.1",
+      "en.label-customer-reference.2",
+      "en.label-load-date.2",
+      "en.label-load-site.1",
+      "en.label-unload-site.1",
+      "en.label-unload-date.1",
+      "en.label-load-reference.2",
+      "en.label-unload-reference.1",
+      "en.label-goods.1",
+      "en.label-weight.1",
+      "en.label-loading-meters.2",
+      "en.label-equipment.1",
+      "en.list-intro.2",
+      "en.list-close.1",
+      "en.greeting.4",
+      "en.signoff.4",
+      "en.role.4",
+      "en.sig-tel.2",
+      "en.sig-fax.1",
+      "en.subject-list.3"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "ASHBRFOOFXT01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "ashbridge-food-group.example"
+      },
+      "invoice_party_code": {
+        "expected": "ASHBRFOOFXT01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "B2026-3073",
+        "basis": "mail",
+        "stated": true,
+        "surface": "B2026-3073"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 REEFER",
+        "basis": "mail",
+        "stated": true,
+        "surface": "reefer"
+      },
+      "load_site_code": {
+        "expected": "GBFXT011",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Felixstowe"
+      },
+      "load_date": {
+        "expected": "2026-12-18",
+        "basis": "mail",
+        "stated": true,
+        "surface": "18.12.2026"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "PK98912515",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PK98912515"
+      },
+      "unload_site_code": {
+        "expected": "BEKAL006",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Transportweg 35, 9120 Kallo"
+      },
+      "unload_date": {
+        "expected": "2026-12-21",
+        "basis": "mail",
+        "stated": true,
+        "surface": "21.12.2026"
+      },
+      "unload_time": {
+        "expected": "08:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "CHILLED DAIRY DESSERTS",
+        "basis": "habit",
+        "stated": false,
+        "surface": "chilled goods"
+      },
+      "product_group": {
+        "expected": "FOOD",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "33",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "18000",
+        "basis": "mail",
+        "stated": true,
+        "surface": "18,000 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "mail",
+        "stated": true,
+        "surface": "13.6 ldm"
+      }
+    },
+    "challenges": [
+      "old_lane",
+      "ambiguous_site",
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "GBFXT003",
+            "GBFXT011"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "address",
+          "candidates": [
+            "BEKAL006"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "lines",
+      "sender_domain": "ashbridge-food-group.example",
+      "lane_last_order": "2026-07-24"
+    },
+    "order_index": 2,
+    "order_count": 3
+  }
+]

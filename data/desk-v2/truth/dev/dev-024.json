@@ -1,0 +1,204 @@
+[
+  {
+    "mail_id": "dev-024",
+    "split": "dev",
+    "booster": false,
+    "received_at": "2026-12-03T09:48:48+01:00",
+    "sender": "Katrin Klein <katrin.klein@ederhagen.example>",
+    "customer_code": "EDERHCONHAM01",
+    "lane": [
+      "DEKRE012",
+      "DEHAJ005"
+    ],
+    "style": "formal",
+    "language": "de",
+    "template_ids": [
+      "de.subject-ref.2",
+      "de.greeting-formal.3",
+      "de.intro.4",
+      "de.label-load-site.2",
+      "de.label-load-date.2",
+      "de.label-load-time.1",
+      "de.label-unload-site.2",
+      "de.label-unload-time.1",
+      "de.label-unload-reference.1",
+      "de.label-customer-reference.3",
+      "de.decoy.5",
+      "de.decoy.4",
+      "de.closing.3",
+      "de.signoff.3",
+      "de.role.3",
+      "de.sig-tel.2",
+      "de.disclaimer.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "EDERHCONHAM01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "ederhagen.example"
+      },
+      "invoice_party_code": {
+        "expected": "EDERHCONHAM01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "PO-427252",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PO-427252"
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 MEGA",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "DEKRE012",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Ederhagen Keramik Werk Nord 3, Krefeld"
+      },
+      "load_date": {
+        "expected": "2026-12-04",
+        "basis": "mail",
+        "stated": true,
+        "surface": "04.12.2026"
+      },
+      "load_time": {
+        "expected": "12:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "12 Uhr"
+      },
+      "load_reference": {
+        "expected": "PO-427252",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "DEHAJ005",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Altbrink"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "08:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "8 Uhr"
+      },
+      "unload_reference": {
+        "expected": "LS452330",
+        "basis": "mail",
+        "stated": true,
+        "surface": "LS452330"
+      },
+      "goods_description": {
+        "expected": "MINERAL WOOL PANELS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "CONSTRUCT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "30",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "6000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "drifted_habit",
+      "reference_shape",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "DEKRE012"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "abbrev",
+          "candidates": [
+            "DEHAJ005"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": false,
+      "sender_domain": "ederhagen.example",
+      "drift": [
+        {
+          "kind": "department_change",
+          "field": "department_code",
+          "day": "2026-05-29",
+          "new": "KA1",
+          "history_mode": "XTR"
+        }
+      ],
+      "lane_last_order": "2026-11-25",
+      "decoys": [
+        "AWB 935-62570628",
+        "INV202635706"
+      ]
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

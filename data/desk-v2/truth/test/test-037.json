@@ -1,0 +1,405 @@
+[
+  {
+    "mail_id": "test-037",
+    "split": "test",
+    "booster": true,
+    "received_at": "2026-12-08T11:03:09+01:00",
+    "sender": "Giulia Colombo <giulia.colombo@fereri-polimeri.example>",
+    "customer_code": "FERERCHEVRN01",
+    "lane": [
+      "ITVRN016",
+      "BEZWD009"
+    ],
+    "style": "list:xlsx",
+    "language": "it",
+    "template_ids": [
+      "it.goods-liquid.1",
+      "it.load-indicator-ftl.2",
+      "it.goods-granulate.1",
+      "it.label-customer-reference.2",
+      "it.label-load-date.2",
+      "it.label-load-time.1",
+      "it.label-load-site.1",
+      "it.label-unload-site.3",
+      "it.label-unload-reference.1",
+      "it.label-goods.1",
+      "it.label-weight.2",
+      "it.label-load-indicator.2",
+      "it.list-attached.4",
+      "it.file-word.2",
+      "it.list-title.1",
+      "it.list-close.2",
+      "it.greeting.3",
+      "it.signoff.3",
+      "it.role.5",
+      "it.sig-tel.1",
+      "it.sig-vat.1",
+      "it.subject-list.4"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "FERERCHEVRN01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "fereri-polimeri.example"
+      },
+      "invoice_party_code": {
+        "expected": "FERERCHEVRN01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "2026132987",
+        "basis": "mail",
+        "stated": true,
+        "surface": "2026132987"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "mail",
+        "stated": true,
+        "surface": "completo"
+      },
+      "equipment_type": {
+        "expected": "13.6 MEGA",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "ITVRN016",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Verona"
+      },
+      "load_date": {
+        "expected": "2026-12-14",
+        "basis": "mail",
+        "stated": true,
+        "surface": "2026-12-14 00:00:00"
+      },
+      "load_time": {
+        "expected": "12:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "12:00:00"
+      },
+      "load_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "BEZWD009",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Zwijndrecht"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "80182949",
+        "basis": "mail",
+        "stated": true,
+        "surface": "80182949"
+      },
+      "goods_description": {
+        "expected": "EPOXY RESIN LIQUID",
+        "basis": "habit",
+        "stated": false,
+        "surface": "prodotti chimici"
+      },
+      "product_group": {
+        "expected": "CHEMICALS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "DRUM",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "80",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "17600",
+        "basis": "mail",
+        "stated": true,
+        "surface": "17600"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "drifted_habit",
+      "old_lane",
+      "ambiguous_site",
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "ITVRN005",
+            "ITVRN016"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "city",
+          "candidates": [
+            "BEZWD009"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "xlsx",
+      "sender_domain": "fereri-polimeri.example",
+      "drift": [
+        {
+          "kind": "equipment_switch",
+          "field": "equipment_type",
+          "day": "2026-08-10",
+          "new": "13.6 MEGA",
+          "history_mode": "13.6 TAUTLINER"
+        }
+      ],
+      "lane_last_order": "2026-08-26"
+    },
+    "order_index": 0,
+    "order_count": 2
+  },
+  {
+    "mail_id": "test-037",
+    "split": "test",
+    "booster": true,
+    "received_at": "2026-12-08T11:03:09+01:00",
+    "sender": "Giulia Colombo <giulia.colombo@fereri-polimeri.example>",
+    "customer_code": "FERERCHEVRN01",
+    "lane": [
+      "ITVRN016",
+      "BEANR021"
+    ],
+    "style": "list:xlsx",
+    "language": "it",
+    "template_ids": [
+      "it.goods-liquid.1",
+      "it.load-indicator-ftl.2",
+      "it.goods-granulate.1",
+      "it.label-customer-reference.2",
+      "it.label-load-date.2",
+      "it.label-load-time.1",
+      "it.label-load-site.1",
+      "it.label-unload-site.3",
+      "it.label-unload-reference.1",
+      "it.label-goods.1",
+      "it.label-weight.2",
+      "it.label-load-indicator.2",
+      "it.list-attached.4",
+      "it.file-word.2",
+      "it.list-title.1",
+      "it.list-close.2",
+      "it.greeting.3",
+      "it.signoff.3",
+      "it.role.5",
+      "it.sig-tel.1",
+      "it.sig-vat.1",
+      "it.subject-list.4"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "FERERCHEVRN01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "fereri-polimeri.example"
+      },
+      "invoice_party_code": {
+        "expected": "FERERCHEVRN01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "2026188608",
+        "basis": "mail",
+        "stated": true,
+        "surface": "2026188608"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "mail",
+        "stated": true,
+        "surface": "completo"
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "ITVRN016",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Verona"
+      },
+      "load_date": {
+        "expected": "2026-12-18",
+        "basis": "mail",
+        "stated": true,
+        "surface": "2026-12-18 00:00:00"
+      },
+      "load_time": {
+        "expected": "08:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "08:00:00"
+      },
+      "load_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "BEANR021",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Anversa"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "09:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "80257683",
+        "basis": "mail",
+        "stated": true,
+        "surface": "80257683"
+      },
+      "goods_description": {
+        "expected": "POLYPROPYLENE PP-H 450",
+        "basis": "habit",
+        "stated": false,
+        "surface": "granulo"
+      },
+      "product_group": {
+        "expected": "CHEMICALS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "BIGBAG",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "24",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "24000",
+        "basis": "mail",
+        "stated": true,
+        "surface": "24000"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "old_lane",
+      "ambiguous_site",
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "ITVRN005",
+            "ITVRN016"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "city",
+          "candidates": [
+            "BEANR021",
+            "BEANR048"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "xlsx",
+      "sender_domain": "fereri-polimeri.example",
+      "lane_last_order": "2026-09-30"
+    },
+    "order_index": 1,
+    "order_count": 2
+  }
+]

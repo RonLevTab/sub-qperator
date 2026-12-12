@@ -1,0 +1,194 @@
+[
+  {
+    "mail_id": "test-015",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-04T16:50:41+01:00",
+    "sender": "Dirk Hermans <dirk.hermans@scheldt-forwarding.example>",
+    "customer_code": "WENDBCHESTR01",
+    "lane": [
+      "BEKRT008",
+      "DESTR010"
+    ],
+    "style": "forward:formal",
+    "language": "de",
+    "template_ids": [
+      "de.goods-granulate.2",
+      "de.equipment-13-6-tautliner.1",
+      "de.subject-ref.2",
+      "de.greeting-formal.2",
+      "de.intro.4",
+      "de.label-load-site.2",
+      "de.label-load-date.2",
+      "de.label-load-time.1",
+      "de.label-unload-site.1",
+      "de.label-goods.3",
+      "de.label-weight.2",
+      "de.label-equipment.2",
+      "de.label-customer-reference.1",
+      "de.closing.4",
+      "de.signoff.1",
+      "de.role.2",
+      "de.sig-tel.2",
+      "de.disclaimer.1",
+      "nl.forward-note.4",
+      "nl.forward-header.2",
+      "nl.fwd-prefix.2"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "WENDBCHESTR01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "wendbeck-polymere.example"
+      },
+      "invoice_party_code": {
+        "expected": "WENDBCHESTR01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "34911787",
+        "basis": "mail",
+        "stated": true,
+        "surface": "34911787"
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "EXP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "mail",
+        "stated": true,
+        "surface": "Planenauflieger"
+      },
+      "load_site_code": {
+        "expected": "BEKRT008",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Wesmere Bouwcenter BV, Oostkaai 98, 8500 Kortrijk"
+      },
+      "load_date": {
+        "expected": "2026-12-07",
+        "basis": "mail",
+        "stated": true,
+        "surface": "07.12.2026"
+      },
+      "load_time": {
+        "expected": "11:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "11:00 Uhr"
+      },
+      "load_reference": {
+        "expected": "34911787",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "DESTR010",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Wendbeck Polymere Werk 1 (Stuttgart)"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "PVC COMPOUND K67",
+        "basis": "habit",
+        "stated": false,
+        "surface": "Kunststoffgranulat"
+      },
+      "product_group": {
+        "expected": "CHEMICALS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "BIGBAG",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "20",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "20290",
+        "basis": "mail",
+        "stated": true,
+        "surface": "20.290 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "new_lane"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEKRT008"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "DESTR010"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "sender_domain": "scheldt-forwarding.example",
+      "lane_last_order": ""
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

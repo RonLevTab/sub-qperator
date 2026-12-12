@@ -36,8 +36,15 @@ LDM_UNITS = ("ldm", "LDM", "lm")
 
 
 def date_text(rng: random.Random, lex: Lexicon, day: date) -> str:
+    return format_date(date_form(rng, lex), lex, day)
+
+
+def date_form(rng: random.Random, lex: Lexicon) -> str:
     formats = DATE_FORMATS[lex.lang]
-    form = choose(rng, [f for f, _ in formats], [w for _, w in formats])
+    return choose(rng, [f for f, _ in formats], [w for _, w in formats])
+
+
+def format_date(form: str, lex: Lexicon, day: date) -> str:
     cal = lex.calendar
     return form.format(dd=f"{day.day:02d}", d=day.day, mm=f"{day.month:02d}", m=day.month, yyyy=day.year,
                        yy=f"{day.year % 100:02d}", wd=cal["weekdays"][day.weekday()],
@@ -68,6 +75,19 @@ def time_text(rng: random.Random, lex: Lexicon, t: time) -> str:
     return rng.choice(forms).format(HH=f"{t.hour:02d}", H=t.hour, MM=f"{t.minute:02d}")
 
 
+def time_form(rng: random.Random, lex: Lexicon) -> str:
+    return rng.choice([f for f in TIME_FORMATS[lex.lang] if "{MM}" in f])
+
+
+def format_time(form: str, t: time) -> str:
+    return form.format(HH=f"{t.hour:02d}", H=t.hour, MM=f"{t.minute:02d}")
+
+
+def kg_text(sep: str, kg: int) -> str:
+    t, rest = divmod(kg, 1000)
+    return f"{t}{sep}{rest:03d} kg" if kg >= 1000 else f"{kg} kg"
+
+
 def time_phrase(lex: Lexicon, text: str) -> str:
     return f" {lex.calendar['time_prep']}{text}"
 
@@ -86,15 +106,18 @@ def weight_text(rng: random.Random, lang: str, kg: int) -> str:
     return rng.choice(forms)
 
 
-def count_text(pick: Picker, lex: Lexicon, package: str, count: int) -> tuple[str, str]:
-    one, _, many = pick(lex, f"package/{package}").partition("|")
+def count_text(pick: Picker, lex: Lexicon, package: str, count: int, entry: str = "") -> tuple[str, str]:
+    one, _, many = (entry or pick(lex, f"package/{package}")).partition("|")
     word = one if count == 1 else (many or one)
     return f"{count} {word}", word
 
 
 def ldm_text(rng: random.Random, lex: Lexicon, ldm: Decimal) -> str:
-    value = format(ldm.normalize(), "f").replace(".", lex.calendar["decimal"])
-    return f"{value} {rng.choice(LDM_UNITS)}"
+    return format_ldm(rng.choice(LDM_UNITS), lex, ldm)
+
+
+def format_ldm(unit: str, lex: Lexicon, ldm: Decimal) -> str:
+    return f"{format(ldm.normalize(), 'f').replace('.', lex.calendar['decimal'])} {unit}"
 
 
 SITE_KINDS = {"full": 0.30, "name_city": 0.25, "city": 0.15, "address": 0.10, "abbrev": 0.10, "alias": 0.05}

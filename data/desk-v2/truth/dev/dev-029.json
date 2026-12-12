@@ -1,0 +1,210 @@
+[
+  {
+    "mail_id": "dev-029",
+    "split": "dev",
+    "booster": false,
+    "received_at": "2026-12-03T12:34:32+01:00",
+    "sender": "Stijn De Jong <stijn.dejong@wesdonk-opslag.example>",
+    "customer_code": "BELMOSTECRL01",
+    "lane": [
+      "BEGNT012",
+      "ITMIL013"
+    ],
+    "style": "warehouse",
+    "language": "nl",
+    "template_ids": [
+      "nl.goods-steel.1",
+      "nl.package-plt.2",
+      "nl.equipment-13-6-mega.2",
+      "nl.subject-ref.2",
+      "nl.greeting-formal.4",
+      "nl.warehouse-unnamed.1",
+      "nl.label-load-site.2",
+      "nl.label-load-date.1",
+      "nl.label-load-reference.2",
+      "nl.label-unload-site.2",
+      "nl.label-unload-date.2",
+      "nl.label-goods.1",
+      "nl.label-package.1",
+      "nl.label-weight.2",
+      "nl.label-equipment.2",
+      "nl.label-customer-reference.3",
+      "nl.dock-line.1",
+      "nl.ppe-line.1",
+      "nl.signoff.1",
+      "nl.role.1",
+      "nl.sig-tel.2",
+      "nl.disclaimer.2"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "BELMOSTECRL01",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "invoice_party_code": {
+        "expected": "BELMOSTECRL01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4546364318",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4546364318"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 MEGA",
+        "basis": "mail",
+        "stated": true,
+        "surface": "mega trailer"
+      },
+      "load_site_code": {
+        "expected": "BEGNT012",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Gent"
+      },
+      "load_date": {
+        "expected": "2026-12-09",
+        "basis": "mail",
+        "stated": true,
+        "surface": "op woensdag"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "PU088357",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PU088357"
+      },
+      "unload_site_code": {
+        "expected": "ITMIL013",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Boreri Commerciale (Milano)"
+      },
+      "unload_date": {
+        "expected": "2026-12-14",
+        "basis": "mail",
+        "stated": true,
+        "surface": "14-12-2026"
+      },
+      "unload_time": {
+        "expected": "08:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "STEEL SHEETS 2MM",
+        "basis": "habit",
+        "stated": false,
+        "surface": "staal"
+      },
+      "product_group": {
+        "expected": "STEEL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "europallets"
+      },
+      "package_count": {
+        "expected": "11",
+        "basis": "mail",
+        "stated": true,
+        "surface": "11 europallets"
+      },
+      "gross_weight_kg": {
+        "expected": "22000",
+        "basis": "mail",
+        "stated": true,
+        "surface": "22.000 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "principal_unnamed",
+      "drifted_habit",
+      "ambiguous_site",
+      "relative_date",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "BEGNT010",
+            "BEGNT012",
+            "BEGNT030"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "ITMIL013"
+          ]
+        }
+      },
+      "load_date_kind": "relative",
+      "principal_named": false,
+      "sender_domain": "wesdonk-opslag.example",
+      "drift": [
+        {
+          "kind": "department_change",
+          "field": "department_code",
+          "day": "2026-06-10",
+          "new": "KA1",
+          "history_mode": "EXP"
+        }
+      ],
+      "lane_last_order": "2026-11-26"
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

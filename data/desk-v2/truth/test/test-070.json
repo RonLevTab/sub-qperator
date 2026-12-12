@@ -1,0 +1,221 @@
+[
+  {
+    "mail_id": "test-070",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-11T11:07:46+01:00",
+    "sender": "Philippe Bernard <philippe.bernard@belignac-commerce.example>",
+    "customer_code": "BELIGRETETZ01",
+    "lane": [
+      "FRETZ011",
+      "BEBRU014"
+    ],
+    "style": "quote_booking:formal",
+    "language": "fr",
+    "template_ids": [
+      "fr.alias-plant.2",
+      "fr.goods-furniture.1",
+      "fr.package-pcs.1",
+      "fr.equipment-13-6-mega.2",
+      "fr.subject-ref.2",
+      "fr.subject-quote.2",
+      "fr.greeting.1",
+      "fr.quote-request.1",
+      "fr.load-line.1",
+      "fr.unload-line.4",
+      "fr.cargo-line.1",
+      "fr.signoff.4",
+      "fr.greeting.3",
+      "fr.rate-reply.1",
+      "fr.signoff.1",
+      "fr.reply-header.2",
+      "fr.re-prefix.2",
+      "fr.booking-ok.3",
+      "fr.label-load-site.3",
+      "fr.label-load-date.1",
+      "fr.label-unload-site.2",
+      "fr.label-unload-date.1",
+      "fr.label-unload-reference.2",
+      "fr.label-goods.3",
+      "fr.label-package.2",
+      "fr.label-weight.2",
+      "fr.label-equipment.2",
+      "fr.label-customer-reference.1",
+      "fr.decoy.3",
+      "fr.closing.4",
+      "fr.role.1",
+      "fr.sig-tel.2",
+      "fr.sig-vat.1",
+      "fr.reply-header.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "BELIGRETETZ01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "belignac-commerce.example"
+      },
+      "invoice_party_code": {
+        "expected": "BELIGRETETZ01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4550414433",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4550414433"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 MEGA",
+        "basis": "mail",
+        "stated": true,
+        "surface": "semi méga"
+      },
+      "load_site_code": {
+        "expected": "FRETZ011",
+        "basis": "directory",
+        "stated": true,
+        "surface": "notre site de Metz"
+      },
+      "load_date": {
+        "expected": "2026-12-15",
+        "basis": "mail",
+        "stated": true,
+        "surface": "15/12"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "4550414433",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "BEBRU014",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Lomhoeve Groothandel NV, Molenweg 118, 1070 Bruxelles"
+      },
+      "unload_date": {
+        "expected": "2026-12-16",
+        "basis": "mail",
+        "stated": true,
+        "surface": "16/12/2026"
+      },
+      "unload_time": {
+        "expected": "09:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "DN0121268",
+        "basis": "mail",
+        "stated": true,
+        "surface": "DN0121268"
+      },
+      "goods_description": {
+        "expected": "POCKET SPRING MATTRESSES",
+        "basis": "habit",
+        "stated": false,
+        "surface": "meubles"
+      },
+      "product_group": {
+        "expected": "RETAIL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PCS",
+        "basis": "mail",
+        "stated": true,
+        "surface": "pièces"
+      },
+      "package_count": {
+        "expected": "72",
+        "basis": "mail",
+        "stated": true,
+        "surface": "72 pièces"
+      },
+      "gross_weight_kg": {
+        "expected": "1800",
+        "basis": "mail",
+        "stated": true,
+        "surface": "1 800 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "old_lane",
+      "mail_overrides_habit",
+      "reference_shape"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "alias_city",
+          "candidates": [
+            "FRETZ011"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEBRU014"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "sender_domain": "belignac-commerce.example",
+      "lane_last_order": "2026-07-09",
+      "overrides": {
+        "package_count": {
+          "stated": "72",
+          "habit": "120"
+        },
+        "gross_weight_kg": {
+          "stated": "1800",
+          "habit": "2000"
+        }
+      },
+      "decoys": [
+        "C-13392"
+      ]
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

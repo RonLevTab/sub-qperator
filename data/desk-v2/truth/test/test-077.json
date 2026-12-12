@@ -1,0 +1,191 @@
+[
+  {
+    "mail_id": "test-077",
+    "split": "test",
+    "booster": true,
+    "received_at": "2026-12-11T13:31:44+01:00",
+    "sender": "Dirk Hermans <dirk.hermans@scheldt-forwarding.example>",
+    "customer_code": "KRONAAGRSTR01",
+    "lane": [
+      "BECRL001",
+      "DESTR013"
+    ],
+    "style": "forward:short",
+    "language": "de",
+    "template_ids": [
+      "de.package-bigbag.1",
+      "de.subject-ref.2",
+      "de.load-usual.3",
+      "de.unload-line.1",
+      "de.dev-fewer.1",
+      "de.cargo-line.3",
+      "de.ref-line.3",
+      "de.iphone.1",
+      "nl.forward-note.2",
+      "nl.forward-header.1",
+      "nl.fwd-prefix.2"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "KRONAAGRSTR01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "kronau-agrar.example"
+      },
+      "invoice_party_code": {
+        "expected": "KRONAAGRSTR01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4600991246",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4600991246"
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "EXP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BECRL001",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_date": {
+        "expected": "2026-12-16",
+        "basis": "mail",
+        "stated": true,
+        "surface": "16.12.2026"
+      },
+      "load_time": {
+        "expected": "07:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "7:00 Uhr"
+      },
+      "load_reference": {
+        "expected": "KRO-4600991246",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "DESTR013",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Stuttgart"
+      },
+      "unload_date": {
+        "expected": "2026-12-17",
+        "basis": "mail",
+        "stated": true,
+        "surface": "17.12.2026"
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "NPK FERTILIZER 15-15-15",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "AGRI",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "BIGBAG",
+        "basis": "mail",
+        "stated": true,
+        "surface": "Big Bags"
+      },
+      "package_count": {
+        "expected": "16",
+        "basis": "mail",
+        "stated": true,
+        "surface": "16 Big Bags"
+      },
+      "gross_weight_kg": {
+        "expected": "16000",
+        "basis": "mail",
+        "stated": true,
+        "surface": "16to"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "new_lane",
+      "ambiguous_site",
+      "mail_overrides_habit"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "unload_site_code": {
+          "kind": "city",
+          "candidates": [
+            "DESTR012",
+            "DESTR013"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "sender_domain": "scheldt-forwarding.example",
+      "lane_last_order": "",
+      "overrides": {
+        "package_count": {
+          "stated": "16",
+          "habit": "24"
+        },
+        "gross_weight_kg": {
+          "stated": "16000",
+          "habit": "24000"
+        }
+      }
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

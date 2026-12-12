@@ -1,0 +1,767 @@
+[
+  {
+    "mail_id": "test-032",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-08T08:37:30+01:00",
+    "sender": "Jan Bakker <jan.bakker@harmans-coatings.example>",
+    "customer_code": "HARMACHEWAA01",
+    "lane": [
+      "NLRTM048",
+      "BEANR024"
+    ],
+    "style": "list:xlsx",
+    "language": "nl",
+    "template_ids": [
+      "nl.load-indicator-ftl.1",
+      "nl.load-indicator-ftl.3",
+      "nl.label-customer-reference.1",
+      "nl.label-load-date.2",
+      "nl.label-load-site.1",
+      "nl.label-unload-site.2",
+      "nl.label-unload-date.2",
+      "nl.label-load-reference.1",
+      "nl.label-unload-reference.1",
+      "nl.label-load-indicator.2",
+      "nl.list-attached.2",
+      "nl.file-word.1",
+      "nl.list-title.2",
+      "nl.list-close.1",
+      "nl.greeting.4",
+      "nl.signoff.4",
+      "nl.role.5",
+      "nl.sig-tel.2",
+      "nl.sig-fax.1",
+      "nl.subject-list.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "HARMACHEWAA01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "harmans-coatings.example"
+      },
+      "invoice_party_code": {
+        "expected": "HARMACHEWAA01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4600763886",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4600763886"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "mail",
+        "stated": true,
+        "surface": "volle vracht"
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "NLRTM048",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Kanaaldijk 84, 3197 KK Rotterdam"
+      },
+      "load_date": {
+        "expected": "2026-12-09",
+        "basis": "mail",
+        "stated": true,
+        "surface": "2026-12-09 00:00:00"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "ABH-12723",
+        "basis": "mail",
+        "stated": true,
+        "surface": "ABH-12723"
+      },
+      "unload_site_code": {
+        "expected": "BEANR024",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Walbrug Groothandel (Antwerpen)"
+      },
+      "unload_date": {
+        "expected": "2026-12-10",
+        "basis": "mail",
+        "stated": true,
+        "surface": "2026-12-10 00:00:00"
+      },
+      "unload_time": {
+        "expected": "10:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "DN5049036",
+        "basis": "mail",
+        "stated": true,
+        "surface": "DN5049036"
+      },
+      "goods_description": {
+        "expected": "WATER-BASED ADHESIVES",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "CHEMICALS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "26",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "17000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "address",
+          "candidates": [
+            "NLRTM048"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "BEANR024"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "xlsx",
+      "sender_domain": "harmans-coatings.example",
+      "lane_last_order": "2026-11-23"
+    },
+    "order_index": 0,
+    "order_count": 4
+  },
+  {
+    "mail_id": "test-032",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-08T08:37:30+01:00",
+    "sender": "Jan Bakker <jan.bakker@harmans-coatings.example>",
+    "customer_code": "HARMACHEWAA01",
+    "lane": [
+      "NLRTM048",
+      "BEANR024"
+    ],
+    "style": "list:xlsx",
+    "language": "nl",
+    "template_ids": [
+      "nl.load-indicator-ftl.1",
+      "nl.load-indicator-ftl.3",
+      "nl.label-customer-reference.1",
+      "nl.label-load-date.2",
+      "nl.label-load-site.1",
+      "nl.label-unload-site.2",
+      "nl.label-unload-date.2",
+      "nl.label-load-reference.1",
+      "nl.label-unload-reference.1",
+      "nl.label-load-indicator.2",
+      "nl.list-attached.2",
+      "nl.file-word.1",
+      "nl.list-title.2",
+      "nl.list-close.1",
+      "nl.greeting.4",
+      "nl.signoff.4",
+      "nl.role.5",
+      "nl.sig-tel.2",
+      "nl.sig-fax.1",
+      "nl.subject-list.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "HARMACHEWAA01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "harmans-coatings.example"
+      },
+      "invoice_party_code": {
+        "expected": "HARMACHEWAA01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4600292313",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4600292313"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "mail",
+        "stated": true,
+        "surface": "FTL"
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "NLRTM048",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Kanaaldijk 84, 3197 KK Rotterdam"
+      },
+      "load_date": {
+        "expected": "2026-12-10",
+        "basis": "mail",
+        "stated": true,
+        "surface": "2026-12-10 00:00:00"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "ABH-79690",
+        "basis": "mail",
+        "stated": true,
+        "surface": "ABH-79690"
+      },
+      "unload_site_code": {
+        "expected": "BEANR024",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Walbrug Groothandel (Antwerpen)"
+      },
+      "unload_date": {
+        "expected": "2026-12-11",
+        "basis": "mail",
+        "stated": true,
+        "surface": "2026-12-11 00:00:00"
+      },
+      "unload_time": {
+        "expected": "10:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "DN5954088",
+        "basis": "mail",
+        "stated": true,
+        "surface": "DN5954088"
+      },
+      "goods_description": {
+        "expected": "WATER-BASED ADHESIVES",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "CHEMICALS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "26",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "17000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "address",
+          "candidates": [
+            "NLRTM048"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "BEANR024"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "xlsx",
+      "sender_domain": "harmans-coatings.example",
+      "lane_last_order": "2026-11-23"
+    },
+    "order_index": 1,
+    "order_count": 4
+  },
+  {
+    "mail_id": "test-032",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-08T08:37:30+01:00",
+    "sender": "Jan Bakker <jan.bakker@harmans-coatings.example>",
+    "customer_code": "HARMACHEWAA01",
+    "lane": [
+      "NLRTM048",
+      "BEANR024"
+    ],
+    "style": "list:xlsx",
+    "language": "nl",
+    "template_ids": [
+      "nl.load-indicator-ftl.1",
+      "nl.load-indicator-ftl.3",
+      "nl.label-customer-reference.1",
+      "nl.label-load-date.2",
+      "nl.label-load-site.1",
+      "nl.label-unload-site.2",
+      "nl.label-unload-date.2",
+      "nl.label-load-reference.1",
+      "nl.label-unload-reference.1",
+      "nl.label-load-indicator.2",
+      "nl.list-attached.2",
+      "nl.file-word.1",
+      "nl.list-title.2",
+      "nl.list-close.1",
+      "nl.greeting.4",
+      "nl.signoff.4",
+      "nl.role.5",
+      "nl.sig-tel.2",
+      "nl.sig-fax.1",
+      "nl.subject-list.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "HARMACHEWAA01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "harmans-coatings.example"
+      },
+      "invoice_party_code": {
+        "expected": "HARMACHEWAA01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4600104563",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4600104563"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "mail",
+        "stated": true,
+        "surface": "volle vracht"
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "NLRTM048",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Kanaaldijk 84, 3197 KK Rotterdam"
+      },
+      "load_date": {
+        "expected": "2026-12-11",
+        "basis": "mail",
+        "stated": true,
+        "surface": "2026-12-11 00:00:00"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "ABH-40954",
+        "basis": "mail",
+        "stated": true,
+        "surface": "ABH-40954"
+      },
+      "unload_site_code": {
+        "expected": "BEANR024",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Walbrug Groothandel (Antwerpen)"
+      },
+      "unload_date": {
+        "expected": "2026-12-14",
+        "basis": "mail",
+        "stated": true,
+        "surface": "2026-12-14 00:00:00"
+      },
+      "unload_time": {
+        "expected": "10:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "DN2718531",
+        "basis": "mail",
+        "stated": true,
+        "surface": "DN2718531"
+      },
+      "goods_description": {
+        "expected": "WATER-BASED ADHESIVES",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "CHEMICALS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "26",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "17000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "address",
+          "candidates": [
+            "NLRTM048"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "BEANR024"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "xlsx",
+      "sender_domain": "harmans-coatings.example",
+      "lane_last_order": "2026-11-23"
+    },
+    "order_index": 2,
+    "order_count": 4
+  },
+  {
+    "mail_id": "test-032",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-08T08:37:30+01:00",
+    "sender": "Jan Bakker <jan.bakker@harmans-coatings.example>",
+    "customer_code": "HARMACHEWAA01",
+    "lane": [
+      "NLWAA009",
+      "BEGNK005"
+    ],
+    "style": "list:xlsx",
+    "language": "nl",
+    "template_ids": [
+      "nl.load-indicator-ftl.1",
+      "nl.load-indicator-ftl.3",
+      "nl.label-customer-reference.1",
+      "nl.label-load-date.2",
+      "nl.label-load-site.1",
+      "nl.label-unload-site.2",
+      "nl.label-unload-date.2",
+      "nl.label-load-reference.1",
+      "nl.label-unload-reference.1",
+      "nl.label-load-indicator.2",
+      "nl.list-attached.2",
+      "nl.file-word.1",
+      "nl.list-title.2",
+      "nl.list-close.1",
+      "nl.greeting.4",
+      "nl.signoff.4",
+      "nl.role.5",
+      "nl.sig-tel.2",
+      "nl.sig-fax.1",
+      "nl.subject-list.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "HARMACHEWAA01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "harmans-coatings.example"
+      },
+      "invoice_party_code": {
+        "expected": "HARMACHEWAA01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4600191977",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4600191977"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "mail",
+        "stated": true,
+        "surface": "volle vracht"
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "NLWAA009",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Harmans Coatings, Waalwijk"
+      },
+      "load_date": {
+        "expected": "2026-12-15",
+        "basis": "mail",
+        "stated": true,
+        "surface": "2026-12-15 00:00:00"
+      },
+      "load_time": {
+        "expected": "08:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "ABH-25836",
+        "basis": "mail",
+        "stated": true,
+        "surface": "ABH-25836"
+      },
+      "unload_site_code": {
+        "expected": "BEGNK005",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Genk"
+      },
+      "unload_date": {
+        "expected": "2026-12-16",
+        "basis": "mail",
+        "stated": true,
+        "surface": "2026-12-16 00:00:00"
+      },
+      "unload_time": {
+        "expected": "08:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "WATER-BASED ADHESIVES",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "CHEMICALS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "26",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "18000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "old_lane",
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "NLWAA009"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "city",
+          "candidates": [
+            "BEGNK005"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "xlsx",
+      "sender_domain": "harmans-coatings.example",
+      "lane_last_order": "2026-09-30"
+    },
+    "order_index": 3,
+    "order_count": 4
+  }
+]

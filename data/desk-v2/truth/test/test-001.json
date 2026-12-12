@@ -1,0 +1,201 @@
+[
+  {
+    "mail_id": "test-001",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-04T08:00:35+01:00",
+    "sender": "Marc Mercier <marc.mercier@marfort-alimentaire.example>",
+    "customer_code": "MARFOFOOLIL01",
+    "lane": [
+      "FRLIL029",
+      "LULUX001"
+    ],
+    "style": "quoted:short",
+    "language": "fr",
+    "template_ids": [
+      "fr.subject-route.1",
+      "fr.greeting.1",
+      "fr.load-line.1",
+      "fr.unload-line.2",
+      "fr.cargo-line.1",
+      "fr.closing.3",
+      "fr.subject-ref.4",
+      "fr.goods-chilled.1",
+      "fr.load-line.3",
+      "fr.cargo-line.3",
+      "fr.ref-line.2",
+      "fr.quoted-intro.3",
+      "fr.reply-header.1",
+      "fr.re-prefix.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "MARFOFOOLIL01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "marfort-alimentaire.example"
+      },
+      "invoice_party_code": {
+        "expected": "MARFOFOOLIL01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "XTR",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 REEFER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "FRLIL029",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Marfort Alimentaire, 206 Allée des Transporteurs, 59160 Lille, France"
+      },
+      "load_date": {
+        "expected": "2026-12-07",
+        "basis": "mail",
+        "stated": true,
+        "surface": "lundi"
+      },
+      "load_time": {
+        "expected": "10:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "LULUX001",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Montignac Centrale d'Achat (Luxembourg)"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "CHILLED DAIRY DESSERTS PLUS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "FOOD",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "33",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "17870",
+        "basis": "mail",
+        "stated": true,
+        "surface": "17 870 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "drifted_habit",
+      "quoted_stale_order",
+      "relative_date"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "FRLIL029"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "LULUX001"
+          ]
+        }
+      },
+      "load_date_kind": "relative",
+      "principal_named": true,
+      "sender_domain": "marfort-alimentaire.example",
+      "drift": [
+        {
+          "kind": "goods_rename",
+          "field": "goods_description",
+          "day": "2026-05-04",
+          "new": "CHILLED DAIRY DESSERTS PLUS",
+          "history_mode": "CHILLED DAIRY DESSERTS"
+        }
+      ],
+      "lane_last_order": "2026-10-13",
+      "stale_order": {
+        "order_no": "SF418526",
+        "customer_reference": "TR253677"
+      }
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

@@ -1,0 +1,184 @@
+[
+  {
+    "mail_id": "dev-019",
+    "split": "dev",
+    "booster": false,
+    "received_at": "2026-12-02T16:58:43+01:00",
+    "sender": "Joris Claes <joris.claes@duinhoeve-foods.example>",
+    "customer_code": "DUINHFOOBRU01",
+    "lane": [
+      "FRDKK006",
+      "BEBRU018"
+    ],
+    "style": "short",
+    "language": "en",
+    "template_ids": [
+      "en.goods-food.1",
+      "en.subject-plain.3",
+      "en.load-usual.3",
+      "en.unload-line.1",
+      "en.cargo-line.3",
+      "en.release-line.2",
+      "en.ref-line.3",
+      "en.decoy.3",
+      "en.decoy.5",
+      "en.decoy.2",
+      "en.closing.1",
+      "en.iphone.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "DUINHFOOBRU01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "duinhoeve-foods.example"
+      },
+      "invoice_party_code": {
+        "expected": "DUINHFOOBRU01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "TR938700",
+        "basis": "mail",
+        "stated": true,
+        "surface": "TR938700"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "BULK TIPPER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "FRDKK006",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_date": {
+        "expected": "2026-12-03",
+        "basis": "mail",
+        "stated": true,
+        "surface": "tomorrow"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "RLS-144201",
+        "basis": "mail",
+        "stated": true,
+        "surface": "RLS-144201"
+      },
+      "unload_site_code": {
+        "expected": "BEBRU018",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Duinhoeve Foods (Brussels)"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "06:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "BEET SUGAR",
+        "basis": "habit",
+        "stated": false,
+        "surface": "food products"
+      },
+      "product_group": {
+        "expected": "FOOD",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "LOAD",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "1",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "27000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "reference_shape",
+      "relative_date"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "BEBRU018"
+          ]
+        }
+      },
+      "load_date_kind": "relative",
+      "principal_named": true,
+      "sender_domain": "duinhoeve-foods.example",
+      "lane_last_order": "2026-11-26",
+      "decoys": [
+        "J533651",
+        "C-07940",
+        "WH-26-11979"
+      ]
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

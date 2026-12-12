@@ -1,0 +1,201 @@
+[
+  {
+    "mail_id": "test-036",
+    "split": "test",
+    "booster": true,
+    "received_at": "2026-12-08T11:00:09+01:00",
+    "sender": "Giulia Colombo <giulia.colombo@lomoni-logistica.example>",
+    "customer_code": "BORARFOONVR01",
+    "lane": [
+      "ITBGY002",
+      "DEDTM010"
+    ],
+    "style": "warehouse",
+    "language": "it",
+    "template_ids": [
+      "it.load-indicator-ftl.3",
+      "it.subject-ref.2",
+      "it.greeting-formal.4",
+      "it.warehouse-unnamed.2",
+      "it.label-load-site.2",
+      "it.label-load-date.2",
+      "it.label-load-reference.2",
+      "it.label-unload-site.3",
+      "it.label-unload-date.2",
+      "it.label-weight.1",
+      "it.label-loading-meters.1",
+      "it.label-load-indicator.2",
+      "it.label-customer-reference.3",
+      "it.hours-line.1",
+      "it.ppe-line.2",
+      "it.announce-line.1",
+      "it.decoy.3",
+      "it.signoff.2",
+      "it.role.1",
+      "it.sig-tel.1",
+      "it.disclaimer.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "BORARFOONVR01",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "invoice_party_code": {
+        "expected": "BORARFOONVR01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "PO-945208",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PO-945208"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "XTR",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "mail",
+        "stated": true,
+        "surface": "FTL"
+      },
+      "equipment_type": {
+        "expected": "13.6 REEFER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "ITBGY002",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Bergamo"
+      },
+      "load_date": {
+        "expected": "2026-12-10",
+        "basis": "mail",
+        "stated": true,
+        "surface": "giovedì"
+      },
+      "load_time": {
+        "expected": "13:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "PU672473",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PU672473"
+      },
+      "unload_site_code": {
+        "expected": "DEDTM010",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Tannwerth Distribution, Werkstraße 42, 44147 Dortmund, Germania"
+      },
+      "unload_date": {
+        "expected": "2026-12-14",
+        "basis": "mail",
+        "stated": true,
+        "surface": "lunedì 14 dicembre"
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "PO-945208",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "CHILLED DAIRY DESSERTS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "FOOD",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "33",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "17880",
+        "basis": "mail",
+        "stated": true,
+        "surface": "17.880 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "mail",
+        "stated": true,
+        "surface": "13,6 ldm"
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "principal_unnamed",
+      "old_lane",
+      "reference_shape",
+      "relative_date"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "ITBGY002"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "DEDTM010"
+          ]
+        }
+      },
+      "load_date_kind": "relative",
+      "principal_named": false,
+      "sender_domain": "lomoni-logistica.example",
+      "lane_last_order": "2026-09-17",
+      "decoys": [
+        "K-7168/26",
+        "C-31804"
+      ]
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

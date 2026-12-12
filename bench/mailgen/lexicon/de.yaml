@@ -108,6 +108,26 @@ phrases:
   label_loading_meters: ["Lademeter", "LDM"]
   label_equipment: ["Fahrzeugtyp", "Equipment"]
   label_load_indicator: ["Ladungsart", "FTL/LTL"]
+  # desk v2: Ladelisten, Angebote, aus denen Buchungen werden
+  list_intro: ["Anbei unsere Ladeplanung für KW {week}:", "Hier die Ladungen für nächste Woche:",
+               "Planung KW {week}:", "Unsere Abholungen für die nächsten Tage:"]
+  list_attached: ["Im Anhang unsere Ladeplanung für KW {week}.", "Anbei die Planung für nächste Woche, bitte bestätigen.",
+                  "Siehe die beigefügte Ladeliste.", "Unsere Abholungen für KW {week} finden Sie im Anhang."]
+  list_title: ["Ladeplanung KW {week}", "Transportplanung", "Abholungen KW {week}"]
+  list_close: ["Bitte die Fahrzeuge bestätigen.", "Bitte melden, falls etwas nicht möglich ist.", "Danke für die Planung."]
+  principals_intro: ["Bitte folgende Aufträge in unserem Lager abholen:", "Abholungen in unserem Lager für unsere Kunden:",
+                     "Folgende Ladungen stehen bei uns bereit:", "Bitte diese Abholungen aus unserem Lager organisieren:"]
+  label_principal: ["Auftraggeber", "Kunde", "Mandant"]
+  quote_request: ["Können Sie uns einen Preis für folgenden Transport nennen?", "Bitte senden Sie uns Ihren besten Preis für:",
+                  "Was kostet ein LKW für diese Ladung?", "Bitte um ein Angebot für den folgenden Transport:"]
+  rate_reply: ["Vielen Dank für Ihre Anfrage. Unser Preis beträgt EUR {price} pro LKW, all-in.",
+               "Wir können EUR {price} pro LKW anbieten, all-in, gültig bis Monatsende.",
+               "Unser Preis für diesen Transport: EUR {price} all-in."]
+  booking_ok: ["OK, bitte buchen:", "Danke, wir bestätigen. Bitte disponieren:", "Einverstanden, bitte Folgendes planen:",
+               "Passt, bitte durchführen:"]
+  subject_quote: ["Preisanfrage {load} - {unload}", "Frachtanfrage", "Angebot {load} > {unload}"]
+  subject_list: ["Planung KW {week}", "Ladungen KW {week}", "Abholungen nächste Woche", "Transportplanung KW {week}"]
+  file_word: ["Ladeplanung", "Planung"]
 vocab:
   equipment:
     13.6 TAUTLINER: ["Planenauflieger", "Tautliner", "Planensattel"]

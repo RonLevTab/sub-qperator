@@ -1,0 +1,220 @@
+[
+  {
+    "mail_id": "dev-017",
+    "split": "dev",
+    "booster": true,
+    "received_at": "2026-12-02T12:51:17+01:00",
+    "sender": "Anja Koch <anja.koch@waldbeck.example>",
+    "customer_code": "WALDBSTENUE01",
+    "lane": [
+      "DENUE007",
+      "DEFRA006"
+    ],
+    "style": "quoted:formal",
+    "language": "de",
+    "template_ids": [
+      "de.goods-steel.1",
+      "de.package-pcs.1",
+      "de.load-indicator-ftl.3",
+      "de.subject-ref.4",
+      "de.greeting-formal.3",
+      "de.intro.1",
+      "de.label-load-site.2",
+      "de.label-load-date.2",
+      "de.label-unload-site.3",
+      "de.label-goods.2",
+      "de.label-package.2",
+      "de.label-weight.2",
+      "de.label-load-indicator.2",
+      "de.label-customer-reference.2",
+      "de.decoy.3",
+      "de.closing.1",
+      "de.signoff.3",
+      "de.role.3",
+      "de.sig-tel.1",
+      "de.disclaimer.1",
+      "de.subject-plain.1",
+      "de.load-line.3",
+      "de.unload-line.4",
+      "de.ref-line.3",
+      "de.iphone.1",
+      "de.quoted-intro.2",
+      "de.reply-header.1",
+      "de.re-prefix.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "WALDBSTENUE01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "waldbeck.example"
+      },
+      "invoice_party_code": {
+        "expected": "WALDBSTENUE01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "26-92301",
+        "basis": "mail",
+        "stated": true,
+        "surface": "26-92301"
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "XTR",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "mail",
+        "stated": true,
+        "surface": "FTL"
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "DENUE007",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Waldbeck Stahlhandel, Zum Güterbahnhof 138, 90451 Nürnberg, Deutschland"
+      },
+      "load_date": {
+        "expected": "2026-12-03",
+        "basis": "mail",
+        "stated": true,
+        "surface": "Donnerstag, den 3. Dezember"
+      },
+      "load_time": {
+        "expected": "13:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "26-92301",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "DEFRA006",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Wuppbrink Großhandel, Rheinuferstraße 202, 60314 Frankfurt am Main, Deutschland"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "07:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "WELDED STEEL TUBES",
+        "basis": "habit",
+        "stated": false,
+        "surface": "Stahl"
+      },
+      "product_group": {
+        "expected": "STEEL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PCS",
+        "basis": "mail",
+        "stated": true,
+        "surface": "Stück"
+      },
+      "package_count": {
+        "expected": "19",
+        "basis": "mail",
+        "stated": true,
+        "surface": "19 Stück"
+      },
+      "gross_weight_kg": {
+        "expected": "14250",
+        "basis": "mail",
+        "stated": true,
+        "surface": "14.250 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "mail_overrides_habit",
+      "reference_shape",
+      "quoted_stale_order"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "DENUE007"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "DEFRA006"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "sender_domain": "waldbeck.example",
+      "lane_last_order": "2026-11-03",
+      "overrides": {
+        "package_count": {
+          "stated": "19",
+          "habit": "30"
+        },
+        "gross_weight_kg": {
+          "stated": "14250",
+          "habit": "22000"
+        }
+      },
+      "decoys": [
+        "J916749",
+        "WH-26-68444"
+      ],
+      "stale_order": {
+        "order_no": "SF417716",
+        "customer_reference": "26-18627"
+      }
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

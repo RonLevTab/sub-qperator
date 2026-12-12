@@ -107,6 +107,26 @@ phrases:
   label_loading_meters: ["Laadmeter", "LDM"]
   label_equipment: ["Materiaal", "Type wagen"]
   label_load_indicator: ["Type lading", "FTL/LTL"]
+  # desk v2: lijsten met ladingen, offertes die boekingen worden
+  list_intro: ["Hieronder onze laadplanning voor week {week}:", "Hieronder de ladingen voor volgende week:",
+               "Planning week {week}:", "Onze ophalingen voor de komende dagen:"]
+  list_attached: ["In bijlage onze laadplanning voor week {week}.", "Bijgevoegd de planning voor volgende week, graag bevestiging.",
+                  "Zie de lijst met ladingen in bijlage.", "Onze ophalingen voor week {week} vinden jullie in bijlage."]
+  list_title: ["Laadplanning week {week}", "Transportplanning", "Ophalingen week {week}"]
+  list_close: ["Graag bevestiging van de wagens.", "Laat ons weten als iets niet lukt.", "Bedankt voor het inplannen."]
+  principals_intro: ["Gelieve volgende orders in ons magazijn op te halen:", "Ophalingen in ons magazijn voor onze klanten:",
+                     "Volgende ladingen staan klaar op onze site:", "Gelieve deze ophalingen uit ons magazijn te regelen:"]
+  label_principal: ["Opdrachtgever", "Klant", "Principaal"]
+  quote_request: ["Kunnen jullie een prijs geven voor volgend transport?", "Graag jullie beste tarief voor:",
+                  "Wat kost een wagen voor deze lading?", "Mogen we een offerte voor onderstaand transport?"]
+  rate_reply: ["Bedankt voor uw aanvraag. Ons tarief is EUR {price} per wagen, all-in.",
+               "Wij kunnen EUR {price} per wagen aanbieden, all-in, geldig tot het einde van de maand.",
+               "Onze prijs voor dit transport: EUR {price} all-in."]
+  booking_ok: ["OK, graag boeken:", "Bedankt, wij bevestigen. Graag inplannen:", "Akkoord, graag het volgende plannen:",
+               "Prima, mag doorgaan:"]
+  subject_quote: ["Prijsaanvraag {load} - {unload}", "Tariefaanvraag", "Offerte {load} > {unload}"]
+  subject_list: ["Planning week {week}", "Ladingen week {week}", "Ophalingen volgende week", "Transportplanning week {week}"]
+  file_word: ["laadplanning", "planning"]
 vocab:
   equipment:
     13.6 TAUTLINER: ["huifwagen", "schuifzeil", "tautliner"]

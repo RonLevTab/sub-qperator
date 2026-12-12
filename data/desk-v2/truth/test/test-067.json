@@ -1,0 +1,201 @@
+[
+  {
+    "mail_id": "test-067",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-11T09:46:17+01:00",
+    "sender": "Pierre Renard <pierre.renard@gariere-group.example>",
+    "customer_code": "GARIECHECRL01",
+    "lane": [
+      "NLTIL008",
+      "BECRL016"
+    ],
+    "style": "form",
+    "language": "fr",
+    "template_ids": [
+      "fr.goods-liquid.2",
+      "fr.package-ibc.1",
+      "fr.subject-ref.2",
+      "fr.form-title.1",
+      "fr.label-load-site.2",
+      "fr.label-load-date.2",
+      "fr.label-unload-site.3",
+      "fr.label-unload-date.2",
+      "fr.label-unload-time.1",
+      "fr.label-unload-reference.1",
+      "fr.label-goods.2",
+      "fr.label-package.2",
+      "fr.label-weight.2",
+      "fr.label-customer-reference.2",
+      "fr.signoff.4"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "GARIECHECRL01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "gariere-group.example"
+      },
+      "invoice_party_code": {
+        "expected": "GARIECHECRL01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4600839999",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4600839999"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "NLTIL008",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Duindijk"
+      },
+      "load_date": {
+        "expected": "2026-12-23",
+        "basis": "mail",
+        "stated": true,
+        "surface": "mercredi 23 décembre"
+      },
+      "load_time": {
+        "expected": "10:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "4600839999",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "BECRL016",
+        "basis": "directory",
+        "stated": true,
+        "surface": "170 Rue du Canal, 6041 Charleroi"
+      },
+      "unload_date": {
+        "expected": "2026-12-24",
+        "basis": "mail",
+        "stated": true,
+        "surface": "24/12/2026"
+      },
+      "unload_time": {
+        "expected": "09:30",
+        "basis": "mail",
+        "stated": true,
+        "surface": "9h30"
+      },
+      "unload_reference": {
+        "expected": "DN2941601",
+        "basis": "mail",
+        "stated": true,
+        "surface": "DN2941601"
+      },
+      "goods_description": {
+        "expected": "CAUSTIC SODA 50% HQ",
+        "basis": "habit",
+        "stated": false,
+        "surface": "liquides"
+      },
+      "product_group": {
+        "expected": "CHEMICALS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "IBC",
+        "basis": "mail",
+        "stated": true,
+        "surface": "GRV"
+      },
+      "package_count": {
+        "expected": "16",
+        "basis": "mail",
+        "stated": true,
+        "surface": "16 GRV"
+      },
+      "gross_weight_kg": {
+        "expected": "24000",
+        "basis": "mail",
+        "stated": true,
+        "surface": "24 tonnes"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "drifted_habit",
+      "old_lane"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "abbrev",
+          "candidates": [
+            "NLTIL008"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "address",
+          "candidates": [
+            "BECRL016"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "sender_domain": "gariere-group.example",
+      "shared_domain": [
+        "GARIECHECRL01",
+        "GARIECHEGNK01"
+      ],
+      "drift": [
+        {
+          "kind": "goods_rename",
+          "field": "goods_description",
+          "day": "2026-09-10",
+          "new": "CAUSTIC SODA 50% HQ",
+          "history_mode": "CAUSTIC SODA 50%"
+        }
+      ],
+      "lane_last_order": "2026-05-19"
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

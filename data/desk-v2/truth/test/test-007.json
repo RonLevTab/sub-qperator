@@ -1,0 +1,1249 @@
+[
+  {
+    "mail_id": "test-007",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-04T09:56:39+01:00",
+    "sender": "Stijn De Smet <stijn.desmet@rijmans-warehousing.example>",
+    "customer_code": "FONRIAUTCRL01",
+    "lane": [
+      "BEHSL002",
+      "BELOM007"
+    ],
+    "style": "warehouse_list:grid",
+    "language": "nl",
+    "template_ids": [
+      "nl.goods-tyres.1",
+      "nl.package-pcs.1",
+      "nl.goods-granulate.2",
+      "nl.package-bag.1",
+      "nl.label-load-site.2",
+      "nl.label-principal.1",
+      "nl.label-customer-reference.3",
+      "nl.label-load-date.2",
+      "nl.label-unload-site.3",
+      "nl.label-load-reference.2",
+      "nl.label-unload-reference.1",
+      "nl.label-goods.3",
+      "nl.label-package.2",
+      "nl.label-weight.2",
+      "nl.principals-intro.4",
+      "nl.list-close.1",
+      "nl.greeting.1",
+      "nl.signoff.3",
+      "nl.role.5",
+      "nl.sig-tel.2",
+      "nl.sig-fax.1",
+      "nl.sig-vat.1",
+      "nl.subject-list.2"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "FONRIAUTCRL01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Fonrive Automobile NV"
+      },
+      "invoice_party_code": {
+        "expected": "FONRIAUTCRL01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "VK631619",
+        "basis": "mail",
+        "stated": true,
+        "surface": "VK631619"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "DOM",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEHSL002",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Rijmans Warehousing, Molenweg 229, 3500 Hasselt"
+      },
+      "load_date": {
+        "expected": "2026-12-07",
+        "basis": "mail",
+        "stated": true,
+        "surface": "maandag 7 december"
+      },
+      "load_time": {
+        "expected": "09:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "PK46066390",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PK46066390"
+      },
+      "unload_site_code": {
+        "expected": "BELOM007",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Brenvliet Handelshuis, Lommel"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "07:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "PASSENGER CAR TYRES BIO",
+        "basis": "habit",
+        "stated": false,
+        "surface": "banden"
+      },
+      "product_group": {
+        "expected": "AUTOMOTIVE",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PCS",
+        "basis": "mail",
+        "stated": true,
+        "surface": "stuks"
+      },
+      "package_count": {
+        "expected": "600",
+        "basis": "mail",
+        "stated": true,
+        "surface": "600 stuks"
+      },
+      "gross_weight_kg": {
+        "expected": "5080",
+        "basis": "mail",
+        "stated": true,
+        "surface": "5.080 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "drifted_habit",
+      "old_lane",
+      "unseen_template",
+      "multi_load",
+      "multi_principal"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEHSL002"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "BELOM007"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "grid",
+      "sender_domain": "rijmans-warehousing.example",
+      "drift": [
+        {
+          "kind": "equipment_switch",
+          "field": "equipment_type",
+          "day": "2026-05-04",
+          "new": "13.6 TAUTLINER",
+          "history_mode": "13.6 MEGA"
+        }
+      ],
+      "lane_last_order": "2026-09-16",
+      "unseen_ids": [
+        "nl.signoff.3"
+      ]
+    },
+    "order_index": 0,
+    "order_count": 6
+  },
+  {
+    "mail_id": "test-007",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-04T09:56:39+01:00",
+    "sender": "Stijn De Smet <stijn.desmet@rijmans-warehousing.example>",
+    "customer_code": "KEMLACHELOM01",
+    "lane": [
+      "BEHSL002",
+      "BEANR015"
+    ],
+    "style": "warehouse_list:grid",
+    "language": "nl",
+    "template_ids": [
+      "nl.goods-tyres.1",
+      "nl.package-pcs.1",
+      "nl.goods-granulate.2",
+      "nl.package-bag.1",
+      "nl.label-load-site.2",
+      "nl.label-principal.1",
+      "nl.label-customer-reference.3",
+      "nl.label-load-date.2",
+      "nl.label-unload-site.3",
+      "nl.label-load-reference.2",
+      "nl.label-unload-reference.1",
+      "nl.label-goods.3",
+      "nl.label-package.2",
+      "nl.label-weight.2",
+      "nl.principals-intro.4",
+      "nl.list-close.1",
+      "nl.greeting.1",
+      "nl.signoff.3",
+      "nl.role.5",
+      "nl.sig-tel.2",
+      "nl.sig-fax.1",
+      "nl.sig-vat.1",
+      "nl.subject-list.2"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "KEMLACHELOM01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Kemlaar Coatings BV"
+      },
+      "invoice_party_code": {
+        "expected": "KEMLACHELOM01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4593625813",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4593625813"
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "DOM",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEHSL002",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Rijmans Warehousing, Molenweg 229, 3500 Hasselt"
+      },
+      "load_date": {
+        "expected": "2026-12-08",
+        "basis": "mail",
+        "stated": true,
+        "surface": "dinsdag 8 december"
+      },
+      "load_time": {
+        "expected": "09:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "4593625813",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "BEANR015",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Schelveld Logistiek Centrum NV, Fabrieksstraat 90, 2018 Antwerpen"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "LS074154",
+        "basis": "mail",
+        "stated": true,
+        "surface": "LS074154"
+      },
+      "goods_description": {
+        "expected": "PE GRANULATE LD 2420",
+        "basis": "habit",
+        "stated": false,
+        "surface": "kunststofkorrels"
+      },
+      "product_group": {
+        "expected": "CHEMICALS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "BAG",
+        "basis": "mail",
+        "stated": true,
+        "surface": "zakken"
+      },
+      "package_count": {
+        "expected": "960",
+        "basis": "mail",
+        "stated": true,
+        "surface": "960 zakken"
+      },
+      "gross_weight_kg": {
+        "expected": "24900",
+        "basis": "mail",
+        "stated": true,
+        "surface": "24.900 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "old_lane",
+      "unseen_template",
+      "multi_load",
+      "multi_principal"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEHSL002"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEANR015"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "grid",
+      "sender_domain": "rijmans-warehousing.example",
+      "lane_last_order": "2026-05-13",
+      "unseen_ids": [
+        "nl.signoff.3"
+      ]
+    },
+    "order_index": 1,
+    "order_count": 6
+  },
+  {
+    "mail_id": "test-007",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-04T09:56:39+01:00",
+    "sender": "Stijn De Smet <stijn.desmet@rijmans-warehousing.example>",
+    "customer_code": "FONRIAUTCRL01",
+    "lane": [
+      "BEHSL002",
+      "BELOM007"
+    ],
+    "style": "warehouse_list:grid",
+    "language": "nl",
+    "template_ids": [
+      "nl.goods-tyres.1",
+      "nl.package-pcs.1",
+      "nl.goods-granulate.2",
+      "nl.package-bag.1",
+      "nl.label-load-site.2",
+      "nl.label-principal.1",
+      "nl.label-customer-reference.3",
+      "nl.label-load-date.2",
+      "nl.label-unload-site.3",
+      "nl.label-load-reference.2",
+      "nl.label-unload-reference.1",
+      "nl.label-goods.3",
+      "nl.label-package.2",
+      "nl.label-weight.2",
+      "nl.principals-intro.4",
+      "nl.list-close.1",
+      "nl.greeting.1",
+      "nl.signoff.3",
+      "nl.role.5",
+      "nl.sig-tel.2",
+      "nl.sig-fax.1",
+      "nl.sig-vat.1",
+      "nl.subject-list.2"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "FONRIAUTCRL01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Fonrive Automobile NV"
+      },
+      "invoice_party_code": {
+        "expected": "FONRIAUTCRL01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "VK956260",
+        "basis": "mail",
+        "stated": true,
+        "surface": "VK956260"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "DOM",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEHSL002",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Rijmans Warehousing, Molenweg 229, 3500 Hasselt"
+      },
+      "load_date": {
+        "expected": "2026-12-08",
+        "basis": "mail",
+        "stated": true,
+        "surface": "dinsdag 8 december"
+      },
+      "load_time": {
+        "expected": "09:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "PK60881317",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PK60881317"
+      },
+      "unload_site_code": {
+        "expected": "BELOM007",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Brenvliet Handelshuis, Lommel"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "07:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "PASSENGER CAR TYRES BIO",
+        "basis": "habit",
+        "stated": false,
+        "surface": "banden"
+      },
+      "product_group": {
+        "expected": "AUTOMOTIVE",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PCS",
+        "basis": "mail",
+        "stated": true,
+        "surface": "stuks"
+      },
+      "package_count": {
+        "expected": "402",
+        "basis": "mail",
+        "stated": true,
+        "surface": "402 stuks"
+      },
+      "gross_weight_kg": {
+        "expected": "3400",
+        "basis": "mail",
+        "stated": true,
+        "surface": "3.400 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "drifted_habit",
+      "old_lane",
+      "mail_overrides_habit",
+      "unseen_template",
+      "multi_load",
+      "multi_principal"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEHSL002"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "BELOM007"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "grid",
+      "sender_domain": "rijmans-warehousing.example",
+      "drift": [
+        {
+          "kind": "equipment_switch",
+          "field": "equipment_type",
+          "day": "2026-05-04",
+          "new": "13.6 TAUTLINER",
+          "history_mode": "13.6 MEGA"
+        }
+      ],
+      "lane_last_order": "2026-09-16",
+      "overrides": {
+        "package_count": {
+          "stated": "402",
+          "habit": "600"
+        },
+        "gross_weight_kg": {
+          "stated": "3400",
+          "habit": "5000"
+        }
+      },
+      "unseen_ids": [
+        "nl.signoff.3"
+      ]
+    },
+    "order_index": 2,
+    "order_count": 6
+  },
+  {
+    "mail_id": "test-007",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-04T09:56:39+01:00",
+    "sender": "Stijn De Smet <stijn.desmet@rijmans-warehousing.example>",
+    "customer_code": "KEMLACHELOM01",
+    "lane": [
+      "BEHSL002",
+      "BEANR015"
+    ],
+    "style": "warehouse_list:grid",
+    "language": "nl",
+    "template_ids": [
+      "nl.goods-tyres.1",
+      "nl.package-pcs.1",
+      "nl.goods-granulate.2",
+      "nl.package-bag.1",
+      "nl.label-load-site.2",
+      "nl.label-principal.1",
+      "nl.label-customer-reference.3",
+      "nl.label-load-date.2",
+      "nl.label-unload-site.3",
+      "nl.label-load-reference.2",
+      "nl.label-unload-reference.1",
+      "nl.label-goods.3",
+      "nl.label-package.2",
+      "nl.label-weight.2",
+      "nl.principals-intro.4",
+      "nl.list-close.1",
+      "nl.greeting.1",
+      "nl.signoff.3",
+      "nl.role.5",
+      "nl.sig-tel.2",
+      "nl.sig-fax.1",
+      "nl.sig-vat.1",
+      "nl.subject-list.2"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "KEMLACHELOM01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Kemlaar Coatings BV"
+      },
+      "invoice_party_code": {
+        "expected": "KEMLACHELOM01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4597695440",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4597695440"
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "DOM",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEHSL002",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Rijmans Warehousing, Molenweg 229, 3500 Hasselt"
+      },
+      "load_date": {
+        "expected": "2026-12-09",
+        "basis": "mail",
+        "stated": true,
+        "surface": "woensdag 9 december"
+      },
+      "load_time": {
+        "expected": "09:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "4597695440",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "BEANR015",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Schelveld Logistiek Centrum NV, Fabrieksstraat 90, 2018 Antwerpen"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "LS539120",
+        "basis": "mail",
+        "stated": true,
+        "surface": "LS539120"
+      },
+      "goods_description": {
+        "expected": "PE GRANULATE LD 2420",
+        "basis": "habit",
+        "stated": false,
+        "surface": "kunststofkorrels"
+      },
+      "product_group": {
+        "expected": "CHEMICALS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "BAG",
+        "basis": "mail",
+        "stated": true,
+        "surface": "zakken"
+      },
+      "package_count": {
+        "expected": "960",
+        "basis": "mail",
+        "stated": true,
+        "surface": "960 zakken"
+      },
+      "gross_weight_kg": {
+        "expected": "24000",
+        "basis": "mail",
+        "stated": true,
+        "surface": "24.000 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "old_lane",
+      "unseen_template",
+      "multi_load",
+      "multi_principal"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEHSL002"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEANR015"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "grid",
+      "sender_domain": "rijmans-warehousing.example",
+      "lane_last_order": "2026-05-13",
+      "unseen_ids": [
+        "nl.signoff.3"
+      ]
+    },
+    "order_index": 3,
+    "order_count": 6
+  },
+  {
+    "mail_id": "test-007",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-04T09:56:39+01:00",
+    "sender": "Stijn De Smet <stijn.desmet@rijmans-warehousing.example>",
+    "customer_code": "KEMLACHELOM01",
+    "lane": [
+      "BEHSL002",
+      "BEANR015"
+    ],
+    "style": "warehouse_list:grid",
+    "language": "nl",
+    "template_ids": [
+      "nl.goods-tyres.1",
+      "nl.package-pcs.1",
+      "nl.goods-granulate.2",
+      "nl.package-bag.1",
+      "nl.label-load-site.2",
+      "nl.label-principal.1",
+      "nl.label-customer-reference.3",
+      "nl.label-load-date.2",
+      "nl.label-unload-site.3",
+      "nl.label-load-reference.2",
+      "nl.label-unload-reference.1",
+      "nl.label-goods.3",
+      "nl.label-package.2",
+      "nl.label-weight.2",
+      "nl.principals-intro.4",
+      "nl.list-close.1",
+      "nl.greeting.1",
+      "nl.signoff.3",
+      "nl.role.5",
+      "nl.sig-tel.2",
+      "nl.sig-fax.1",
+      "nl.sig-vat.1",
+      "nl.subject-list.2"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "KEMLACHELOM01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Kemlaar Coatings BV"
+      },
+      "invoice_party_code": {
+        "expected": "KEMLACHELOM01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4578080251",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4578080251"
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "DOM",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEHSL002",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Rijmans Warehousing, Molenweg 229, 3500 Hasselt"
+      },
+      "load_date": {
+        "expected": "2026-12-11",
+        "basis": "mail",
+        "stated": true,
+        "surface": "vrijdag 11 december"
+      },
+      "load_time": {
+        "expected": "09:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "4578080251",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "BEANR015",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Schelveld Logistiek Centrum NV, Fabrieksstraat 90, 2018 Antwerpen"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "LS018482",
+        "basis": "mail",
+        "stated": true,
+        "surface": "LS018482"
+      },
+      "goods_description": {
+        "expected": "PE GRANULATE LD 2420",
+        "basis": "habit",
+        "stated": false,
+        "surface": "kunststofkorrels"
+      },
+      "product_group": {
+        "expected": "CHEMICALS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "BAG",
+        "basis": "mail",
+        "stated": true,
+        "surface": "zakken"
+      },
+      "package_count": {
+        "expected": "960",
+        "basis": "mail",
+        "stated": true,
+        "surface": "960 zakken"
+      },
+      "gross_weight_kg": {
+        "expected": "24000",
+        "basis": "mail",
+        "stated": true,
+        "surface": "24.000 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "old_lane",
+      "unseen_template",
+      "multi_load",
+      "multi_principal"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEHSL002"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEANR015"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "grid",
+      "sender_domain": "rijmans-warehousing.example",
+      "lane_last_order": "2026-05-13",
+      "unseen_ids": [
+        "nl.signoff.3"
+      ]
+    },
+    "order_index": 4,
+    "order_count": 6
+  },
+  {
+    "mail_id": "test-007",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-04T09:56:39+01:00",
+    "sender": "Stijn De Smet <stijn.desmet@rijmans-warehousing.example>",
+    "customer_code": "FONRIAUTCRL01",
+    "lane": [
+      "BEHSL002",
+      "BELOM007"
+    ],
+    "style": "warehouse_list:grid",
+    "language": "nl",
+    "template_ids": [
+      "nl.goods-tyres.1",
+      "nl.package-pcs.1",
+      "nl.goods-granulate.2",
+      "nl.package-bag.1",
+      "nl.label-load-site.2",
+      "nl.label-principal.1",
+      "nl.label-customer-reference.3",
+      "nl.label-load-date.2",
+      "nl.label-unload-site.3",
+      "nl.label-load-reference.2",
+      "nl.label-unload-reference.1",
+      "nl.label-goods.3",
+      "nl.label-package.2",
+      "nl.label-weight.2",
+      "nl.principals-intro.4",
+      "nl.list-close.1",
+      "nl.greeting.1",
+      "nl.signoff.3",
+      "nl.role.5",
+      "nl.sig-tel.2",
+      "nl.sig-fax.1",
+      "nl.sig-vat.1",
+      "nl.subject-list.2"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "FONRIAUTCRL01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Fonrive Automobile NV"
+      },
+      "invoice_party_code": {
+        "expected": "FONRIAUTCRL01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "VK739707",
+        "basis": "mail",
+        "stated": true,
+        "surface": "VK739707"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "DOM",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEHSL002",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Rijmans Warehousing, Molenweg 229, 3500 Hasselt"
+      },
+      "load_date": {
+        "expected": "2026-12-11",
+        "basis": "mail",
+        "stated": true,
+        "surface": "vrijdag 11 december"
+      },
+      "load_time": {
+        "expected": "09:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "PK58945111",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PK58945111"
+      },
+      "unload_site_code": {
+        "expected": "BELOM007",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Brenvliet Handelshuis, Lommel"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "07:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "PASSENGER CAR TYRES BIO",
+        "basis": "habit",
+        "stated": false,
+        "surface": "banden"
+      },
+      "product_group": {
+        "expected": "AUTOMOTIVE",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PCS",
+        "basis": "mail",
+        "stated": true,
+        "surface": "stuks"
+      },
+      "package_count": {
+        "expected": "600",
+        "basis": "mail",
+        "stated": true,
+        "surface": "600 stuks"
+      },
+      "gross_weight_kg": {
+        "expected": "4770",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4.770 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "drifted_habit",
+      "old_lane",
+      "unseen_template",
+      "multi_load",
+      "multi_principal"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEHSL002"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "BELOM007"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "grid",
+      "sender_domain": "rijmans-warehousing.example",
+      "drift": [
+        {
+          "kind": "equipment_switch",
+          "field": "equipment_type",
+          "day": "2026-05-04",
+          "new": "13.6 TAUTLINER",
+          "history_mode": "13.6 MEGA"
+        }
+      ],
+      "lane_last_order": "2026-09-16",
+      "unseen_ids": [
+        "nl.signoff.3"
+      ]
+    },
+    "order_index": 5,
+    "order_count": 6
+  }
+]

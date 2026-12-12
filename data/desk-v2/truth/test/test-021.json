@@ -1,0 +1,205 @@
+[
+  {
+    "mail_id": "test-021",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-07T09:53:41+01:00",
+    "sender": "Wim Willems <wim.willems@scheldt-forwarding.example>",
+    "customer_code": "BELMOSTECRL01",
+    "lane": [
+      "BEGNT012",
+      "ITMIL013"
+    ],
+    "style": "forward:formal",
+    "language": "fr",
+    "template_ids": [
+      "fr.equipment-13-6-mega.2",
+      "fr.subject-ref.1",
+      "fr.greeting-formal.2",
+      "fr.intro.3",
+      "fr.label-load-site.3",
+      "fr.label-load-date.1",
+      "fr.label-load-time.1",
+      "fr.label-load-reference.2",
+      "fr.label-unload-site.3",
+      "fr.label-unload-time.1",
+      "fr.label-weight.1",
+      "fr.label-equipment.1",
+      "fr.label-customer-reference.2",
+      "fr.closing.3",
+      "fr.signoff.4",
+      "fr.role.2",
+      "fr.sig-tel.1",
+      "fr.disclaimer.2",
+      "nl.forward-note.2",
+      "nl.forward-header.1",
+      "nl.fwd-prefix.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "BELMOSTECRL01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "belmont.example"
+      },
+      "invoice_party_code": {
+        "expected": "BELMOSTECRL01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4538765239",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4538765239"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 MEGA",
+        "basis": "mail",
+        "stated": true,
+        "surface": "semi méga"
+      },
+      "load_site_code": {
+        "expected": "BEGNT012",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Wesdonk Opslag Hal 1, Industrieweg 54, 9000 Gand"
+      },
+      "load_date": {
+        "expected": "2026-12-08",
+        "basis": "mail",
+        "stated": true,
+        "surface": "demain"
+      },
+      "load_time": {
+        "expected": "07:30",
+        "basis": "mail",
+        "stated": true,
+        "surface": "07h30"
+      },
+      "load_reference": {
+        "expected": "PU055580",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PU055580"
+      },
+      "unload_site_code": {
+        "expected": "ITMIL013",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Boreri Commerciale, Via dell'Artigianato 125, 20138 Milano, Italie"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "10:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "10h"
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "STEEL SHEETS 2MM",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "STEEL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "12",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "25610",
+        "basis": "mail",
+        "stated": true,
+        "surface": "25 610 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "drifted_habit",
+      "relative_date",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEGNT012"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "ITMIL013"
+          ]
+        }
+      },
+      "load_date_kind": "relative",
+      "principal_named": false,
+      "sender_domain": "scheldt-forwarding.example",
+      "drift": [
+        {
+          "kind": "department_change",
+          "field": "department_code",
+          "day": "2026-06-10",
+          "new": "KA1",
+          "history_mode": "EXP"
+        }
+      ],
+      "lane_last_order": "2026-11-26"
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

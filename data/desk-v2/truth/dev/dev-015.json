@@ -1,0 +1,1261 @@
+[
+  {
+    "mail_id": "dev-015",
+    "split": "dev",
+    "booster": true,
+    "received_at": "2026-12-02T11:14:05+01:00",
+    "sender": "Nele Verstraeten <nele.verstraeten@zwallaar-opslag.example>",
+    "customer_code": "MERSTPAPAAL01",
+    "lane": [
+      "BELEU005",
+      "FRORL005"
+    ],
+    "style": "warehouse_list:lines",
+    "language": "nl",
+    "template_ids": [
+      "nl.goods-board.1",
+      "nl.package-plt.2",
+      "nl.package-plt.1",
+      "nl.goods-liquid.2",
+      "nl.package-ibc.1",
+      "nl.goods-biomass.2",
+      "nl.package-load.1",
+      "nl.goods-board.2",
+      "nl.goods-frozen.2",
+      "nl.label-load-site.2",
+      "nl.label-customer-reference.2",
+      "nl.label-load-date.1",
+      "nl.label-unload-site.3",
+      "nl.label-unload-date.2",
+      "nl.label-load-reference.1",
+      "nl.label-unload-reference.2",
+      "nl.label-goods.2",
+      "nl.label-package.2",
+      "nl.principals-intro.3",
+      "nl.list-close.1",
+      "nl.greeting.1",
+      "nl.signoff.4",
+      "nl.role.4",
+      "nl.sig-tel.1",
+      "nl.sig-fax.1",
+      "nl.subject-list.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "MERSTPAPAAL01",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "invoice_party_code": {
+        "expected": "MERSTPAPAAL01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "TR362990",
+        "basis": "mail",
+        "stated": true,
+        "surface": "TR362990"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "EXP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BELEU005",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Leuven"
+      },
+      "load_date": {
+        "expected": "2026-12-08",
+        "basis": "mail",
+        "stated": true,
+        "surface": "08-12-2026"
+      },
+      "load_time": {
+        "expected": "10:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "ABH-52986",
+        "basis": "mail",
+        "stated": true,
+        "surface": "ABH-52986"
+      },
+      "unload_site_code": {
+        "expected": "FRORL005",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Garery Distribution, Orléans"
+      },
+      "unload_date": {
+        "expected": "2026-12-09",
+        "basis": "mail",
+        "stated": true,
+        "surface": "09-12-2026"
+      },
+      "unload_time": {
+        "expected": "06:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "BL547240",
+        "basis": "mail",
+        "stated": true,
+        "surface": "BL547240"
+      },
+      "goods_description": {
+        "expected": "STRETCH FILM EU",
+        "basis": "habit",
+        "stated": false,
+        "surface": "karton"
+      },
+      "product_group": {
+        "expected": "PAPER/PACK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "pallets"
+      },
+      "package_count": {
+        "expected": "24",
+        "basis": "mail",
+        "stated": true,
+        "surface": "24 pallets"
+      },
+      "gross_weight_kg": {
+        "expected": "18000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "principal_unnamed",
+      "drifted_habit",
+      "multi_load",
+      "multi_principal",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "BELEU005"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "FRORL005"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": false,
+      "layout": "lines",
+      "sender_domain": "zwallaar-opslag.example",
+      "drift": [
+        {
+          "kind": "goods_rename",
+          "field": "goods_description",
+          "day": "2026-09-08",
+          "new": "STRETCH FILM EU",
+          "history_mode": "STRETCH FILM"
+        }
+      ],
+      "lane_last_order": "2026-11-30"
+    },
+    "order_index": 0,
+    "order_count": 6
+  },
+  {
+    "mail_id": "dev-015",
+    "split": "dev",
+    "booster": true,
+    "received_at": "2026-12-02T11:14:05+01:00",
+    "sender": "Nele Verstraeten <nele.verstraeten@zwallaar-opslag.example>",
+    "customer_code": "FERERCHEVRN01",
+    "lane": [
+      "BELEU005",
+      "ITVRN005"
+    ],
+    "style": "warehouse_list:lines",
+    "language": "nl",
+    "template_ids": [
+      "nl.goods-board.1",
+      "nl.package-plt.2",
+      "nl.package-plt.1",
+      "nl.goods-liquid.2",
+      "nl.package-ibc.1",
+      "nl.goods-biomass.2",
+      "nl.package-load.1",
+      "nl.goods-board.2",
+      "nl.goods-frozen.2",
+      "nl.label-load-site.2",
+      "nl.label-customer-reference.2",
+      "nl.label-load-date.1",
+      "nl.label-unload-site.3",
+      "nl.label-unload-date.2",
+      "nl.label-load-reference.1",
+      "nl.label-unload-reference.2",
+      "nl.label-goods.2",
+      "nl.label-package.2",
+      "nl.principals-intro.3",
+      "nl.list-close.1",
+      "nl.greeting.1",
+      "nl.signoff.4",
+      "nl.role.4",
+      "nl.sig-tel.1",
+      "nl.sig-fax.1",
+      "nl.subject-list.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "FERERCHEVRN01",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "invoice_party_code": {
+        "expected": "FERERCHEVRN01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "2026730980",
+        "basis": "mail",
+        "stated": true,
+        "surface": "2026730980"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "EXP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 MEGA",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BELEU005",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Leuven"
+      },
+      "load_date": {
+        "expected": "2026-12-08",
+        "basis": "mail",
+        "stated": true,
+        "surface": "08-12-2026"
+      },
+      "load_time": {
+        "expected": "10:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "RLS-302652",
+        "basis": "mail",
+        "stated": true,
+        "surface": "RLS-302652"
+      },
+      "unload_site_code": {
+        "expected": "ITVRN005",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Lomanti Grossisti, Via dei Trasporti 57, 37135 Verona, Italië"
+      },
+      "unload_date": {
+        "expected": "2026-12-11",
+        "basis": "mail",
+        "stated": true,
+        "surface": "11-12-2026"
+      },
+      "unload_time": {
+        "expected": "08:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "80523657",
+        "basis": "mail",
+        "stated": true,
+        "surface": "80523657"
+      },
+      "goods_description": {
+        "expected": "EPOXY RESIN LIQUID",
+        "basis": "habit",
+        "stated": false,
+        "surface": "vloeistoffen"
+      },
+      "product_group": {
+        "expected": "CHEMICALS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "IBC",
+        "basis": "mail",
+        "stated": true,
+        "surface": "IBC's"
+      },
+      "package_count": {
+        "expected": "18",
+        "basis": "mail",
+        "stated": true,
+        "surface": "18 IBC's"
+      },
+      "gross_weight_kg": {
+        "expected": "19800",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "principal_unnamed",
+      "drifted_habit",
+      "old_lane",
+      "mail_overrides_habit",
+      "multi_load",
+      "multi_principal"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "BELEU005"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "ITVRN005"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": false,
+      "layout": "lines",
+      "sender_domain": "zwallaar-opslag.example",
+      "drift": [
+        {
+          "kind": "equipment_switch",
+          "field": "equipment_type",
+          "day": "2026-08-10",
+          "new": "13.6 MEGA",
+          "history_mode": "13.6 TAUTLINER"
+        }
+      ],
+      "lane_last_order": "2026-01-27",
+      "overrides": {
+        "package_type": {
+          "stated": "IBC",
+          "habit": "DRUM"
+        },
+        "package_count": {
+          "stated": "18",
+          "habit": "80"
+        }
+      }
+    },
+    "order_index": 1,
+    "order_count": 6
+  },
+  {
+    "mail_id": "dev-015",
+    "split": "dev",
+    "booster": true,
+    "received_at": "2026-12-02T11:14:05+01:00",
+    "sender": "Nele Verstraeten <nele.verstraeten@zwallaar-opslag.example>",
+    "customer_code": "RIJBAAGRLEU01",
+    "lane": [
+      "BELEU005",
+      "DEKRE002"
+    ],
+    "style": "warehouse_list:lines",
+    "language": "nl",
+    "template_ids": [
+      "nl.goods-board.1",
+      "nl.package-plt.2",
+      "nl.package-plt.1",
+      "nl.goods-liquid.2",
+      "nl.package-ibc.1",
+      "nl.goods-biomass.2",
+      "nl.package-load.1",
+      "nl.goods-board.2",
+      "nl.goods-frozen.2",
+      "nl.label-load-site.2",
+      "nl.label-customer-reference.2",
+      "nl.label-load-date.1",
+      "nl.label-unload-site.3",
+      "nl.label-unload-date.2",
+      "nl.label-load-reference.1",
+      "nl.label-unload-reference.2",
+      "nl.label-goods.2",
+      "nl.label-package.2",
+      "nl.principals-intro.3",
+      "nl.list-close.1",
+      "nl.greeting.1",
+      "nl.signoff.4",
+      "nl.role.4",
+      "nl.sig-tel.1",
+      "nl.sig-fax.1",
+      "nl.subject-list.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "RIJBAAGRLEU01",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "invoice_party_code": {
+        "expected": "RIJBAAGRLEU01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4541559232",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4541559232"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "WALKING FLOOR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BELEU005",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Leuven"
+      },
+      "load_date": {
+        "expected": "2026-12-10",
+        "basis": "mail",
+        "stated": true,
+        "surface": "10-12-2026"
+      },
+      "load_time": {
+        "expected": "10:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "RLS-371953",
+        "basis": "mail",
+        "stated": true,
+        "surface": "RLS-371953"
+      },
+      "unload_site_code": {
+        "expected": "DEKRE002",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Werrakamp Großhandel GmbH (Krefeld)"
+      },
+      "unload_date": {
+        "expected": "2026-12-11",
+        "basis": "mail",
+        "stated": true,
+        "surface": "11-12-2026"
+      },
+      "unload_time": {
+        "expected": "09:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "4541559232",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "WOOD PELLETS ENPLUS A1",
+        "basis": "habit",
+        "stated": false,
+        "surface": "houtsnippers"
+      },
+      "product_group": {
+        "expected": "AGRI",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "LOAD",
+        "basis": "mail",
+        "stated": true,
+        "surface": "lading in bulk"
+      },
+      "package_count": {
+        "expected": "1",
+        "basis": "mail",
+        "stated": true,
+        "surface": "1 lading in bulk"
+      },
+      "gross_weight_kg": {
+        "expected": "24000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "principal_unnamed",
+      "ambiguous_site",
+      "multi_load",
+      "multi_principal"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "BELEU005",
+            "BELEU011"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "DEKRE002",
+            "DEKRE003"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": false,
+      "layout": "lines",
+      "sender_domain": "zwallaar-opslag.example",
+      "lane_last_order": "2026-11-23"
+    },
+    "order_index": 2,
+    "order_count": 6
+  },
+  {
+    "mail_id": "dev-015",
+    "split": "dev",
+    "booster": true,
+    "received_at": "2026-12-02T11:14:05+01:00",
+    "sender": "Nele Verstraeten <nele.verstraeten@zwallaar-opslag.example>",
+    "customer_code": "MERSTPAPAAL01",
+    "lane": [
+      "BELEU005",
+      "FRORL005"
+    ],
+    "style": "warehouse_list:lines",
+    "language": "nl",
+    "template_ids": [
+      "nl.goods-board.1",
+      "nl.package-plt.2",
+      "nl.package-plt.1",
+      "nl.goods-liquid.2",
+      "nl.package-ibc.1",
+      "nl.goods-biomass.2",
+      "nl.package-load.1",
+      "nl.goods-board.2",
+      "nl.goods-frozen.2",
+      "nl.label-load-site.2",
+      "nl.label-customer-reference.2",
+      "nl.label-load-date.1",
+      "nl.label-unload-site.3",
+      "nl.label-unload-date.2",
+      "nl.label-load-reference.1",
+      "nl.label-unload-reference.2",
+      "nl.label-goods.2",
+      "nl.label-package.2",
+      "nl.principals-intro.3",
+      "nl.list-close.1",
+      "nl.greeting.1",
+      "nl.signoff.4",
+      "nl.role.4",
+      "nl.sig-tel.1",
+      "nl.sig-fax.1",
+      "nl.subject-list.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "MERSTPAPAAL01",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "invoice_party_code": {
+        "expected": "MERSTPAPAAL01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "TR358481",
+        "basis": "mail",
+        "stated": true,
+        "surface": "TR358481"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "EXP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BELEU005",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Leuven"
+      },
+      "load_date": {
+        "expected": "2026-12-10",
+        "basis": "mail",
+        "stated": true,
+        "surface": "10-12-2026"
+      },
+      "load_time": {
+        "expected": "10:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "ABH-54768",
+        "basis": "mail",
+        "stated": true,
+        "surface": "ABH-54768"
+      },
+      "unload_site_code": {
+        "expected": "FRORL005",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Garery Distribution, Orléans"
+      },
+      "unload_date": {
+        "expected": "2026-12-11",
+        "basis": "mail",
+        "stated": true,
+        "surface": "11-12-2026"
+      },
+      "unload_time": {
+        "expected": "06:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "BL565473",
+        "basis": "mail",
+        "stated": true,
+        "surface": "BL565473"
+      },
+      "goods_description": {
+        "expected": "STRETCH FILM EU",
+        "basis": "habit",
+        "stated": false,
+        "surface": "karton"
+      },
+      "product_group": {
+        "expected": "PAPER/PACK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "pallets"
+      },
+      "package_count": {
+        "expected": "23",
+        "basis": "mail",
+        "stated": true,
+        "surface": "23 pallets"
+      },
+      "gross_weight_kg": {
+        "expected": "18000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "principal_unnamed",
+      "drifted_habit",
+      "multi_load",
+      "multi_principal",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "BELEU005"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "FRORL005"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": false,
+      "layout": "lines",
+      "sender_domain": "zwallaar-opslag.example",
+      "drift": [
+        {
+          "kind": "goods_rename",
+          "field": "goods_description",
+          "day": "2026-09-08",
+          "new": "STRETCH FILM EU",
+          "history_mode": "STRETCH FILM"
+        }
+      ],
+      "lane_last_order": "2026-11-30"
+    },
+    "order_index": 3,
+    "order_count": 6
+  },
+  {
+    "mail_id": "dev-015",
+    "split": "dev",
+    "booster": true,
+    "received_at": "2026-12-02T11:14:05+01:00",
+    "sender": "Nele Verstraeten <nele.verstraeten@zwallaar-opslag.example>",
+    "customer_code": "NOORVFOOKAL01",
+    "lane": [
+      "BELEU005",
+      "PLWAW002"
+    ],
+    "style": "warehouse_list:lines",
+    "language": "nl",
+    "template_ids": [
+      "nl.goods-board.1",
+      "nl.package-plt.2",
+      "nl.package-plt.1",
+      "nl.goods-liquid.2",
+      "nl.package-ibc.1",
+      "nl.goods-biomass.2",
+      "nl.package-load.1",
+      "nl.goods-board.2",
+      "nl.goods-frozen.2",
+      "nl.label-load-site.2",
+      "nl.label-customer-reference.2",
+      "nl.label-load-date.1",
+      "nl.label-unload-site.3",
+      "nl.label-unload-date.2",
+      "nl.label-load-reference.1",
+      "nl.label-unload-reference.2",
+      "nl.label-goods.2",
+      "nl.label-package.2",
+      "nl.principals-intro.3",
+      "nl.list-close.1",
+      "nl.greeting.1",
+      "nl.signoff.4",
+      "nl.role.4",
+      "nl.sig-tel.1",
+      "nl.sig-fax.1",
+      "nl.subject-list.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "NOORVFOOKAL01",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "invoice_party_code": {
+        "expected": "NOORVFOOKAL01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "2026981491",
+        "basis": "mail",
+        "stated": true,
+        "surface": "2026981491"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "EXP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 REEFER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BELEU005",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Leuven"
+      },
+      "load_date": {
+        "expected": "2026-12-10",
+        "basis": "mail",
+        "stated": true,
+        "surface": "10-12-2026"
+      },
+      "load_time": {
+        "expected": "10:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "PU457499",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PU457499"
+      },
+      "unload_site_code": {
+        "expected": "PLWAW002",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Warszawa"
+      },
+      "unload_date": {
+        "expected": "2026-12-14",
+        "basis": "mail",
+        "stated": true,
+        "surface": "14-12-2026"
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "FROZEN VEGETABLES",
+        "basis": "habit",
+        "stated": false,
+        "surface": "diepvriesproducten"
+      },
+      "product_group": {
+        "expected": "FOOD",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "pallets"
+      },
+      "package_count": {
+        "expected": "33",
+        "basis": "mail",
+        "stated": true,
+        "surface": "33 pallets"
+      },
+      "gross_weight_kg": {
+        "expected": "20000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "principal_unnamed",
+      "old_lane",
+      "multi_load",
+      "multi_principal"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "BELEU005"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "city",
+          "candidates": [
+            "PLWAW002"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": false,
+      "layout": "lines",
+      "sender_domain": "zwallaar-opslag.example",
+      "lane_last_order": "2026-03-05"
+    },
+    "order_index": 4,
+    "order_count": 6
+  },
+  {
+    "mail_id": "dev-015",
+    "split": "dev",
+    "booster": true,
+    "received_at": "2026-12-02T11:14:05+01:00",
+    "sender": "Nele Verstraeten <nele.verstraeten@zwallaar-opslag.example>",
+    "customer_code": "MERSTPAPAAL01",
+    "lane": [
+      "BELEU005",
+      "FRORL005"
+    ],
+    "style": "warehouse_list:lines",
+    "language": "nl",
+    "template_ids": [
+      "nl.goods-board.1",
+      "nl.package-plt.2",
+      "nl.package-plt.1",
+      "nl.goods-liquid.2",
+      "nl.package-ibc.1",
+      "nl.goods-biomass.2",
+      "nl.package-load.1",
+      "nl.goods-board.2",
+      "nl.goods-frozen.2",
+      "nl.label-load-site.2",
+      "nl.label-customer-reference.2",
+      "nl.label-load-date.1",
+      "nl.label-unload-site.3",
+      "nl.label-unload-date.2",
+      "nl.label-load-reference.1",
+      "nl.label-unload-reference.2",
+      "nl.label-goods.2",
+      "nl.label-package.2",
+      "nl.principals-intro.3",
+      "nl.list-close.1",
+      "nl.greeting.1",
+      "nl.signoff.4",
+      "nl.role.4",
+      "nl.sig-tel.1",
+      "nl.sig-fax.1",
+      "nl.subject-list.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "MERSTPAPAAL01",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "invoice_party_code": {
+        "expected": "MERSTPAPAAL01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "TR559532",
+        "basis": "mail",
+        "stated": true,
+        "surface": "TR559532"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "EXP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BELEU005",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Leuven"
+      },
+      "load_date": {
+        "expected": "2026-12-11",
+        "basis": "mail",
+        "stated": true,
+        "surface": "11-12-2026"
+      },
+      "load_time": {
+        "expected": "10:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "ABH-75414",
+        "basis": "mail",
+        "stated": true,
+        "surface": "ABH-75414"
+      },
+      "unload_site_code": {
+        "expected": "FRORL005",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Garery Distribution, Orléans"
+      },
+      "unload_date": {
+        "expected": "2026-12-14",
+        "basis": "mail",
+        "stated": true,
+        "surface": "14-12-2026"
+      },
+      "unload_time": {
+        "expected": "06:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "BL585334",
+        "basis": "mail",
+        "stated": true,
+        "surface": "BL585334"
+      },
+      "goods_description": {
+        "expected": "STRETCH FILM EU",
+        "basis": "habit",
+        "stated": false,
+        "surface": "karton"
+      },
+      "product_group": {
+        "expected": "PAPER/PACK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "pallets"
+      },
+      "package_count": {
+        "expected": "24",
+        "basis": "mail",
+        "stated": true,
+        "surface": "24 pallets"
+      },
+      "gross_weight_kg": {
+        "expected": "18000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "principal_unnamed",
+      "drifted_habit",
+      "multi_load",
+      "multi_principal",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "BELEU005"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "FRORL005"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": false,
+      "layout": "lines",
+      "sender_domain": "zwallaar-opslag.example",
+      "drift": [
+        {
+          "kind": "goods_rename",
+          "field": "goods_description",
+          "day": "2026-09-08",
+          "new": "STRETCH FILM EU",
+          "history_mode": "STRETCH FILM"
+        }
+      ],
+      "lane_last_order": "2026-11-30"
+    },
+    "order_index": 5,
+    "order_count": 6
+  }
+]

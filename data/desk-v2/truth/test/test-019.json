@@ -1,0 +1,389 @@
+[
+  {
+    "mail_id": "test-019",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-07T09:34:18+01:00",
+    "sender": "Petra Neumann <petra.neumann@ederhagen.example>",
+    "customer_code": "EDERHCONHAM01",
+    "lane": [
+      "DEDUI032",
+      "NLWAA003"
+    ],
+    "style": "list:lines",
+    "language": "de",
+    "template_ids": [
+      "de.goods-tiles.1",
+      "de.goods-building.1",
+      "de.label-customer-reference.2",
+      "de.label-load-date.2",
+      "de.label-load-site.3",
+      "de.label-unload-site.3",
+      "de.label-unload-date.1",
+      "de.label-unload-reference.2",
+      "de.label-goods.3",
+      "de.label-weight.1",
+      "de.list-intro.2",
+      "de.list-close.3",
+      "de.greeting.4",
+      "de.signoff.3",
+      "de.role.5",
+      "de.sig-tel.2",
+      "de.sig-fax.1",
+      "de.subject-list.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "EDERHCONHAM01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "ederhagen.example"
+      },
+      "invoice_party_code": {
+        "expected": "EDERHCONHAM01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "PO-027930",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PO-027930"
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "DEDUI032",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Duisburg"
+      },
+      "load_date": {
+        "expected": "2026-12-10",
+        "basis": "mail",
+        "stated": true,
+        "surface": "10.12.2026"
+      },
+      "load_time": {
+        "expected": "07:30",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "PO-027930",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "NLWAA003",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Leiehout Bouwcenter (Waalwijk)"
+      },
+      "unload_date": {
+        "expected": "2026-12-11",
+        "basis": "mail",
+        "stated": true,
+        "surface": "11.12.2026"
+      },
+      "unload_time": {
+        "expected": "06:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "PORCELAIN STONEWARE TILES",
+        "basis": "habit",
+        "stated": false,
+        "surface": "Fliesen"
+      },
+      "product_group": {
+        "expected": "CONSTRUCT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "24",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "20120",
+        "basis": "mail",
+        "stated": true,
+        "surface": "20.120 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "mail_overrides_habit",
+      "multi_load",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "DEDUI032"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "NLWAA003"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "lines",
+      "sender_domain": "ederhagen.example",
+      "lane_last_order": "2026-11-20",
+      "overrides": {
+        "gross_weight_kg": {
+          "stated": "20120",
+          "habit": "23000"
+        }
+      }
+    },
+    "order_index": 0,
+    "order_count": 2
+  },
+  {
+    "mail_id": "test-019",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-07T09:34:18+01:00",
+    "sender": "Petra Neumann <petra.neumann@ederhagen.example>",
+    "customer_code": "EDERHCONHAM01",
+    "lane": [
+      "DEDUI032",
+      "FRLIL014"
+    ],
+    "style": "list:lines",
+    "language": "de",
+    "template_ids": [
+      "de.goods-tiles.1",
+      "de.goods-building.1",
+      "de.label-customer-reference.2",
+      "de.label-load-date.2",
+      "de.label-load-site.3",
+      "de.label-unload-site.3",
+      "de.label-unload-date.1",
+      "de.label-unload-reference.2",
+      "de.label-goods.3",
+      "de.label-weight.1",
+      "de.list-intro.2",
+      "de.list-close.3",
+      "de.greeting.4",
+      "de.signoff.3",
+      "de.role.5",
+      "de.sig-tel.2",
+      "de.sig-fax.1",
+      "de.subject-list.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "EDERHCONHAM01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "ederhagen.example"
+      },
+      "invoice_party_code": {
+        "expected": "EDERHCONHAM01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "PO-295895",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PO-295895"
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 MEGA",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "DEDUI032",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Duisburg"
+      },
+      "load_date": {
+        "expected": "2026-12-14",
+        "basis": "mail",
+        "stated": true,
+        "surface": "14.12.2026"
+      },
+      "load_time": {
+        "expected": "07:30",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "PO-295895",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "FRLIL014",
+        "basis": "directory",
+        "stated": true,
+        "surface": "202 Rue du Commerce, 59000 Lille"
+      },
+      "unload_date": {
+        "expected": "2026-12-15",
+        "basis": "mail",
+        "stated": true,
+        "surface": "15.12.2026"
+      },
+      "unload_time": {
+        "expected": "07:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "LS569938",
+        "basis": "mail",
+        "stated": true,
+        "surface": "LS569938"
+      },
+      "goods_description": {
+        "expected": "MINERAL WOOL PANELS",
+        "basis": "habit",
+        "stated": false,
+        "surface": "Baustoffe"
+      },
+      "product_group": {
+        "expected": "CONSTRUCT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "30",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "6240",
+        "basis": "mail",
+        "stated": true,
+        "surface": "6.240 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "multi_load",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "DEDUI032"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "address",
+          "candidates": [
+            "FRLIL014"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "lines",
+      "sender_domain": "ederhagen.example",
+      "lane_last_order": "2026-11-30"
+    },
+    "order_index": 1,
+    "order_count": 2
+  }
+]

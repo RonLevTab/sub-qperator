@@ -1,0 +1,590 @@
+[
+  {
+    "mail_id": "dev-002",
+    "split": "dev",
+    "booster": true,
+    "received_at": "2026-12-01T10:03:42+01:00",
+    "sender": "Dirk Verstraeten <dirk.verstraeten@velbrug.example>",
+    "customer_code": "VELBRAUTPUU01",
+    "lane": [
+      "BEGNT010",
+      "BEHSL007"
+    ],
+    "style": "list:pdf",
+    "language": "en",
+    "template_ids": [
+      "en.goods-tyres.1",
+      "en.package-pcs.1",
+      "en.goods-parts.2",
+      "en.package-crate.2",
+      "en.label-customer-reference.3",
+      "en.label-load-date.1",
+      "en.label-load-site.1",
+      "en.label-unload-site.3",
+      "en.label-unload-date.1",
+      "en.label-load-reference.1",
+      "en.label-unload-reference.2",
+      "en.label-goods.2",
+      "en.label-package.2",
+      "en.list-attached.2",
+      "en.file-word.2",
+      "en.list-title.2",
+      "en.list-close.3",
+      "en.greeting.4",
+      "en.signoff.4",
+      "en.role.2",
+      "en.sig-tel.1",
+      "en.sig-vat.1",
+      "en.subject-list.4"
+    ],
+    "has_pdf": true,
+    "fields": {
+      "customer_code": {
+        "expected": "VELBRAUTPUU01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "velbrug.example"
+      },
+      "invoice_party_code": {
+        "expected": "VELBRAUTPUU01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "PO-037752",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PO-037752"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 MEGA",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEGNT010",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Lomveld Opslag, Distributieweg 157, 9000 Gent"
+      },
+      "load_date": {
+        "expected": "2026-12-03",
+        "basis": "mail",
+        "stated": true,
+        "surface": "03.12.2026"
+      },
+      "load_time": {
+        "expected": "06:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "FR9523390",
+        "basis": "mail",
+        "stated": true,
+        "surface": "FR9523390"
+      },
+      "unload_site_code": {
+        "expected": "BEHSL007",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Bradonk Handelshuis, Westkaai 95, 3500 Hasselt"
+      },
+      "unload_date": {
+        "expected": "2026-12-03",
+        "basis": "mail",
+        "stated": true,
+        "surface": "03.12.2026"
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "PO-037752",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "PASSENGER CAR TYRES",
+        "basis": "habit",
+        "stated": false,
+        "surface": "tyres"
+      },
+      "product_group": {
+        "expected": "AUTOMOTIVE",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PCS",
+        "basis": "mail",
+        "stated": true,
+        "surface": "pieces"
+      },
+      "package_count": {
+        "expected": "600",
+        "basis": "mail",
+        "stated": true,
+        "surface": "600 pieces"
+      },
+      "gross_weight_kg": {
+        "expected": "5000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "old_lane",
+      "ambiguous_site",
+      "pdf_only",
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEGNT010",
+            "BEGNT045"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEHSL007"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "pdf",
+      "sender_domain": "velbrug.example",
+      "lane_last_order": "2026-09-16"
+    },
+    "order_index": 0,
+    "order_count": 3
+  },
+  {
+    "mail_id": "dev-002",
+    "split": "dev",
+    "booster": true,
+    "received_at": "2026-12-01T10:03:42+01:00",
+    "sender": "Dirk Verstraeten <dirk.verstraeten@velbrug.example>",
+    "customer_code": "VELBRAUTPUU01",
+    "lane": [
+      "BEPUU009",
+      "BEANR039"
+    ],
+    "style": "list:pdf",
+    "language": "en",
+    "template_ids": [
+      "en.goods-tyres.1",
+      "en.package-pcs.1",
+      "en.goods-parts.2",
+      "en.package-crate.2",
+      "en.label-customer-reference.3",
+      "en.label-load-date.1",
+      "en.label-load-site.1",
+      "en.label-unload-site.3",
+      "en.label-unload-date.1",
+      "en.label-load-reference.1",
+      "en.label-unload-reference.2",
+      "en.label-goods.2",
+      "en.label-package.2",
+      "en.list-attached.2",
+      "en.file-word.2",
+      "en.list-title.2",
+      "en.list-close.3",
+      "en.greeting.4",
+      "en.signoff.4",
+      "en.role.2",
+      "en.sig-tel.1",
+      "en.sig-vat.1",
+      "en.subject-list.4"
+    ],
+    "has_pdf": true,
+    "fields": {
+      "customer_code": {
+        "expected": "VELBRAUTPUU01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "velbrug.example"
+      },
+      "invoice_party_code": {
+        "expected": "VELBRAUTPUU01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "PO-230466",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PO-230466"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 MEGA",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEPUU009",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Velbrug Components, Puurs"
+      },
+      "load_date": {
+        "expected": "2026-12-07",
+        "basis": "mail",
+        "stated": true,
+        "surface": "07.12.2026"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "FR5538118",
+        "basis": "mail",
+        "stated": true,
+        "surface": "FR5538118"
+      },
+      "unload_site_code": {
+        "expected": "BEANR039",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Rupelmans Retail DC, Noorderlaan 119, 2018 Antwerpen"
+      },
+      "unload_date": {
+        "expected": "2026-12-07",
+        "basis": "mail",
+        "stated": true,
+        "surface": "07.12.2026"
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "PO-230466",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "EXHAUST SYSTEMS",
+        "basis": "habit",
+        "stated": false,
+        "surface": "car parts"
+      },
+      "product_group": {
+        "expected": "AUTOMOTIVE",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "CRATE",
+        "basis": "mail",
+        "stated": true,
+        "surface": "gitterboxes"
+      },
+      "package_count": {
+        "expected": "29",
+        "basis": "mail",
+        "stated": true,
+        "surface": "29 gitterboxes"
+      },
+      "gross_weight_kg": {
+        "expected": "6000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "pdf_only",
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "BEPUU009"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEANR039"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "pdf",
+      "sender_domain": "velbrug.example",
+      "lane_last_order": "2026-11-30"
+    },
+    "order_index": 1,
+    "order_count": 3
+  },
+  {
+    "mail_id": "dev-002",
+    "split": "dev",
+    "booster": true,
+    "received_at": "2026-12-01T10:03:42+01:00",
+    "sender": "Dirk Verstraeten <dirk.verstraeten@velbrug.example>",
+    "customer_code": "VELBRAUTPUU01",
+    "lane": [
+      "BEGNK018",
+      "BEANR018"
+    ],
+    "style": "list:pdf",
+    "language": "en",
+    "template_ids": [
+      "en.goods-tyres.1",
+      "en.package-pcs.1",
+      "en.goods-parts.2",
+      "en.package-crate.2",
+      "en.label-customer-reference.3",
+      "en.label-load-date.1",
+      "en.label-load-site.1",
+      "en.label-unload-site.3",
+      "en.label-unload-date.1",
+      "en.label-load-reference.1",
+      "en.label-unload-reference.2",
+      "en.label-goods.2",
+      "en.label-package.2",
+      "en.list-attached.2",
+      "en.file-word.2",
+      "en.list-title.2",
+      "en.list-close.3",
+      "en.greeting.4",
+      "en.signoff.4",
+      "en.role.2",
+      "en.sig-tel.1",
+      "en.sig-vat.1",
+      "en.subject-list.4"
+    ],
+    "has_pdf": true,
+    "fields": {
+      "customer_code": {
+        "expected": "VELBRAUTPUU01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "velbrug.example"
+      },
+      "invoice_party_code": {
+        "expected": "VELBRAUTPUU01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "PO-029843",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PO-029843"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 MEGA",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEGNK018",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Velbrug Components Site Genk, Energieweg 209, 3600 Genk"
+      },
+      "load_date": {
+        "expected": "2026-12-08",
+        "basis": "mail",
+        "stated": true,
+        "surface": "08.12.2026"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "FR9453726",
+        "basis": "mail",
+        "stated": true,
+        "surface": "FR9453726"
+      },
+      "unload_site_code": {
+        "expected": "BEANR018",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Schelvliet Handelshuis BV, Transportweg 95, 2040 Antwerpen"
+      },
+      "unload_date": {
+        "expected": "2026-12-08",
+        "basis": "mail",
+        "stated": true,
+        "surface": "08.12.2026"
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "DN4458185",
+        "basis": "mail",
+        "stated": true,
+        "surface": "DN4458185"
+      },
+      "goods_description": {
+        "expected": "PASSENGER CAR TYRES",
+        "basis": "habit",
+        "stated": false,
+        "surface": "tyres"
+      },
+      "product_group": {
+        "expected": "AUTOMOTIVE",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PCS",
+        "basis": "mail",
+        "stated": true,
+        "surface": "pieces"
+      },
+      "package_count": {
+        "expected": "600",
+        "basis": "mail",
+        "stated": true,
+        "surface": "600 pieces"
+      },
+      "gross_weight_kg": {
+        "expected": "5000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "pdf_only",
+      "multi_load"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEGNK018"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEANR018"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "pdf",
+      "sender_domain": "velbrug.example",
+      "lane_last_order": "2026-11-17"
+    },
+    "order_index": 2,
+    "order_count": 3
+  }
+]

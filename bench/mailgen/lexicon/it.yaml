@@ -107,6 +107,29 @@ phrases:
   label_loading_meters: ["Metri di carico", "LDM"]
   label_equipment: ["Mezzo", "Tipo di mezzo"]
   label_load_indicator: ["Tipo di carico", "Completo/groupage"]
+  # desk v2: liste di carichi, quotazioni che diventano prenotazioni
+  list_intro: ["Di seguito il nostro piano carichi per la settimana {week}:", "Di seguito i carichi della prossima settimana:",
+               "Programmazione settimana {week}:", "I nostri ritiri per i prossimi giorni:"]
+  list_attached: ["In allegato il nostro piano carichi per la settimana {week}.",
+                  "In allegato la programmazione della prossima settimana, attendiamo conferma.",
+                  "Vedi l'elenco dei carichi in allegato.", "I ritiri della settimana {week} sono in allegato."]
+  list_title: ["Piano carichi settimana {week}", "Programmazione trasporti", "Ritiri settimana {week}"]
+  list_close: ["Vi preghiamo di confermare i mezzi.", "Fateci sapere se qualcosa non è possibile.", "Grazie per la programmazione."]
+  principals_intro: ["Vi preghiamo di ritirare i seguenti ordini presso il nostro magazzino:",
+                     "Ritiri presso il nostro magazzino per i nostri clienti:", "I seguenti carichi sono pronti presso di noi:",
+                     "Vi preghiamo di organizzare questi ritiri dal nostro magazzino:"]
+  label_principal: ["Committente", "Cliente", "Mandante"]
+  quote_request: ["Potete farci un prezzo per il seguente trasporto?", "Vi preghiamo di inviarci la vostra migliore tariffa per:",
+                  "Quanto costerebbe un camion per questo carico?", "Potete quotarci il trasporto qui sotto?"]
+  rate_reply: ["Grazie per la richiesta. La nostra tariffa è di EUR {price} per camion, tutto compreso.",
+               "Possiamo offrire EUR {price} per camion, tutto compreso, valido fino a fine mese.",
+               "Il nostro prezzo per questo trasporto: EUR {price} tutto compreso."]
+  booking_ok: ["OK, vi preghiamo di prenotare:", "Grazie, confermiamo. Vi preghiamo di programmare:",
+               "D'accordo, vi preghiamo di pianificare quanto segue:", "Va bene, potete procedere:"]
+  subject_quote: ["Richiesta quotazione {load} - {unload}", "Richiesta tariffa", "Quotazione {load} > {unload}"]
+  subject_list: ["Programmazione settimana {week}", "Carichi settimana {week}", "Ritiri prossima settimana",
+                 "Piano trasporti settimana {week}"]
+  file_word: ["piano_carichi", "programmazione"]
 vocab:
   equipment:
     13.6 TAUTLINER: ["centinato", "telonato", "bilico centinato"]

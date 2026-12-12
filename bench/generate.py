@@ -1,28 +1,33 @@
-"""Generate the synthetic desk benchmark: uv run python -m bench.generate --out data/desk-v1 [--verify]."""
+"""Generate a synthetic desk benchmark: uv run python -m bench.generate --config v1|v2 [--verify]."""
 
 from __future__ import annotations
 
 import argparse
 import csv
 import hashlib
+import io
 import json
 import re
 import shutil
 import sys
 import tempfile
 from collections import Counter, defaultdict
-from dataclasses import dataclass, field
-from datetime import date, datetime, timedelta, timezone
+from dataclasses import dataclass, field, replace
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+from pydantic import TypeAdapter
+
 from bench import deskmodel as dm
+from bench.mailgen import lists
 from bench.mailgen import styles as st
 from bench.mailgen import surfaces as sf
 from bench.mailgen.eml import address, message_bytes
 from bench.mailgen.lexicon import Lexicon, Picker, load_lexicons
 from bench.truth import CHALLENGES, FieldTruth, TruthRecord
 from contextdesk.fieldtypes import canonical
+from contextdesk.mail import xlsx_to_text
 from contextdesk.profile import load_profile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +38,9 @@ CHARS_PER_TOKEN = 1.77
 HARD = ("sender_not_customer", "principal_unnamed", "drifted_habit", "new_lane", "old_lane", "ambiguous_site",
         "mail_overrides_habit")
 CATEGORICAL = ("equipment_type", "load_indicator", "package_type", "goods_description")
+V1_OMITS = {"order_index", "order_count"}  # desk v1 truth files were frozen before these fields
+TAGS = (*CHALLENGES, "multi_load", "multi_principal", "big_customer")
+BIG_TOKENS = 120_000  # a customer whose history alone does not fit a 128k model
 STAMPS = {"en": "{wds}, {d} {mons} {yyyy} at {HH}:{MM}", "nl": "{wd} {d} {mon} {yyyy} {HH}:{MM}",
           "de": "{wd}, {d}. {mon} {yyyy} {HH}:{MM}", "fr": "{wd} {d} {mon} {yyyy} {HH}:{MM}",
           "it": "{wd} {d} {mon} {yyyy} {HH}:{MM}"}
@@ -47,10 +55,26 @@ class SplitPlan:
     boosters: int
     minimum: int
     pool: int
+    principals: int = 0  # minimum mails that list several principals
+    lists: float = 0.0  # share of the natural mails that list several loads
+    quotes: int = 0  # natural mails, at least, where a quote turns into a booking
 
 
 SPLITS = (SplitPlan("dev", date(2026, 12, 1), date(2026, 12, 3), 30, 10, 4, 600),
           SplitPlan("test", date(2026, 12, 4), date(2026, 12, 11), 90, 30, 15, 2000))
+V2_SPLITS = (SplitPlan("dev", date(2026, 12, 1), date(2026, 12, 3), 22, 8, 3, 300, 3, 0.25, 1),
+             SplitPlan("test", date(2026, 12, 4), date(2026, 12, 11), 60, 20, 10, 900, 3, 0.25, 2))
+
+
+@dataclass(frozen=True)
+class Setup:
+    config: dm.Config
+    splits: tuple[SplitPlan, ...]
+    seed: int
+    distractors: bool
+
+
+SETUPS = {"v1": Setup(dm.V1, SPLITS, 7, True), "v2": Setup(dm.V2, V2_SPLITS, 11, False)}
 
 
 # --- the desk as the mails see it ---------------------------------------------------------------
@@ -69,6 +93,8 @@ class Desk:
     used_codes: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
     site_times: dict[tuple[str, str], Counter] = field(default_factory=lambda: defaultdict(Counter))
     recent: Counter = field(default_factory=Counter)
+    principals: dict[str, dict[str, list[dm.Lane]]] = field(default_factory=dict)  # warehouse -> customer -> lanes
+    big: set[str] = field(default_factory=set)
 
     def code(self, code: str) -> str:
         return self.canon.get(code, code)
@@ -90,6 +116,11 @@ def index_desk(world: dm.World, history: list[dm.OrderDraw], lex: dict[str, Lexi
         desk.site_times[("load_time", lc)][canonical(k["load_time"])] += 1
         desk.site_times[("unload_time", uc)][canonical(k["unload_time"])] += 1
         desk.recent[c] += o.day >= cutoff
+    for cust in world.ordering:
+        for lane in cust.lanes:
+            if lane.load.kind == "warehouse" and lane.count:
+                code = desk.code(lane.load.code_at(dm.HISTORY_END))
+                desk.principals.setdefault(code, {}).setdefault(cust.code, []).append(lane)
     return desk
 
 
@@ -107,6 +138,16 @@ def write_csv(path: Path, columns: list[str], rows: list[dict[str, Any]]) -> Non
 
 def order_rows(history: list[dm.OrderDraw]) -> list[dict[str, Any]]:
     return [{"order_no": o.order_no, "order_date": o.day, **o.keyed} for o in history]
+
+
+def customer_tokens(history: list[dm.OrderDraw], keys: list[str]) -> dict[str, int]:
+    """Each customer's rows of orders.csv, in tokens."""
+    columns, chars = ["order_no", "order_date", *keys], Counter()
+    for row in order_rows(history):
+        line = io.StringIO()
+        csv.writer(line, lineterminator="\n").writerow([canonical(row.get(c)) for c in columns])
+        chars[row["customer_code"]] += len(line.getvalue())
+    return {code: round(n / CHARS_PER_TOKEN) for code, n in chars.items()}
 
 
 def customer_rows(world: dm.World) -> list[dict[str, Any]]:
@@ -137,24 +178,41 @@ def write_tables(out: Path, profile_keys: list[str], world: dm.World, history: l
 
 
 @dataclass
-class Candidate:
-    split: str
-    index: int
-    received: datetime
+class Part:
+    """One order of a mail."""
+
     customer: str
     lane: tuple[str, str]
-    style: str
-    lang: str
-    sender: str
-    eml: dict[str, Any]
     fields: dict[str, FieldTruth]
     tags: list[str]
     detail: dict[str, Any]
     modes: dict[str, Any]
-    template_ids: list[str]
     new_lane: dict[str, Any] | None
+
+
+@dataclass
+class Candidate:
+    split: str
+    index: int
+    received: datetime
+    style: str
+    lang: str
+    sender: str
+    eml: dict[str, Any]
+    parts: list[Part]
+    template_ids: list[str]
+    has_pdf: bool = False
     mail_id: str = ""
     booster: bool = False
+
+    @property
+    def tags(self) -> list[str]:
+        found = {t for part in self.parts for t in part.tags}
+        return [t for t in TAGS if t in found]
+
+
+def with_tags(tags: list[str], extra: set[str]) -> list[str]:
+    return [t for t in TAGS if t in tags or t in extra]
 
 
 def draw_received(rng: Any, plan: SplitPlan) -> datetime:
@@ -241,19 +299,27 @@ def describe_site(desk: Desk, cust: dm.Customer, site: dm.Site, code: str, pick:
     return text, kind, site_candidates(desk, cust, site, kind, text)
 
 
-def describe_order(desk: Desk, draw: dm.OrderDraw, pick: Picker, lex: Lexicon) -> tuple[st.Content, dict[str, str],
-                                                                                         dict[str, Any]]:
-    """What the mail says, as surfaces: the stated fields of the plan, written the way this language writes them."""
+def describe_order(desk: Desk, draw: dm.OrderDraw, pick: Picker, lex: Lexicon, form: str | None = None,
+                   seen: dict[str, tuple[str, str]] | None = None) -> tuple[st.Content, dict[str, str], dict[str, Any]]:
+    """What the mail says, as surfaces; a list passes its one date form and the places it already wrote."""
     cust, lane, plan, day, rng = draw.customer, draw.lane, draw.plan, draw.day, pick.rng
     c, surf, sites = st.Content(), {}, {}
     load_code, unload_code = lane.codes_at(day)
     for key, leg, site, code, stated in (("load_site_code", c.load, lane.load, load_code, plan.load_site),
                                          ("unload_site_code", c.unload, lane.unload, unload_code, plan.unload_site)):
         if stated:
-            leg.site, kind, candidates = describe_site(desk, cust, site, code, pick, lex)
+            if seen is not None and code in seen:
+                leg.site, kind = seen[code]
+                candidates = site_candidates(desk, cust, site, kind, leg.site)
+            else:
+                leg.site, kind, candidates = describe_site(desk, cust, site, code, pick, lex)
+                if seen is not None:
+                    seen[code] = (leg.site, kind)
             surf[key] = leg.site
             sites[key] = {"kind": kind, "candidates": candidates}
-    if plan.load_date:
+    if form is not None:
+        c.load.when, c.load.when_kind = sf.format_date(form, lex, draw.load_date), "absolute"
+    elif plan.load_date:
         relative = sf.relative_text(rng, lex, draw.load_date, day)
         c.load.when, c.load.when_kind = (relative, "relative") if relative else (sf.date_text(rng, lex, draw.load_date),
                                                                                  "absolute")
@@ -261,7 +327,8 @@ def describe_order(desk: Desk, draw: dm.OrderDraw, pick: Picker, lex: Lexicon) -
         c.load.when, c.load.when_kind = pick(lex, "when_vague").format(week=draw.load_date.isocalendar()[1]), "vague"
     surf["load_date"] = c.load.when
     if plan.unload_date:
-        c.unload.when, c.unload.when_kind = sf.date_text(rng, lex, draw.unload_date), "absolute"
+        c.unload.when = sf.format_date(form, lex, draw.unload_date) if form else sf.date_text(rng, lex, draw.unload_date)
+        c.unload.when_kind = "absolute"
         surf["unload_date"] = c.unload.when
     else:
         c.unload_open = rng.random() < 0.25
@@ -270,7 +337,7 @@ def describe_order(desk: Desk, draw: dm.OrderDraw, pick: Picker, lex: Lexicon) -
     if plan.unload_time:
         c.unload.time = surf["unload_time"] = sf.time_text(rng, lex, draw.unload_time)
     if plan.load_reference:
-        c.load.ref, c.load.ref_kind = draw.pickup, cust.load_rule
+        c.load.ref, c.load.ref_kind = draw.pickup, dm.rules(cust, lane)[0]
         surf["load_reference"] = draw.pickup
     if plan.unload_reference:
         c.unload.ref, c.unload.ref_kind = draw.delivery, "delivery"
@@ -390,17 +457,15 @@ def render(desk: Desk, draw: dm.OrderDraw, style: str, inner: str, c: st.Content
         if principal and rng.random() < 0.3:
             cc = [address(cust.contacts[0].name, cust.contacts[0].email)]
     else:
-        lines, html_part = st.body_lines(inner, c, lex, pick, sig, sf.when_phrase)
+        if style == "quote_booking":
+            lines, subject, in_reply_to = quote_thread(desk, draw, c, pick, contact, lex, sig, received, key)
+            html_part = ""
+        else:
+            lines, html_part = st.body_lines(inner, c, lex, pick, sig, sf.when_phrase)
         sender, sender_domain = contact, cust.email_domain
         if style == "forward":
-            colleague, outer_lang = forwarder(desk, cust, contact, rng)
-            outer = desk.lex[outer_lang]
-            header = {"from": f"{contact.name} <{contact.email}>", "to": f"{colleague.name} <{colleague.email}>",
-                      "subject": subject, "date": stamp(outer, received - timedelta(minutes=rng.randint(5, 600)))}
-            colleague_sig = st.Signature(colleague.name, colleague.first)
-            lines = st.forward_wrap(lines, outer, pick, colleague_sig, header)
-            subject = f"{pick(outer, 'fwd_prefix')} {subject}"
-            sender, sender_domain, html_part = colleague, colleague.email.split("@")[1], ""
+            lines, subject, sender = forward(desk, cust, contact, lines, subject, received, pick)
+            sender_domain, html_part = sender.email.split("@")[1], ""
         elif style == "quoted":
             stale = detail.pop("stale")
             old_subject = st.subject_line(lex, pick, stale.keyed["customer_reference"], None)
@@ -416,6 +481,46 @@ def render(desk: Desk, draw: dm.OrderDraw, style: str, inner: str, c: st.Content
             cc = [address(other.name, other.email)]
     plain = "\n".join(lines).rstrip() + "\n"
     return Rendered(subject, plain, html_part, sender, sender_domain, to, cc, in_reply_to, identity, stale)
+
+
+def forward(desk: Desk, cust: dm.Customer, contact: dm.Contact, lines: list[str], subject: str, received: datetime,
+            pick: Picker) -> tuple[list[str], str, dm.Contact]:
+    """The mail as a colleague of the writer, or a desk colleague, passes it on."""
+    rng = pick.rng
+    colleague, outer_lang = forwarder(desk, cust, contact, rng)
+    outer = desk.lex[outer_lang]
+    header = {"from": f"{contact.name} <{contact.email}>", "to": f"{colleague.name} <{colleague.email}>",
+              "subject": subject, "date": stamp(outer, received - timedelta(minutes=rng.randint(5, 600)))}
+    lines = st.forward_wrap(lines, outer, pick, st.Signature(colleague.name, colleague.first), header)
+    return lines, f"{pick(outer, 'fwd_prefix')} {subject}", colleague
+
+
+APPROX = {"en": "approx. {t} t", "nl": "ca. {t} ton", "de": "ca. {t} t", "fr": "env. {t} t", "it": "circa {t} t"}
+
+
+def quote_thread(desk: Desk, draw: dm.OrderDraw, c: st.Content, pick: Picker, contact: dm.Contact, lex: Lexicon,
+                 sig: st.Signature, received: datetime, key: str) -> tuple[list[str], str, str]:
+    """The booking on top of the desk's price and the request it answered: the booking's values are the order's."""
+    rng = pick.rng
+    cities = (sf.city_text(rng, lex, draw.lane.load), sf.city_text(rng, lex, draw.lane.unload))
+    family = draw.customer.goods[draw.lane.habit.components[draw.component].goods].spec.family
+    ask = st.Content(load=st.Leg(site=cities[0]), unload=st.Leg(site=cities[1]), goods=pick(lex, f"goods/{family}"))
+    if c.weight:
+        ask.weight = APPROX[lex.lang].format(t=max(1, round(draw.actual.weight / 1000)))
+    asked = received - timedelta(days=rng.randint(1, 6), minutes=rng.randint(0, 600))
+    priced = asked + timedelta(minutes=rng.randint(40, 600))
+    colleague = rng.choice(desk.world.colleagues)
+    subject = pick(lex, "subject_quote").format(load=cities[0], unload=cities[1])
+    request = st.quote_request(ask, lex, pick, sig, sf.when_phrase)
+    price = st.rate_reply(lex, pick, str(rng.randrange(650, 2400, 10)), st.Signature(colleague.name, colleague.first),
+                          dm.DESK_NAME)
+    answer = st.quoted_below(price, lex, pick, {"from": f"{contact.name} <{contact.email}>", "date": stamp(lex, asked),
+                                                "subject": subject}, request)
+    re_subject = f"{pick(lex, 're_prefix')} {subject}"
+    lines = st.quoted_below(st.booking(c, lex, pick, sig), lex, pick, {"from": f"{colleague.name} <{colleague.email}>",
+                                                                       "date": stamp(lex, priced), "subject": re_subject},
+                            answer)
+    return lines, re_subject, f"<{hashlib.sha256(key.encode()).hexdigest()[:20]}.quote@{dm.DESK_DOMAIN}>"
 
 
 def forwarder(desk: Desk, cust: dm.Customer, contact: dm.Contact, rng: Any) -> tuple[dm.Contact, str]:
@@ -462,11 +567,11 @@ def truth_fields(draw: dm.OrderDraw, surf: dict[str, str], identity: str, keys: 
         put(key, k[key] if flag else None, "mail" if flag else "none", flag)
     for key, flag in (("load_time", plan.load_time), ("unload_time", plan.unload_time)):
         put(key, k[key], "mail" if flag else "habit" if k[key] is not None else "none", flag)
-    load_rule = cust.load_rule
+    load_rule, unload_rule = dm.rules(cust, draw.lane)
     put("load_reference", k["load_reference"], ref_basis(load_rule, plan.load_reference, k["load_reference"]),
         plan.load_reference)
     put("unload_reference", k["unload_reference"],
-        ref_basis(cust.unload_rule, plan.unload_reference, k["unload_reference"]), plan.unload_reference)
+        ref_basis(unload_rule, plan.unload_reference, k["unload_reference"]), plan.unload_reference)
     put("goods_description", k["goods_description"], "mail" if plan.goods == "exact" else "habit", plan.goods == "exact")
     put("product_group", k["product_group"], "habit", False)
     return {key: out[key] for key in keys}
@@ -603,10 +708,17 @@ def mail_text(r: Rendered) -> str:
 
 
 def draw_candidate(desk: Desk, plan: SplitPlan, k: int, keys: list[str]) -> Candidate | None:
-    seed, world = desk.world.seed, desk.world
-    rng = dm.rng_for(seed, "mail", plan.name, k)
-    style, inner = dm.draw_style(rng)
+    rng = dm.rng_for(desk.world.seed, "mail", plan.name, k)
+    style, inner = dm.draw_style(rng, desk.world.config.style_rates())
     received = draw_received(rng, plan)
+    if style == "list":
+        return draw_list(desk, plan, k, keys, rng, received)
+    return single_order(desk, plan, k, keys, rng, style, inner, received)
+
+
+def single_order(desk: Desk, plan: SplitPlan, k: int, keys: list[str], rng: Any, style: str, inner: str,
+                 received: datetime) -> Candidate | None:
+    seed, world = desk.world.seed, desk.world
     day = received.date()
     cust = pick_customer(desk, rng, style == "warehouse")
     lane, is_new = pick_lane(desk, cust, rng, day, style == "warehouse")
@@ -615,7 +727,7 @@ def draw_candidate(desk: Desk, plan: SplitPlan, k: int, keys: list[str]) -> Cand
     stale = pick_stale(desk, cust, lane, day) if style == "quoted" else None
     if style == "quoted" and stale is None:
         style = inner
-    stated = dm.draw_plan(rng, style, inner, cust)
+    stated = dm.draw_plan(rng, style, inner, cust, lane)
     draw = dm.draw_order(world, cust, lane, day, stated, rng)
     pick = Picker(rng, unseen=plan.name == "test" and rng.random() < 0.3)
     if style == "warehouse":
@@ -639,16 +751,17 @@ def draw_candidate(desk: Desk, plan: SplitPlan, k: int, keys: list[str]) -> Cand
     if leaks(fields, text, modes):
         return None
     tags = challenge_tags(desk, draw, fields, text, rendered, is_new, detail, decoys, pick, modes)
-    label = f"{style}:{inner}" if style in ("forward", "quoted") else style
+    tags = with_tags(tags, {"big_customer"} if cust.code in desk.big else set())
+    label = f"{style}:{inner}" if style in ("forward", "quoted", "quote_booking") else style
     template_ids = list(dict.fromkeys(pick.used))
     eml = {"sender": address(rendered.sender.name, rendered.sender.email), "to": rendered.to, "cc": rendered.cc,
            "date": received, "subject": rendered.subject, "plain": rendered.plain, "html": rendered.html,
            "in_reply_to": rendered.in_reply_to,
            "message_id": f"<{hashlib.sha256(f'{seed}|{plan.name}|{k}'.encode()).hexdigest()[:20]}@{rendered.sender_domain}>"}
     new = lane_record(cust, lane, day) if is_new else None
-    return Candidate(plan.name, k, received, cust.code, draw.lane.codes_at(day), label, lex.lang,
-                     f"{rendered.sender.name} <{rendered.sender.email}>", eml, fields, tags, detail, modes,
-                     template_ids, new)
+    part = Part(cust.code, draw.lane.codes_at(day), fields, tags, detail, modes, new)
+    return Candidate(plan.name, k, received, label, lex.lang, f"{rendered.sender.name} <{rendered.sender.email}>", eml,
+                     [part], template_ids)
 
 
 def challenge_tags(desk: Desk, draw: dm.OrderDraw, fields: dict[str, FieldTruth], text: str, r: Rendered,
@@ -697,23 +810,260 @@ def challenge_tags(desk: Desk, draw: dm.OrderDraw, fields: dict[str, FieldTruth]
 
 def lane_record(cust: dm.Customer, lane: dm.Lane, day: date) -> dict[str, Any]:
     load, unload = lane.codes_at(day)
-    return {"customer": cust.code, "load": load, "unload": unload, "created": lane.created.isoformat(),
-            "count": lane.count, "last": lane.last.isoformat() if lane.last else "", "kind": lane.habit.kind,
-            "components": [component_record(c) for c in lane.habit.components],
-            "weights": [round(w, 4) for w in lane.habit.weights]}
+    out = {"customer": cust.code, "load": load, "unload": unload, "created": lane.created.isoformat(),
+           "count": lane.count, "last": lane.last.isoformat() if lane.last else "", "kind": lane.habit.kind,
+           "components": [component_record(c) for c in lane.habit.components],
+           "weights": [round(w, 4) for w in lane.habit.weights]}
+    if lane.load_rule:
+        out |= {"load_rule": lane.load_rule, "unload_rule": lane.unload_rule}
+    return out
 
 
 def component_record(c: dm.Component) -> dict[str, Any]:
     return {"goods": c.goods, "template": c.template, "variant": c.variant, "ratio": c.ratio, "delta": c.delta}
 
 
+# --- several loads in one mail (desk v2) ---------------------------------------------------------
+
+
+LAYOUTS = {"lines": 0.35, "grid": 0.15, "xlsx": 0.30, "pdf": 0.20}
+LOAD_COUNTS = {2: 0.25, 3: 0.22, 4: 0.17, 5: 0.13, 6: 0.10, 7: 0.07, 8: 0.06}
+
+
+@dataclass
+class Load:
+    customer: dm.Customer
+    lane: dm.Lane
+    new: bool
+    day: date  # the load date
+
+
+def week_days(rng: Any, day: date) -> list[date]:
+    """The working days a plan covers: the coming days, or next week."""
+    start = dm.add_working_days(day, 1) if rng.random() < 0.5 else day + timedelta(days=7 - day.weekday())
+    return [dm.add_working_days(start, i) for i in range(5)]
+
+
+def plan_loads(rng: Any, lanes: list[tuple[dm.Customer, dm.Lane, bool]], n: int, days: list[date]) -> list[Load] | None:
+    """n loads over the lanes, each lane at least once and never twice on one day, on two or more days."""
+    picks = lanes + rng.choices(lanes, weights=[max(1, lane.count) for _, lane, _ in lanes], k=n - len(lanes))
+    taken: set[tuple[str, int, int, date]] = set()
+    loads = []
+    for cust, lane, new in picks:
+        free = [d for d in days if (cust.code, lane.load.uid, lane.unload.uid, d) not in taken]
+        if not free:
+            return None
+        day = rng.choice(free)
+        taken.add((cust.code, lane.load.uid, lane.unload.uid, day))
+        loads.append(Load(cust, lane, new, day))
+    if len({x.day for x in loads}) < 2:
+        return None
+    return sorted(loads, key=lambda x: (x.day, x.lane.load.code, x.lane.unload.code, x.customer.code))
+
+
+def customer_loads(desk: Desk, rng: Any, day: date) -> list[Load] | None:
+    """A customer's plan: two to eight loads over two to six of its lanes."""
+    cust = pick_customer(desk, rng, False)
+    n = dm.choose(rng, list(LOAD_COUNTS), list(LOAD_COUNTS.values()))
+    want = rng.randint(2, min(6, n))
+    lanes: list[tuple[dm.Customer, dm.Lane, bool]] = []
+    for _ in range(4 * want):
+        lane, new = pick_lane(desk, cust, rng, day, False)
+        if all((lane.load.uid, lane.unload.uid) != (x.load.uid, x.unload.uid) for _, x, _ in lanes):
+            lanes.append((cust, lane, new))
+        if len(lanes) == want:
+            break
+    return plan_loads(rng, lanes, n, week_days(rng, day)) if len(lanes) >= 2 else None
+
+
+def principal_loads(desk: Desk, rng: Any, day: date) -> list[Load] | None:
+    """A warehouse's pickup list: three to six loads for two to four of the principals it stores goods for."""
+    sites = sorted(code for code, users in desk.principals.items() if sum(desk.recent[c] > 0 for c in users) >= 2)
+    if not sites:
+        return None
+    code = dm.choose(rng, sites, [sum(x.count for lanes in desk.principals[s].values() for x in lanes) for s in sites])
+    users = sorted(c for c in desk.principals[code] if desk.recent[c] > 0)
+    n = rng.randint(3, 6)
+    lanes = []
+    for c in rng.sample(users, k=rng.randint(2, min(4, len(users), n))):
+        options = desk.principals[code][c]
+        lanes.append((desk.world.customer(c), dm.choose(rng, options, [x.count for x in options]), False))
+    return plan_loads(rng, lanes, n, week_days(rng, day))
+
+
+def list_row(c: st.Content, principal: str) -> dict[str, Any]:
+    return {"principal": principal, "ref": c.cref, "date": c.load.when, "time": c.load.time, "from": c.load.site,
+            "to": c.unload.site, "unload_date": c.unload.when, "unload_time": c.unload.time, "load_ref": c.load.ref,
+            "unload_ref": c.unload.ref, "goods": c.goods, "package": c.package, "weight": c.weight, "ldm": c.ldm,
+            "equipment": c.equipment, "li": c.li}
+
+
+def same_words(c: st.Content, surf: dict[str, str], draw: dm.OrderDraw, pick: Picker, lex: Lexicon,
+               words: dict[str, str]) -> None:
+    """A list calls one kind of goods and one package by the same word on every row."""
+    if c.goods and draw.plan.goods == "vague":
+        family = draw.customer.goods[draw.lane.habit.components[draw.component].goods].spec.family
+        c.goods = surf["goods_description"] = words.setdefault(f"goods/{family}", c.goods)
+    if c.package:
+        package = draw.actual.package
+        if f"package/{package}" not in words:
+            words[f"package/{package}"] = pick(lex, f"package/{package}")
+        c.package, surf["package_type"] = sf.count_text(pick, lex, package, draw.actual.count,
+                                                        words[f"package/{package}"])
+        surf["package_count"] = c.package
+
+
+def typed_cells(row: dict[str, Any], draw: dm.OrderDraw, surf: dict[str, str]) -> None:
+    """A sheet that holds real dates, times and numbers: the parser shows them in its own form."""
+    for col, key, value in (("date", "load_date", datetime.combine(draw.load_date, time())),
+                            ("unload_date", "unload_date", datetime.combine(draw.unload_date, time())),
+                            ("time", "load_time", draw.load_time), ("unload_time", "unload_time", draw.unload_time),
+                            ("weight", "gross_weight_kg", int(draw.actual.weight))):
+        if row[col]:
+            row[col] = value
+            surf[key] = lists.text(value)
+
+
+def attach(layout: str, title: str, rows: list[dict[str, Any]], cols: list[str], labels: dict[str, str],
+           name: str) -> tuple[str, tuple[str, str, bytes], str]:
+    """The list as a file: the layout, the attachment, and the text a reader gets from it."""
+    if layout == "pdf":
+        data = lists.pdf(title, rows, cols, labels)
+        if data is not None:
+            return "pdf", (f"{name}.pdf", "application/pdf", data), "\n".join(lists.pdf_strings(data))
+    data = lists.xlsx(title, rows, cols, labels)
+    return "xlsx", (f"{name}.xlsx", lists.XLSX, data), xlsx_to_text(data)
+
+
+def draw_list(desk: Desk, plan: SplitPlan, k: int, keys: list[str], rng: Any, received: datetime) -> Candidate | None:
+    """A plan or pickup list: several loads of one customer, or a warehouse's loads for several principals."""
+    world, seed, day = desk.world, desk.world.seed, received.date()
+    principals = rng.random() < 0.2
+    loads = principal_loads(desk, rng, day) if principals else customer_loads(desk, rng, day)
+    if not loads:
+        return None
+    first, site = loads[0].customer, loads[0].lane.load
+    contact = rng.choice(site.operator.contacts) if principals and site.operator else pick_contact(first, rng)
+    lex = desk.lex[contact.lang]
+    pick = Picker(rng, unseen=plan.name == "test" and rng.random() < 0.3)
+    columns = replace(dm.draw_plan(rng, "warehouse" if principals else "list", "list", first), load_site=True,
+                      unload_site=True, load_date=True, deviation=None)
+    numbers = (rng.random() < 0.9, rng.random() < 0.9)
+    layout = dm.choose(rng, list(LAYOUTS), list(LAYOUTS.values()))
+    typed = layout == "xlsx" and rng.random() < 0.6
+    form, clock, sep = sf.date_form(rng, lex), sf.time_form(rng, lex), rng.choice(sf.KG_SEPARATORS[lex.lang])
+    unit, words = rng.choice(sf.LDM_UNITS), {}
+    named = not principals or rng.random() < 0.6 or not all(identifiable(desk, x.customer, x.lane, day) for x in loads)
+    full_name = rng.random() < 0.6
+    seen: dict[str, tuple[str, str]] = {}
+    rows, orders = [], []
+    for load in loads:
+        load_rule, unload_rule = dm.rules(load.customer, load.lane)
+        row_plan = replace(columns, load_reference=numbers[0] and load_rule in ("pickup", "release"),
+                           unload_reference=numbers[1] and unload_rule == "delivery")
+        draw = dm.draw_order(world, load.customer, load.lane, day, row_plan, rng, load_date=load.day)
+        content, surf, detail = describe_order(desk, draw, pick, lex, form, seen)
+        for leg, key, value in ((content.load, "load_time", draw.load_time), (content.unload, "unload_time",
+                                                                              draw.unload_time)):
+            if leg.time and value:
+                leg.time = surf[key] = sf.format_time(clock, value)
+        same_words(content, surf, draw, pick, lex, words)
+        if content.weight:
+            content.weight = surf["gross_weight_kg"] = sf.kg_text(sep, draw.actual.weight)
+        if content.ldm:
+            content.ldm = surf["loading_meters"] = sf.format_ldm(unit, lex, draw.actual.ldm)
+        principal = (load.customer.name if full_name else load.customer.short) if principals and named else ""
+        if principal:
+            surf["customer_code"] = principal
+        rows.append(list_row(content, principal))
+        if typed:
+            typed_cells(rows[-1], draw, surf)
+        orders.append((load, draw, surf, detail))
+    intro: list[str] = []
+    if principals and len({r["from"] for r in rows}) == 1 and rng.random() < 0.5:
+        intro.append(f"{pick(lex, 'label_load_site')}: {rows[0]['from']}")
+        for r in rows:
+            r["from"] = ""
+    cols = lists.columns(rows)
+    labels = {c: pick(lex, lists.LABELS[c]) for c in cols}
+    week = loads[0].day.isocalendar()[1]
+    attachments: tuple[tuple[str, str, bytes], ...] = ()
+    attached, table = "", []
+    if layout in ("xlsx", "pdf"):
+        intro.insert(0, pick(lex, "list_attached").format(week=week))
+        name = f"{pick(lex, 'file_word')}_{week}"
+        layout, attachment, attached = attach(layout, pick(lex, "list_title").format(week=week), rows, cols, labels,
+                                              name)
+        attachments = (attachment,)
+    else:
+        intro.insert(0, pick(lex, "principals_intro" if principals else "list_intro").format(week=week))
+        table = lists.body_list(rows, cols, labels) if layout == "lines" else lists.grid(rows, cols, labels)
+    sig = warehouse_signature(site, contact, lex.lang) if principals else customer_signature(first, contact, lex.lang)
+    lines = st.list_mail(intro, table, pick(lex, "list_close"), lex, pick, sig)
+    subject = pick(lex, "subject_list").format(week=week)
+    sender, style = contact, ("warehouse_list" if principals else "list")
+    if not principals and rng.random() < 0.12:
+        lines, subject, sender = forward(desk, first, contact, lines, subject, received, pick)
+        style = "forward:list"
+    sender_domain = sender.email.split("@")[1]
+    rendered = Rendered(subject, "\n".join(lines).rstrip() + "\n", "", sender, sender_domain,
+                        [address("Scheldt Forwarding", dm.ORDER_MAILBOX)], [], "", "", None)
+    text = mail_text(rendered) + ("\n" + attached if attached else "")
+    shared = {"multi_load"} | ({"multi_principal"} if len({x.customer.code for x in loads}) > 1 else set())
+    shared |= {"pdf_only"} if layout == "pdf" else set()
+    parts = []
+    for i, (load, draw, surf, detail) in enumerate(orders):
+        cust = load.customer
+        identity = surf.get("customer_code", "") if principals else cust.email_domain
+        fields = truth_fields(draw, surf, identity, keys)
+        for key, ft in fields.items():
+            if ft.stated and ft.surface not in text:
+                raise AssertionError(f"{plan.name}-{k}#{i}: {key} surface {ft.surface!r} is not in the mail")
+        modes = bayes_modes(desk, draw, fields)
+        if leaks(fields, text, modes):
+            return None
+        detail |= {"principal_named": bool(identity) if principals else True, "layout": layout}
+        tags = challenge_tags(desk, draw, fields, text, rendered, load.new, detail, [], pick, modes)
+        tags = with_tags(tags, shared | ({"big_customer"} if cust.code in desk.big else set()))
+        new = lane_record(cust, load.lane, day) if load.new else None
+        parts.append(Part(cust.code, draw.lane.codes_at(day), fields, tags, detail, modes, new))
+    eml = {"sender": address(sender.name, sender.email), "to": rendered.to, "cc": [], "date": received,
+           "subject": subject, "plain": rendered.plain, "html": "", "attachments": attachments,
+           "message_id": f"<{hashlib.sha256(f'{seed}|{plan.name}|{k}'.encode()).hexdigest()[:20]}@{sender_domain}>"}
+    return Candidate(plan.name, k, received, f"{style}:{layout}", lex.lang, f"{sender.name} <{sender.email}>", eml,
+                     parts, list(dict.fromkeys(pick.used)), has_pdf=layout == "pdf")
+
+
 # --- a split ------------------------------------------------------------------------------------
+
+
+def layout_of(c: Candidate) -> str:
+    return c.style.rsplit(":", 1)[-1]
+
+
+def quotas(n: int) -> dict[str, int]:
+    """n lists shared over the layouts by their rates, largest remainders first."""
+    raw = {k: v * n for k, v in LAYOUTS.items()}
+    out = {k: int(v) for k, v in raw.items()}
+    for k in sorted(raw, key=lambda k: out[k] - raw[k])[: n - sum(out.values())]:
+        out[k] += 1
+    return out
 
 
 def make_split(desk: Desk, plan: SplitPlan, keys: list[str]) -> list[Candidate]:
     pool = [c for k in range(plan.pool) if (c := draw_candidate(desk, plan, k, keys)) is not None]
-    natural = pool[: plan.natural]
-    boosters = select_boosters(natural, pool[plan.natural:], plan)
+    want = round(plan.lists * plan.natural)
+    multi = [c for c in pool if len(c.parts) > 1]
+    lists_ = [c for layout, n in quotas(want).items() for c in [x for x in multi if layout_of(x) == layout][:n]]
+    picked = {c.index for c in lists_}
+    lists_ += [c for c in multi if c.index not in picked][: want - len(lists_)]
+    singles = [c for c in pool if len(c.parts) == 1]
+    quotes = [c for c in singles if c.style.startswith("quote_booking")][: plan.quotes]
+    picked = {c.index for c in quotes}
+    singles = quotes + [c for c in singles if c.index not in picked][: plan.natural - len(lists_) - len(quotes)]
+    natural = sorted(lists_ + singles, key=lambda c: c.index)
+    taken = {c.index for c in natural}
+    boosters = select_boosters(natural, [c for c in pool if c.index not in taken], plan)
     chosen = sorted(natural + boosters, key=lambda c: (c.received, c.index))
     for n, cand in enumerate(chosen, 1):
         cand.mail_id = f"{plan.name}-{n:03d}"
@@ -722,10 +1072,20 @@ def make_split(desk: Desk, plan: SplitPlan, keys: list[str]) -> list[Candidate]:
 
 def select_boosters(natural: list[Candidate], rest: list[Candidate], plan: SplitPlan) -> list[Candidate]:
     need = {t: plan.minimum - sum(t in c.tags for c in natural) for t in HARD}
-    pool = [c for c in rest if set(c.tags) & set(HARD)]
+    if plan.principals:
+        need["multi_principal"] = plan.principals - sum("multi_principal" in c.tags for c in natural)
+    pool = [c for c in rest if set(c.tags) & set(need)]
     chosen: list[Candidate] = []
+    cap = round(plan.lists * plan.boosters)  # the boosters keep the natural share of lists
     while len(chosen) < plan.boosters and pool:
-        best = max(pool, key=lambda c: (sum(max(need[t], 0) for t in c.tags if t in need), -c.index))
+        n_lists = sum(len(c.parts) > 1 for c in chosen)
+        singles_left = not plan.lists or len(chosen) - n_lists < plan.boosters - cap
+        open_pool = [c for c in pool if (len(c.parts) == 1 and singles_left) or len(c.parts) > 1 and (
+            ("multi_principal" in c.tags and need["multi_principal"] > 0)
+            or ("multi_principal" not in c.tags and n_lists < cap))]
+        if not open_pool:
+            break
+        best = max(open_pool, key=lambda c: (sum(max(need[t], 0) for t in c.tags if t in need), -c.index))
         pool.remove(best)
         best.booster = True
         chosen.append(best)
@@ -738,18 +1098,24 @@ def select_boosters(natural: list[Candidate], rest: list[Candidate], plan: Split
     return chosen
 
 
-def write_split(out: Path, split: str, chosen: list[Candidate]) -> None:
+RECORDS = TypeAdapter(list[TruthRecord])
+
+
+def write_split(out: Path, split: str, chosen: list[Candidate], single: bool = True) -> None:
+    """One truth file per mail: a record (desk v1, frozen in that shape) or a list of records, one per order."""
     mails, truths = out / "mails" / split, out / "truth" / split
     mails.mkdir(parents=True, exist_ok=True)
     truths.mkdir(parents=True, exist_ok=True)
     for c in chosen:
         (mails / f"{c.mail_id}.eml").write_bytes(message_bytes(**c.eml))
-        record = TruthRecord(mail_id=c.mail_id, split=split, booster=c.booster, received_at=c.received,  # type: ignore[arg-type]
-                             sender=c.sender, customer_code=c.customer, lane=c.lane, style=c.style, language=c.lang,
-                             template_ids=c.template_ids, has_pdf=False, fields=c.fields, challenges=c.tags,
-                             challenge_detail=c.detail)
-        (truths / f"{c.mail_id}.json").write_text(record.model_dump_json(indent=2) + "\n", encoding="utf-8",
-                                                  newline="\n")
+        records = [TruthRecord(mail_id=c.mail_id, split=split, booster=c.booster, received_at=c.received,  # type: ignore[arg-type]
+                               sender=c.sender, customer_code=p.customer, lane=p.lane, style=c.style, language=c.lang,
+                               template_ids=c.template_ids, has_pdf=c.has_pdf, fields=p.fields, challenges=p.tags,
+                               challenge_detail=p.detail, order_index=i, order_count=len(c.parts))
+                   for i, p in enumerate(c.parts)]
+        text = (records[0].model_dump_json(indent=2, exclude=V1_OMITS) if single
+                else RECORDS.dump_json(records, indent=2).decode("utf-8"))
+        (truths / f"{c.mail_id}.json").write_text(text + "\n", encoding="utf-8", newline="\n")
 
 
 # --- latent habits ------------------------------------------------------------------------------
@@ -784,7 +1150,8 @@ def latent_habits(world: dm.World, splits: dict[str, list[Candidate]]) -> dict[s
                       "successor": s.successor.code if s.successor else "",
                       "migrated_on": s.migrated_on.isoformat() if s.migrated_on else "", "twin_of": s.twin_of or "",
                       "alias": s.alias or ""} for s in sorted(world.sites, key=lambda s: s.code)}
-    new_lanes = {c.mail_id: c.new_lane for split in splits.values() for c in split if c.new_lane}
+    new_lanes = {(c.mail_id if len(c.parts) == 1 else f"{c.mail_id}#{i}"): p.new_lane for split in splits.values()
+                 for c in split for i, p in enumerate(c.parts) if p.new_lane}
     return {"seed": world.seed, "crp_multiplier": world.crp_multiplier, "customers": customers, "drift": drift,
             "sites": sites, "typos": world.typos, "new_lanes": new_lanes}
 
@@ -812,14 +1179,15 @@ def file_entries(folder: Path) -> dict[str, Any]:
     return files
 
 
-def manifest(folder: Path, name: str, seed: int, counts: dict[str, Any], multiplier: float) -> dict[str, Any]:
+def manifest(folder: Path, name: str, seed: int, counts: dict[str, Any], multiplier: float,
+             start: date = dm.HISTORY_START) -> dict[str, Any]:
     files = file_entries(folder)
 
     def tokens(prefix: str) -> int:
         return sum(v["est_tokens"] for k, v in files.items() if k.startswith(prefix))
 
     return {"name": name, "seed": seed, "profile": "road-freight",
-            "history": {"start": dm.HISTORY_START.isoformat(), "end": dm.HISTORY_END.isoformat()},
+            "history": {"start": start.isoformat(), "end": dm.HISTORY_END.isoformat()},
             "chars_per_token": CHARS_PER_TOKEN, "crp_multiplier": multiplier, "counts": counts,
             "tokens": {"core_history": files.get("tables/orders.csv", {}).get("est_tokens", 0),
                        "core_tables": tokens("tables/"), "distractors": tokens("distractors/")},
@@ -833,21 +1201,44 @@ FROZEN = ("tables", "mails/dev", "truth/dev")  # committed and read by running b
 REPLACED = ("mails/test", "truth/test", "latent", "distractors")
 
 
-def build(stage: Path, seed: int, name: str) -> dict[str, Any]:
+def replaced(setup: Setup) -> tuple[str, ...]:
+    return REPLACED if setup.distractors else tuple(p for p in REPLACED if p != "distractors")
+
+
+def latent_modes(splits: dict[str, list[Candidate]], single: bool) -> dict[str, Any]:
+    if single:
+        return {c.mail_id: {"split": c.split, "customer": c.parts[0].customer, "fields": c.parts[0].modes}
+                for split in splits.values() for c in split}
+    return {c.mail_id: {"split": c.split, "orders": [{"customer": p.customer, "fields": p.modes} for p in c.parts]}
+            for split in splits.values() for c in split}
+
+
+def build(stage: Path, seed: int, name: str, setup: Setup = SETUPS["v1"]) -> dict[str, Any]:
     """Write the whole benchmark into an empty folder."""
     keys = load_profile(PROFILE).keys
-    world = dm.build_world(seed)
+    single = setup.config is dm.V1
+    world = dm.build_world(seed, setup.config)
     history = dm.simulate_history(world, CORE_FIRST)
     write_tables(stage, keys, world, history)
     desk = index_desk(world, history, load_lexicons())
+    tokens = customer_tokens(history, keys)
+    if not single:
+        desk.big = {code for code, n in tokens.items() if n > BIG_TOKENS}
     splits: dict[str, list[Candidate]] = {}
-    for plan in SPLITS:
+    for plan in setup.splits:
         splits[plan.name] = make_split(desk, plan, keys)
-        write_split(stage, plan.name, splits[plan.name])
-    modes = {c.mail_id: {"split": c.split, "customer": c.customer, "fields": c.modes}
-             for split in splits.values() for c in split}
-    write_json(stage / "latent" / "test_modes.json", modes)
+        write_split(stage, plan.name, splits[plan.name], single)
+    write_json(stage / "latent" / "test_modes.json", latent_modes(splits, single))
     write_json(stage / "latent" / "habits.json", latent_habits(world, splits))
+    if not setup.distractors:
+        counts = {"customers": len(world.customers), "ordering_customers": len(world.ordering),
+                  "sites": len(world.sites), "orders": len(history), "drift_events": len(world.drift),
+                  "typos": len(world.typos), "big_customers": len(desk.big)}
+        for split_name, chosen in splits.items():
+            counts |= {f"{split_name}_mails": len(chosen), f"{split_name}_orders": sum(len(c.parts) for c in chosen)}
+        write_json(stage / "manifest.json", manifest(stage, name, seed, counts, world.crp_multiplier,
+                                                     setup.config.start))
+        return counts
     distract = dm.build_distractors(world)
     d_history = dm.simulate_history(distract, DISTRACTOR_FIRST)
     write_csv(stage / "distractors" / "orders.csv", ["order_no", "order_date", *keys], order_rows(d_history))
@@ -869,7 +1260,7 @@ def tree_bytes(folder: Path) -> dict[str, bytes]:
     return {p.relative_to(folder).as_posix(): p.read_bytes() for p in sorted(folder.rglob("*")) if p.is_file()}
 
 
-def install(stage: Path, out: Path) -> None:
+def install(stage: Path, out: Path, parts: tuple[str, ...] = REPLACED) -> None:
     """Move a finished build into place: frozen parts only where missing, the rest swapped whole by rename."""
     for part in FROZEN:
         target = out / part
@@ -879,7 +1270,7 @@ def install(stage: Path, out: Path) -> None:
         else:
             target.parent.mkdir(parents=True, exist_ok=True)
             (stage / part).rename(target)
-    for part in REPLACED:
+    for part in parts:
         target, old = out / part, out / f"{part}.old"
         shutil.rmtree(old, ignore_errors=True)
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -892,23 +1283,23 @@ def install(stage: Path, out: Path) -> None:
         (out / ".gitattributes").write_text("* -text\n", encoding="utf-8", newline="\n")
 
 
-def generate(out: Path, seed: int = 7) -> dict[str, Any]:
+def generate(out: Path, seed: int = 7, setup: Setup = SETUPS["v1"]) -> dict[str, Any]:
     stage = out.parent / f".{out.name}.staging"
     shutil.rmtree(stage, ignore_errors=True)
     stage.mkdir(parents=True)
     try:
-        counts = build(stage, seed, out.name)
+        counts = build(stage, seed, out.name, setup)
         out.mkdir(parents=True, exist_ok=True)
-        install(stage, out)
+        install(stage, out, replaced(setup))
     finally:
         shutil.rmtree(stage, ignore_errors=True)
     return counts
 
 
-def verify(out: Path, seed: int) -> bool:
+def verify(out: Path, seed: int, setup: Setup = SETUPS["v1"]) -> bool:
     """Build again in a temporary folder and compare every file with what is installed."""
     with tempfile.TemporaryDirectory() as tmp:
-        build(Path(tmp), seed, out.name)
+        build(Path(tmp), seed, out.name, setup)
         fresh = (Path(tmp) / "manifest.json").read_bytes()
         b = json.loads(fresh)["files"]
     on_disk = file_entries(out)
@@ -922,14 +1313,18 @@ def verify(out: Path, seed: int) -> bool:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=ROOT / "data" / "desk-v1")
-    parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--config", choices=sorted(SETUPS), default="v1")
+    parser.add_argument("--out", type=Path, help="default data/desk-<config>")
+    parser.add_argument("--seed", type=int, help="default 7 for v1, 11 for v2")
     parser.add_argument("--verify", action="store_true", help="build again and compare every file's sha256")
     args = parser.parse_args(argv)
-    counts = generate(args.out, args.seed)
+    setup = SETUPS[args.config]
+    out = args.out or ROOT / "data" / f"desk-{args.config}"
+    seed = setup.seed if args.seed is None else args.seed
+    counts = generate(out, seed, setup)
     print(json.dumps(counts, indent=1))
     if args.verify:
-        same = verify(args.out, args.seed)
+        same = verify(out, seed, setup)
         print("verify: identical" if same else "verify: DIFFERENT")
         return 0 if same else 1
     return 0

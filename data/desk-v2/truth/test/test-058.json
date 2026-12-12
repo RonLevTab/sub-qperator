@@ -1,0 +1,195 @@
+[
+  {
+    "mail_id": "test-058",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-10T10:42:56+01:00",
+    "sender": "Jörg Neumann <jorg.neumann@ederhagen.example>",
+    "customer_code": "EDERHCONHAM01",
+    "lane": [
+      "DELUD022",
+      "ESZAZ006"
+    ],
+    "style": "short",
+    "language": "de",
+    "template_ids": [
+      "de.goods-tiles.1",
+      "de.package-plt.1",
+      "de.subject-plain.1",
+      "de.greeting.3",
+      "de.load-line.4",
+      "de.unload-line.4",
+      "de.cargo-line.3",
+      "de.delivery-line.2",
+      "de.unload-open.1",
+      "de.closing.1",
+      "de.iphone.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "EDERHCONHAM01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "ederhagen.example"
+      },
+      "invoice_party_code": {
+        "expected": "EDERHCONHAM01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "DELUD022",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Ederhagen Keramik Werk Nord 4 (Ludwigshafen)"
+      },
+      "load_date": {
+        "expected": "2026-12-14",
+        "basis": "mail",
+        "stated": true,
+        "surface": "am Montag"
+      },
+      "load_time": {
+        "expected": "06:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "06:00 Uhr"
+      },
+      "load_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "ESZAZ006",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Valoz Distribución S.L. (Zaragoza)"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "LS452369",
+        "basis": "mail",
+        "stated": true,
+        "surface": "LS452369"
+      },
+      "goods_description": {
+        "expected": "PORCELAIN STONEWARE TILES",
+        "basis": "habit",
+        "stated": false,
+        "surface": "Fliesen"
+      },
+      "product_group": {
+        "expected": "CONSTRUCT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "Paletten"
+      },
+      "package_count": {
+        "expected": "12",
+        "basis": "mail",
+        "stated": true,
+        "surface": "12 Paletten"
+      },
+      "gross_weight_kg": {
+        "expected": "11500",
+        "basis": "mail",
+        "stated": true,
+        "surface": "11.500 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "mail_overrides_habit",
+      "relative_date",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "DELUD022"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "ESZAZ006"
+          ]
+        }
+      },
+      "load_date_kind": "relative",
+      "principal_named": false,
+      "sender_domain": "ederhagen.example",
+      "lane_last_order": "2026-11-23",
+      "overrides": {
+        "package_count": {
+          "stated": "12",
+          "habit": "24"
+        },
+        "gross_weight_kg": {
+          "stated": "11500",
+          "habit": "23000"
+        }
+      }
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

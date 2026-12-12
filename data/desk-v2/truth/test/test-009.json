@@ -1,0 +1,197 @@
+[
+  {
+    "mail_id": "test-009",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-04T10:41:38+01:00",
+    "sender": "Agnieszka Nowak <agnieszka.nowak@gortrans-steel.example>",
+    "customer_code": "GORTRSTEWAW01",
+    "lane": [
+      "BEANR012",
+      "PLWAW004"
+    ],
+    "style": "formal",
+    "language": "en",
+    "template_ids": [
+      "en.goods-coils.2",
+      "en.subject-ref.4",
+      "en.greeting-formal.1",
+      "en.intro.3",
+      "en.label-load-site.2",
+      "en.label-load-date.1",
+      "en.label-load-reference.1",
+      "en.label-unload-site.1",
+      "en.label-goods.2",
+      "en.label-weight.1",
+      "en.label-customer-reference.3",
+      "en.closing.3",
+      "en.signoff.4",
+      "en.role.5",
+      "en.sig-tel.2",
+      "en.disclaimer.2"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "GORTRSTEWAW01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "gortrans-steel.example"
+      },
+      "invoice_party_code": {
+        "expected": "GORTRSTEWAW01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4600669895",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4600669895"
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "EXP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "COIL TRAILER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEANR012",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Velkamp Logistics, Fabrieksstraat 63, 2060 Antwerp"
+      },
+      "load_date": {
+        "expected": "2026-12-07",
+        "basis": "mail",
+        "stated": true,
+        "surface": "Mon 7 Dec"
+      },
+      "load_time": {
+        "expected": "06:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "RLS-731524",
+        "basis": "mail",
+        "stated": true,
+        "surface": "RLS-731524"
+      },
+      "unload_site_code": {
+        "expected": "PLWAW004",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Gortrans"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "COLD ROLLED COILS BIO",
+        "basis": "habit",
+        "stated": false,
+        "surface": "steel coils"
+      },
+      "product_group": {
+        "expected": "STEEL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "COIL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "2",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "24780",
+        "basis": "mail",
+        "stated": true,
+        "surface": "24.780 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "drifted_habit"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEANR012"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "abbrev",
+          "candidates": [
+            "PLWAW004"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": false,
+      "sender_domain": "gortrans-steel.example",
+      "drift": [
+        {
+          "kind": "goods_rename",
+          "field": "goods_description",
+          "day": "2026-07-22",
+          "new": "COLD ROLLED COILS BIO",
+          "history_mode": "COLD ROLLED COILS"
+        }
+      ],
+      "lane_last_order": "2026-11-30"
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

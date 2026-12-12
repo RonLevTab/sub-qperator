@@ -1,0 +1,1193 @@
+[
+  {
+    "mail_id": "test-002",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-04T08:11:03+01:00",
+    "sender": "Katrin Klein <katrin.klein@ederhagen.example>",
+    "customer_code": "EDERHCONHAM01",
+    "lane": [
+      "BEBRU003",
+      "DEFRA001"
+    ],
+    "style": "list:lines",
+    "language": "de",
+    "template_ids": [
+      "de.package-plt.2",
+      "de.package-plt.1",
+      "de.label-customer-reference.2",
+      "de.label-load-date.2",
+      "de.label-load-site.2",
+      "de.label-unload-site.1",
+      "de.label-unload-date.1",
+      "de.label-load-reference.2",
+      "de.label-unload-reference.2",
+      "de.label-package.2",
+      "de.label-weight.2",
+      "de.list-intro.4",
+      "de.list-close.3",
+      "de.greeting.4",
+      "de.signoff.3",
+      "de.role.2",
+      "de.sig-tel.2",
+      "de.sig-fax.1",
+      "de.sig-vat.1",
+      "de.subject-list.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "EDERHCONHAM01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "ederhagen.example"
+      },
+      "invoice_party_code": {
+        "expected": "EDERHCONHAM01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "PO-991241",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PO-991241"
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEBRU003",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Demervliet Warehousing (Brüssel)"
+      },
+      "load_date": {
+        "expected": "2026-12-07",
+        "basis": "mail",
+        "stated": true,
+        "surface": "07.12.2026"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "PK79891723",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PK79891723"
+      },
+      "unload_site_code": {
+        "expected": "DEFRA001",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Steinfurt Spedition, Frankfurt am Main"
+      },
+      "unload_date": {
+        "expected": "2026-12-08",
+        "basis": "mail",
+        "stated": true,
+        "surface": "08.12.2026"
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "CEMENT CEM II IN BAGS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "CONSTRUCT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "Paletten"
+      },
+      "package_count": {
+        "expected": "26",
+        "basis": "mail",
+        "stated": true,
+        "surface": "26 Paletten"
+      },
+      "gross_weight_kg": {
+        "expected": "26000",
+        "basis": "mail",
+        "stated": true,
+        "surface": "26.000 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "drifted_habit",
+      "ambiguous_site",
+      "multi_load",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "BEBRU002",
+            "BEBRU003",
+            "BEBRU023"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "DEFRA001"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "lines",
+      "sender_domain": "ederhagen.example",
+      "drift": [
+        {
+          "kind": "department_change",
+          "field": "department_code",
+          "day": "2026-05-29",
+          "new": "KA1",
+          "history_mode": "EXP"
+        }
+      ],
+      "lane_last_order": "2026-11-27"
+    },
+    "order_index": 0,
+    "order_count": 6
+  },
+  {
+    "mail_id": "test-002",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-04T08:11:03+01:00",
+    "sender": "Katrin Klein <katrin.klein@ederhagen.example>",
+    "customer_code": "EDERHCONHAM01",
+    "lane": [
+      "DELUD022",
+      "NLRTM037"
+    ],
+    "style": "list:lines",
+    "language": "de",
+    "template_ids": [
+      "de.package-plt.2",
+      "de.package-plt.1",
+      "de.label-customer-reference.2",
+      "de.label-load-date.2",
+      "de.label-load-site.2",
+      "de.label-unload-site.1",
+      "de.label-unload-date.1",
+      "de.label-load-reference.2",
+      "de.label-unload-reference.2",
+      "de.label-package.2",
+      "de.label-weight.2",
+      "de.list-intro.4",
+      "de.list-close.3",
+      "de.greeting.4",
+      "de.signoff.3",
+      "de.role.2",
+      "de.sig-tel.2",
+      "de.sig-fax.1",
+      "de.sig-vat.1",
+      "de.subject-list.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "EDERHCONHAM01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "ederhagen.example"
+      },
+      "invoice_party_code": {
+        "expected": "EDERHCONHAM01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "PO-295332",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PO-295332"
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "DELUD022",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Ederhagen Keramik Werk Nord 4 (Ludwigshafen)"
+      },
+      "load_date": {
+        "expected": "2026-12-08",
+        "basis": "mail",
+        "stated": true,
+        "surface": "08.12.2026"
+      },
+      "load_time": {
+        "expected": "06:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "PO-295332",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "NLRTM037",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Brenberg Distributie, Molenweg 161, 3089 KM Rotterdam, Niederlande"
+      },
+      "unload_date": {
+        "expected": "2026-12-09",
+        "basis": "mail",
+        "stated": true,
+        "surface": "09.12.2026"
+      },
+      "unload_time": {
+        "expected": "09:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "LS552762",
+        "basis": "mail",
+        "stated": true,
+        "surface": "LS552762"
+      },
+      "goods_description": {
+        "expected": "CLAY ROOF TILES",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "CONSTRUCT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "Paletten"
+      },
+      "package_count": {
+        "expected": "24",
+        "basis": "mail",
+        "stated": true,
+        "surface": "24 Paletten"
+      },
+      "gross_weight_kg": {
+        "expected": "21000",
+        "basis": "mail",
+        "stated": true,
+        "surface": "21.000 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "multi_load",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "DELUD022"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "NLRTM037"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "lines",
+      "sender_domain": "ederhagen.example",
+      "lane_last_order": "2026-11-26"
+    },
+    "order_index": 1,
+    "order_count": 6
+  },
+  {
+    "mail_id": "test-002",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-04T08:11:03+01:00",
+    "sender": "Katrin Klein <katrin.klein@ederhagen.example>",
+    "customer_code": "EDERHCONHAM01",
+    "lane": [
+      "DELUD022",
+      "NLRTM037"
+    ],
+    "style": "list:lines",
+    "language": "de",
+    "template_ids": [
+      "de.package-plt.2",
+      "de.package-plt.1",
+      "de.label-customer-reference.2",
+      "de.label-load-date.2",
+      "de.label-load-site.2",
+      "de.label-unload-site.1",
+      "de.label-unload-date.1",
+      "de.label-load-reference.2",
+      "de.label-unload-reference.2",
+      "de.label-package.2",
+      "de.label-weight.2",
+      "de.list-intro.4",
+      "de.list-close.3",
+      "de.greeting.4",
+      "de.signoff.3",
+      "de.role.2",
+      "de.sig-tel.2",
+      "de.sig-fax.1",
+      "de.sig-vat.1",
+      "de.subject-list.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "EDERHCONHAM01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "ederhagen.example"
+      },
+      "invoice_party_code": {
+        "expected": "EDERHCONHAM01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "PO-648870",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PO-648870"
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "DELUD022",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Ederhagen Keramik Werk Nord 4 (Ludwigshafen)"
+      },
+      "load_date": {
+        "expected": "2026-12-09",
+        "basis": "mail",
+        "stated": true,
+        "surface": "09.12.2026"
+      },
+      "load_time": {
+        "expected": "06:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "PO-648870",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "NLRTM037",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Brenberg Distributie, Molenweg 161, 3089 KM Rotterdam, Niederlande"
+      },
+      "unload_date": {
+        "expected": "2026-12-10",
+        "basis": "mail",
+        "stated": true,
+        "surface": "10.12.2026"
+      },
+      "unload_time": {
+        "expected": "09:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "LS268304",
+        "basis": "mail",
+        "stated": true,
+        "surface": "LS268304"
+      },
+      "goods_description": {
+        "expected": "CLAY ROOF TILES",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "CONSTRUCT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "Paletten"
+      },
+      "package_count": {
+        "expected": "24",
+        "basis": "mail",
+        "stated": true,
+        "surface": "24 Paletten"
+      },
+      "gross_weight_kg": {
+        "expected": "21000",
+        "basis": "mail",
+        "stated": true,
+        "surface": "21.000 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "multi_load",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "DELUD022"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "NLRTM037"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "lines",
+      "sender_domain": "ederhagen.example",
+      "lane_last_order": "2026-11-26"
+    },
+    "order_index": 2,
+    "order_count": 6
+  },
+  {
+    "mail_id": "test-002",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-04T08:11:03+01:00",
+    "sender": "Katrin Klein <katrin.klein@ederhagen.example>",
+    "customer_code": "EDERHCONHAM01",
+    "lane": [
+      "DEHAM027",
+      "BEKAL011"
+    ],
+    "style": "list:lines",
+    "language": "de",
+    "template_ids": [
+      "de.package-plt.2",
+      "de.package-plt.1",
+      "de.label-customer-reference.2",
+      "de.label-load-date.2",
+      "de.label-load-site.2",
+      "de.label-unload-site.1",
+      "de.label-unload-date.1",
+      "de.label-load-reference.2",
+      "de.label-unload-reference.2",
+      "de.label-package.2",
+      "de.label-weight.2",
+      "de.list-intro.4",
+      "de.list-close.3",
+      "de.greeting.4",
+      "de.signoff.3",
+      "de.role.2",
+      "de.sig-tel.2",
+      "de.sig-fax.1",
+      "de.sig-vat.1",
+      "de.subject-list.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "EDERHCONHAM01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "ederhagen.example"
+      },
+      "invoice_party_code": {
+        "expected": "EDERHCONHAM01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "PO-930589",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PO-930589"
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "DEHAM027",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Hamburg"
+      },
+      "load_date": {
+        "expected": "2026-12-10",
+        "basis": "mail",
+        "stated": true,
+        "surface": "10.12.2026"
+      },
+      "load_time": {
+        "expected": "13:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "PO-930589",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "BEKAL011",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Dekmans Logistiek Centrum NV, Kanaaldijk 230, 9120 Kallo"
+      },
+      "unload_date": {
+        "expected": "2026-12-11",
+        "basis": "mail",
+        "stated": true,
+        "surface": "11.12.2026"
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "LS593539",
+        "basis": "mail",
+        "stated": true,
+        "surface": "LS593539"
+      },
+      "goods_description": {
+        "expected": "CEMENT CEM II IN BAGS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "CONSTRUCT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "Paletten"
+      },
+      "package_count": {
+        "expected": "26",
+        "basis": "mail",
+        "stated": true,
+        "surface": "26 Paletten"
+      },
+      "gross_weight_kg": {
+        "expected": "25920",
+        "basis": "mail",
+        "stated": true,
+        "surface": "25.920 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "drifted_habit",
+      "ambiguous_site",
+      "multi_load",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "city",
+          "candidates": [
+            "DEHAM011",
+            "DEHAM016",
+            "DEHAM027"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEKAL011"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "lines",
+      "sender_domain": "ederhagen.example",
+      "drift": [
+        {
+          "kind": "site_migration",
+          "field": "load_site_code",
+          "day": "2026-08-31",
+          "new": "DEHAM027",
+          "history_mode": "DEHAM016"
+        }
+      ],
+      "lane_last_order": "2026-11-26"
+    },
+    "order_index": 3,
+    "order_count": 6
+  },
+  {
+    "mail_id": "test-002",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-04T08:11:03+01:00",
+    "sender": "Katrin Klein <katrin.klein@ederhagen.example>",
+    "customer_code": "EDERHCONHAM01",
+    "lane": [
+      "DEKRE012",
+      "DEHAJ007"
+    ],
+    "style": "list:lines",
+    "language": "de",
+    "template_ids": [
+      "de.package-plt.2",
+      "de.package-plt.1",
+      "de.label-customer-reference.2",
+      "de.label-load-date.2",
+      "de.label-load-site.2",
+      "de.label-unload-site.1",
+      "de.label-unload-date.1",
+      "de.label-load-reference.2",
+      "de.label-unload-reference.2",
+      "de.label-package.2",
+      "de.label-weight.2",
+      "de.list-intro.4",
+      "de.list-close.3",
+      "de.greeting.4",
+      "de.signoff.3",
+      "de.role.2",
+      "de.sig-tel.2",
+      "de.sig-fax.1",
+      "de.sig-vat.1",
+      "de.subject-list.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "EDERHCONHAM01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "ederhagen.example"
+      },
+      "invoice_party_code": {
+        "expected": "EDERHCONHAM01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "PO-039087",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PO-039087"
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "DEKRE012",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Gewerbering 16, 47829 Krefeld"
+      },
+      "load_date": {
+        "expected": "2026-12-10",
+        "basis": "mail",
+        "stated": true,
+        "surface": "10.12.2026"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "PO-039087",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "DEHAJ007",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Ruhrfurt Zentrallager GmbH (Hannover)"
+      },
+      "unload_date": {
+        "expected": "2026-12-11",
+        "basis": "mail",
+        "stated": true,
+        "surface": "11.12.2026"
+      },
+      "unload_time": {
+        "expected": "09:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "PORCELAIN STONEWARE TILES",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "CONSTRUCT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "Paletten"
+      },
+      "package_count": {
+        "expected": "24",
+        "basis": "mail",
+        "stated": true,
+        "surface": "24 Paletten"
+      },
+      "gross_weight_kg": {
+        "expected": "22610",
+        "basis": "mail",
+        "stated": true,
+        "surface": "22.610 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "multi_load",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "address",
+          "candidates": [
+            "DEKRE012"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "DEHAJ007"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "lines",
+      "sender_domain": "ederhagen.example",
+      "lane_last_order": "2026-11-13"
+    },
+    "order_index": 4,
+    "order_count": 6
+  },
+  {
+    "mail_id": "test-002",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-04T08:11:03+01:00",
+    "sender": "Katrin Klein <katrin.klein@ederhagen.example>",
+    "customer_code": "EDERHCONHAM01",
+    "lane": [
+      "BEBRU003",
+      "DEFRA001"
+    ],
+    "style": "list:lines",
+    "language": "de",
+    "template_ids": [
+      "de.package-plt.2",
+      "de.package-plt.1",
+      "de.label-customer-reference.2",
+      "de.label-load-date.2",
+      "de.label-load-site.2",
+      "de.label-unload-site.1",
+      "de.label-unload-date.1",
+      "de.label-load-reference.2",
+      "de.label-unload-reference.2",
+      "de.label-package.2",
+      "de.label-weight.2",
+      "de.list-intro.4",
+      "de.list-close.3",
+      "de.greeting.4",
+      "de.signoff.3",
+      "de.role.2",
+      "de.sig-tel.2",
+      "de.sig-fax.1",
+      "de.sig-vat.1",
+      "de.subject-list.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "EDERHCONHAM01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "ederhagen.example"
+      },
+      "invoice_party_code": {
+        "expected": "EDERHCONHAM01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "PO-249042",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PO-249042"
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEBRU003",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Demervliet Warehousing (Brüssel)"
+      },
+      "load_date": {
+        "expected": "2026-12-11",
+        "basis": "mail",
+        "stated": true,
+        "surface": "11.12.2026"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "PK41123962",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PK41123962"
+      },
+      "unload_site_code": {
+        "expected": "DEFRA001",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Steinfurt Spedition, Frankfurt am Main"
+      },
+      "unload_date": {
+        "expected": "2026-12-14",
+        "basis": "mail",
+        "stated": true,
+        "surface": "14.12.2026"
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "CEMENT CEM II IN BAGS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "CONSTRUCT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "Paletten"
+      },
+      "package_count": {
+        "expected": "26",
+        "basis": "mail",
+        "stated": true,
+        "surface": "26 Paletten"
+      },
+      "gross_weight_kg": {
+        "expected": "26000",
+        "basis": "mail",
+        "stated": true,
+        "surface": "26.000 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "drifted_habit",
+      "ambiguous_site",
+      "multi_load",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "BEBRU002",
+            "BEBRU003",
+            "BEBRU023"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "DEFRA001"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "layout": "lines",
+      "sender_domain": "ederhagen.example",
+      "drift": [
+        {
+          "kind": "department_change",
+          "field": "department_code",
+          "day": "2026-05-29",
+          "new": "KA1",
+          "history_mode": "EXP"
+        }
+      ],
+      "lane_last_order": "2026-11-27"
+    },
+    "order_index": 5,
+    "order_count": 6
+  }
+]

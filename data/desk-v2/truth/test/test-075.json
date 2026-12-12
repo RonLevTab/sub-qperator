@@ -1,0 +1,188 @@
+[
+  {
+    "mail_id": "test-075",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-11T13:11:45+01:00",
+    "sender": "Sophie Masson <sophie.masson@scheldt-forwarding.example>",
+    "customer_code": "TANNHAUTDUI01",
+    "lane": [
+      "DEDUI038",
+      "BEANR027"
+    ],
+    "style": "forward:short",
+    "language": "de",
+    "template_ids": [
+      "de.goods-parts.1",
+      "de.subject-route.1",
+      "de.greeting.3",
+      "de.load-line.3",
+      "de.unload-line.1",
+      "de.cargo-line.1",
+      "de.delivery-line.2",
+      "de.closing.4",
+      "fr.forward-note.1",
+      "fr.forward-header.2",
+      "fr.fwd-prefix.2"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "TANNHAUTDUI01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "tannhof.example"
+      },
+      "invoice_party_code": {
+        "expected": "TANNHAUTDUI01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 MEGA",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "DEDUI038",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Tannhof Automotive (Duisburg)"
+      },
+      "load_date": {
+        "expected": "2026-12-11",
+        "basis": "mail",
+        "stated": true,
+        "surface": "11.12."
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "BEANR027",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Antwerpen"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "09:30",
+        "basis": "mail",
+        "stated": true,
+        "surface": "9:30 Uhr"
+      },
+      "unload_reference": {
+        "expected": "80324557",
+        "basis": "mail",
+        "stated": true,
+        "surface": "80324557"
+      },
+      "goods_description": {
+        "expected": "CAR PARTS IN GITTERBOXES PREMIUM",
+        "basis": "habit",
+        "stated": false,
+        "surface": "Teile"
+      },
+      "product_group": {
+        "expected": "AUTOMOTIVE",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "CRATE",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "40",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "11950",
+        "basis": "mail",
+        "stated": true,
+        "surface": "11.950 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "old_lane",
+      "ambiguous_site"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "DEDUI038"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "city",
+          "candidates": [
+            "BEANR015",
+            "BEANR017",
+            "BEANR027",
+            "BEANR042"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": false,
+      "sender_domain": "scheldt-forwarding.example",
+      "lane_last_order": "2026-09-01"
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

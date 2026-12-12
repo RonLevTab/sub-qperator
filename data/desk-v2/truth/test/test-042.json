@@ -1,0 +1,198 @@
+[
+  {
+    "mail_id": "test-042",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-08T12:54:03+01:00",
+    "sender": "Frank Hoffmann <frank.hoffmann@niddloh-agrar.example>",
+    "customer_code": "NIDDLAGRHAM01",
+    "lane": [
+      "DEKOE018",
+      "FRGNV007"
+    ],
+    "style": "formal",
+    "language": "en",
+    "template_ids": [
+      "en.subject-ref.3",
+      "en.greeting-formal.4",
+      "en.intro.4",
+      "en.label-load-site.3",
+      "en.label-load-date.1",
+      "en.label-unload-site.1",
+      "en.label-unload-date.2",
+      "en.label-unload-time.1",
+      "en.label-weight.1",
+      "en.label-customer-reference.1",
+      "en.closing.1",
+      "en.signoff.2",
+      "en.role.4",
+      "en.sig-tel.1",
+      "en.disclaimer.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "NIDDLAGRHAM01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "niddloh-agrar.example"
+      },
+      "invoice_party_code": {
+        "expected": "NIDDLAGRHAM01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "B2026-6123",
+        "basis": "mail",
+        "stated": true,
+        "surface": "B2026-6123"
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "XTR",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "DEKOE018",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Niddloh Agrar Werk 2, Lagerweg 107, 51149 Cologne, Germany"
+      },
+      "load_date": {
+        "expected": "2026-12-09",
+        "basis": "mail",
+        "stated": true,
+        "surface": "09.12.2026"
+      },
+      "load_time": {
+        "expected": "08:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "NID-B2026-6123",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "FRGNV007",
+        "basis": "directory",
+        "stated": true,
+        "surface": "132 Rue des Entrepôts, 92230 Gennevilliers"
+      },
+      "unload_date": {
+        "expected": "2026-12-10",
+        "basis": "mail",
+        "stated": true,
+        "surface": "10 December 2026"
+      },
+      "unload_time": {
+        "expected": "11:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "11:00"
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "NPK FERTILIZER 15-15-15",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "AGRI",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "BIGBAG",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "24",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "20120",
+        "basis": "mail",
+        "stated": true,
+        "surface": "20.120 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "mail_overrides_habit",
+      "unseen_template"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "DEKOE018"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "address",
+          "candidates": [
+            "FRGNV007"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "sender_domain": "niddloh-agrar.example",
+      "lane_last_order": "2026-10-26",
+      "overrides": {
+        "gross_weight_kg": {
+          "stated": "20120",
+          "habit": "23000"
+        }
+      },
+      "unseen_ids": [
+        "en.greeting-formal.4",
+        "en.signoff.2"
+      ]
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

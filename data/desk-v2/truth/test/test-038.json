@@ -1,0 +1,188 @@
+[
+  {
+    "mail_id": "test-038",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-08T11:17:41+01:00",
+    "sender": "Frank Hoffmann <frank.hoffmann@niddloh-agrar.example>",
+    "customer_code": "NIDDLAGRHAM01",
+    "lane": [
+      "DEHAM017",
+      "BELGG022"
+    ],
+    "style": "formal",
+    "language": "en",
+    "template_ids": [
+      "en.when-vague.3",
+      "en.package-load.1",
+      "en.subject-plain.2",
+      "en.greeting-formal.3",
+      "en.intro.1",
+      "en.label-load-site.2",
+      "en.label-load-date.1",
+      "en.label-unload-site.3",
+      "en.label-unload-date.2",
+      "en.label-package.2",
+      "en.label-weight.1",
+      "en.closing.4",
+      "en.signoff.1",
+      "en.role.2",
+      "en.sig-tel.1",
+      "en.sig-fax.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "NIDDLAGRHAM01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "niddloh-agrar.example"
+      },
+      "invoice_party_code": {
+        "expected": "NIDDLAGRHAM01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "office_code": {
+        "expected": "GNK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "WALKING FLOOR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "DEHAM017",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Niddloh Agrar Werk Nord, Hamburg"
+      },
+      "load_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": "next week"
+      },
+      "load_time": {
+        "expected": "10:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "BELGG022",
+        "basis": "directory",
+        "stated": true,
+        "surface": "145 Rue de l'Industrie, 4040 Liège"
+      },
+      "unload_date": {
+        "expected": "2026-12-17",
+        "basis": "mail",
+        "stated": true,
+        "surface": "Thu 17 Dec"
+      },
+      "unload_time": {
+        "expected": "07:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "WOOD PELLETS ENPLUS A1",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "AGRI",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "LOAD",
+        "basis": "mail",
+        "stated": true,
+        "surface": "load in bulk"
+      },
+      "package_count": {
+        "expected": "1",
+        "basis": "mail",
+        "stated": true,
+        "surface": "1 load in bulk"
+      },
+      "gross_weight_kg": {
+        "expected": "24000",
+        "basis": "mail",
+        "stated": true,
+        "surface": "24 t"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "date_is_week"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "DEHAM017"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "address",
+          "candidates": [
+            "BELGG022"
+          ]
+        }
+      },
+      "load_date_kind": "vague",
+      "principal_named": false,
+      "sender_domain": "niddloh-agrar.example",
+      "lane_last_order": "2026-10-30"
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

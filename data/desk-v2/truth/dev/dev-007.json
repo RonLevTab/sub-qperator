@@ -1,0 +1,194 @@
+[
+  {
+    "mail_id": "dev-007",
+    "split": "dev",
+    "booster": false,
+    "received_at": "2026-12-01T11:14:17+01:00",
+    "sender": "Dirk Hermans <dirk.hermans@scheldt-forwarding.example>",
+    "customer_code": "LINMECONBRE01",
+    "lane": [
+      "NLVEN017",
+      "BELGG012"
+    ],
+    "style": "forward:table",
+    "language": "nl",
+    "template_ids": [
+      "nl.package-load.1",
+      "nl.equipment-bulk-tipper.2",
+      "nl.subject-plain.1",
+      "nl.label-load-site.1",
+      "nl.label-load-date.2",
+      "nl.label-unload-site.2",
+      "nl.label-unload-reference.1",
+      "nl.label-package.1",
+      "nl.label-weight.1",
+      "nl.label-equipment.2",
+      "nl.greeting.4",
+      "nl.intro.2",
+      "nl.unload-open.1",
+      "nl.signoff.1",
+      "nl.role.5",
+      "nl.sig-tel.2",
+      "nl.sig-fax.1",
+      "nl.sig-vat.2",
+      "nl.forward-note.4",
+      "nl.forward-header.2",
+      "nl.fwd-prefix.2"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "LINMECONBRE01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "linmere.example"
+      },
+      "invoice_party_code": {
+        "expected": "LINMECONBRE01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "office_code": {
+        "expected": "ANR",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "IMP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "BULK TIPPER",
+        "basis": "mail",
+        "stated": true,
+        "surface": "kiepwagen"
+      },
+      "load_site_code": {
+        "expected": "NLVEN017",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Linmere Bouwmaterialen Fabriek Venlo, Westkaai 166, 5928 PH Venlo, Nederland"
+      },
+      "load_date": {
+        "expected": "2026-12-07",
+        "basis": "mail",
+        "stated": true,
+        "surface": "07-12-26"
+      },
+      "load_time": {
+        "expected": "08:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "BELGG012",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Saulcourt Entrepôts, 109 Rue de l'Industrie, 4040 Luik"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "06:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "LS761498",
+        "basis": "mail",
+        "stated": true,
+        "surface": "LS761498"
+      },
+      "goods_description": {
+        "expected": "CRUSHED GRAVEL 4/14",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "CONSTRUCT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "LOAD",
+        "basis": "mail",
+        "stated": true,
+        "surface": "lading in bulk"
+      },
+      "package_count": {
+        "expected": "1",
+        "basis": "mail",
+        "stated": true,
+        "surface": "1 lading in bulk"
+      },
+      "gross_weight_kg": {
+        "expected": "26560",
+        "basis": "mail",
+        "stated": true,
+        "surface": "26.560 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "new_lane"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "NLVEN017"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BELGG012"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": false,
+      "sender_domain": "scheldt-forwarding.example",
+      "lane_last_order": ""
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

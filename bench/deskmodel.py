@@ -21,6 +21,35 @@ HISTORY_END = date(2026, 11, 30)
 DRIFT_FROM = date(2026, 4, 30)  # 7 months before the history ends
 DRIFT_TO = date(2026, 9, 30)  # 2 months before
 LAST_SIX_MONTHS = date(2026, 6, 1)
+
+
+@dataclass(frozen=True)
+class Config:
+    """What sets one desk apart; the defaults are desk v1."""
+
+    name: str = "v1"
+    start: date = HISTORY_START
+    drift_by: date = date(2025, 7, 15)  # a customer drifts only if its history starts by then
+    late: tuple[int, ...] = (60, 270, 90, 450, 180, 450)  # late starts and early ends, in days after the start
+    operators: int = 48
+    consignees: float = 1.0
+    noise: tuple[int, int] = (4, 6)
+    pairs: int = 6
+    crp_power: float = 0.5
+    crp_target: float = 0.872
+    styles: tuple[tuple[str, float], ...] = ()
+    lane_rules: bool = False
+
+    def style_rates(self) -> dict[str, float]:
+        return dict(self.styles) if self.styles else STYLE_RATES
+
+
+V1 = Config()
+V2 = Config(name="v2", start=date(2025, 12, 1), drift_by=date(2026, 1, 15), late=(30, 150, 30, 240, 150, 300),
+            operators=110, consignees=2.4, noise=(10, 15), pairs=10, crp_power=0.0, crp_target=0.86,
+            styles=(("short", 0.17), ("formal", 0.12), ("form", 0.09), ("table", 0.06), ("forward", 0.09),
+                    ("warehouse", 0.08), ("quoted", 0.06), ("quote_booking", 0.05), ("list", 0.28)),
+            lane_rules=True)
 DESK_DOMAIN = "scheldt-forwarding.example"
 DESK_NAME = "Scheldt Forwarding NV"
 ORDER_MAILBOX = f"orders@{DESK_DOMAIN}"
@@ -646,6 +675,8 @@ class Lane:
     created: date
     count: int = 0
     last: date | None = None
+    load_rule: str | None = None  # a lane's own reference habit (desk v2)
+    unload_rule: str | None = None
 
     def codes_at(self, day: date) -> tuple[str, str]:
         return self.load.code_at(day), self.unload.code_at(day)
@@ -675,7 +706,7 @@ class Customer:
     postcode: str
     lang: str
     email_domain: str
-    tier: str  # key | regular | tail | head
+    tier: str  # giant | key | regular | tail | head
     group: str
     office: str
     volume: int = 0
@@ -733,6 +764,7 @@ class World:
     crp_multiplier: float = 1.0
     typos: list[dict[str, str]] = field(default_factory=list)
     shared_sites: list[Site] = field(default_factory=list)
+    config: Config = V1
 
     @property
     def ordering(self) -> list[Customer]:
@@ -977,9 +1009,16 @@ def add_directory_noise(world: World, rng: random.Random, prehistory: int, spell
 # --- customers ----------------------------------------------------------------------------------
 
 
-def tier_plan(stream: str) -> list[tuple[str, str, str]]:
+def tier_plan(stream: str, config: Config = V1) -> list[tuple[str, str, str]]:
     """(tier, country, home language) per customer, chosen so the mail languages land near the target mix."""
-    if stream == "core":
+    giant: list[str] = []
+    if config.name == "v2":
+        giant = ["BE:nl", "DE", "BE:fr"]
+        key = ["NL", "DE", "FR", "IT", "BE:nl", "GB", "DE"]
+        regular = ["BE:nl"] * 6 + ["BE:fr"] * 3 + ["NL"] * 4 + ["DE"] * 6 + ["FR"] * 4 + ["IT"] * 4 + ["PL", "ES", "GB"]
+        tail = (["BE:nl"] * 55 + ["BE:fr"] * 22 + ["NL"] * 38 + ["DE"] * 45 + ["FR"] * 34 + ["IT"] * 30 + ["PL"] * 14
+                + ["ES"] * 12 + ["GB"] * 10)
+    elif stream == "core":
         key = ["BE:nl", "BE:nl", "BE:fr", "DE", "DE", "DE", "NL", "FR", "IT", "GB"]
         regular = (["BE:nl"] * 7 + ["BE:fr"] * 4 + ["NL"] * 4 + ["DE"] * 9 + ["FR"] * 5 + ["IT"] * 6 + ["PL"] * 2
                    + ["ES"] * 2 + ["GB"])
@@ -992,7 +1031,7 @@ def tier_plan(stream: str) -> list[tuple[str, str, str]]:
         tail = (["BE:nl"] * 28 + ["BE:fr"] * 12 + ["NL"] * 20 + ["DE"] * 25 + ["FR"] * 18 + ["IT"] * 15 + ["PL"] * 5
                 + ["ES"] * 4 + ["GB"] * 3)
     out = []
-    for tier, items in (("key", key), ("regular", regular), ("tail", tail)):
+    for tier, items in (("giant", giant), ("key", key), ("regular", regular), ("tail", tail)):
         for item in items:
             country, _, lang = item.partition(":")
             out.append((tier, country, lang or COUNTRY_LANG[country]))
@@ -1000,7 +1039,8 @@ def tier_plan(stream: str) -> list[tuple[str, str, str]]:
 
 
 VOLUMES = {"core": {"key": (380, 680), "regular": (75, 150), "tail": (5, 30)},
-           "distractor": {"key": (350, 650), "regular": (80, 180), "tail": (5, 40)}}
+           "distractor": {"key": (350, 650), "regular": (80, 180), "tail": (5, 40)},
+           "v2": {"giant": (1250, 1700), "key": (240, 440), "regular": (100, 250), "tail": (5, 50)}}
 GROUP_WEIGHTS = {"CHEMICALS": 0.22, "FOOD": 0.2, "PAPER/PACK": 0.1, "STEEL": 0.1, "CONSTRUCT": 0.12, "RETAIL": 0.1,
                  "AGRI": 0.08, "AUTOMOTIVE": 0.08}
 KEY_GROUPS = ("CHEMICALS", "FOOD", "STEEL", "CHEMICALS", "AUTOMOTIVE", "PAPER/PACK", "CONSTRUCT", "FOOD", "RETAIL",
@@ -1021,10 +1061,11 @@ def make_customer(world: World, rng: random.Random, taken: set[str], codes: set[
                     name=f"{short} {rng.choice(LEGAL_FORMS[country])}", short=short, stem=stem,
                     abbr=fold(stem).upper()[:3], country=country, city=city,
                     street=street_address(rng, street_lang(city)), postcode=rng.choice(city.postcodes), lang=writes,
-                    email_domain=domain, tier=tier, group=group, office=city.office)
+                    email_domain=domain, tier=tier, group=group, office=city.office, start=world.config.start)
     world.names.add(cust.name)
     cust.vat, cust.phone = vat_number(rng, country), phone_number(rng, city)
-    n_contacts = {"key": rng.randint(3, 5), "regular": rng.randint(2, 3), "tail": rng.randint(1, 2)}[tier]
+    n_contacts = rng.randint(5, 8) if tier == "giant" else {"key": rng.randint(3, 5), "regular": rng.randint(2, 3),
+                                                              "tail": rng.randint(1, 2)}[tier]
     while len(cust.contacts) < n_contacts:
         contact = person(rng, home, domain, city, writes)
         if contact.email not in {c.email for c in cust.contacts}:
@@ -1035,8 +1076,8 @@ def make_customer(world: World, rng: random.Random, taken: set[str], codes: set[
 def create_customers(world: World, rng: random.Random, taken: set[str], codes: set[str]) -> None:
     key_groups = list(KEY_GROUPS)
     rng.shuffle(key_groups)
-    for i, (tier, country, home) in enumerate(tier_plan(world.stream)):
-        group = key_groups[i % len(key_groups)] if tier == "key" else choose(
+    for i, (tier, country, home) in enumerate(tier_plan(world.stream, world.config)):
+        group = key_groups[i % len(key_groups)] if tier in ("key", "giant") else choose(
             rng, list(GROUP_WEIGHTS), list(GROUP_WEIGHTS.values()))
         world.customers.append(make_customer(world, rng, taken, codes, tier, country, home, group))
 
@@ -1078,7 +1119,7 @@ def make_head_office(world: World, rng: random.Random, codes: set[str], members:
                     name=f"{short} {rng.choice(LEGAL_FORMS[country])}", short=short, stem=stem,
                     abbr=fold(stem).upper()[:3], country=country, city=city, street=street_address(rng, lang),
                     postcode=rng.choice(city.postcodes), lang=WRITES[lang], email_domain=f"{slug(stem)}-hq.example",
-                    tier="head", group=members[0].group, office=city.office)
+                    tier="head", group=members[0].group, office=city.office, start=world.config.start)
     head.invoice_code, head.vat = head.code, vat_number(rng, country)
     world.names.add(head.name)
     world.customers.append(head)
@@ -1094,12 +1135,14 @@ def link_groups(world: World, rng: random.Random, codes: set[str]) -> None:
     free = [c for c in world.ordering if c.tier in ("regular", "tail") and not c.ltl]
     rng.shuffle(free)
     pairs: list[tuple[Customer, Customer]] = []
-    while len(pairs) < 6:
+    while len(pairs) < world.config.pairs:
         a = free.pop()
         b = next((x for x in free if x.group == a.group and x.country == a.country), None) or free[-1]
         free.remove(b)
         if not rename_stem(world, b, a.stem, codes, rng):
             continue
+        if world.config.name != "v1":  # v1 is frozen with the old code here
+            b.invoice_code = b.code
         domain = f"{slug(a.stem)}-group.example"
         set_domain(a, domain)
         set_domain(b, domain)
@@ -1118,7 +1161,8 @@ def link_groups(world: World, rng: random.Random, codes: set[str]) -> None:
 
 
 def give_goods(cust: Customer, rng: random.Random) -> None:
-    n = {"key": rng.randint(2, 3), "regular": rng.randint(1, 3), "tail": rng.randint(1, 2)}[cust.tier]
+    n = rng.randint(4, 6) if cust.tier == "giant" else {"key": rng.randint(2, 3), "regular": rng.randint(1, 3),
+                                                         "tail": rng.randint(1, 2)}[cust.tier]
     specs = rng.sample(GOODS[cust.group], k=min(n, len(GOODS[cust.group])))
     for spec in specs:
         templates = LTL_TEMPLATES if cust.ltl else spec.templates
@@ -1129,7 +1173,8 @@ def give_goods(cust: Customer, rng: random.Random) -> None:
 
 
 def give_sites(world: World, cust: Customer, rng: random.Random, warehouses: list[Site]) -> None:
-    n_plants = {"key": rng.randint(2, 4), "regular": rng.randint(1, 2), "tail": 1 + (rng.random() < 0.2)}[cust.tier]
+    n_plants = rng.randint(4, 7) if cust.tier == "giant" else {"key": rng.randint(2, 4), "regular": rng.randint(1, 2),
+                                                                "tail": 1 + (rng.random() < 0.2)}[cust.tier]
     lang = street_lang(cust.city)
     cities = [cust.city] + [cust.city if rng.random() < 0.25 else pick_city(rng, cust.country)
                             for _ in range(n_plants - 1)]
@@ -1145,7 +1190,9 @@ def give_sites(world: World, cust: Customer, rng: random.Random, warehouses: lis
         cust.plants.append(site)
     pool_be = [w for w in warehouses if w.country == "BE"]
     pool_home = [w for w in warehouses if w.country == cust.country] or pool_be
-    for _ in range({"key": rng.randint(2, 3), "regular": rng.randint(0, 2), "tail": rng.randint(0, 1)}[cust.tier]):
+    n_warehouses = rng.randint(3, 6) if cust.tier == "giant" else {"key": rng.randint(2, 3), "regular": rng.randint(0, 2),
+                                                                    "tail": rng.randint(0, 1)}[cust.tier]
+    for _ in range(n_warehouses):
         pool = pool_be if cust.country != "BE" and rng.random() < 0.6 else pool_home
         site = choose(rng, pool, [s.popularity + 0.3 for s in pool])
         if site not in cust.warehouses:
@@ -1174,16 +1221,17 @@ def give_markets(cust: Customer, rng: random.Random) -> None:
     cust.directions = {k: v / sum(raw.values()) for k, v in raw.items()}
 
 
-def give_volume(cust: Customer, rng: random.Random, stream: str) -> None:
+def give_volume(cust: Customer, rng: random.Random, stream: str, config: Config = V1) -> None:
     lo, hi = VOLUMES[stream][cust.tier]
     cust.volume = rng.randint(lo, hi)
     r = rng.random()
+    a, b, c, d, e, f = config.late
     if cust.tier == "regular" and r < 0.15:
-        cust.start = HISTORY_START + timedelta(days=rng.randint(60, 270))
+        cust.start = config.start + timedelta(days=rng.randint(a, b))
     elif cust.tier == "tail" and r < 0.25:
-        cust.start = HISTORY_START + timedelta(days=rng.randint(90, 450))
+        cust.start = config.start + timedelta(days=rng.randint(c, d))
     elif cust.tier == "tail" and r < 0.45:
-        cust.end = HISTORY_START + timedelta(days=rng.randint(180, 450))
+        cust.end = config.start + timedelta(days=rng.randint(e, f))
     days = working_days(cust.start, cust.end)
     cust.order_dates = sorted(rng.choices(days, weights=[season(d) for d in days], k=cust.volume))
 
@@ -1194,7 +1242,7 @@ def equip(world: World, cust: Customer, warehouses: list[Site]) -> None:
     give_sites(world, cust, rng, warehouses)
     give_rules(cust, rng)
     give_markets(cust, rng)
-    give_volume(cust, rng, world.stream)
+    give_volume(cust, rng, world.stream if world.config.name == "v1" else world.config.name, world.config)
 
 
 def mark_key_accounts(world: World, rng: random.Random) -> None:
@@ -1217,16 +1265,16 @@ DRIFT_KINDS = {"goods_rename": 0.25, "equipment_switch": 0.2, "site_migration": 
 
 
 def plan_drift(world: World, rng: random.Random, share: float = 0.3) -> None:
-    eligible = [c for c in world.ordering if c.start <= date(2025, 7, 15) and c.end == HISTORY_END and c.volume >= 15]
+    eligible = [c for c in world.ordering if c.start <= world.config.drift_by and c.end == HISTORY_END and c.volume >= 15]
     keys = [c for c in eligible if c.tier == "key"]
-    chosen = rng.sample(keys, k=min(4, len(keys)))
-    rest = [c for c in eligible if c.tier != "key"]
+    chosen = [c for c in eligible if c.tier == "giant"] + rng.sample(keys, k=min(4, len(keys)))
+    rest = [c for c in eligible if c.tier not in ("key", "giant")]
     chosen += rng.sample(rest, k=min(len(rest), round(share * len(world.ordering)) - len(chosen)))
     window = working_days(DRIFT_FROM, DRIFT_TO)
     migrations = 0
     for cust in sorted(chosen, key=lambda c: c.code):
         kinds: list[str] = []
-        while len(kinds) < (1 if rng.random() < 0.65 else 2):
+        while len(kinds) < (3 if cust.tier == "giant" else 1 if rng.random() < 0.65 else 2):
             kind = choose(rng, list(DRIFT_KINDS), list(DRIFT_KINDS.values()))
             if kind not in kinds:
                 kinds.append(kind)
@@ -1272,14 +1320,14 @@ def apply_drift(world: World, cust: Customer, kind: str, day: date, rng: random.
 # --- the world ----------------------------------------------------------------------------------
 
 
-def build_world(seed: int) -> World:
-    world = World(seed=seed, stream="core")
+def build_world(seed: int, config: Config = V1) -> World:
+    world = World(seed=seed, stream="core", config=config)
     rng = rng_for(seed, "core", "world")
     taken: set[str] = set()
     codes: set[str] = set()
     build_colleagues(world, rng)
-    build_operators(world, rng, taken, 48)
-    build_consignees(world, rng, taken, 1.0)
+    build_operators(world, rng, taken, config.operators)
+    build_consignees(world, rng, taken, config.consignees)
     create_customers(world, rng, taken, codes)
     for cust in rng.sample([c for c in world.ordering if c.tier == "tail" and c.group in ("RETAIL", "AUTOMOTIVE")], k=3):
         cust.ltl = True
@@ -1289,11 +1337,15 @@ def build_world(seed: int) -> World:
         equip(world, cust, warehouses)
     mark_key_accounts(world, rng)
     plan_drift(world, rng_for(seed, "core", "drift"))
-    add_directory_noise(world, rng_for(seed, "core", "noise"), prehistory=4, spellings=6)
-    world.crp_multiplier = calibrate_crp(world, target=0.872)
+    add_directory_noise(world, rng_for(seed, "core", "noise"), prehistory=config.noise[0], spellings=config.noise[1])
+    world.crp_multiplier = calibrate_crp(world, target=config.crp_target)
     for c in world.ordering:
-        c.alpha = world.crp_multiplier * math.sqrt(c.volume)
+        c.alpha = lane_alpha(c.volume, world.crp_multiplier, config.crp_power)
     return world
+
+
+def lane_alpha(volume: int, multiplier: float, power: float) -> float:
+    return multiplier * (math.sqrt(volume) if power == 0.5 else volume**power)
 
 
 # --- lanes --------------------------------------------------------------------------------------
@@ -1313,7 +1365,7 @@ def repeat_share(world: World, multiplier: float) -> float:
         rng = rng_for(world.seed, world.stream, "crp", c.code)
         counts: list[int] = []
         for day in c.order_dates:
-            i = crp_choice(rng, counts, multiplier * math.sqrt(c.volume))
+            i = crp_choice(rng, counts, lane_alpha(c.volume, multiplier, world.config.crp_power))
             if i < 0:
                 counts.append(1)
             else:
@@ -1425,11 +1477,34 @@ def new_lane(world: World, cust: Customer, day: date, rng: random.Random, persis
         if load is None or unload is None or load is unload or (load.uid, unload.uid) in cust.lane_index:
             continue
         lane = Lane(cust.code, len(cust.lanes), load, unload, make_habit(cust, rng), day)
+        if world.config.lane_rules:
+            lane.load_rule, lane.unload_rule = lane_rules(cust, load, unload, rng)
         if persist:
             cust.lanes.append(lane)
             cust.lane_index[(load.uid, unload.uid)] = lane
         return lane
     return max(cust.lanes, key=lambda x: x.count)
+
+
+def lane_rules(cust: Customer, load: Site, unload: Site, rng: random.Random) -> tuple[str, str]:
+    """A lane's own reference habit: a warehouse hands out pickup numbers, a large DC wants a delivery number."""
+    load_rule, unload_rule = cust.load_rule, cust.unload_rule
+    if load.kind == "warehouse" and rng.random() < 0.7:
+        load_rule = "pickup" if rng.random() < 0.7 else "release"
+    elif rng.random() < 0.15:
+        load_rule = choose(rng, ["same", "pickup", "prefixed", "empty", "release"], [0.40, 0.25, 0.15, 0.10, 0.10])
+    if unload.kind == "consignee" and unload.popularity > 0.5 and rng.random() < 0.6:
+        unload_rule = "delivery"
+    elif rng.random() < 0.15:
+        unload_rule = choose(rng, ["empty", "delivery", "same"], [0.5, 0.3, 0.2])
+    return load_rule, unload_rule
+
+
+def rules(cust: Customer, lane: Lane | None) -> tuple[str, str]:
+    """The load and unload reference rule that applies on a lane."""
+    if lane is None:
+        return cust.load_rule, cust.unload_rule
+    return lane.load_rule or cust.load_rule, lane.unload_rule or cust.unload_rule
 
 
 # --- what the mail states, and the order ---------------------------------------------------------
@@ -1438,7 +1513,7 @@ def new_lane(world: World, cust: Customer, day: date, rng: random.Random, persis
 STYLE_RATES = {"short": 0.25, "formal": 0.20, "form": 0.15, "table": 0.10, "forward": 0.12, "warehouse": 0.10,
                "quoted": 0.08}
 INNER_RATES = {"short": 0.25, "formal": 0.20, "form": 0.15, "table": 0.10}
-STYLE_SCALE = {"short": 0.6, "formal": 1.0, "form": 1.4, "table": 1.35, "warehouse": 1.1}
+STYLE_SCALE = {"short": 0.6, "formal": 1.0, "form": 1.4, "table": 1.35, "warehouse": 1.1, "list": 0.9}
 BASE_STATED = {
     "customer_reference": 0.85, "load_site": 0.85, "unload_site": 0.95, "load_date": 0.92, "unload_date": 0.45,
     "load_time": 0.35, "unload_time": 0.25, "equipment": 0.20, "load_indicator": 0.15, "goods_exact": 0.10,
@@ -1452,9 +1527,10 @@ LEAD_DAYS = tuple(range(15))
 LEAD_WEIGHTS = (0.08, 0.38, 0.22, 0.11, 0.06, 0.04, 0.03, 0.02, 0.015, 0.01, 0.01, 0.005, 0.005, 0.005, 0.005)
 
 
-def draw_style(rng: random.Random) -> tuple[str, str]:
-    style = choose(rng, list(STYLE_RATES), list(STYLE_RATES.values()))
-    if style in ("forward", "quoted"):
+def draw_style(rng: random.Random, rates: dict[str, float] | None = None) -> tuple[str, str]:
+    rates = rates or STYLE_RATES
+    style = choose(rng, list(rates), list(rates.values()))
+    if style in ("forward", "quoted", "quote_booking"):
         return style, choose(rng, list(INNER_RATES), list(INNER_RATES.values()))
     return style, style
 
@@ -1481,9 +1557,10 @@ class StatedPlan:
     deviation: str | None = None
 
 
-def draw_plan(rng: random.Random, style: str, inner: str, cust: Customer) -> StatedPlan:
+def draw_plan(rng: random.Random, style: str, inner: str, cust: Customer, lane: Lane | None = None) -> StatedPlan:
     """Which fields the mail states: the same probabilities for a history order and a test mail."""
     scale = STYLE_SCALE["warehouse" if style == "warehouse" else inner]
+    load_rule, unload_rule = rules(cust, lane)
 
     def p(key: str) -> float:
         return min(0.98, BASE_STATED[key] * scale) if key in SCALED else BASE_STATED[key]
@@ -1496,8 +1573,8 @@ def draw_plan(rng: random.Random, style: str, inner: str, cust: Customer) -> Sta
     plan.unload_date = rng.random() < p("unload_date")
     plan.load_time = rng.random() < p("load_time")
     plan.unload_time = rng.random() < p("unload_time")
-    plan.load_reference = rng.random() < p("number_given") and cust.load_rule in ("pickup", "release")
-    plan.unload_reference = rng.random() < p("number_given") and cust.unload_rule == "delivery"
+    plan.load_reference = rng.random() < p("number_given") and load_rule in ("pickup", "release")
+    plan.unload_reference = rng.random() < p("number_given") and unload_rule == "delivery"
     plan.equipment = rng.random() < p("equipment")
     plan.load_indicator = rng.random() < p("load_indicator")
     r = rng.random()
@@ -1637,7 +1714,8 @@ def stated_time(usual: time | None, rng: random.Random, unload: bool) -> time:
     return time(minutes // 60, minutes % 60)
 
 
-def draw_order(world: World, cust: Customer, lane: Lane, day: date, plan: StatedPlan, rng: random.Random) -> OrderDraw:
+def draw_order(world: World, cust: Customer, lane: Lane, day: date, plan: StatedPlan, rng: random.Random,
+               load_date: date | None = None) -> OrderDraw:
     """One order: stated fields keyed as shipped (with jitter), the rest as the lane's standard that day."""
     k = rng.choices(range(len(lane.habit.components)), weights=lane.habit.weights, k=1)[0]
     standard = component_profile(cust, lane.habit.components[k], day)
@@ -1646,22 +1724,24 @@ def draw_order(world: World, cust: Customer, lane: Lane, day: date, plan: Stated
         changed = deviate(standard, plan.deviation, rng)
         if changed is not None:
             actual, deviation = changed, plan.deviation
-    lead = rng.choices(LEAD_DAYS, weights=LEAD_WEIGHTS, k=1)[0]
-    load_date = day if lead == 0 else add_working_days(day, lead)
+    if load_date is None:
+        lead = rng.choices(LEAD_DAYS, weights=LEAD_WEIGHTS, k=1)[0]
+        load_date = day if lead == 0 else add_working_days(day, lead)
     unload_date = next_working_day(load_date + timedelta(days=transit_days(lane.load, lane.unload)))
     load_time = stated_time(lane.load.load_hour, rng, False)
     unload_time = stated_time(lane.unload.unload_hour, rng, True)
+    load_rule, unload_rule = rules(cust, lane)
     patterns = cust.ref_patterns_at(day)
     reference = unique_ref(world, patterns[0] if len(patterns) == 1 or rng.random() < 0.7 else patterns[1], rng, day)
     pickup = None
-    if cust.load_rule in ("pickup", "release"):
-        fmt = cust.pickup_format if cust.load_rule == "pickup" else cust.release_format
+    if load_rule in ("pickup", "release"):
+        fmt = cust.pickup_format if load_rule == "pickup" else cust.release_format
         pickup = unique_ref(world, fmt, rng, day)
-    delivery = unique_ref(world, cust.delivery_format, rng, day) if cust.unload_rule == "delivery" else None
+    delivery = unique_ref(world, cust.delivery_format, rng, day) if unload_rule == "delivery" else None
     cref = reference if plan.customer_reference else None
     load_ref = {"same": cref, "prefixed": f"{cust.abbr}-{cref}" if cref else None, "empty": None}.get(
-        cust.load_rule, pickup if plan.load_reference else None)
-    unload_ref = {"same": cref, "empty": None}.get(cust.unload_rule, delivery if plan.unload_reference else None)
+        load_rule, pickup if plan.load_reference else None)
+    unload_ref = {"same": cref, "empty": None}.get(unload_rule, delivery if plan.unload_reference else None)
     load_code, unload_code = lane.codes_at(day)
     keyed: dict[str, Any] = {
         "customer_code": cust.code,
@@ -1702,8 +1782,8 @@ def simulate_customer(world: World, cust: Customer) -> list[OrderDraw]:
     for day in cust.order_dates:
         i = crp_choice(rng_crp, [lane.count for lane in cust.lanes], cust.alpha)
         lane = new_lane(world, cust, day, rng_lane) if i < 0 else cust.lanes[i]
-        style, inner = draw_style(rng_order)
-        draw = draw_order(world, cust, lane, day, draw_plan(rng_order, style, inner, cust), rng_order)
+        style, inner = draw_style(rng_order, world.config.style_rates())
+        draw = draw_order(world, cust, lane, day, draw_plan(rng_order, style, inner, cust, lane), rng_order)
         lane.count += 1
         lane.last = day
         out.append(draw)

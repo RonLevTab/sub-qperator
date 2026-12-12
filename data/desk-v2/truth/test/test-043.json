@@ -1,0 +1,210 @@
+[
+  {
+    "mail_id": "test-043",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-08T13:17:11+01:00",
+    "sender": "Dirk Hermans <dirk.hermans@scheldt-forwarding.example>",
+    "customer_code": "MERSTPAPAAL01",
+    "lane": [
+      "BEAAL008",
+      "FRETZ003"
+    ],
+    "style": "forward:formal",
+    "language": "nl",
+    "template_ids": [
+      "nl.goods-board.2",
+      "nl.load-indicator-ftl.2",
+      "nl.subject-ref.4",
+      "nl.greeting-formal.4",
+      "nl.intro.4",
+      "nl.label-load-site.3",
+      "nl.label-load-date.1",
+      "nl.label-load-time.1",
+      "nl.label-load-reference.1",
+      "nl.label-unload-site.1",
+      "nl.label-unload-date.2",
+      "nl.label-goods.1",
+      "nl.label-load-indicator.2",
+      "nl.label-customer-reference.1",
+      "nl.closing.1",
+      "nl.signoff.3",
+      "nl.role.1",
+      "nl.sig-tel.2",
+      "nl.sig-fax.1",
+      "nl.forward-note.1",
+      "nl.forward-header.1",
+      "nl.fwd-prefix.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "MERSTPAPAAL01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "merstede-paper.example"
+      },
+      "invoice_party_code": {
+        "expected": "MERSTPAPAAL01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "TR753017",
+        "basis": "mail",
+        "stated": true,
+        "surface": "TR753017"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "EXP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "mail",
+        "stated": true,
+        "surface": "complete lading"
+      },
+      "equipment_type": {
+        "expected": "13.6 TAUTLINER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEAAL008",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Merstede Paper, Havenstraat 15, 9300 Aalst"
+      },
+      "load_date": {
+        "expected": "2026-12-14",
+        "basis": "mail",
+        "stated": true,
+        "surface": "14-12-2026"
+      },
+      "load_time": {
+        "expected": "09:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "9u00"
+      },
+      "load_reference": {
+        "expected": "ABH-41206",
+        "basis": "mail",
+        "stated": true,
+        "surface": "ABH-41206"
+      },
+      "unload_site_code": {
+        "expected": "FRETZ003",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Rosery Distribution, Metz"
+      },
+      "unload_date": {
+        "expected": "2026-12-15",
+        "basis": "mail",
+        "stated": true,
+        "surface": "15-12-2026"
+      },
+      "unload_time": {
+        "expected": "07:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "STRETCH FILM EU",
+        "basis": "habit",
+        "stated": false,
+        "surface": "verpakkingsmateriaal"
+      },
+      "product_group": {
+        "expected": "PAPER/PACK",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "24",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "18000",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "sender_not_customer",
+      "drifted_habit",
+      "unseen_template",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEAAL008"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "FRETZ003"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": true,
+      "sender_domain": "scheldt-forwarding.example",
+      "drift": [
+        {
+          "kind": "goods_rename",
+          "field": "goods_description",
+          "day": "2026-09-08",
+          "new": "STRETCH FILM EU",
+          "history_mode": "STRETCH FILM"
+        }
+      ],
+      "lane_last_order": "2026-11-27",
+      "unseen_ids": [
+        "nl.signoff.3",
+        "nl.subject-ref.4"
+      ]
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

@@ -1,0 +1,184 @@
+[
+  {
+    "mail_id": "test-061",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-10T13:25:19+01:00",
+    "sender": "Sophie Dubois <sophie.dubois@ardonay.example>",
+    "customer_code": "ARDONSTELIL01",
+    "lane": [
+      "BELGG004",
+      "BEZWD002"
+    ],
+    "style": "short",
+    "language": "fr",
+    "template_ids": [
+      "fr.when-vague.2",
+      "fr.subject-ref.3",
+      "fr.load-line.2",
+      "fr.unload-line.2",
+      "fr.cargo-line.3",
+      "fr.release-line.2",
+      "fr.ref-line.4"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "ARDONSTELIL01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "ardonay.example"
+      },
+      "invoice_party_code": {
+        "expected": "ARDONSTELIL01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "ORD-86046",
+        "basis": "mail",
+        "stated": true,
+        "surface": "ORD-86046"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "DOM",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "COIL TRAILER",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BELGG004",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Serery Logistique, 25 Rue des Entrepôts, 4020 Liège"
+      },
+      "load_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": "dès que possible"
+      },
+      "load_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "RLS-383777",
+        "basis": "mail",
+        "stated": true,
+        "surface": "RLS-383777"
+      },
+      "unload_site_code": {
+        "expected": "BEZWD002",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Rijdonk Bouwcenter NV, Ambachtsweg 73, 2070 Zwijndrecht"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "ORD-86046",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "HOT ROLLED COILS",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "product_group": {
+        "expected": "STEEL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "COIL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "1",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "24830",
+        "basis": "mail",
+        "stated": true,
+        "surface": "24 830 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "date_is_week",
+      "unseen_template"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BELGG004"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEZWD002"
+          ]
+        }
+      },
+      "load_date_kind": "vague",
+      "principal_named": false,
+      "sender_domain": "ardonay.example",
+      "lane_last_order": "2026-10-22",
+      "unseen_ids": [
+        "fr.load-line.2",
+        "fr.subject-ref.3"
+      ]
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

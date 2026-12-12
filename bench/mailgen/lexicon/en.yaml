@@ -109,6 +109,26 @@ phrases:
   label_loading_meters: ["Loading metres", "LDM"]
   label_equipment: ["Equipment", "Truck type"]
   label_load_indicator: ["Load type", "FTL/LTL"]
+  # desk v2: lists of loads, quotes that become bookings
+  list_intro: ["Please find our loading plan for week {week} below:", "Below the loads for next week:",
+               "Planning week {week}:", "Our pickups for the coming days:"]
+  list_attached: ["Please find attached our loading plan for week {week}.", "Attached the planning for next week, please confirm.",
+                  "See the attached list of loads.", "Our pickups for week {week} are in the attachment."]
+  list_title: ["Loading plan week {week}", "Transport planning", "Pickups week {week}"]
+  list_close: ["Please confirm the trucks.", "Let us know if anything is not possible.", "Thanks for planning."]
+  principals_intro: ["Please collect the following orders at our warehouse:", "Pickups at our warehouse for our clients:",
+                     "The following loads are ready at our site:", "Please arrange these collections from our warehouse:"]
+  label_principal: ["Principal", "Client", "Customer"]
+  quote_request: ["Could you quote a price for the following transport?", "Please send us your best rate for:",
+                  "What would a truck cost for this load?", "Can you give us a price for the transport below?"]
+  rate_reply: ["Thank you for your request. Our rate is EUR {price} per truck, all-in.",
+               "We can offer EUR {price} per truck, all-in, valid until the end of the month.",
+               "Our price for this transport: EUR {price} all-in."]
+  booking_ok: ["OK, please book it:", "Thanks, we confirm. Please book:", "Agreed, please plan the following:",
+               "Fine for us, please go ahead:"]
+  subject_quote: ["Price request {load} - {unload}", "Rate request", "Quote {load} > {unload}"]
+  subject_list: ["Planning week {week}", "Loads week {week}", "Pickups next week", "Transport plan week {week}"]
+  file_word: ["loading_plan", "planning"]
 vocab:
   equipment:
     13.6 TAUTLINER: ["tautliner", "curtainsider", "13.6 m tautliner"]

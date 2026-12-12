@@ -1,0 +1,233 @@
+[
+  {
+    "mail_id": "test-011",
+    "split": "test",
+    "booster": false,
+    "received_at": "2026-12-04T12:10:16+01:00",
+    "sender": "Nathalie Bernard <nathalie.bernard@belmont.example>",
+    "customer_code": "BELMOSTECRL01",
+    "lane": [
+      "BEBRG003",
+      "FRLIL014"
+    ],
+    "style": "quoted:formal",
+    "language": "fr",
+    "template_ids": [
+      "fr.when-vague.3",
+      "fr.goods-steel.1",
+      "fr.package-plt.1",
+      "fr.equipment-13-6-mega.1",
+      "fr.load-indicator-ftl.3",
+      "fr.subject-ref.1",
+      "fr.greeting-formal.2",
+      "fr.intro.2",
+      "fr.label-load-site.3",
+      "fr.label-load-date.2",
+      "fr.label-unload-site.2",
+      "fr.label-goods.1",
+      "fr.label-package.2",
+      "fr.label-weight.1",
+      "fr.label-equipment.1",
+      "fr.label-load-indicator.1",
+      "fr.label-customer-reference.1",
+      "fr.closing.4",
+      "fr.signoff.4",
+      "fr.role.3",
+      "fr.sig-tel.1",
+      "fr.sig-vat.1",
+      "fr.goods-steel.2",
+      "fr.load-line.1",
+      "fr.unload-line.2",
+      "fr.cargo-line.4",
+      "fr.ref-line.1",
+      "fr.quoted-intro.3",
+      "fr.reply-header.1",
+      "fr.re-prefix.2"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "BELMOSTECRL01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "belmont.example"
+      },
+      "invoice_party_code": {
+        "expected": "BELMOSTECRL01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4560189814",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4560189814"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "KA1",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "mail",
+        "stated": true,
+        "surface": "FTL"
+      },
+      "equipment_type": {
+        "expected": "13.6 MEGA",
+        "basis": "mail",
+        "stated": true,
+        "surface": "méga"
+      },
+      "load_site_code": {
+        "expected": "BEBRG003",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Belmont Aciers Site 3 (Bruges)"
+      },
+      "load_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": "la semaine prochaine"
+      },
+      "load_time": {
+        "expected": "13:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "BEL-4560189814",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_site_code": {
+        "expected": "FRLIL014",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Lille"
+      },
+      "unload_date": {
+        "expected": "",
+        "basis": "none",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_time": {
+        "expected": "07:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "STEEL SHEETS 2MM",
+        "basis": "habit",
+        "stated": false,
+        "surface": "acier"
+      },
+      "product_group": {
+        "expected": "STEEL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "mail",
+        "stated": true,
+        "surface": "palettes"
+      },
+      "package_count": {
+        "expected": "10",
+        "basis": "mail",
+        "stated": true,
+        "surface": "10 palettes"
+      },
+      "gross_weight_kg": {
+        "expected": "20000",
+        "basis": "mail",
+        "stated": true,
+        "surface": "20 t"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "drifted_habit",
+      "ambiguous_site",
+      "mail_overrides_habit",
+      "quoted_stale_order",
+      "date_is_week",
+      "big_customer"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "name_city",
+          "candidates": [
+            "BEBRG003"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "city",
+          "candidates": [
+            "FRLIL010",
+            "FRLIL012",
+            "FRLIL013",
+            "FRLIL014"
+          ]
+        }
+      },
+      "load_date_kind": "vague",
+      "principal_named": false,
+      "sender_domain": "belmont.example",
+      "drift": [
+        {
+          "kind": "department_change",
+          "field": "department_code",
+          "day": "2026-06-10",
+          "new": "KA1",
+          "history_mode": "EXP"
+        }
+      ],
+      "lane_last_order": "2026-11-30",
+      "overrides": {
+        "package_count": {
+          "stated": "10",
+          "habit": "12"
+        },
+        "gross_weight_kg": {
+          "stated": "20000",
+          "habit": "24000"
+        }
+      },
+      "stale_order": {
+        "order_no": "SF419432",
+        "customer_reference": "4594146905"
+      }
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]

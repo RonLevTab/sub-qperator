@@ -1,0 +1,202 @@
+[
+  {
+    "mail_id": "dev-003",
+    "split": "dev",
+    "booster": false,
+    "received_at": "2026-12-01T10:07:36+01:00",
+    "sender": "Thomas Dubois <thomas.dubois@rosois-commerce.example>",
+    "customer_code": "ROSOIRETLYS01",
+    "lane": [
+      "BEGNT006",
+      "FRLYS038"
+    ],
+    "style": "table",
+    "language": "fr",
+    "template_ids": [
+      "fr.goods-furniture.1",
+      "fr.subject-plain.2",
+      "fr.label-load-site.2",
+      "fr.label-load-date.2",
+      "fr.label-load-reference.2",
+      "fr.label-unload-site.1",
+      "fr.label-unload-date.2",
+      "fr.label-unload-time.2",
+      "fr.label-goods.2",
+      "fr.label-weight.2",
+      "fr.label-customer-reference.1",
+      "fr.greeting.2",
+      "fr.intro.4",
+      "fr.decoy.6",
+      "fr.decoy.4",
+      "fr.signoff.1",
+      "fr.role.1",
+      "fr.sig-tel.1"
+    ],
+    "has_pdf": false,
+    "fields": {
+      "customer_code": {
+        "expected": "ROSOIRETLYS01",
+        "basis": "directory",
+        "stated": true,
+        "surface": "rosois-commerce.example"
+      },
+      "invoice_party_code": {
+        "expected": "ROSOIRETLYS01",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "customer_reference": {
+        "expected": "4600842540",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4600842540"
+      },
+      "office_code": {
+        "expected": "GNT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "department_code": {
+        "expected": "EXP",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "load_indicator": {
+        "expected": "FTL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "equipment_type": {
+        "expected": "13.6 MEGA",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_site_code": {
+        "expected": "BEGNT006",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Harbrug Opslag, Westkaai 46, 9000 Gand"
+      },
+      "load_date": {
+        "expected": "2026-12-03",
+        "basis": "mail",
+        "stated": true,
+        "surface": "03/12/2026"
+      },
+      "load_time": {
+        "expected": "09:00",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "load_reference": {
+        "expected": "PK54572378",
+        "basis": "mail",
+        "stated": true,
+        "surface": "PK54572378"
+      },
+      "unload_site_code": {
+        "expected": "FRLYS038",
+        "basis": "directory",
+        "stated": true,
+        "surface": "Lyon"
+      },
+      "unload_date": {
+        "expected": "2026-12-04",
+        "basis": "mail",
+        "stated": true,
+        "surface": "04/12/2026"
+      },
+      "unload_time": {
+        "expected": "09:00",
+        "basis": "mail",
+        "stated": true,
+        "surface": "9h"
+      },
+      "unload_reference": {
+        "expected": "",
+        "basis": "rule",
+        "stated": false,
+        "surface": ""
+      },
+      "goods_description": {
+        "expected": "GARDEN FURNITURE",
+        "basis": "habit",
+        "stated": false,
+        "surface": "meubles"
+      },
+      "product_group": {
+        "expected": "RETAIL",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_type": {
+        "expected": "PLT",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "package_count": {
+        "expected": "22",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      },
+      "gross_weight_kg": {
+        "expected": "4140",
+        "basis": "mail",
+        "stated": true,
+        "surface": "4 140 kg"
+      },
+      "loading_meters": {
+        "expected": "13.6",
+        "basis": "habit",
+        "stated": false,
+        "surface": ""
+      }
+    },
+    "challenges": [
+      "mail_overrides_habit",
+      "reference_shape"
+    ],
+    "challenge_detail": {
+      "sites": {
+        "load_site_code": {
+          "kind": "full",
+          "candidates": [
+            "BEGNT006"
+          ]
+        },
+        "unload_site_code": {
+          "kind": "city",
+          "candidates": [
+            "FRLYS038"
+          ]
+        }
+      },
+      "load_date_kind": "absolute",
+      "principal_named": false,
+      "sender_domain": "rosois-commerce.example",
+      "lane_last_order": "2026-11-12",
+      "overrides": {
+        "gross_weight_kg": {
+          "stated": "4140",
+          "habit": "7000"
+        }
+      },
+      "decoys": [
+        "WH-26-68342",
+        "K-9133/26",
+        "J415888"
+      ]
+    },
+    "order_index": 0,
+    "order_count": 1
+  }
+]
