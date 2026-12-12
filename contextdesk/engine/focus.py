@@ -74,8 +74,11 @@ class Retriever:
         self.rows = desk.history
         self.index = BM25([words(_row_text(r, names)) for r in self.rows])
         self.domain_to_customers: dict[str, list[str]] = {}
+        self.sender_records: dict[str, list[dict[str, Any]]] = {}
         for r in desk.directories.get("customers", []):
-            self.domain_to_customers.setdefault(str(r.get("email_domain", "")).lower(), []).append(str(r.get("code")))
+            domain = str(r.get("email_domain", "")).lower()
+            self.domain_to_customers.setdefault(domain, []).append(str(r.get("code")))
+            self.sender_records.setdefault(domain, []).append(r)
 
     def _newest(self, predicate: Callable[[dict[str, Any]], bool]) -> list[int]:
         idx = [i for i, r in enumerate(self.rows) if predicate(r)]
@@ -124,3 +127,8 @@ class Retriever:
 
 def focus_rows(retriever: Retriever, mail_text: str, sender_domain: str, rows: int = FOCUS_ROWS) -> list[dict[str, Any]]:
     return retriever.bm25(mail_text, sender_domain, rows)
+
+
+def sender(retriever: Retriever, sender_domain: str) -> list[dict[str, Any]]:
+    """The customers whose directory record carries the mail's address domain."""
+    return retriever.sender_records.get(sender_domain.lower(), []) if sender_domain else []

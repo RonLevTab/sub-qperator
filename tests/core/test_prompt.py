@@ -124,7 +124,7 @@ def test_given_stable_text_is_used(profile, desk, mail) -> None:
 
 
 def test_system_asks_for_several_orders() -> None:
-    assert PROMPT_VERSION == "2"
+    assert PROMPT_VERSION == "3"
     assert "several orders" in SYSTEM
     assert "answer them in the mail's order" in SYSTEM
 
@@ -143,7 +143,7 @@ def test_focus_after_corrections_before_mail_outside_the_cache(profile, desk, ma
     desk.focus = [desk.history[1], desk.history[0]]
     req = build_messages(profile, desk, mail)
     moving = req.messages[2]["content"]
-    heading = "## Past orders most like this mail (2)"
+    heading = "## Other past orders like this mail (2)"
     assert moving.index("## Operator corrections") < moving.index(heading)
     assert heading not in req.messages[1]["content"]
     assert "<<<MAIL" in req.messages[3]["content"]
@@ -155,5 +155,5 @@ def test_focus_alone_makes_a_moving_block(profile, desk, mail) -> None:
     desk.focus = [desk.history[0]]
     req = build_messages(profile, desk, mail)
     assert [m["role"] for m in req.messages] == ["system", "user", "user", "user"]
-    assert req.messages[2]["content"].startswith("## Past orders most like this mail (1)")
+    assert req.messages[2]["content"].startswith("## Other past orders like this mail (1)")
     assert "O-100" in req.messages[2]["content"]

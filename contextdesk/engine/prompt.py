@@ -18,7 +18,7 @@ from contextdesk.engine.schema import value_form
 from contextdesk.fieldtypes import canonical
 from contextdesk.types import Desk, FieldDef, Mail, Profile
 
-PROMPT_VERSION = "2"
+PROMPT_VERSION = "3"
 
 HistoryFormat = Literal["csv", "jsonl", "grouped"]
 
@@ -99,7 +99,9 @@ def history_columns(profile: Profile) -> list[str]:
 def sorted_history(profile: Profile, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     table = profile.history
     assert table is not None
-    return sorted(rows, key=lambda r: (str(r.get(table.customer) or ""), canonical(r.get(table.date)), str(r.get(table.key))))
+    return sorted(
+        rows, key=lambda r: (str(r.get(table.customer) or ""), canonical(r.get(table.date)), str(r.get(table.key)))
+    )
 
 
 def render_history(profile: Profile, rows: list[dict[str, Any]], fmt: HistoryFormat) -> str:
@@ -133,7 +135,9 @@ def stable_block(profile: Profile, desk: Desk, fmt: HistoryFormat = "csv") -> st
     if history is not None:
         if desk.history:
             body = render_history(profile, desk.history, fmt)
-            parts.append(f"## History: {history.name}, {desk.history_scope} ({len(desk.history)} orders)\n{history.description}\n{body}")
+            parts.append(
+                f"## History: {history.name}, {desk.history_scope} ({len(desk.history)} orders)\n{history.description}\n{body}"
+            )
         else:
             parts.append(f"## History: {history.name}\nNo past orders are given for this mail.")
     return "\n\n".join(parts)
@@ -149,12 +153,38 @@ def moving_block(profile: Profile, desk: Desk) -> str:
         columns = ["order_no", "customer_code", "field", "model_value", "human_value", "at"]
         parts.append(f"## Operator corrections: what the desk changed in earlier readings\n{_csv(columns, rows)}")
     if desk.focus:
-        parts.append(
-            f"## Past orders most like this mail ({len(desk.focus)})\n"
-            "Picked by the mail's words and sender to save a search; the history above stays the full record.\n"
-            f"{_csv(history_columns(profile), sorted_history(profile, desk.focus))}"
-        )
+        parts.extend(pointer(profile, desk))
     return "\n\n".join(parts)
+
+
+def pointer(profile: Profile, desk: Desk) -> list[str]:
+    """The sender's newest orders, newest first, then the other past orders like the mail."""
+    columns = history_columns(profile)
+    codes = {str(r.get("code")) for r in desk.sender}
+    own = sorted(
+        (r for r in desk.focus if r.get("customer_code") in codes),
+        key=lambda r: (str(r.get("order_date")), str(r.get("order_no"))),
+        reverse=True,
+    )
+    rest = [r for r in desk.focus if r.get("customer_code") not in codes]
+    parts = []
+    if desk.sender:
+        names = "; ".join(
+            ", ".join(str(r.get(k)) for k in ("code", "name", "city", "country") if r.get(k)) for r in desk.sender
+        )
+        parts.append(
+            f"## The sender\nThe mail's address is in the directory as: {names}.\n"
+            "Someone may write for another company; the customer is the company the orders are for."
+        )
+    if own:
+        parts.append(f"## The sender's newest orders ({len(own)}), newest first\n{_csv(columns, own)}")
+    if rest:
+        parts.append(
+            f"## Other past orders like this mail ({len(rest)})\n"
+            "Picked by the mail's words to save a search; the history above holds every order.\n"
+            f"{_csv(columns, sorted_history(profile, rest))}"
+        )
+    return parts
 
 
 def mail_block(mail: Mail, note: str | None = None, previous: list[dict[str, Any]] | None = None) -> str:

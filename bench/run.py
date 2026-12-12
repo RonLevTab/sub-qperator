@@ -1,7 +1,7 @@
 """Run one arm over a split of the benchmark mails. Idempotent: a mail already answered is skipped.
 
-    uv run python -m bench.run --arm full --split dev --rep 1
-    uv run python -m bench.run --arm keyed --split test --rep 1     # needs the mail arm's run first
+uv run python -m bench.run --arm full --split dev --rep 1
+uv run python -m bench.run --arm keyed --split test --rep 1     # needs the mail arm's run first
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ from bench.truth import load_truth
 from contextdesk.desk import load_desk
 from contextdesk.engine import call_answered, shape
 from contextdesk.engine.client import SubQClient, load_env
-from contextdesk.engine.focus import focus_rows
+from contextdesk.engine.focus import focus_rows, sender
 from contextdesk.engine.limits import BudgetExceeded, BudgetGuard, TokenGate, estimate_tokens
 from contextdesk.engine.prompt import build_messages, stable_block
 from contextdesk.engine.shape import PRICES
@@ -72,8 +72,10 @@ def keys_from_run(folder: Path, mail_id: str) -> list[Keys]:
     if not path.exists():
         raise FileNotFoundError(f"keyed needs the mail arm's answer: {path}")
     orders = orders_of(json.loads(path.read_text(encoding="utf-8")))
-    return [(o["values"].get("customer_code"), o["values"].get("load_site_code"), o["values"].get("unload_site_code"))
-            for o in orders] or [(None, None, None)]
+    return [
+        (o["values"].get("customer_code"), o["values"].get("load_site_code"), o["values"].get("unload_site_code"))
+        for o in orders
+    ] or [(None, None, None)]
 
 
 def keyed_rows(retriever: Retriever, keys: list[Keys], text: str) -> list[dict[str, Any]]:
@@ -132,14 +134,21 @@ def main(argv: list[str] | None = None) -> None:
         }[args.arm]
         shared_desk = replace(desk, history=history, history_scope=SCOPES[args.arm])
         stable = stable_block(profile, shared_desk, args.format)
-        print(f"shared prefix: {len(history)} rows, {len(stable):,} chars, ~{estimate_tokens(len(stable)):,} tokens", flush=True)
+        print(
+            f"shared prefix: {len(history)} rows, {len(stable):,} chars, ~{estimate_tokens(len(stable)):,} tokens",
+            flush=True,
+        )
     retriever = Retriever(profile, desk) if args.arm in ("bm25", "keyed", "oracle", "full_focus") else None
     mail_run = ROOT / "runs" / run_id("mail", args.split, args.format, args.effort, args.rep, data.name)
 
     def desk_for(mail: Mail) -> Desk:
         if args.arm == "full_focus":
             assert shared_desk is not None and retriever is not None
-            return replace(shared_desk, focus=focus_rows(retriever, mail.text(), mail.sender_domain))
+            return replace(
+                shared_desk,
+                focus=focus_rows(retriever, mail.text(), mail.sender_domain),
+                sender=sender(retriever, mail.sender_domain),
+            )
         if shared_desk is not None:
             return shared_desk
         assert retriever is not None
@@ -158,7 +167,9 @@ def main(argv: list[str] | None = None) -> None:
         n = len(rows)
         while True:
             view = replace(desk, history=rows[:n], history_scope=SELECTION)
-            tokens = estimate_tokens(sum(build_messages(profile, view, mail, history_format=args.format).block_chars.values()))
+            tokens = estimate_tokens(
+                sum(build_messages(profile, view, mail, history_format=args.format).block_chars.values())
+            )
             if tokens <= RETRIEVAL_TOKENS or n == 0:
                 return view
             n = max(0, min(n - 1, int(n * RETRIEVAL_TOKENS / tokens * 0.99)))
@@ -169,7 +180,9 @@ def main(argv: list[str] | None = None) -> None:
             req = build_messages(profile, desk_for(sample), sample, history_format=args.format, stable=stable)
             tokens = estimate_tokens(sum(req.block_chars.values()))
             per_call = (Decimal(tokens) * PRICES["cached"] + Decimal(8000) * PRICES["output"]) / Decimal(1_000_000)
-            print(f"~{tokens:,} input tokens a mail; {len(todo)} mails; ~${per_call * len(todo):.2f} warm at list price")
+            print(
+                f"~{tokens:,} input tokens a mail; {len(todo)} mails; ~${per_call * len(todo):.2f} warm at list price"
+            )
         return
 
     client = SubQClient()
@@ -208,7 +221,9 @@ def main(argv: list[str] | None = None) -> None:
         if reading.error is None:
             (out / f"{mail.id}.json").write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
         else:
-            (out / f"{mail.id}.error.json").write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
+            (out / f"{mail.id}.error.json").write_text(
+                json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8"
+            )
         return record
 
     done = 0

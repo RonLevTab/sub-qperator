@@ -9,7 +9,7 @@ from contextdesk.app.models import DeskRow
 from contextdesk.app.repositories.memory import MemoryRepo
 from contextdesk.app.services.desk import BaseDesk
 from contextdesk.app.services.values import as_json, typed
-from contextdesk.engine.focus import focus_rows
+from contextdesk.engine.focus import focus_rows, sender
 from contextdesk.fieldtypes import canonical
 from contextdesk.types import Correction, Desk, Mail, Profile
 
@@ -26,6 +26,7 @@ class DeskMemory:
             recent=self.recent(profile, base),
             corrections=self.repo.corrections(),
             focus=focus_rows(base.retriever, mail.text(), mail.sender_domain, focus) if mail and focus > 0 else [],
+            sender=sender(base.retriever, mail.sender_domain) if mail and focus > 0 else [],
         )
 
     def recent(self, profile: Profile, base: BaseDesk) -> list[dict[str, Any]]:

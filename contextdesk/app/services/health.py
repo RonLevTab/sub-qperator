@@ -28,7 +28,8 @@ NOTES: dict[str, str] = {
 
 # the titled parts of the desk's messages, by the heading the prompt gives each
 SECTIONS = {"## Fields": "fields", "## Directory": "directories", "## History": "history",
-            "## Orders approved": "recent", "## Operator corrections": "corrections", "## Past orders": "focus"}
+            "## Orders approved": "recent", "## Operator corrections": "corrections", "## The sender": "focus",
+            "## Other past orders": "focus"}
 EMPTY_MAIL = Mail(id="sample", sender="", body="", received_at=datetime(2026, 1, 1, tzinfo=UTC))
 
 

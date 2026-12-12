@@ -99,8 +99,9 @@ def test_the_past_orders_most_like_the_mail_follow_the_cached_prefix(api: TestCl
 
     focused, plain = fake.calls
     assert focused.cache_key == plain.cache_key
-    assert "## Past orders most like this mail" not in text_of(focused.messages[1])
-    assert text_of(focused.messages[2]).startswith("## Past orders most like this mail (30)")
+    assert "past orders like this mail" not in text_of(focused.messages[1])
+    moving = text_of(focused.messages[2])
+    assert moving.startswith("## The sender\n") and "## The sender's newest orders (" in moving
     assert len(plain.messages) == 3  # no memory and no focus: system, desk, mail
     assert api.get("/api/health").json()["desk"]["blocks"]["focus"] == 0
 
