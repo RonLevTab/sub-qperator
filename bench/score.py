@@ -263,7 +263,14 @@ def summarise(run: RunScores, profile: Profile) -> dict[str, Any]:
     usages = [ss[0].usage for ss in mails.values() if ss[0].usage]
     if usages:
         lat = sorted(u.get("latency_ms", 0) / 1000 for u in usages)
-        out["latency_s"] = {"p50": statistics.median(lat), "p95": lat[int(0.95 * (len(lat) - 1))]}
+        out["latency_s"] = {"p50": statistics.median(lat), "p95": lat[int(0.95 * (len(lat) - 1))], "max": lat[-1]}
+        # a cold call read most of its prompt uncached; a retried one includes the attempts before it
+        cold = [u for u in usages if (u.get("cached_tokens") or 0) < (u.get("prompt_tokens") or 0) / 2]
+        warm = [u for u in usages if u not in cold and (u.get("attempts") or 1) == 1]
+        for name, group in (("cold", cold), ("warm_first_try", warm)):
+            if group:
+                out[f"latency_{name}_s"] = {"n": len(group), "p50": statistics.median(u.get("latency_ms", 0) / 1000 for u in group)}
+        out["retried_calls"] = sum((u.get("attempts") or 1) > 1 for u in usages)
         for key in ("prompt_tokens", "cached_tokens", "completion_tokens", "reasoning_tokens"):
             out[f"mean_{key}"] = statistics.mean(u.get(key) or 0 for u in usages)
         out["cost_usd_per_mail"] = statistics.mean(float(u.get("cost_usd") or 0) for u in usages)
@@ -312,6 +319,8 @@ def print_summary(run: str, s: dict[str, Any]) -> None:
         print(f"latency p50 {s['latency_s']['p50']:.0f}s p95 {s['latency_s']['p95']:.0f}s; prompt {s['mean_prompt_tokens']:,.0f} "
               f"(cached {s['mean_cached_tokens']:,.0f}), out {s['mean_completion_tokens']:,.0f}; "
               f"${s['cost_usd_per_mail']:.4f}/mail, ${s['cost_usd_per_order']:.4f}/order at list price")
+        parts = [f"{k[8:-2]} p50 {s[k]['p50']:.0f}s on {s[k]['n']}" for k in ("latency_cold_s", "latency_warm_first_try_s") if k in s]
+        print(f"max {s['latency_s']['max']:.0f}s; {'; '.join(parts)}; {s['retried_calls']} calls needed another attempt")
     if s["challenges"]:
         print("challenge: n orders, habit accuracy, ready")
         for t, c in s["challenges"].items():
