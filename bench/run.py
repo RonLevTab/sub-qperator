@@ -46,8 +46,9 @@ ARMS = ("mail", "window60", "window180", "bm25", "keyed", "oracle", "full", "ful
 SHARED_PREFIX = {"mail", "window60", "window180", "full", "full_dist", "full_focus"}
 
 
-def run_id(arm: str, split: str, fmt: str, effort: str, rep: int) -> str:
-    return f"{arm}-{split}-{fmt}-{effort}-r{rep}-p{PROMPT_VERSION}"
+def run_id(arm: str, split: str, fmt: str, effort: str, rep: int, desk: str = "desk-v1") -> str:
+    prefix = "" if desk == "desk-v1" else f"{desk.removeprefix('desk-')}-"
+    return f"{prefix}{arm}-{split}-{fmt}-{effort}-r{rep}-p{PROMPT_VERSION}"
 
 
 def load_mails(data: Path, split: str, limit: int | None, ids: list[str] | None) -> list[tuple[Mail, dict[str, bytes]]]:
@@ -116,7 +117,7 @@ def main(argv: list[str] | None = None) -> None:
     desk = load_desk(profile, data / "tables", extra=extra)
     end = max((r.get("order_date") or date.min) for r in desk.history)
     mails = load_mails(data, args.split, args.limit, args.ids)
-    rid = run_id(args.arm, args.split, args.format, args.effort, args.rep)
+    rid = run_id(args.arm, args.split, args.format, args.effort, args.rep, data.name)
     out = ROOT / "runs" / rid
     out.mkdir(parents=True, exist_ok=True)
     todo = [(m, b) for m, b in mails if not (out / f"{m.id}.json").exists()]
@@ -137,7 +138,7 @@ def main(argv: list[str] | None = None) -> None:
         stable = stable_block(profile, shared_desk, args.format)
         print(f"shared prefix: {len(history)} rows, {len(stable):,} chars, ~{estimate_tokens(len(stable)):,} tokens", flush=True)
     retriever = Retriever(profile, desk) if args.arm in ("bm25", "keyed", "oracle", "full_focus") else None
-    mail_run = ROOT / "runs" / run_id("mail", args.split, args.format, args.effort, args.rep)
+    mail_run = ROOT / "runs" / run_id("mail", args.split, args.format, args.effort, args.rep, data.name)
 
     def desk_for(mail: Mail) -> Desk:
         if args.arm == "full_focus":
