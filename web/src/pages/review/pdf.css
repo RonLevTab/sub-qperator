@@ -1,0 +1,63 @@
+/* A PDF's pages, stacked as sheets of paper on a well the size of the pages; the panel around them is what scrolls. */
+
+.pdf {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.pdf__page {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.pdf__page canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* pdf.js's text layer: the page's text, transparent, where the canvas draws it, so it can be selected. */
+.pdf__text {
+  --scale-round-x: 1px;
+  --scale-round-y: 1px;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  text-align: initial;
+  transform-origin: 0 0;
+}
+
+.pdf__text :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+}
+
+.pdf__text > :not(.markedContent),
+.pdf__text .markedContent span:not(.markedContent) {
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1)) scale(calc(1 / var(--min-font-size)));
+}
+
+.pdf__text .markedContent {
+  display: contents;
+}
+
+.pdf__text ::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.pdf__text br::selection {
+  background: transparent;
+}

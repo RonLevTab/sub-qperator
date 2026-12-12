@@ -18,11 +18,12 @@ interface Props {
   onApprove: () => void;
 }
 
-/** The form card's foot: the order's tools on the left, the queue in the middle, the decision on the right. */
+/** The form card's foot: the queue's arrows and the order's tools on the left, the decision on the right. */
 export function ActionBar({ order, result, editable, dirty, busy, notice, onSave, onRerun, onApprove }: Props) {
   const approved = order.status === "approved";
   return (
     <div className="abar">
+      <Walk id={order.id} />
       <div className="abar__tools">
         {approved ? (
           <Outputs order={order} result={result} />
@@ -35,7 +36,6 @@ export function ActionBar({ order, result, editable, dirty, busy, notice, onSave
           </>
         )}
       </div>
-      <Walk id={order.id} />
       <div className="abar__end">
         {approved ? (
           <Approved order={order} result={result} />

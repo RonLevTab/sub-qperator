@@ -1,15 +1,15 @@
 import type { KeyboardEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import type { OrderListItem } from "../../api/types";
+import type { Health, OrderListItem } from "../../api/types";
 import { useHealth } from "../../app/health";
 import { Icon } from "../../components/Icon";
-import { StatusChip, isReading } from "../../components/StatusChip";
+import { StatusChip, WAITING, isReading, waitOf } from "../../components/StatusChip";
 import { cx } from "../../lib/cx";
 import { clock, compact, received, seconds, senderName, share, usd } from "../../lib/format";
 import { useNow } from "../../lib/hooks";
 
 export function OrdersTable({ items, fresh }: { items: OrderListItem[]; fresh: number[] }) {
-  const deskTokens = useHealth()?.desk.est_tokens;
+  const health = useHealth();
   const now = useNow(items.some((o) => isReading(o.status)) ? 1000 : null);
   const step = (e: KeyboardEvent<HTMLTableSectionElement>) => {
     const sibling = { ArrowDown: "nextElementSibling", ArrowUp: "previousElementSibling" }[e.key] as
@@ -44,7 +44,7 @@ export function OrdersTable({ items, fresh }: { items: OrderListItem[]; fresh: n
       </thead>
       <tbody onKeyDown={step}>
         {items.map((o) => (
-          <OrderRow key={o.id} order={o} fresh={fresh.includes(o.id)} now={now} deskTokens={deskTokens} />
+          <OrderRow key={o.id} order={o} fresh={fresh.includes(o.id)} now={now} health={health} />
         ))}
       </tbody>
     </table>
@@ -55,10 +55,10 @@ interface RowProps {
   order: OrderListItem;
   fresh: boolean;
   now: number;
-  deskTokens?: number;
+  health?: Health;
 }
 
-function OrderRow({ order: o, fresh, now, deskTokens }: RowProps) {
+function OrderRow({ order: o, fresh, now, health }: RowProps) {
   const navigate = useNavigate();
   const href = `/orders/${encodeURIComponent(o.id)}`;
   return (
@@ -84,21 +84,19 @@ function OrderRow({ order: o, fresh, now, deskTokens }: RowProps) {
       <td>
         <StatusChip status={o.status} reason={o.triage_reason} />
       </td>
-      {isReading(o.status) ? <ReadingCell order={o} now={now} deskTokens={deskTokens} /> : <Metrics order={o} />}
+      {isReading(o.status) ? <ReadingCell order={o} now={now} health={health} /> : <Metrics order={o} />}
     </tr>
   );
 }
 
-function ReadingCell({ order, now, deskTokens }: Omit<RowProps, "fresh">) {
+function ReadingCell({ order, now, health }: Omit<RowProps, "fresh">) {
   const since = Date.parse(order.started_at ?? order.received_at);
-  const text =
-    order.status === "running"
-      ? `Savant is reading ${deskTokens ? `${compact(deskTokens)} tokens` : "the whole desk"}`
-      : "Waiting for Savant";
+  const wait = waitOf(order.status, health?.llm);
+  const tokens = health?.desk.est_tokens;
   return (
     <td colSpan={6} className="orow__reading">
-      {text}
-      <span className="num faint">{clock(now - since)}</span>
+      {wait === "reading" ? `Savant is reading ${tokens ? `${compact(tokens)} tokens` : "the whole desk"}` : WAITING[wait]}
+      {(wait === "reading" || wait === "queue") && <span className="num faint">{clock(now - since)}</span>}
     </td>
   );
 }

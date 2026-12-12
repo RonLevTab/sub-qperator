@@ -64,7 +64,7 @@
 
 .ftable {
   width: 100%;
-  min-width: 1060px;
+  min-width: 1180px;
   font-size: var(--fs-sm);
 }
 
@@ -89,6 +89,11 @@
 .ftable .select {
   height: 28px;
   font-size: var(--fs-sm);
+}
+
+/* A select is as wide as its longest choice, so none is cut. */
+.ftable .select {
+  min-width: max-content;
 }
 
 .ftable th:nth-child(2) { width: 15%; }
@@ -260,8 +265,10 @@
   gap: 12px;
 }
 
+/* Its one column never grows past the card: a long URL shortens instead. */
 .ccard {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 12px;
   padding: 14px 16px;
@@ -319,10 +326,13 @@
   font-size: var(--fs-sm);
 }
 
+/* A secret's row: on a narrow card its parts wrap whole, never a word in two. */
 .ccard__secrets li {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
 }
 
 .ccard__secrets code {

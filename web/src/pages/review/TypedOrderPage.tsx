@@ -103,7 +103,7 @@ function TypedForm({ fields }: { fields: OrderField[] }) {
           </div>
         </OrderForm>
       </div>
-      <div className="abar typed__bar">
+      <div className="abar">
         <div className="abar__end">
           <p className="abar__note" role="status">
             {notice}

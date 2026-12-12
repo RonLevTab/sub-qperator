@@ -45,10 +45,12 @@
   margin-right: 2px;
 }
 
+/* The one scroller of the mail; its scrollbar's room is kept so a page fit to the width does not flip its size. */
 .mailpane__body {
   flex: 1;
   min-height: 0;
   overflow: auto;
+  scrollbar-gutter: stable;
 }
 
 .mailtext {
@@ -131,6 +133,10 @@
   white-space: nowrap;
 }
 
+.atts__size {
+  white-space: nowrap;
+}
+
 .atts__tag {
   margin-left: auto;
   color: var(--text-2);
@@ -138,22 +144,36 @@
   white-space: nowrap;
 }
 
-.atts__frame {
-  width: 100%;
-  height: max(420px, calc(100vh - 280px));
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface-2);
-}
-
 .atts__img {
+  display: block;
   max-width: 100%;
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
 
-.atts__note {
-  padding: 0 10px;
+.atts__text {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 12.5px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.atts__file {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 40px 16px;
+  color: var(--text-2);
+  text-align: center;
+}
+
+.atts__file p {
+  color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 .past__caption {
@@ -239,8 +259,10 @@
 }
 
 .rhead__no {
+  flex-shrink: 0;
   margin-left: auto;
   color: var(--text-2);
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
   font-weight: 500;
 }
@@ -580,14 +602,14 @@ button.src:hover {
   color: var(--text-3);
 }
 
-/* The action bar at the card's foot */
+/* The action bar at the card's foot; on a narrow card the decision wraps to a second row. */
 
 .abar {
-  display: grid;
+  display: flex;
   flex-shrink: 0;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px 12px;
   padding: 10px 14px;
   border-top: 1px solid var(--border);
   background: var(--surface);
@@ -602,7 +624,12 @@ button.src:hover {
   min-width: 0;
 }
 
+.abar__tools {
+  flex-wrap: wrap;
+}
+
 .abar__end {
+  flex: 1 1 auto;
   justify-content: flex-end;
 }
 
@@ -670,11 +697,8 @@ button.src:hover {
   resize: vertical;
 }
 
-.typed__bar {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-@media (max-width: 960px) {
+/* Side by side only where the mail's tabs fit whole; narrower, the mail sits above the form. */
+@media (max-width: 1100px) {
   .review {
     grid-template-columns: 1fr;
     grid-template-rows: minmax(260px, 40vh) minmax(0, 1fr);

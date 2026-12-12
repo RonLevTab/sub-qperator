@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { api } from "../../api/client";
 import type { ApproveResult, OrderDetail } from "../../api/types";
+import { useHealth } from "../../app/health";
 import { Empty } from "../../components/Empty";
 import { Loader } from "../../components/Loader";
-import { isReading } from "../../components/StatusChip";
+import { WAITING, isReading, waitOf } from "../../components/StatusChip";
 import { STATIC } from "../../lib/env";
 import { clock, plural } from "../../lib/format";
 import { scrollMotion, useGlobalKey, useNow } from "../../lib/hooks";
@@ -111,7 +112,7 @@ export function ReviewView({ order, reload, replace }: Props) {
         <ReviewHeader order={order} />
         <div className="review__scroll">
           {reading ? (
-            <Loader text="Savant is reading the whole desk" detail={<Elapsed since={order.started_at} />} />
+            <Waiting order={order} />
           ) : order.fields.length ? (
             <OrderForm
               fields={order.fields}
@@ -161,6 +162,21 @@ export function ReviewView({ order, reload, replace }: Props) {
       />
       <LeaveGuard when={unsaved} />
     </div>
+  );
+}
+
+/** In place of the form until Savant answers: what the order waits for, as it is. */
+function Waiting({ order }: { order: OrderDetail }) {
+  const wait = waitOf(order.status, useHealth()?.llm);
+  if (wait === "reading") return <Loader text="Savant is reading the whole desk" detail={<Elapsed since={order.started_at} />} />;
+  return (
+    <Empty title={WAITING[wait]}>
+      {wait === "no-model" && (
+        <>
+          Add <code>SUBQ_API_KEY</code> to <code>.env</code> and restart the app.
+        </>
+      )}
+    </Empty>
   );
 }
 

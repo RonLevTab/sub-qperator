@@ -1,15 +1,22 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { api } from "../../api/client";
 import type { MailAttachment } from "../../api/types";
 import { Empty } from "../../components/Empty";
 import { Icon } from "../../components/Icon";
-import { STATIC } from "../../lib/env";
 import { bytes } from "../../lib/format";
+
+const PdfPages = lazy(() => import("./PdfPages"));
 
 const isPdf = (a: MailAttachment) => a.content_type === "application/pdf";
 const isImage = (a: MailAttachment) => a.content_type.startsWith("image/");
 
-export function Attachments({ mailId, attachments }: { mailId: string; attachments: MailAttachment[] }) {
+interface Props {
+  mailId: string;
+  mailText: string;
+  attachments: MailAttachment[];
+}
+
+export function Attachments({ mailId, mailText, attachments }: Props) {
   const [open, setOpen] = useState(() => (attachments.find((a) => isPdf(a) || isImage(a)) ?? attachments[0])?.n);
   if (!attachments.length) return <Empty title="No attachments." />;
   const current = attachments.find((a) => a.n === open);
@@ -22,7 +29,7 @@ export function Attachments({ mailId, attachments }: { mailId: string; attachmen
             <button type="button" className="atts__item" aria-current={a.n === open} onClick={() => setOpen(a.n)}>
               <Icon name="file" />
               <span className="atts__name">{a.filename}</span>
-              <span className="faint">{bytes(a.size)}</span>
+              <span className="faint atts__size">{bytes(a.size)}</span>
               {a.to_model && <span className="atts__tag">Sent to Savant as a file</span>}
             </button>
             <a className="btn btn--ghost btn--sm btn--icon" href={href(a)} download={a.filename} aria-label={`Download ${a.filename}`}>
@@ -31,29 +38,38 @@ export function Attachments({ mailId, attachments }: { mailId: string; attachmen
           </li>
         ))}
       </ul>
-      {current && isPdf(current) && <PdfFrame key={current.n} href={href(current)} filename={current.filename} />}
-      {current && isImage(current) && <img className="atts__img" src={href(current)} alt={current.filename} />}
-      {current && !isPdf(current) && !isImage(current) && <p className="atts__note muted">Its text is part of the mail on the Email tab.</p>}
+      {current && <Preview key={current.n} attachment={current} href={href(current)} text={sentText(mailText, attachments, current)} />}
     </div>
   );
 }
 
-/** A PDF in a frame; a static host serves an exported file with no type, so the static demo frames a typed copy. */
-function PdfFrame({ href, filename }: { href: string; filename: string }) {
-  const [url, setUrl] = useState(STATIC ? "" : href);
-  useEffect(() => {
-    if (!STATIC) return;
-    let live = true;
-    let made = "";
-    void fetch(href)
-      .then((r) => r.blob())
-      .then((b) => {
-        if (live) setUrl((made = URL.createObjectURL(new Blob([b], { type: "application/pdf" }))));
-      });
-    return () => {
-      live = false;
-      if (made) URL.revokeObjectURL(made);
-    };
-  }, [href]);
-  return url ? <iframe className="atts__frame" src={url} title={filename} /> : null;
+/** A PDF as its pages, an image as itself, else the text Savant was sent, else the file to download. */
+function Preview({ attachment: a, href, text }: { attachment: MailAttachment; href: string; text: string | null }) {
+  const file = (
+    <div className="atts__file">
+      <Icon name="file" size={28} />
+      <p>{a.filename}</p>
+      <a className="btn btn--sm" href={href} download={a.filename}>
+        <Icon name="download" size={14} />
+        Download
+      </a>
+    </div>
+  );
+  if (isPdf(a))
+    return (
+      <Suspense fallback={null}>
+        <PdfPages href={href} filename={a.filename} fallback={file} />
+      </Suspense>
+    );
+  if (isImage(a)) return <img className="atts__img" src={href} alt={a.filename} />;
+  return text === null ? file : <pre className="atts__text">{text}</pre>;
+}
+
+const SECTION = /\n\n=== Attachment: (.*) ===\n/;
+
+/** An attachment's section of the mail's text, where Savant read it; the n-th of that name for the n-th file of that name. */
+function sentText(mailText: string, all: MailAttachment[], a: MailAttachment): string | null {
+  const parts = mailText.split(SECTION);
+  const sections = parts.flatMap((part, i) => (i % 2 === 1 && part === a.filename ? [parts[i + 1]] : []));
+  return sections[all.filter((b) => b.n < a.n && b.filename === a.filename).length] ?? null;
 }

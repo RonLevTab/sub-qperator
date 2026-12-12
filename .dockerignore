@@ -10,4 +10,5 @@ results
 var
 web/node_modules
 web/dist
+web/dist-static
 data/generated

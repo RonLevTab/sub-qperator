@@ -8,6 +8,8 @@ export default defineConfig(({ mode }) => {
     plugins: [react()],
     // The static demo is served from any folder, so its asset paths are relative.
     base: isStatic ? "./" : "/",
+    // The static demo builds apart from the app's dist; pdf.js is a chunk of its own, loaded when a PDF is opened.
+    build: { outDir: isStatic ? "dist-static" : "dist", chunkSizeWarningLimit: 600 },
     server: { proxy: { "/api": "http://127.0.0.1:8000" } },
     test: { environment: "node", include: ["src/**/*.test.{ts,tsx}"] },
   };

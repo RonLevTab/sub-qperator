@@ -33,7 +33,6 @@ export function OrdersToolbar({ counts = {}, status, search, onStatus, onSearch,
         <input
           ref={searchBox}
           type="search"
-          className="input"
           placeholder="Search"
           value={search}
           onChange={(e) => onSearch(e.target.value)}

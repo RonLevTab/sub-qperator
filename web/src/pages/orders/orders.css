@@ -8,26 +8,39 @@
   gap: 8px;
 }
 
+/* The search box: the label is the field, so the icon, the text and the shortcut sit side by side. */
 .otool__search {
-  position: relative;
   display: flex;
   align-items: center;
+  gap: 8px;
   width: 280px;
+  height: var(--control-h);
+  padding: 0 9px 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
   color: var(--text-3);
 }
 
-.otool__search svg {
-  position: absolute;
-  left: 10px;
+.otool__search:hover {
+  border-color: var(--text-3);
 }
 
-.otool__search .input {
-  padding: 0 28px 0 32px;
+.otool__search:focus-within {
+  border-color: transparent;
+  outline: 2px solid var(--accent);
 }
 
-.otool__search kbd {
-  position: absolute;
-  right: 9px;
+.otool__search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: var(--fs-md);
 }
 
 /* The status filter: a native select dressed as a button. */

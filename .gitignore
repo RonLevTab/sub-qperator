@@ -11,3 +11,4 @@ outbox/
 .ruff_cache/
 web/node_modules/
 web/dist/
+web/dist-static/

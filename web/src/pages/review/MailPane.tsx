@@ -35,7 +35,7 @@ export function MailPane({ order, tab, lit, focused, onTab, onPick }: Props) {
       <div className="mailpane__body" role="tabpanel">
         {tab === "email" && <MailText text={order.mail.text} fields={order.fields} lit={lit} onPick={onPick} />}
         {tab === "attachments" && (
-          <Attachments mailId={order.mail.id} attachments={order.mail.attachments} />
+          <Attachments mailId={order.mail.id} mailText={order.mail.text} attachments={order.mail.attachments} />
         )}
         {tab === "past" && <PastOrders order={order} fieldKey={focused} />}
       </div>
