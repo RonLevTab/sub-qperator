@@ -61,7 +61,8 @@ def shape_field(field: FieldDef, answer: FieldAnswer, basis: Basis) -> tuple[Any
     span = find_quote(answer.quote, basis.mail_text) if answer.quote.strip() else None
     found = [
         unread, empty_with_source(answer), no_source(answer, value), dropped, *flags,
-        quote(field, answer, value, span, basis.mail_date), cited(field, answer, value, basis), required(field, value),
+        quote(field, answer, value, span, basis.mail_date, basis.unread_files), cited(field, answer, value, basis),
+        required(field, value),
     ]
     evidence = Evidence(source=answer.source, raw=answer.value, quote=answer.quote, quote_span=span,
                         past_orders=list(answer.past_orders), note=answer.note, flags=[f for f in found if f])
@@ -107,6 +108,7 @@ def shape(profile: Profile, desk: Desk, mail: Mail, raw: RawAnswer, request: Req
         codes=directory_keys(profile, desk),
         orders=_history_index(profile, desk),
         own_ref_key=next((f.key for f in profile.fields if f.role == "customer_reference"), None),
+        unread_files=tuple(a.filename for a in mail.attachments if a.to_model and not a.text),
     )
     reading.orders = [_shape_order(profile, order, basis) for order in answer.orders]
     return reading

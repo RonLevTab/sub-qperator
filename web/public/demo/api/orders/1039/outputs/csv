@@ -1,2 +1,0 @@
-order_no,customer_code,invoice_party_code,customer_reference,office_code,department_code,load_indicator,equipment_type,load_site_code,load_date,load_time,load_reference,unload_site_code,unload_date,unload_time,unload_reference,goods_description,product_group,package_type,package_count,gross_weight_kg,loading_meters
-CD-26-0418,NORDDE01,NORDDE01,NS-51-0042,DUI,STEEL,FTL,COIL TRAILER,DUI-NORD,2026-12-14,07:00,NS-51-0042,GNK-STW,2026-12-15,06:00,NS-51-0042,STEEL COILS,STEEL,COIL,2,24000,13.6

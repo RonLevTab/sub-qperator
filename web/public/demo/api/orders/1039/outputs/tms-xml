@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<Order number="CD-26-0418">
-  <Customer code="NORDDE01" reference="NS-51-0042"/>
-  <InvoiceTo code="NORDDE01"/>
-  <Handling office="DUI" department="STEEL" load="FTL" equipment="COIL TRAILER"/>
-  <Pickup site="DUI-NORD" date="2026-12-14" time="07:00" reference="NS-51-0042"/>
-  <Delivery site="GNK-STW" date="2026-12-15" time="06:00" reference="NS-51-0042"/>
-  <Goods description="STEEL COILS" group="STEEL" package="COIL" count="2" weight_kg="24000" loading_meters="13.6"/>
-</Order>

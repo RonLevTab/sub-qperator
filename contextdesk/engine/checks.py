@@ -29,6 +29,7 @@ class Basis:
     orders: dict[str, Row]
     own_ref_key: str | None = None
     order: Row = field(default_factory=dict)
+    unread_files: tuple[str, ...] = ()  # sent to Savant as files (a PDF, a scan) with no text here to search
 
 
 # --- any value, Savant's or an operator's ----------------------------------------------------------
@@ -110,14 +111,18 @@ def mail_only(field: FieldDef, answer: FieldAnswer, value: Any) -> tuple[Any, Fl
 
 
 def quote(field: FieldDef, answer: FieldAnswer, value: Any, span: tuple[int, int] | None,
-          mail_date: date) -> Flag | None:
+          mail_date: date, unread_files: tuple[str, ...] = ()) -> Flag | None:
     """A value from the mail is quoted, the quote is in the mail, and it says the value."""
     if not answer.quote.strip():
         missing = answer.source == "mail" and value is not None
         return Flag(code="quote_missing", message="From the mail, but no quote.") if missing else None
     if span is None:
-        lost = answer.source in ("mail", "directory")
-        return Flag(code="quote_not_found", message="The quote is not in the mail.") if lost else None
+        if answer.source not in ("mail", "directory"):
+            return None
+        if unread_files:
+            return Flag(code="quote_in_file", level="info",
+                        message=f"Not in the mail's text; Savant read {', '.join(unread_files)} as a file, which is not searched here.")
+        return Flag(code="quote_not_found", message="The quote is not in the mail.")
     said = read_surface(field, answer.quote, mail_date) if value is not None and answer.source == "mail" else None
     if said is not None and not _same(field, said, value):
         return Flag(code="quote_disagrees", message=f"The mail says {canonical(said)}; the value is {canonical(value)}.")

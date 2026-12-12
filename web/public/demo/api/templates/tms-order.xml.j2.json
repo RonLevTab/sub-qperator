@@ -1,4 +1,0 @@
-{
- "name": "tms-order.xml.j2",
- "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Order number=\"{{ order_no }}\">\n  <Customer code=\"{{ customer_code }}\" reference=\"{{ customer_reference }}\"/>\n  <InvoiceTo code=\"{{ invoice_party_code }}\"/>\n  <Handling office=\"{{ office_code }}\" department=\"{{ department_code }}\" load=\"{{ load_indicator }}\" equipment=\"{{ equipment_type }}\"/>\n  <Pickup site=\"{{ load_site_code }}\" date=\"{{ load_date }}\" time=\"{{ load_time }}\" reference=\"{{ load_reference }}\"/>\n  <Delivery site=\"{{ unload_site_code }}\" date=\"{{ unload_date }}\" time=\"{{ unload_time }}\" reference=\"{{ unload_reference }}\"/>\n  <Goods description=\"{{ goods_description }}\" group=\"{{ product_group }}\" package=\"{{ package_type }}\" count=\"{{ package_count }}\" weight_kg=\"{{ gross_weight_kg }}\" loading_meters=\"{{ loading_meters }}\"/>\n</Order>\n"
-}
