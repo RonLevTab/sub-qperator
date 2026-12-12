@@ -34,8 +34,10 @@ exists. Desk v1's test split stays unread.
 - Amendment, 12 Dec, dev only, before any test call: on desk v2 dev the unlabelled pointer lost to `bm25`
   (84.2% vs 88.6%): one mail took a look-alike customer's code while quoting the right company, others kept
   an older habit. The pointer now names the directory record the sender's address matches and lists that
-  customer's newest orders first, newest first, then the other rows (prompt version 3; the other arms'
-  prompts are unchanged). Desk v2 dev is run again with it; the test split uses prompt version 3.
+  customer's newest orders first, newest first, then the other rows. With it, the prompt keeps principles
+  only: the date, reference and customer meanings moved from the system prompt to their field types and the
+  customer field (prompt version 4, every arm). Desk v2 dev is run again on version 4, every arm; the test
+  split uses prompt version 4.
 - Unit of analysis: the mail. Intervals: paired bootstrap over mails, 2000 draws, seed 11; Wilson for rates;
   exact McNemar for orders ready. True and predicted orders of a mail are paired by the values that tell
   loads apart; a missed order scores every field empty, an extra order is counted apart.
