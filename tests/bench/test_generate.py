@@ -16,11 +16,19 @@ from typing import Any
 
 import pytest
 
-from bench import deskmodel as dm
-from bench.generate import BIG_TOKENS, CHARS_PER_TOKEN, HARD, SETUPS, Setup, build, differs, install
+from bench.desk.catalog import LEGAL_FORMS
+from bench.desk.config import HISTORY_END
+from bench.desk.entities import SHAPE_FIELDS
+from bench.desk.text import blocked, fold, name_key, site_abbrev
+from bench.gen.bayes import mode_of
+from bench.gen.setups import HARD, SETUPS, Setup
+from bench.gen.tables import BIG_TOKENS
+from bench.gen.tags import differs
+from bench.generate import build, install
 from bench.mailgen.lexicon import load_lexicons
 from bench.mailgen.lists import XLSX, pdf_strings
 from bench.truth import TruthRecord, load_truth
+from contextdesk.engine.limits import CHARS_PER_TOKEN
 from contextdesk.fieldtypes import canonical, parse, read_surface
 from contextdesk.mail import xlsx_to_text
 from contextdesk.profile import load_profile
@@ -99,7 +107,7 @@ def modes_of(desk: dict[str, Any], truth: TruthRecord) -> dict[str, Any]:
 
 
 def short_name(name: str) -> str:
-    forms = sorted({f for fs in dm.LEGAL_FORMS.values() for f in fs}, key=len, reverse=True)
+    forms = sorted({f for fs in LEGAL_FORMS.values() for f in fs}, key=len, reverse=True)
     return next((name[: -len(f) - 1] for f in forms if name.endswith(f" {f}")), name)
 
 
@@ -150,7 +158,7 @@ def test_splits_lie_after_the_history(desk: dict[str, Any]) -> None:
         assert plan.first <= truth.received_at.date() <= plan.last
         for key in ("load_date", "unload_date"):
             if truth.fields[key].expected:
-                assert date.fromisoformat(truth.fields[key].expected) > dm.HISTORY_END
+                assert date.fromisoformat(truth.fields[key].expected) > HISTORY_END
         for key in ("customer_reference", "load_reference", "unload_reference"):
             assert not truth.fields[key].expected or truth.fields[key].expected not in refs
         ref = truth.fields["customer_reference"].expected
@@ -217,7 +225,7 @@ def test_order_cells_are_valid(desk: dict[str, Any]) -> None:
             reader = csv.DictReader(f)
             assert reader.fieldnames == ["order_no", "order_date", *PROFILE.keys]
             for row in reader:
-                assert start <= row["order_date"] <= dm.HISTORY_END.isoformat()
+                assert start <= row["order_date"] <= HISTORY_END.isoformat()
                 for key in PROFILE.keys:
                     if row[key]:
                         assert not parse(FIELDS[key], row[key]).reformatted, (row["order_no"], key, row[key])
@@ -243,7 +251,7 @@ def test_no_real_company_names(desk: dict[str, Any]) -> None:
     texts = [r["name"] for f in folders for r in read_csv(desk["data"] / f / "customers.csv")]
     texts += [r["name"] for f in folders for r in read_csv(desk["data"] / f / "sites.csv")]
     texts += [m["text"] for m in desk["mails"].values()]
-    hits = [(word, t[:60]) for t in texts if (word := dm.blocked(t))]
+    hits = [(word, t[:60]) for t in texts if (word := blocked(t))]
     assert not hits
     domains = [r["email_domain"] for f in folders for r in read_csv(desk["data"] / f / "customers.csv")]
     assert all(d.endswith(".example") for d in domains)
@@ -258,17 +266,17 @@ def candidates(desk: dict[str, Any], truth: TruthRecord, key: str, kind: str, su
     used = desk["used"][truth.customer_code]
 
     def place(s: dict[str, str]) -> tuple[str, str, str]:
-        return dm.fold(s["street"]).lower(), s["postcode"], s["city"]
+        return fold(s["street"]).lower(), s["postcode"], s["city"]
 
     out = []
     for code, s in desk["sites"].items():
         same_city = s["city"] == target["city"] and s["country"] == target["country"]
         owned = latent[code]["owner"] == truth.customer_code
         fits = {
-            "full": place(s) == place(target) and dm.name_key(s["name"]) == dm.name_key(target["name"]),
-            "name_city": dm.name_key(s["name"]) == dm.name_key(target["name"]) and same_city,
+            "full": place(s) == place(target) and name_key(s["name"]) == name_key(target["name"]),
+            "name_city": name_key(s["name"]) == name_key(target["name"]) and same_city,
             "address": place(s) == place(target),
-            "abbrev": dm.site_abbrev(s["name"]) == surface and (code in used or owned or same_city),
+            "abbrev": site_abbrev(s["name"]) == surface and (code in used or owned or same_city),
             "city": code in used and same_city,
             "alias_label": owned and latent[code]["alias"] == surface,
             "alias_city": owned and same_city,
@@ -281,7 +289,7 @@ def candidates(desk: dict[str, Any], truth: TruthRecord, key: str, kind: str, su
 def history_mode(desk: dict[str, Any], truth: TruthRecord, key: str) -> str:
     rows = desk["lanes"].get((truth.customer_code, *truth.lane)) or [
         r for r in desk["orders"] if r["customer_code"] == truth.customer_code]
-    return dm.mode_of([r[key] for r in rows])[0]
+    return mode_of([r[key] for r in rows])[0]
 
 
 def customer_tokens(desk: dict[str, Any]) -> Counter:
@@ -314,7 +322,7 @@ def recompute_tags(desk: dict[str, Any], truth: TruthRecord, mail: dict[str, Any
     if any(len(s["candidates"]) >= 2 for s in sites.values()):
         tags.add("ambiguous_site")
     modes = modes_of(desk, truth)
-    if any(f[k].stated and differs(k, f[k].expected, modes[k]["habit_mode"]) for k in dm.PROFILE_FIELDS):
+    if any(f[k].stated and differs(k, f[k].expected, modes[k]["habit_mode"]) for k in SHAPE_FIELDS):
         tags.add("mail_overrides_habit")
     for e in desk["latent"]["drift"]:
         if e["customer"] != truth.customer_code or date.fromisoformat(e["day"]) > truth.received_at.date():

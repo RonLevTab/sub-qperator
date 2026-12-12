@@ -6,7 +6,9 @@ import random
 from datetime import date, time
 from decimal import Decimal
 
-from bench.deskmodel import COUNTRY_NAMES, Site, choose, site_abbrev
+from bench.desk.catalog import COUNTRY_NAMES
+from bench.desk.entities import Site
+from bench.desk.text import choose, site_abbrev
 from bench.mailgen.lexicon import Lexicon, Picker
 
 NNBSP = " "
@@ -86,10 +88,6 @@ def format_time(form: str, t: time) -> str:
 def kg_text(sep: str, kg: int) -> str:
     t, rest = divmod(kg, 1000)
     return f"{t}{sep}{rest:03d} kg" if kg >= 1000 else f"{kg} kg"
-
-
-def time_phrase(lex: Lexicon, text: str) -> str:
-    return f" {lex.calendar['time_prep']}{text}"
 
 
 def weight_text(rng: random.Random, lang: str, kg: int) -> str:
