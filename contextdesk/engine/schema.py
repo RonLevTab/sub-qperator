@@ -29,7 +29,7 @@ def value_form(field: FieldDef) -> str:
 
 def listed_codes(profile: Profile, desk: Desk) -> Codes:
     """The codes of every directory small enough to list in the schema, so a code field takes no other."""
-    return {name: sorted(keys.values()) for name, keys in directory_keys(profile, desk).items() if len(keys) <= MAX_LISTED_CODES}
+    return {name: sorted(c for c in keys.values() if c) for name, keys in directory_keys(profile, desk).items() if len(keys) <= MAX_LISTED_CODES}
 
 
 def field_schema(field: FieldDef, codes: list[str] | None = None) -> dict[str, Any]:

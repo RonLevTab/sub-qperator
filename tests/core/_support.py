@@ -91,9 +91,11 @@ def order_dict(profile: Profile, label: str = LABEL, **fields: dict[str, Any]) -
     return out
 
 
-def answer_dict(profile: Profile, *orders: dict[str, Any], summary: str = SUMMARY, **fields: dict[str, Any]) -> dict[str, Any]:
-    """The wire answer; with no orders given, one order built from ``fields``."""
-    return {"summary": summary, "orders": list(orders) if orders else [order_dict(profile, **fields)]}
+def answer_dict(profile: Profile, *orders: dict[str, Any], summary: str = SUMMARY, loads: int | None = None,
+                **fields: dict[str, Any]) -> dict[str, Any]:
+    """The wire answer; with no orders given, one order built from ``fields``. ``loads`` defaults to the order count."""
+    listed = list(orders) if orders else [order_dict(profile, **fields)]
+    return {"summary": summary, "loads": len(listed) if loads is None else loads, "orders": listed}
 
 
 def raw_answer(content: str | None, *, usage: dict[str, int] | None = None, error: str | None = None) -> RawAnswer:

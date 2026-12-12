@@ -150,9 +150,17 @@ def test_given_stable_text_is_used(profile, desk, mail) -> None:
 
 
 def test_system_asks_for_several_orders() -> None:
-    assert PROMPT_VERSION == "5"
+    assert PROMPT_VERSION == "6"
     assert "several orders" in SYSTEM
     assert "answer them in the mail's order" in SYSTEM
+
+
+def test_request_carries_the_listed_codes(profile, desk, mail) -> None:
+    req = build_messages(profile, desk, mail)
+    assert req.codes == {
+        "customers": ["ACME01", "BETA02"], "sites": ["GENK01", "MILAN02"],
+        "offices": ["GNK", "MIL"], "departments": ["BULK", "ROAD"],
+    }
 
 
 def test_history_heading_names_the_scope(profile, desk) -> None:

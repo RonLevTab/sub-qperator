@@ -5,7 +5,7 @@ from dataclasses import replace
 from decimal import Decimal
 
 import pytest
-from _support import answer_dict, raw_answer, raw_json
+from _support import answer_dict, order_dict, raw_answer, raw_json, raw_orders
 
 from contextdesk.engine import call_answered, read, worth_asking_again
 from contextdesk.engine.client import RawAnswer
@@ -43,6 +43,49 @@ def test_worth_asking_again_reads_the_answer(profile):
     assert worth_asking_again(raw_answer(None))
     assert worth_asking_again(raw_answer("not json"))
     assert worth_asking_again(raw_answer("[1, 2]"))
+
+
+def _loads(profile, loads: int | None, orders: int = 1, usage: dict[str, int] | None = None) -> RawAnswer:
+    answer = answer_dict(profile, *[order_dict(profile, f"Load {i}") for i in range(1, orders + 1)])
+    if loads is None:
+        del answer["loads"]
+    else:
+        answer["loads"] = loads
+    return raw_answer(json.dumps(answer), usage=usage)
+
+
+def test_worth_asking_again_when_the_orders_disagree_with_the_loads(profile):
+    assert worth_asking_again(_loads(profile, 6))
+    assert worth_asking_again(_loads(profile, 1, orders=2))
+    assert not worth_asking_again(_loads(profile, 1))
+    assert not worth_asking_again(raw_orders(profile, order_dict(profile, "A"), order_dict(profile, "B")))
+    assert not worth_asking_again(_loads(profile, None))
+    assert not worth_asking_again(_loads(profile, 0))
+
+
+def test_a_load_count_mismatch_is_asked_once_and_the_later_answer_kept(profile):
+    second = _loads(profile, 2, orders=2, usage={"prompt_tokens": 100, "completion_tokens": 7})
+    client = FakeClient(_loads(profile, 2, usage={"prompt_tokens": 90, "completion_tokens": 3}), second)
+    raw = call_answered(profile, REQUEST, client)
+    assert client.calls == 2
+    assert raw.content == second.content and len(json.loads(raw.content)["orders"]) == 2
+    assert raw.usage == {"prompt_tokens": 190, "completion_tokens": 10}
+    assert raw.latency_ms == 24 and raw.attempts == 2
+
+
+def test_a_matching_load_count_is_not_asked_again(profile):
+    first = _loads(profile, 2, orders=2)
+    client = FakeClient(first, raw_json(profile))
+    assert call_answered(profile, REQUEST, client) is first
+    assert client.calls == 1
+
+
+def test_a_second_mismatch_is_kept_with_no_third_call(profile):
+    second = _loads(profile, 6, orders=3)
+    client = FakeClient(_loads(profile, 6), second, raw_json(profile))
+    raw = call_answered(profile, REQUEST, client)
+    assert client.calls == 2
+    assert raw.content == second.content and raw.attempts == 2
 
 
 def test_an_answer_with_orders_is_one_call(profile):
@@ -132,3 +175,17 @@ def test_a_client_that_raises_gives_a_reading_with_the_error(profile, desk, mail
     reading, raw, _ = read(profile, desk, mail, Raising(), effort="low")
     assert raw.error == "ConnectionError: no route" and raw.model == "broken"
     assert reading.error == raw.error and reading.orders == []
+
+
+def test_the_call_sends_the_request_codes_in_the_schema(profile):
+    seen = []
+
+    class Recording(FakeClient):
+        def complete(self, messages, *, response_format, **kw) -> RawAnswer:
+            seen.append(response_format)
+            return super().complete(messages, response_format=response_format, **kw)
+
+    request = replace(REQUEST, codes={"customers": ["ACME01"]})
+    call_answered(profile, request, Recording(raw_json(profile)))
+    value = seen[0]["json_schema"]["schema"]["properties"]["orders"]["items"]["properties"]["customer_code"]["properties"]["value"]
+    assert value["enum"] == ["ACME01", ""]
