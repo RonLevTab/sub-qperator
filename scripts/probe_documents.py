@@ -8,18 +8,18 @@ from __future__ import annotations
 import io
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from email.message import EmailMessage
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from contextdesk.engine import extract  # noqa: E402
-from contextdesk.engine.client import SubQClient, load_env  # noqa: E402
-from contextdesk.mail import parse_mime  # noqa: E402
-from contextdesk.profile import load_profile  # noqa: E402
-from scripts.probe import filler_desk  # noqa: E402
+from contextdesk.engine import extract
+from contextdesk.engine.client import SubQClient, load_env
+from contextdesk.mail import parse_mime
+from contextdesk.profile import load_profile
+from scripts.probe import filler_desk
 
 LINES = [
     ("Transport order", "PO-778812"),
@@ -114,7 +114,7 @@ def mail_with(kind: str) -> bytes:
     m["From"] = "Jan Peeters <j.peeters@probe3.example>"
     m["To"] = "orders@desk.example"
     m["Subject"] = "New transport order"
-    m["Date"] = datetime(2026, 12, 7, 9, 14, tzinfo=timezone.utc).strftime("%a, %d %b %Y %H:%M:%S %z")
+    m["Date"] = datetime(2026, 12, 7, 9, 14, tzinfo=UTC).strftime("%a, %d %b %Y %H:%M:%S %z")
     m.set_content("Hello,\n\nplease find our transport order attached.\n\nKind regards,\nJan")
     m.add_attachment(make(), maintype=main, subtype=sub, filename=filename)
     return bytes(m)

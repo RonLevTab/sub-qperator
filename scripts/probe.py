@@ -12,17 +12,17 @@ import random
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from contextdesk.engine.client import SubQClient, load_env  # noqa: E402
-from contextdesk.engine.prompt import build_messages, stable_block  # noqa: E402
-from contextdesk.engine.schema import answer_model, response_format  # noqa: E402
-from contextdesk.profile import load_profile  # noqa: E402
-from contextdesk.types import Desk, Mail  # noqa: E402
+from contextdesk.engine.client import SubQClient, load_env
+from contextdesk.engine.prompt import build_messages, stable_block
+from contextdesk.engine.schema import answer_model, response_format
+from contextdesk.profile import load_profile
+from contextdesk.types import Desk, Mail
 
 CITIES = [("BE", "Antwerpen", "2030"), ("BE", "Genk", "3600"), ("NL", "Venlo", "5928"), ("DE", "Duisburg", "47059"),
           ("DE", "Koeln", "50829"), ("FR", "Lyon", "69007"), ("IT", "Novara", "28100"), ("IT", "Verona", "37139"),
@@ -71,7 +71,7 @@ def probe_mail(i: int) -> Mail:
         sender=f"Jan Peeters <j.peeters@probe{3 + i}.example>",
         to=["orders@desk.example"],
         subject=f"Transport order 4500{1234 + i}",
-        received_at=datetime(2026, 12, 7, 9, 14, tzinfo=timezone.utc),
+        received_at=datetime(2026, 12, 7, 9, 14, tzinfo=UTC),
         body=(f"Hello,\n\nplease book one truck, loading Tuesday 08.12.2026 from 08:30 at Site 12, "
               f"unloading the next day. Our PO 4500{1234 + i}. 24.000 kg, 33 pallets.\n\nKind regards,\nJan"),
     )

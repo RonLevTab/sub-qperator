@@ -56,6 +56,35 @@ TBD: headline from desk v2, the chart, the table of arms.
 - **Memory:** an approved order joins the history and every edit is kept as a correction; both go after the
   cached block, so the next mail sees them at no cache cost.
 
+## How it is built
+
+```mermaid
+flowchart LR
+  W[Webhooks, IMAP, folder,<br/>upload, typed by hand] --> P[MIME parser]
+  P --> T{Snap: an order?}
+  T -- no --> X[Set aside]
+  T -- yes --> E[One Savant request:<br/>whole desk + pointer + mail]
+  E --> S[shape: typed values,<br/>sources, checks, flags]
+  S --> V[Review and approve]
+  V --> O[JSON, CSV, TMS XML,<br/>IFTMIN, your template]
+  O --> D[Outbox, webhook, reply]
+  V --> M[Desk memory:<br/>approved orders, corrections]
+  M --> E
+```
+
+- **A pure core.** `contextdesk/engine` (prompt, schema, pointer, client, shape, checks, triage), `render`,
+  `connectors`, the mail parser and the typed models use no web framework and no database. Reading a mail is
+  one function: build the request, call Savant, shape the answer. `shape` is pure, so stored answers are
+  checked and scored again for free.
+- **One engine, four doors.** The API, the background worker, the command line and the benchmark all call the
+  same engine. The benchmark imports the engine, never the app.
+- **A layered app.** Routes are thin FastAPI adapters, services hold the rules with no HTTP and no SQL,
+  repositories hold SQLite, and one map turns domain errors into status codes.
+- **Typed end to end.** Pydantic models are the one source of truth: the answer schema, the API and the
+  web app's TypeScript types are generated from them.
+- Tests hold each of these rules, and a fingerprint of every request and every shaped answer proves a
+  refactor changed neither.
+
 ## Where the whole desk matters
 
 We asked the judges' question ourselves before building the benchmark. On a small first desk, where every
