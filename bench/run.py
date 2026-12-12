@@ -21,7 +21,7 @@ from typing import Any
 from bench.arms import CANDIDATES, Retriever, window
 from bench.truth import load_truth
 from contextdesk.desk import load_desk
-from contextdesk.engine import call, shape
+from contextdesk.engine import call_answered, shape
 from contextdesk.engine.client import SubQClient, load_env
 from contextdesk.engine.focus import focus_rows
 from contextdesk.engine.limits import BudgetExceeded, BudgetGuard, TokenGate, estimate_tokens
@@ -189,7 +189,7 @@ def main(argv: list[str] | None = None) -> None:
         gate.acquire(tokens)
         started = time.strftime("%Y-%m-%dT%H:%M:%S")
         try:
-            raw = call(profile, request, client, effort=args.effort)
+            raw = call_answered(profile, request, client, effort=args.effort)
         finally:
             gate.release(tokens)
         reading = shape(profile, view, mail, raw, request, effort=args.effort)

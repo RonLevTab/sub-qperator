@@ -6,6 +6,7 @@ stored raw answer can be shaped and scored again for free.
 
 from __future__ import annotations
 
+import json
 from typing import Any
 
 from contextdesk.engine.client import LLMClient, RawAnswer
@@ -25,6 +26,30 @@ def call(profile: Profile, request: Request, client: LLMClient, *, effort: str =
     )
 
 
+def answered(raw: RawAnswer) -> bool:
+    """False only for a clean answer whose list of orders is empty; errors are shaped, not asked again."""
+    if raw.error or not raw.content:
+        return True
+    try:
+        return bool(json.loads(raw.content).get("orders"))
+    except (ValueError, AttributeError):
+        return True
+
+
+def call_answered(profile: Profile, request: Request, client: LLMClient, *, effort: str = "low", attempts: int = 2) -> RawAnswer:
+    """A mail that reaches Savant asks for at least one order, so an empty list is asked again."""
+    raw = call(profile, request, client, effort=effort)
+    for _ in range(attempts - 1):
+        if answered(raw):
+            break
+        again = call(profile, request, client, effort=effort)
+        again.usage = {k: (raw.usage.get(k) or 0) + (again.usage.get(k) or 0) for k in raw.usage.keys() | again.usage.keys()}
+        again.latency_ms += raw.latency_ms
+        again.attempts += raw.attempts
+        raw = again
+    return raw
+
+
 def extract(
     profile: Profile,
     desk: Desk,
@@ -41,8 +66,8 @@ def extract(
     request = build_messages(
         profile, desk, mail, history_format=history_format, note=note, previous=previous, blobs=blobs, stable=stable
     )
-    raw = call(profile, request, client, effort=effort)
+    raw = call_answered(profile, request, client, effort=effort)
     return shape(profile, desk, mail, raw, request, effort=effort), raw, request
 
 
-__all__ = ["build_messages", "call", "extract", "shape"]
+__all__ = ["answered", "build_messages", "call", "call_answered", "extract", "shape"]
