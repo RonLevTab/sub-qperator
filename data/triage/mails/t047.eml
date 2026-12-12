@@ -1,0 +1,30 @@
+From: Claire Lacroix <claire@lacroix-emb.example>
+To: orders@desk.example
+Subject: Signed CMR order TO4500936
+Date: Thu, 03 Dec 2026 02:11:00 +0000
+Message-ID:
+ <179707482322.30700.14035818444450778981.triage47@lacroix-emb.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============1708667410837837676=="
+
+--===============1708667410837837676==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+Please find attached the signed CMR for order TO4500936, delivered 09/12/2026=
+ in Lyon.
+
+Regards,
+Claire Lacroix
+
+--===============1708667410837837676==
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="CMR_TO4500936.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJXBsYWNlaG9sZGVyCg==
+
+--===============1708667410837837676==--

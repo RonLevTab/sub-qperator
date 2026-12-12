@@ -1,0 +1,30 @@
+From: Jonas Brugmann <jonas@brugmann-metall.example>
+To: orders@desk.example
+Subject: Invoice INV-2026-7923
+Date: Mon, 07 Dec 2026 04:30:00 +0000
+Message-ID:
+ <179707482318.30700.10649213985468558343.triage12@brugmann-metall.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============7369413178780205318=="
+
+--===============7369413178780205318==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dear customer,
+
+Please find attached invoice INV-2026-7923 for transport services in November=
+, amount EUR 7280,89, due in 30 days.
+
+Accounts receivable
+Brugmann Metall GmbH
+
+--===============7369413178780205318==
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="INV-2026-7923.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJXBsYWNlaG9sZGVyCg==
+
+--===============7369413178780205318==--

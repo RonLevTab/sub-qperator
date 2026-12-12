@@ -1,0 +1,156 @@
+"""Turn scored runs into the evidence: ``results/summary.json`` for the app and SVG charts for the README.
+
+    uv run python -m bench.report --split test --rep 1
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+ARMS = [
+    ("mail", "Mail only"),
+    ("bm25", "Retrieval (BM25)"),
+    ("keyed", "Retrieval (keyed)"),
+    ("oracle", "Retrieval (true keys)"),
+    ("window60", "Last 60 days"),
+    ("window180", "Last 180 days"),
+    ("full", "Whole desk"),
+    ("full_dist", "Whole desk + 200 customers"),
+]
+
+
+def load(split: str, rep: int, fmt: str, effort: str) -> dict[str, dict[str, Any]]:
+    found = {}
+    for arm, _ in ARMS:
+        candidates = sorted((ROOT / "results" / "runs").glob(f"{arm}-{split}-{fmt}-{effort}-r{rep}-p*.json"))
+        if candidates:
+            found[arm] = json.loads(candidates[-1].read_text(encoding="utf-8"))
+    return found
+
+
+def _x(v: float, lo: float, hi: float, width: float, log: bool) -> float:
+    if log:
+        v, lo, hi = math.log10(v), math.log10(lo), math.log10(hi)
+    return 60 + (v - lo) / (hi - lo) * (width - 90)
+
+
+def line_svg(points: list[tuple[str, float, float, float, float]], title: str) -> str:
+    """points: (label, tokens, value, lo, hi); x on a log scale, y in percent."""
+    width, height = 760, 360
+    xs = [p[1] for p in points]
+    lo_x, hi_x = min(xs) / 1.5, max(xs) * 1.5
+    y = lambda v: 300 - v * 240  # noqa: E731
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" font-family="system-ui, sans-serif" font-size="12">',
+             '<rect width="100%" height="100%" fill="white"/>',
+             f'<text x="60" y="24" font-size="15" font-weight="600">{title}</text>']
+    for tick in (0, 0.25, 0.5, 0.75, 1.0):
+        parts.append(f'<line x1="60" x2="{width - 30}" y1="{y(tick)}" y2="{y(tick)}" stroke="#e5e7eb"/>')
+        parts.append(f'<text x="52" y="{y(tick) + 4}" text-anchor="end" fill="#6b7280">{int(tick * 100)}%</text>')
+    for tokens in (10_000, 100_000, 1_000_000, 4_000_000):
+        if lo_x <= tokens <= hi_x:
+            x = _x(tokens, lo_x, hi_x, width, True)
+            label = f"{tokens // 1000}k" if tokens < 1_000_000 else f"{tokens // 1_000_000}M"
+            parts.append(f'<text x="{x}" y="322" text-anchor="middle" fill="#6b7280">{label}</text>')
+    parts.append(f'<text x="{width / 2}" y="345" text-anchor="middle" fill="#6b7280">tokens in the request (log scale)</text>')
+    for label, tokens, value, lo, hi in points:
+        x = _x(tokens, lo_x, hi_x, width, True)
+        colour = "#7c3aed" if "Whole" in label else "#2563eb"
+        parts.append(f'<line x1="{x}" x2="{x}" y1="{y(lo)}" y2="{y(hi)}" stroke="{colour}" stroke-width="2"/>')
+        parts.append(f'<circle cx="{x}" cy="{y(value)}" r="5" fill="{colour}"/>')
+        parts.append(f'<text x="{x + 8}" y="{y(value) - 8}" fill="#111827">{label} {value:.0%}</text>')
+    parts.append("</svg>")
+    return "\n".join(parts)
+
+
+def bar_svg(rows: list[tuple[str, float]], title: str, fmt: str = "percent") -> str:
+    width, bar = 760, 26
+    height = 50 + len(rows) * (bar + 10)
+    top = max((v for _, v in rows), default=1) or 1
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" font-family="system-ui, sans-serif" font-size="12">',
+             '<rect width="100%" height="100%" fill="white"/>',
+             f'<text x="10" y="24" font-size="15" font-weight="600">{title}</text>']
+    for i, (label, value) in enumerate(rows):
+        yy = 40 + i * (bar + 10)
+        w = (value / (1 if fmt == "percent" else top)) * (width - 260)
+        colour = "#7c3aed" if "Whole" in label else "#2563eb"
+        text = f"{value:.0%}" if fmt == "percent" else f"{value:,.2f}"
+        parts.append(f'<text x="200" y="{yy + 17}" text-anchor="end">{label}</text>')
+        parts.append(f'<rect x="210" y="{yy}" width="{max(w, 1):.1f}" height="{bar}" rx="4" fill="{colour}"/>')
+        parts.append(f'<text x="{216 + w:.1f}" y="{yy + 17}">{text}</text>')
+    parts.append("</svg>")
+    return "\n".join(parts)
+
+
+def summary(runs: dict[str, dict[str, Any]], tokens: dict[str, float]) -> dict[str, Any]:
+    names = dict(ARMS)
+    present = [arm for arm, _ in ARMS if arm in runs]
+    line = [{"name": "Fields the mail leaves out, right", "points": [[tokens[a], runs[a]["habit_accuracy"]["value"]] for a in present if tokens.get(a)]}]
+    overview_rows = []
+    for arm in present:
+        s = runs[arm]
+        overview_rows.append([
+            names[arm], round(tokens.get(arm, 0)), f"{s['habit_accuracy']['value']:.1%}", f"{s['stated_accuracy']['value']:.1%}",
+            f"{s['ready']['rate']:.1%}", f"{s['pushable']['rate']:.1%}", f"{s['wrong_fills_per_100']:.1f}",
+            f"{s.get('latency_s', {}).get('p50', 0):.0f}s", f"${s.get('cost_usd_per_order', 0):.4f}",
+        ])
+    headline = []
+    if "full" in runs:
+        f = runs["full"]
+        headline.append({"label": "Fields the mail leaves out, filled right (whole desk)", "value": f"{f['habit_accuracy']['value']:.0%}",
+                         "note": f"95% interval {f['habit_accuracy']['lo']:.0%} to {f['habit_accuracy']['hi']:.0%}"})
+        headline.append({"label": "Orders ready as they are", "value": f"{f['ready']['rate']:.0%}", "note": f"{f['ready']['count']} of {f['mails']}"})
+        headline.append({"label": "Tokens Savant reads per order", "value": f"{tokens.get('full', 0) / 1e6:.2f}M", "note": "the whole desk, one request"})
+    if "keyed" in runs and "full" in runs:
+        k = runs["keyed"]
+        headline.append({"label": "Best retrieval under 128k (same model)", "value": f"{k['habit_accuracy']['value']:.0%}", "note": "fields the mail leaves out"})
+    field_rows = []
+    if "full" in runs:
+        for key, v in sorted(runs["full"]["fields"].items(), key=lambda kv: (not kv[1]["mandatory"], kv[0])):
+            field_rows.append([("* " if v["mandatory"] else "") + key, v["right"], v["wrong"], v["empty"], v["spurious"],
+                               f"{v['rate']:.0%}" if v["rate"] is not None else "-"])
+    return {
+        "headline": headline,
+        "charts": [
+            {"id": "depth", "kind": "line", "title": "Accuracy on the fields the mail leaves out, by how much history Savant sees",
+             "y_format": "percent", "x_scale": "log", "series": line},
+            {"id": "ready", "kind": "bar", "title": "Orders ready as they are", "y_format": "percent",
+             "categories": [names[a] for a in present], "series": [{"name": "ready", "values": [runs[a]["ready"]["rate"] for a in present]}]},
+        ],
+        "tables": [
+            {"id": "arms", "title": "Every arm on the same mails", "columns": ["Arm", "Tokens", "Habit fields", "Stated fields", "Ready", "Mandatory right", "Wrong fills /100", "p50", "Cost / order"], "rows": overview_rows},
+            {"id": "fields", "title": "Whole desk, field by field (* mandatory)", "columns": ["Field", "Right", "Wrong", "Empty", "Spurious", "Rate"], "rows": field_rows},
+        ],
+    }
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--split", default="test")
+    parser.add_argument("--rep", type=int, default=1)
+    parser.add_argument("--format", default="csv")
+    parser.add_argument("--effort", default="low")
+    args = parser.parse_args(argv)
+    runs = load(args.split, args.rep, args.format, args.effort)
+    if not runs:
+        raise SystemExit("no scored runs: run bench.score first")
+    tokens = {arm: s.get("mean_prompt_tokens", 0) for arm, s in runs.items()}
+    out = summary(runs, tokens)
+    (ROOT / "results").mkdir(exist_ok=True)
+    (ROOT / "results" / "summary.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    charts = ROOT / "docs" / "bench"
+    charts.mkdir(parents=True, exist_ok=True)
+    names = dict(ARMS)
+    points = [(names[a], tokens[a], s["habit_accuracy"]["value"], s["habit_accuracy"]["lo"], s["habit_accuracy"]["hi"])
+              for a, s in runs.items() if tokens.get(a)]
+    (charts / "depth.svg").write_text(line_svg(points, "Fields the mail leaves out, filled right"), encoding="utf-8")
+    (charts / "ready.svg").write_text(bar_svg([(names[a], runs[a]["ready"]["rate"]) for a, _ in ARMS if a in runs], "Orders ready as they are"), encoding="utf-8")
+    print(f"wrote results/summary.json and {len(list(charts.glob('*.svg')))} charts")
+
+
+if __name__ == "__main__":
+    main()

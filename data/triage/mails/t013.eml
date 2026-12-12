@@ -1,0 +1,30 @@
+From: Pieter Claes <pieter@nordhaven.example>
+To: orders@desk.example
+Subject: Invoice INV-2026-2415
+Date: Wed, 09 Dec 2026 08:49:00 +0000
+Message-ID:
+ <179707482318.30700.16176693903012179123.triage13@nordhaven.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============3458757976536647644=="
+
+--===============3458757976536647644==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dear customer,
+
+Please find attached invoice INV-2026-2415 for transport services in November=
+, amount EUR 1419,63, due in 30 days.
+
+Accounts receivable
+Nordhaven Foods NV
+
+--===============3458757976536647644==
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="INV-2026-2415.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJXBsYWNlaG9sZGVyCg==
+
+--===============3458757976536647644==--

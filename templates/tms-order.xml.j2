@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+{#
+  ContextDesk's generic transport order: one order per file.
+
+  A value is reached by its role, v("pickup.date"), so a profile with other field keys still maps.
+  A party's name and address come from the directory record of its code, m("customer"), under the
+  fill names name, street, postcode, city and country. An element is written only when it holds
+  something: nothing empty reaches the file. Autoescape is on, so every value is escaped for XML.
+  A macro writes whole lines, each with its newline; call it with "-}}" so an empty one leaves none.
+#}
+{% macro address(md, pad) %}
+{% if md.street or md.postcode or md.city or md.country %}
+{{ pad }}<Address>
+{% if md.street %}
+{{ pad }}  <Street>{{ md.street }}</Street>
+{% endif %}
+{% if md.postcode %}
+{{ pad }}  <PostalCode>{{ md.postcode }}</PostalCode>
+{% endif %}
+{% if md.city %}
+{{ pad }}  <City>{{ md.city }}</City>
+{% endif %}
+{% if md.country %}
+{{ pad }}  <CountryCode>{{ md.country }}</CountryCode>
+{% endif %}
+{{ pad }}</Address>
+{% endif %}
+{% endmacro %}
+{% macro coded(tag, role, pad) %}
+{% set code, md = v(role), m(role) %}
+{% if md.name or md.street or md.postcode or md.city or md.country %}
+{{ pad }}<{{ tag }}{% if code %} code="{{ code }}"{% endif %}>
+{% if md.name %}
+{{ pad }}  <Name>{{ md.name }}</Name>
+{% endif %}
+{{ address(md, pad ~ "  ") -}}
+{{ pad }}</{{ tag }}>
+{% elif code %}
+{{ pad }}<{{ tag }} code="{{ code }}"/>
+{% endif %}
+{% endmacro %}
+{% set pickup = v("pickup.site") ~ v("pickup.date") ~ v("pickup.time") ~ v("pickup.reference") %}
+{% set delivery = v("delivery.site") ~ v("delivery.date") ~ v("delivery.time") ~ v("delivery.reference") %}
+{% set goods = v("goods.description") ~ v("goods.product_group") ~ v("goods.package_type")
+   ~ v("goods.package_count") ~ v("goods.gross_weight_kg") ~ v("goods.loading_meters") %}
+<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+  <Header>
+    <OrderNumber>{{ order_no }}</OrderNumber>
+    <CreatedAt>{{ created_at }}</CreatedAt>
+    {% if v("customer_reference") %}
+    <CustomerReference>{{ v("customer_reference") }}</CustomerReference>
+    {% endif %}
+{{ coded("Office", "office", "    ") -}}
+{{ coded("Department", "department", "    ") -}}
+    {% if v("load_indicator") %}
+    <LoadIndicator>{{ v("load_indicator") }}</LoadIndicator>
+    {% endif %}
+    {% if v("equipment") %}
+    <Equipment>{{ v("equipment") }}</Equipment>
+    {% endif %}
+    <TransportMode>ROAD</TransportMode>
+  </Header>
+{{ coded("Customer", "customer", "  ") -}}
+{{ coded("InvoiceParty", "invoice_party", "  ") -}}
+{% if pickup or delivery %}
+  <Stops>
+  {% for sequence, type, stop, holds in ((1, "PICKUP", "pickup", pickup), (2, "DELIVERY", "delivery", delivery)) if holds %}
+    <Stop sequence="{{ sequence }}" type="{{ type }}">
+{{ coded("Location", stop ~ ".site", "      ") -}}
+      {% if v(stop ~ ".date") %}
+      <Date>{{ v(stop ~ ".date") }}</Date>
+      {% endif %}
+      {% if v(stop ~ ".time") %}
+      <Time>{{ v(stop ~ ".time") }}</Time>
+      {% endif %}
+      {% if v(stop ~ ".reference") %}
+      <Reference>{{ v(stop ~ ".reference") }}</Reference>
+      {% endif %}
+    </Stop>
+  {% endfor %}
+  </Stops>
+{% endif %}
+{% if goods %}
+  <Goods>
+    <Item line="1">
+      {% if v("goods.description") %}
+      <Description>{{ v("goods.description") }}</Description>
+      {% endif %}
+      {% if v("goods.product_group") %}
+      <ProductGroup>{{ v("goods.product_group") }}</ProductGroup>
+      {% endif %}
+      {% if v("goods.package_type") %}
+      <PackageType>{{ v("goods.package_type") }}</PackageType>
+      {% endif %}
+      {% if v("goods.package_count") %}
+      <PackageCount>{{ v("goods.package_count") }}</PackageCount>
+      {% endif %}
+      {% if v("goods.gross_weight_kg") %}
+      <GrossWeight unit="KGM">{{ v("goods.gross_weight_kg") }}</GrossWeight>
+      {% endif %}
+      {% if v("goods.loading_meters") %}
+      <LoadingMeters unit="MTR">{{ v("goods.loading_meters") }}</LoadingMeters>
+      {% endif %}
+    </Item>
+  </Goods>
+{% endif %}
+{% if extras %}
+  <Extra>
+  {% for key, value in extras %}
+    <Value key="{{ key }}">{{ value }}</Value>
+  {% endfor %}
+  </Extra>
+{% endif %}
+{% if provenance %}
+  <Provenance>
+  {% for f in provenance %}
+    {% if f.quote %}
+    <Field key="{{ f.key }}" source="{{ f.source }}"{% if f.past_orders %} pastOrders="{{ f.past_orders }}"{% endif %}>{{ f.quote }}</Field>
+    {% else %}
+    <Field key="{{ f.key }}" source="{{ f.source }}"{% if f.past_orders %} pastOrders="{{ f.past_orders }}"{% endif %}/>
+    {% endif %}
+  {% endfor %}
+  </Provenance>
+{% endif %}
+</TransportOrder>

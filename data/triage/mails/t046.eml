@@ -1,0 +1,30 @@
+From: Giulia Arnaldi <giulia@arnaldi-ceramiche.example>
+To: orders@desk.example
+Subject: Signed CMR order 4555209
+Date: Tue, 01 Dec 2026 07:55:00 +0000
+Message-ID:
+ <179707482322.30700.4548705584761050092.triage46@arnaldi-ceramiche.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============3811016037275744860=="
+
+--===============3811016037275744860==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+Please find attached the signed CMR for order 4555209, delivered 20/12/2026 i=
+n Verona.
+
+Regards,
+Giulia Arnaldi
+
+--===============3811016037275744860==
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="CMR_4555209.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJXBsYWNlaG9sZGVyCg==
+
+--===============3811016037275744860==--

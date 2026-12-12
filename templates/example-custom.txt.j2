@@ -1,0 +1,56 @@
+{#
+  An example custom output: a fixed-width order file, the kind an older transport system imports
+  from a folder. Every line is one record of 120 characters: a three-letter record type, then each
+  value in its own columns. Text is padded or cut ("%-35.35s"), numbers are right-aligned and never
+  cut ("%7s"), dates and times are written by the date filter. Values come from `values` (canonical
+  text, "" when empty); a party's name and address from `master`, the directory record of its code.
+  Widths count characters. A "{{-" joins a value to the line above, so each value has its own line.
+
+  HDR  order no 20, created 12 (YYYYMMDDHHMM), customer reference 35, office 10, department 10,
+       FTL/LTL 3, equipment 27
+  CUS  customer: code 12, name 35, street 35, postcode 10, city 23, country 2
+  INV  invoice party, as CUS
+  LOD  load site: code 12, name 35, postcode 10, city 20, country 2, date 8 (YYYYMMDD),
+       time 4 (HHMM), reference 26
+  UNL  unload site, as LOD
+  GDS  count 5, package 8, gross weight in kg 7, loading metres 5, product group 12, goods 80
+#}
+{% macro party(type, key) %}
+{{ type }}
+{{- "%-12.12s"|format(values[key]) -}}
+{{- "%-35.35s"|format(master[key].name) -}}
+{{- "%-35.35s"|format(master[key].street) -}}
+{{- "%-10.10s"|format(master[key].postcode) -}}
+{{- "%-23.23s"|format(master[key].city) -}}
+{{- "%-2.2s"|format(master[key].country) }}
+{% endmacro %}
+{% macro stop(type, leg) %}
+{{ type }}
+{{- "%-12.12s"|format(values[leg ~ "_site_code"]) -}}
+{{- "%-35.35s"|format(master[leg ~ "_site_code"].name) -}}
+{{- "%-10.10s"|format(master[leg ~ "_site_code"].postcode) -}}
+{{- "%-20.20s"|format(master[leg ~ "_site_code"].city) -}}
+{{- "%-2.2s"|format(master[leg ~ "_site_code"].country) -}}
+{{- "%-8.8s"|format(values[leg ~ "_date"]|date("%Y%m%d")) -}}
+{{- "%-4.4s"|format(values[leg ~ "_time"]|date("%H%M")) -}}
+{{- "%-26.26s"|format(values[leg ~ "_reference"]) }}
+{% endmacro %}
+HDR
+{{- "%-20.20s"|format(order_no) -}}
+{{- now|date("%Y%m%d%H%M") -}}
+{{- "%-35.35s"|format(values.customer_reference) -}}
+{{- "%-10.10s"|format(values.office_code) -}}
+{{- "%-10.10s"|format(values.department_code) -}}
+{{- "%-3.3s"|format(values.load_indicator) -}}
+{{- "%-27.27s"|format(values.equipment_type) }}
+{{ party("CUS", "customer_code") -}}
+{{ party("INV", "invoice_party_code") -}}
+{{ stop("LOD", "load") -}}
+{{ stop("UNL", "unload") -}}
+GDS
+{{- "%5s"|format(values.package_count) -}}
+{{- "%-8.8s"|format(values.package_type) -}}
+{{- "%7s"|format(values.gross_weight_kg) -}}
+{{- "%5s"|format(values.loading_meters) -}}
+{{- "%-12.12s"|format(values.product_group) -}}
+{{- "%-80.80s"|format(values.goods_description) }}

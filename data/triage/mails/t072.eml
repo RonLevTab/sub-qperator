@@ -1,0 +1,29 @@
+From: Anke Velden <anke@veldenplastics.example>
+To: orders@desk.example
+Subject: Please see attached
+Date: Thu, 10 Dec 2026 19:06:00 +0000
+Message-ID:
+ <179707482324.30700.7926352535921299350.triage72@veldenplastics.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============5656900375872216483=="
+
+--===============5656900375872216483==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+please see attached.
+
+Regards,
+Anke Velden
+
+--===============5656900375872216483==
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Transport order 4527196.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJXBsYWNlaG9sZGVyCg==
+
+--===============5656900375872216483==--

@@ -49,11 +49,12 @@ def state_of(mail: Mail) -> str:
     return f"Attachments: {names}\n{mail.text()}"[:MAX_STATE_CHARS]
 
 
-def decide(category: str, confidence: float, probabilities: dict[str, float], model: str, *, min_confidence: float, min_order_share: float) -> Triage:
+def decide(category: str, confidence: float, probabilities: dict[str, float], model: str, *, min_order_share: float) -> Triage:
+    # Only the chance of an order counts: doubt between two kinds of non-order mail is no reason to read.
     order_p = sum(p for c, p in probabilities.items() if c in ORDER_CATEGORIES)
-    is_order = category in ORDER_CATEGORIES or confidence < min_confidence or order_p >= min_order_share
+    is_order = category in ORDER_CATEGORIES or order_p >= min_order_share
     reason = CATEGORIES.get(category, category) if not is_order or category in ORDER_CATEGORIES else (
-        f"Read anyway: looks like {category.replace('_', ' ')}, but not surely ({confidence:.0%})."
+        f"Read anyway: looks like {category.replace('_', ' ')}, but could be an order ({order_p:.0%})."
     )
     return Triage(
         decision="order" if is_order else "not_order",
@@ -71,12 +72,10 @@ class SnapClassifier:
         api_key: str | None = None,
         base_url: str | None = None,
         model: str = "subq-snap-1.3",
-        min_confidence: float = 0.6,
         min_order_share: float = 0.25,
         timeout_s: float = 30,
     ) -> None:
         self.model = model
-        self.min_confidence = min_confidence
         self.min_order_share = min_order_share
         self._url = (base_url or os.environ.get("SUBQ_BASE_URL", "https://api.subq.ai/v1")).rstrip("/") + "/systemone"
         self._http = httpx.Client(
@@ -100,7 +99,7 @@ class SnapClassifier:
             )
         triage = decide(
             answer["choice"], float(answer.get("confidence", 0.0)), answer.get("probabilities", {}), self.model,
-            min_confidence=self.min_confidence, min_order_share=self.min_order_share,
+            min_order_share=self.min_order_share,
         )
         triage.latency_ms = int((time.monotonic() - started) * 1000)
         return triage

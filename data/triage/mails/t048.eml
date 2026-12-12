@@ -1,0 +1,26 @@
+From: Claire Lacroix <claire@lacroix-emb.example>
+To: orders@desk.example
+Subject: POD PO4500395
+Date: Tue, 01 Dec 2026 20:32:00 +0000
+Message-ID:
+ <179707482322.30700.5849010534490357559.triage48@lacroix-emb.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============8620278421772050723=="
+
+--===============8620278421772050723==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Proof of delivery attached.
+
+Claire Lacroix
+
+--===============8620278421772050723==
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="POD_PO4500395.jpg"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJXBsYWNlaG9sZGVyCg==
+
+--===============8620278421772050723==--
