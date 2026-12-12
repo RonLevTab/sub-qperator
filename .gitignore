@@ -5,3 +5,9 @@ __pycache__/
 runs/
 data/generated/
 .pytest_cache/
+var/
+inbox/
+outbox/
+.ruff_cache/
+web/node_modules/
+web/dist/

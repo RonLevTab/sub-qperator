@@ -32,7 +32,7 @@ For every field:
 - Otherwise fill it the way this desk keyed this customer's most similar recent orders: same customer, same lane, same goods. Use source "history" and list those orders' numbers in past_orders, most similar first. What the desk usually does is its habit, not only what it always does. When the habit changed, the newest orders decide. A correction an operator made outweighs the habit.
 - When neither the mail nor the history settles it, leave the value empty with source "empty" and say why in the note.
 
-The mail's value always beats the habit. A field marked "mail only" is never taken from the history: when the mail does not give it, it stays empty. Codes come only from their directory and allowed values only from their list. The customer is the company the transport is for; a warehouse, a carrier or a colleague may write on its behalf, and the history shows whose orders those are.
+The mail's value always beats the habit. A field marked "mail only" is never taken from the history: when the mail does not give it, it stays empty. A date field holds one day: count a day the mail gives in words from the mail's date; a week or a span with no single day leaves it empty. A reference is never copied from a past order: when the desk writes it in a fixed shape, build it from this mail's own numbers in that shape. Codes come only from their directory and allowed values only from their list. The customer is the company the transport is for; a warehouse, a carrier or a colleague may write on its behalf, and the history shows whose orders those are.
 
 Answer with the JSON object only."""
 

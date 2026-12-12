@@ -1,0 +1,32 @@
+# docker compose up                  the app on http://localhost:8000 (recorded Savant answers when .env has no key)
+# docker compose --profile bench run --rm bench bench.run --arm full --split dev
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      CONTEXTDESK_DEMO: ${CONTEXTDESK_DEMO:-1}
+    volumes:
+      - desk:/data
+      - ./inbox:/data/inbox
+      - ./outbox:/data/outbox
+
+  bench:
+    profiles: [bench]
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    working_dir: /app
+    entrypoint: ["python", "-m"]
+    command: ["bench.run", "--help"]
+    volumes:
+      - ./runs:/app/runs
+      - ./results:/app/results
+
+volumes:
+  desk:
