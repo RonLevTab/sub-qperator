@@ -1,4 +1,4 @@
-/* Colour means provenance: mail, history, directory, empty. Amber means look here. Green means go. */
+/* Calm neutrals, one cobalt accent, ink for the primary action; a field's colour says where its value came from. */
 :root {
   color-scheme: light;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -11,33 +11,39 @@
   --fs-xl: 18px;
   --lh: 1.45;
 
-  --radius: 8px;
   --radius-sm: 6px;
-  --control-h: 30px;
-  --topbar-h: 48px;
-  --gap: 16px;
+  --radius: 8px;
+  --radius-card: 12px;
+  --radius-tab: 10px;
+  --control-h: 32px;
+  --topbar-h: 52px;
 
-  --bg: #f2f4f6;
+  --page: #f6f7f8;
   --surface: #ffffff;
-  --surface-2: #f7f8fa;
-  --border: #dde1e7;
-  --border-strong: #c3c9d1;
-  --text: #17202b;
-  --text-2: #56606e;
-  --text-3: #8a93a0;
+  --surface-2: #f3f4f6;
+  --strip: #eceef1;
+  --border: #e4e6ea;
+  --border-strong: #d2d6dc;
+  --text: #15171a;
+  --text-2: #555b65;
+  --text-3: #868c96;
+  --hover: rgb(21 23 26 / 0.05);
+  --tab-back: color-mix(in srgb, var(--strip) 94%, var(--text));
 
-  --accent: #206a3c;
-  --accent-strong: #17552f;
-  --on-accent: #ffffff;
+  --accent: #2f5bd3;
+  --ink: #15171a;
+  --ink-hover: #30343a;
+  --on-ink: #ffffff;
 
-  --mail: #1a4faf;
-  --history: #a47bf0;
-  --directory: #0f9b85;
-  --empty: #9aa2ae;
+  --mail: #3d64a8;
+  --history: #8b6fd0;
+  --directory: #23887a;
+  --empty: #9399a3;
+  --success: #2d7a4b;
   --flag: #b26b00;
   --flag-ink: #8a5300;
   --danger: #b4362a;
-  --tint: 13%;
+  --tint: 12%;
 
   --series-1: #257de0;
   --series-2: #f47230;
@@ -51,27 +57,32 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #13171d;
-  --surface: #1a1f27;
-  --surface-2: #1f252e;
-  --border: #2b323c;
-  --border-strong: #3c4551;
-  --text: #e3e7ed;
-  --text-2: #a2abb7;
-  --text-3: #78818e;
+  --page: #111316;
+  --surface: #181b1f;
+  --surface-2: #1e2227;
+  --strip: #0b0d0f;
+  --border: #2a2e35;
+  --border-strong: #3a3f47;
+  --text: #e6e8eb;
+  --text-2: #a3a9b3;
+  --text-3: #7a808a;
+  --hover: rgb(230 232 235 / 0.06);
+  --tab-back: transparent;
 
-  --accent: #4fae76;
-  --accent-strong: #67c28d;
-  --on-accent: #0b2215;
+  --accent: #7b9cff;
+  --ink: #e6e8eb;
+  --ink-hover: #ffffff;
+  --on-ink: #111316;
 
-  --mail: #6c9bf2;
-  --history: #8250dc;
-  --directory: #2aae98;
-  --empty: #6f7886;
+  --mail: #7f9fe0;
+  --history: #a08ce6;
+  --directory: #4fb3a3;
+  --empty: #6f7681;
+  --success: #5cc48a;
   --flag: #e0a13a;
   --flag-ink: #f0b860;
   --danger: #ef7a6b;
-  --tint: 24%;
+  --tint: 22%;
 
   --series-1: #338ced;
   --series-2: #e76624;

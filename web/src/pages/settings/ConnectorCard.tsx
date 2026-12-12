@@ -33,11 +33,11 @@ const IMAP_HOSTS: [string, string][] = [
   ["imap.gmail.com", "Google Workspace"],
 ];
 
-/** Where a forwarding service posts mail: the connector's own URL when it has one. */
+/** Where a forwarding service posts mail: the connector's own URL when it has one, else the app's hook for it. */
 const webhookUrl = (c: Connector) =>
   typeof c.settings.url === "string" && c.settings.url
     ? c.settings.url
-    : `${window.location.origin}/api/hooks/${encodeURIComponent(c.name)}`;
+    : `${window.location.origin}${c.hook_path ?? `/api/hooks/${encodeURIComponent(c.name)}`}`;
 
 interface Props {
   connector: Connector;
@@ -96,7 +96,7 @@ export function ConnectorCard({ connector: c, unsaved, onChange }: Props) {
           {Object.entries(c.secret_env).map(([key, env]) => (
             <li key={key}>
               {humanize(key)} from <code>{env}</code>
-              <span className={c.secret_set[key] ? "ccard__set" : "ccard__unset"}>{c.secret_set[key] ? "Set" : "Not set"}</span>
+              <span className={c.secrets_set[key] ? "ccard__set" : "ccard__unset"}>{c.secrets_set[key] ? "Set" : "Not set"}</span>
             </li>
           ))}
         </ul>

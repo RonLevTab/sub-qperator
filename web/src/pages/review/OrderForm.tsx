@@ -1,17 +1,23 @@
-import type { OrderDetail, OrderField } from "../../api/types";
+import type { ReactNode } from "react";
+import type { OrderField } from "../../api/types";
 import { FieldBlock } from "./FieldBlock";
 import type { MailTab } from "./MailPane";
 import type { ReviewForm } from "./useReviewForm";
 
 interface Props {
-  order: OrderDetail;
+  fields: OrderField[];
+  refDate: string;
   form: ReviewForm;
-  lit: string | null;
   readOnly: boolean;
   shownErrors: Record<string, string>;
+  // Typed by hand: nothing of Savant's to compare a value with.
+  entry?: boolean;
   onFocus: (key: string | null) => void;
-  onHover: (key: string | null) => void;
-  onShow: (tab: MailTab) => void;
+  // The mail beside the form, when there is one.
+  lit?: string | null;
+  onHover?: (key: string | null) => void;
+  onShow?: (tab: MailTab) => void;
+  children?: ReactNode;
 }
 
 const byGroup = (fields: OrderField[]) => {
@@ -20,34 +26,36 @@ const byGroup = (fields: OrderField[]) => {
   return [...groups];
 };
 
-export function OrderForm({ order, form, lit, readOnly, shownErrors, onFocus, onHover, onShow }: Props) {
+export function OrderForm(props: Props) {
+  const { fields, refDate, form, readOnly, shownErrors, entry, onFocus, lit, onHover, onShow, children } = props;
   return (
     <div className="oform">
-      {byGroup(order.fields).map(([group, fields]) => (
+      {byGroup(fields).map(([group, list]) => (
         <section key={group} className="oform__block" aria-label={group}>
           <h2 className="oform__title">{group}</h2>
           <div className="oform__grid">
-            {fields.map((f) => (
+            {list.map((f) => (
               <FieldBlock
                 key={f.key}
                 field={f}
                 value={form.values[f.key] ?? null}
                 error={shownErrors[f.key]}
-                edited={form.edited(f)}
+                edited={!entry && form.edited(f)}
                 lit={lit === f.key}
                 readOnly={readOnly}
-                refDate={order.mail.received_at}
+                refDate={refDate}
                 onChange={(parsed) => form.change(f.key, parsed)}
                 onReset={() => form.reset(f)}
                 onFocus={() => onFocus(f.key)}
                 onBlur={() => onFocus(null)}
-                onHover={(inside) => onHover(inside ? f.key : null)}
+                onHover={(inside) => onHover?.(inside ? f.key : null)}
                 onShow={onShow}
               />
             ))}
           </div>
         </section>
       ))}
+      {children}
     </div>
   );
 }

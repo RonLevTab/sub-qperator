@@ -1,20 +1,20 @@
 import { useState } from "react";
-import { useBeforeUnload, useBlocker } from "react-router-dom";
-import { ApiError, api } from "../../api/client";
+import { api } from "../../api/client";
 import type { ApproveResult, OrderDetail } from "../../api/types";
 import { Empty } from "../../components/Empty";
 import { Loader } from "../../components/Loader";
+import { isReading } from "../../components/StatusChip";
 import { STATIC } from "../../lib/env";
 import { clock, plural } from "../../lib/format";
 import { scrollMotion, useGlobalKey, useNow } from "../../lib/hooks";
 import { ActionBar } from "./ActionBar";
-import { ApproveDialog, LeaveDialog, RerunDialog } from "./dialogs";
+import { ApproveDialog, LeaveGuard, RerunDialog } from "./dialogs";
 import { fieldId } from "./FieldBlock";
 import { LoadStrip } from "./LoadStrip";
 import { MailPane, type MailTab } from "./MailPane";
 import { OrderForm } from "./OrderForm";
 import { ReviewHeader } from "./ReviewHeader";
-import { fieldErrors, payload, useReviewForm } from "./useReviewForm";
+import { fieldErrors, payload, useReviewForm, visibleErrors } from "./useReviewForm";
 
 interface Props {
   order: OrderDetail;
@@ -23,7 +23,7 @@ interface Props {
 }
 
 export function ReviewView({ order, reload, replace }: Props) {
-  const form = useReviewForm(order);
+  const form = useReviewForm(order.fields);
   const [focused, setFocused] = useState<string | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -34,14 +34,9 @@ export function ReviewView({ order, reload, replace }: Props) {
   const [dialog, setDialog] = useState<"rerun" | "approve" | null>(null);
   const [result, setResult] = useState<ApproveResult | null>(null);
 
-  const reading = order.status === "queued" || order.status === "running";
+  const reading = isReading(order.status);
   const editable = (order.status === "review" || order.status === "held") && order.fields.length > 0;
   const unsaved = editable && form.dirty;
-
-  const blocker = useBlocker(({ currentLocation, nextLocation }) => unsaved && currentLocation.pathname !== nextLocation.pathname);
-  useBeforeUnload((e) => {
-    if (unsaved) e.preventDefault();
-  });
 
   const act = async (action: () => Promise<void>) => {
     setBusy(true);
@@ -49,7 +44,7 @@ export function ReviewView({ order, reload, replace }: Props) {
     try {
       await action();
     } catch (e) {
-      const issues = e instanceof ApiError ? fieldErrors(e.issues, order.fields.map((f) => f.key)) : {};
+      const issues = fieldErrors(e, order.fields.map((f) => f.key));
       if (Object.keys(issues).length) {
         form.setErrors(issues);
         setAttempted(true);
@@ -68,7 +63,7 @@ export function ReviewView({ order, reload, replace }: Props) {
 
   const save = () =>
     act(async () => {
-      replace(await api.saveDraft(order.id, payload(form.values)));
+      replace({ ...order, fields: (await api.saveDraft(order.id, payload(form.values))).fields });
       setNotice("Draft saved.");
     });
 
@@ -106,53 +101,52 @@ export function ReviewView({ order, reload, replace }: Props) {
     }
   }, editable && !STATIC);
 
-  const shownErrors = Object.fromEntries(Object.entries(form.errors).filter(([key]) => attempted || key !== editing));
+  const shownErrors = visibleErrors(form.errors, editing, attempted);
 
   return (
-    <div className="review">
-      <ReviewHeader order={order} />
-      <div className="review__split">
-        <MailPane order={order} tab={tab} lit={hovered ?? focused} focused={focused} onTab={setTab} onPick={focusField} />
-        <section className="review__side" aria-label="The order">
-          {order.order_count > 1 && <LoadStrip order={order} />}
-          <div className="review__scroll">
-            {reading ? (
-              <Loader text="Savant is reading the whole desk" detail={<Elapsed since={order.started_at} />} />
-            ) : order.fields.length ? (
-              <OrderForm
-                order={order}
-                form={form}
-                lit={hovered ?? focused}
-                readOnly={!editable}
-                shownErrors={shownErrors}
-                onFocus={(key) => {
-                  setEditing(key);
-                  if (key) setFocused(key);
-                }}
-                onHover={setHovered}
-                onShow={setTab}
-              />
-            ) : (
-              <Empty title={order.status === "failed" ? "Savant could not read this mail." : "There is nothing to review yet."}>
-                Run it again, with a note if something should be read differently.
-              </Empty>
-            )}
-          </div>
-          {!reading && (
-            <ActionBar
-              order={order}
-              result={result}
-              editable={editable}
-              dirty={form.dirty}
-              busy={busy}
-              notice={notice}
-              onSave={save}
-              onRerun={() => setDialog("rerun")}
-              onApprove={() => approve()}
+    <div className="page review">
+      <MailPane order={order} tab={tab} lit={hovered ?? focused} focused={focused} onTab={setTab} onPick={focusField} />
+      <section className="card review__order" aria-label="The order">
+        {order.order_count > 1 && <LoadStrip order={order} />}
+        <ReviewHeader order={order} />
+        <div className="review__scroll">
+          {reading ? (
+            <Loader text="Savant is reading the whole desk" detail={<Elapsed since={order.started_at} />} />
+          ) : order.fields.length ? (
+            <OrderForm
+              fields={order.fields}
+              refDate={order.mail.received_at}
+              form={form}
+              lit={hovered ?? focused}
+              readOnly={!editable}
+              shownErrors={shownErrors}
+              onFocus={(key) => {
+                setEditing(key);
+                if (key) setFocused(key);
+              }}
+              onHover={setHovered}
+              onShow={setTab}
             />
+          ) : (
+            <Empty title={order.status === "failed" ? "Savant could not read this mail." : "There is nothing to review yet."}>
+              Run it again, with a note if something should be read differently.
+            </Empty>
           )}
-        </section>
-      </div>
+        </div>
+        {!reading && (
+          <ActionBar
+            order={order}
+            result={result}
+            editable={editable}
+            dirty={form.dirty}
+            busy={busy}
+            notice={notice}
+            onSave={save}
+            onRerun={() => setDialog("rerun")}
+            onApprove={() => approve()}
+          />
+        )}
+      </section>
       <RerunDialog
         open={dialog === "rerun"}
         busy={busy}
@@ -165,7 +159,7 @@ export function ReviewView({ order, reload, replace }: Props) {
         onClose={() => setDialog(null)}
         onApprove={() => approve(true)}
       />
-      <LeaveDialog open={blocker.state === "blocked"} onStay={() => blocker.reset?.()} onLeave={() => blocker.proceed?.()} />
+      <LeaveGuard when={unsaved} />
     </div>
   );
 }

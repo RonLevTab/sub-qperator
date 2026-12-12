@@ -23,7 +23,8 @@ interface Props {
   onFocus: () => void;
   onBlur: () => void;
   onHover: (inside: boolean) => void;
-  onShow: (tab: MailTab) => void;
+  // Opens where the value came from; without a mail beside the form there is no source to show.
+  onShow?: (tab: MailTab) => void;
 }
 
 export function FieldBlock(props: Props) {
@@ -38,8 +39,8 @@ export function FieldBlock(props: Props) {
       onFocus={props.onFocus}
       onBlur={props.onBlur}
     >
-      <div className="fb__head">
-        <label htmlFor={fieldId(field.key)} className="fb__label">
+      <div className={cx("fbox", field.type === "code" && "fbox--code", readOnly && "fbox--ro", error && "fbox--bad")}>
+        <label htmlFor={fieldId(field.key)} className="fbox__label">
           {field.label}
           {field.required && (
             <span className="fb__req" title="Mandatory">
@@ -47,6 +48,21 @@ export function FieldBlock(props: Props) {
             </span>
           )}
         </label>
+        <FieldInput id={fieldId(field.key)} field={field} value={value} refDate={refDate} readOnly={readOnly} onChange={onChange} />
+        {field.hint && (
+          <span className="fbox__tool fbox__info" tabIndex={0} role="note" aria-label={field.hint} data-tip={field.hint}>
+            <Icon name="info" size={14} />
+          </span>
+        )}
+      </div>
+      {error && (
+        <p className="fb__error" role="alert">
+          {error}
+        </p>
+      )}
+      <div className="fb__meta">
+        {onShow && <SourceChip field={field} onShow={onShow} />}
+        {master && <span className="fb__master">{describe(master)}</span>}
         <FlagMarks flags={openFlags(field, value)} />
         {edited && (
           <span className="fb__edited">
@@ -58,16 +74,6 @@ export function FieldBlock(props: Props) {
             )}
           </span>
         )}
-      </div>
-      <FieldInput id={fieldId(field.key)} field={field} value={value} refDate={refDate} readOnly={readOnly} onChange={onChange} />
-      {error && (
-        <p className="fb__error" role="alert">
-          {error}
-        </p>
-      )}
-      <div className="fb__meta">
-        <SourceChip field={field} onShow={onShow} />
-        {master && <span className="fb__master">{describe(master)}</span>}
       </div>
       {field.habit.length > 0 && <p className="fb__habit">{habitLine(field.habit)}</p>}
     </div>

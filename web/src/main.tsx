@@ -6,6 +6,7 @@ import { STATIC } from "./lib/env";
 import { OrdersPage } from "./pages/orders/OrdersPage";
 import { ResultsPage } from "./pages/results/ResultsPage";
 import { ReviewPage } from "./pages/review/ReviewPage";
+import { TypedOrderPage } from "./pages/review/TypedOrderPage";
 import { SettingsPage } from "./pages/settings/SettingsPage";
 import "./styles/tokens.css";
 import "./styles/base.css";
@@ -15,6 +16,7 @@ const routes: RouteObject[] = [
     element: <AppShell />,
     children: [
       { index: true, element: <OrdersPage /> },
+      { path: "orders/new", element: <TypedOrderPage /> },
       { path: "orders/:id", element: <ReviewPage /> },
       { path: "settings", element: <Navigate to="/settings/fields" replace /> },
       { path: "settings/:section", element: <SettingsPage /> },

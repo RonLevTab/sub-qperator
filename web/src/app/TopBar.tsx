@@ -1,4 +1,5 @@
-import { NavLink, useMatch } from "react-router-dom";
+import { useMatch } from "react-router-dom";
+import { TabLink } from "../components/Tabs";
 import { compact, formatInt, usd } from "../lib/format";
 import { useHealth, useOffline } from "./health";
 import { ThemeToggle } from "./ThemeToggle";
@@ -8,17 +9,23 @@ const MODE = { live: "Live", replay: "Replay", none: "No model" } as const;
 export function TopBar() {
   const reviewing = useMatch("/orders/*");
   return (
-    <header className="topbar">
+    <header className="topbar strip">
       <span className="topbar__brand">ContextDesk</span>
-      <nav className="topbar__nav" aria-label="Main">
-        <NavLink to="/" end className={({ isActive }) => (isActive || reviewing ? "active" : "")}>
+      <nav className="ctabs" aria-label="Main">
+        <TabLink to="/" end icon="inbox" active={Boolean(reviewing)}>
           Orders
-        </NavLink>
-        <NavLink to="/settings">Settings</NavLink>
-        <NavLink to="/results">Results</NavLink>
+        </TabLink>
+        <TabLink to="/settings" icon="gear">
+          Settings
+        </TabLink>
+        <TabLink to="/results" icon="chart">
+          Results
+        </TabLink>
       </nav>
-      <HealthBadge />
-      <ThemeToggle />
+      <div className="topbar__end">
+        <HealthBadge />
+        <ThemeToggle />
+      </div>
     </header>
   );
 }

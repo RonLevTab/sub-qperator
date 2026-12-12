@@ -9,7 +9,7 @@
     "build:static": "tsc --noEmit && vite build --mode static",
     "preview": "vite preview",
     "test": "vitest run",
-    "gen:types": "openapi-typescript http://127.0.0.1:8000/openapi.json -o src/api/schema.d.ts"
+    "gen:types": "openapi-typescript src/api/openapi.json -o src/api/schema.d.ts"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -20,6 +20,7 @@
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^5.2.0",
+    "jsdom": "^29.1.1",
     "openapi-typescript": "^7.13.0",
     "typescript": "~5.9.3",
     "vite": "^7.3.8",

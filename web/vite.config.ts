@@ -9,6 +9,6 @@ export default defineConfig(({ mode }) => {
     // The static demo is served from any folder, so its asset paths are relative.
     base: isStatic ? "./" : "/",
     server: { proxy: { "/api": "http://127.0.0.1:8000" } },
-    test: { environment: "node", include: ["src/**/*.test.ts"] },
+    test: { environment: "node", include: ["src/**/*.test.{ts,tsx}"] },
   };
 });

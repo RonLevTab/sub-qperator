@@ -1,15 +1,18 @@
 import { useRef, useState, type DragEvent } from "react";
 import { api } from "../../api/client";
 
-const MAIL_FILES = [".eml", ".txt"];
+// Mails, and documents that arrive on their own.
+export const MAIL_FILES = [".eml", ".txt", ".pdf", ".doc", ".docx", ".xlsx", ".csv", ".tsv", ".json", ".xml", ".md", ".png", ".jpg", ".jpeg", ".webp"];
 
-/** Sends each mail file to be read; returns the new order ids and what could not be sent. */
-export async function sendMails(files: File[]): Promise<{ ids: string[]; errors: string[] }> {
-  const ids: string[] = [];
+export const readable = (name: string) => MAIL_FILES.some((ext) => name.toLowerCase().endsWith(ext));
+
+/** Sends each mail or document to be read; returns the new order ids and what could not be sent. */
+export async function sendMails(files: File[]): Promise<{ ids: number[]; errors: string[] }> {
+  const ids: number[] = [];
   const errors: string[] = [];
   for (const file of files) {
-    if (!MAIL_FILES.some((ext) => file.name.toLowerCase().endsWith(ext))) {
-      errors.push(`${file.name}: only .eml and .txt files can be read.`);
+    if (!readable(file.name)) {
+      errors.push(`${file.name}: only mails (.eml, .txt) and documents (PDF, Word, Excel, images, CSV) can be read.`);
       continue;
     }
     try {

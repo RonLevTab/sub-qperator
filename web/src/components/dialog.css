@@ -2,14 +2,14 @@
   width: min(560px, calc(100vw - 32px));
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   background: var(--surface);
   color: var(--text);
-  box-shadow: 0 16px 48px rgb(10 20 30 / 0.22);
+  box-shadow: 0 20px 50px rgb(15 18 24 / 0.2);
 }
 
 .dialog::backdrop {
-  background: rgb(15 22 30 / 0.38);
+  background: rgb(15 18 24 / 0.36);
 }
 
 .dialog__panel {
@@ -37,4 +37,8 @@
   display: flex;
   justify-content: flex-end;
   gap: 8px;
+}
+
+.dialog__aside {
+  margin-right: auto;
 }

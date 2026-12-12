@@ -1,19 +1,22 @@
 import { useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { api } from "../../api/client";
 import { Button } from "../../components/Button";
 import { Dialog } from "../../components/Dialog";
 import { Icon } from "../../components/Icon";
 import { cx } from "../../lib/cx";
 import { STATIC } from "../../lib/env";
-import { sendMails, useMailDrop } from "./mailDrop";
+import { MAIL_FILES, sendMails, useMailDrop } from "./mailDrop";
 
 interface Props {
   open: boolean;
   onClose: () => void;
-  onAdded: (ids: string[], errors: string[]) => void;
+  onAdded: (ids: number[], errors: string[]) => void;
 }
 
+/** Three ways in: a mail or document file, a pasted mail, or an order typed field by field. */
 export function NewOrderDialog({ open, onClose, onAdded }: Props) {
+  const navigate = useNavigate();
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
@@ -51,6 +54,9 @@ export function NewOrderDialog({ open, onClose, onAdded }: Props) {
       onClose={close}
       actions={
         <>
+          <Button className="dialog__aside" write onClick={() => navigate("/orders/new")}>
+            Type an order
+          </Button>
           <Button onClick={close}>Cancel</Button>
           <Button variant="primary" write disabled={!text.trim() || busy} onClick={sendText}>
             Read the mail
@@ -60,14 +66,14 @@ export function NewOrderDialog({ open, onClose, onAdded }: Props) {
     >
       <div className={cx("dropzone", drop.over && "dropzone--over")} {...drop.handlers}>
         <Icon name="upload" size={20} />
-        <p>Drop a .eml or .txt file here</p>
+        <p>Drop a mail or a document here</p>
         <Button size="sm" write disabled={busy} onClick={() => picker.current?.click()}>
           Pick a file
         </Button>
         <input
           ref={picker}
           type="file"
-          accept=".eml,.txt,message/rfc822,text/plain"
+          accept={MAIL_FILES.join(",")}
           multiple
           hidden
           onChange={(e) => void sendFiles([...(e.target.files ?? [])])}

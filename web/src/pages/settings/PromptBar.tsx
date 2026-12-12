@@ -34,7 +34,7 @@ export function PromptBar({ blocks, tables }: Props) {
           <li key={p.id}>
             <span className="pbar__key" data-part={p.id} aria-hidden="true" />
             {p.label}
-            <span className="num faint">{p.tokens ? compact(p.tokens) : "not reported"}</span>
+            <span className="num faint">{p.tokens || blocks ? compact(p.tokens) : "not reported"}</span>
           </li>
         ))}
       </ul>

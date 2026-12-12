@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "../../api/client";
 import type { MailAttachment } from "../../api/types";
 import { Empty } from "../../components/Empty";
 import { Icon } from "../../components/Icon";
+import { STATIC } from "../../lib/env";
 import { bytes } from "../../lib/format";
 
 const isPdf = (a: MailAttachment) => a.content_type === "application/pdf";
@@ -30,9 +31,29 @@ export function Attachments({ mailId, attachments }: { mailId: string; attachmen
           </li>
         ))}
       </ul>
-      {current && isPdf(current) && <iframe className="atts__frame" src={href(current)} title={current.filename} />}
+      {current && isPdf(current) && <PdfFrame key={current.n} href={href(current)} filename={current.filename} />}
       {current && isImage(current) && <img className="atts__img" src={href(current)} alt={current.filename} />}
       {current && !isPdf(current) && !isImage(current) && <p className="atts__note muted">Its text is part of the mail on the Email tab.</p>}
     </div>
   );
+}
+
+/** A PDF in a frame; a static host serves an exported file with no type, so the static demo frames a typed copy. */
+function PdfFrame({ href, filename }: { href: string; filename: string }) {
+  const [url, setUrl] = useState(STATIC ? "" : href);
+  useEffect(() => {
+    if (!STATIC) return;
+    let live = true;
+    let made = "";
+    void fetch(href)
+      .then((r) => r.blob())
+      .then((b) => {
+        if (live) setUrl((made = URL.createObjectURL(new Blob([b], { type: "application/pdf" }))));
+      });
+    return () => {
+      live = false;
+      if (made) URL.revokeObjectURL(made);
+    };
+  }, [href]);
+  return url ? <iframe className="atts__frame" src={url} title={filename} /> : null;
 }

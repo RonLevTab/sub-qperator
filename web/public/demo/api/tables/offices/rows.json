@@ -1,0 +1,26 @@
+{
+ "name": "offices",
+ "columns": [
+  "code",
+  "name",
+  "city"
+ ],
+ "rows": [
+  {
+   "code": "RTM",
+   "name": "Rotterdam",
+   "city": "Rotterdam"
+  },
+  {
+   "code": "DUI",
+   "name": "Duisburg",
+   "city": "Duisburg"
+  },
+  {
+   "code": "GNK",
+   "name": "Genk",
+   "city": "Genk"
+  }
+ ],
+ "total": 6
+}

@@ -5,7 +5,9 @@ import type { OrderStatus } from "../../api/types";
 import { Button } from "../../components/Button";
 import { Empty } from "../../components/Empty";
 import { Loader } from "../../components/Loader";
+import { isReading } from "../../components/StatusChip";
 import { STATIC } from "../../lib/env";
+import { plural } from "../../lib/format";
 import { useDebounced, useInterval, useResource } from "../../lib/hooks";
 import { NewOrderDialog } from "./NewOrderDialog";
 import { OrdersTable } from "./OrdersTable";
@@ -22,12 +24,12 @@ export function OrdersPage() {
   const q = useDebounced(search.trim(), 250);
   const [limit, setLimit] = useState(PAGE);
   const [dialog, setDialog] = useState(false);
-  const [fresh, setFresh] = useState<string[]>([]);
+  const [fresh, setFresh] = useState<number[]>([]);
   const [problems, setProblems] = useState<string[]>([]);
 
   const list = useResource(() => api.orders({ status, q, limit }), [status, q, limit], { keep: true });
   const items = list.data?.items ?? [];
-  useInterval(list.reload, items.some((o) => o.status === "queued" || o.status === "running") ? 3000 : null);
+  useInterval(list.reload, items.some((o) => isReading(o.status)) ? 3000 : null);
 
   const setParam = (key: string, value?: string) =>
     setParams(
@@ -42,7 +44,7 @@ export function OrdersPage() {
     if ((params.get("q") ?? "") !== q) setParam("q", q);
   });
 
-  const added = (ids: string[], errors: string[]) => {
+  const added = (ids: number[], errors: string[]) => {
     setDialog(false);
     setFresh(ids);
     setProblems(errors);
@@ -54,8 +56,10 @@ export function OrdersPage() {
   }, !STATIC && !dialog);
 
   const filtered = Boolean(status || q);
+  const counts = list.data?.counts ?? {};
+  const total = Object.values(counts).reduce((sum, n) => sum + (n ?? 0), 0);
   return (
-    <div className="orders" {...drop.handlers}>
+    <div className="page orders" {...drop.handlers}>
       <OrdersToolbar
         counts={list.data?.counts}
         status={status}
@@ -72,14 +76,14 @@ export function OrdersPage() {
         </div>
       )}
       {list.error && <p className="alert orders__alert">{list.error.message}</p>}
-      <div className="orders__body">
+      <div className="card orders__body">
         {!list.data ? (
           !list.error && <Loader text="Loading orders" />
         ) : items.length ? (
           <OrdersTable items={items} fresh={fresh} />
         ) : (
           <Empty title={filtered ? "No orders match." : "No mail yet."}>
-            {!filtered && "Drop a .eml or .txt file here, or use New order."}
+            {!filtered && "Drop a mail or a document here, or use New order."}
           </Empty>
         )}
         {items.length >= limit && (
@@ -88,10 +92,15 @@ export function OrdersPage() {
           </div>
         )}
       </div>
+      {list.data && (
+        <p className="orders__foot">
+          {plural(total, "order")} · {counts.review ?? 0} to review
+        </p>
+      )}
       <NewOrderDialog open={dialog} onClose={() => setDialog(false)} onAdded={added} />
       {drop.over && (
         <div className="orders__drop" aria-hidden="true">
-          <p>Drop the mail to read it</p>
+          <p>Drop the mail or document to read it</p>
         </div>
       )}
     </div>

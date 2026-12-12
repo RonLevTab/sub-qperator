@@ -39,7 +39,7 @@ function TypedInput({ id, field, value, refDate, readOnly, onChange }: InputProp
   return (
     <input
       id={id}
-      className={cx("input", numeric && "input--num")}
+      className={cx("fbox__input", numeric && "fbox__input--num")}
       value={text}
       readOnly={readOnly}
       inputMode={numeric ? "decimal" : undefined}
@@ -63,13 +63,13 @@ function TypedInput({ id, field, value, refDate, readOnly, onChange }: InputProp
 function DateInput(props: InputProps) {
   const picker = useRef<HTMLInputElement>(null);
   return (
-    <div className="dateinput">
+    <>
       <TypedInput {...props} />
       {!props.readOnly && (
         <>
           <button
             type="button"
-            className="dateinput__pick"
+            className="fbox__tool"
             tabIndex={-1}
             aria-label="Pick a date"
             onClick={() => picker.current?.showPicker()}
@@ -79,7 +79,7 @@ function DateInput(props: InputProps) {
           <input
             ref={picker}
             type="date"
-            className="dateinput__native"
+            className="fbox__native"
             tabIndex={-1}
             aria-hidden="true"
             value={typeof props.value === "string" ? props.value : ""}
@@ -87,7 +87,7 @@ function DateInput(props: InputProps) {
           />
         </>
       )}
-    </div>
+    </>
   );
 }
 
@@ -95,18 +95,32 @@ function EnumSelect({ id, field, value, readOnly, onChange }: InputProps) {
   const current = value === null ? "" : String(value);
   const options = current && !field.values.includes(current) ? [...field.values, current] : field.values;
   return (
-    <select id={id} className="select" value={current} disabled={readOnly} onChange={(e) => onChange({ value: e.target.value || null })}>
-      <option value="" />
-      {options.map((v) => (
-        <option key={v} value={v}>
-          {v}
-        </option>
-      ))}
-    </select>
+    <>
+      <select
+        id={id}
+        className="fbox__input fbox__select"
+        value={current}
+        disabled={readOnly}
+        onChange={(e) => onChange({ value: e.target.value || null })}
+      >
+        <option value="" />
+        {options.map((v) => (
+          <option key={v} value={v}>
+            {v}
+          </option>
+        ))}
+      </select>
+      {!readOnly && (
+        <span className="fbox__tool fbox__chevron" aria-hidden="true">
+          <Icon name="chevronDown" size={14} />
+        </span>
+      )}
+    </>
   );
 }
 
 function CodeInput({ id, field, value, readOnly, onChange }: InputProps) {
+  const box = useRef<HTMLInputElement>(null);
   const [term, setTerm] = useState<string | null>(null);
   const [rows, setRows] = useState<CodeRow[]>([]);
   const q = useDebounced(term, 200);
@@ -120,11 +134,20 @@ function CodeInput({ id, field, value, readOnly, onChange }: InputProps) {
       live = false;
     };
   }, [field.table, q]);
+  const pick = () => {
+    box.current?.focus();
+    try {
+      box.current?.showPicker();
+    } catch {
+      // Not every browser opens a datalist on request; typing still does.
+    }
+  };
   return (
     <>
       <input
+        ref={box}
         id={id}
-        className="input input--code"
+        className="fbox__input fbox__input--code"
         list={`${id}-codes`}
         value={value === null ? "" : String(value)}
         readOnly={readOnly}
@@ -143,6 +166,11 @@ function CodeInput({ id, field, value, readOnly, onChange }: InputProps) {
           </option>
         ))}
       </datalist>
+      {!readOnly && (
+        <button type="button" className="fbox__tool" tabIndex={-1} aria-label="Pick from the table" onClick={pick}>
+          <Icon name="chevronDown" size={14} />
+        </button>
+      )}
     </>
   );
 }

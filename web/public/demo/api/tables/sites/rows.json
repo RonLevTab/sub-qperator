@@ -1,0 +1,69 @@
+{
+ "name": "sites",
+ "columns": [
+  "code",
+  "name",
+  "street",
+  "postcode",
+  "city",
+  "country",
+  "active"
+ ],
+ "rows": [
+  {
+   "code": "RTM-FFDC",
+   "name": "Fresh Fields DC Rotterdam",
+   "street": "Waalhaven Z.z. 41",
+   "postcode": "3089 JH",
+   "city": "Rotterdam",
+   "country": "NL",
+   "active": "yes"
+  },
+  {
+   "code": "VRN-ORTO",
+   "name": "Ortomercato Verona",
+   "street": "Via Sommacampagna 63",
+   "postcode": "37137",
+   "city": "Verona",
+   "country": "IT",
+   "active": "yes"
+  },
+  {
+   "code": "VRN-OM",
+   "name": "Ortomercato Verona (old code)",
+   "street": "Via Sommacampagna 63",
+   "postcode": "37137",
+   "city": "Verona",
+   "country": "IT",
+   "active": "no"
+  },
+  {
+   "code": "DUI-NORD",
+   "name": "Nordstahl Werk Duisburg",
+   "street": "Hafenstrasse 8",
+   "postcode": "47119",
+   "city": "Duisburg",
+   "country": "DE",
+   "active": "yes"
+  },
+  {
+   "code": "GNK-STW",
+   "name": "Steelworks Genk",
+   "street": "Industrieweg 12",
+   "postcode": "3600",
+   "city": "Genk",
+   "country": "BE",
+   "active": "yes"
+  },
+  {
+   "code": "MIL-VERDE",
+   "name": "Verde Alimentari Milano",
+   "street": "Via Mecenate 76",
+   "postcode": "20138",
+   "city": "Milano",
+   "country": "IT",
+   "active": "yes"
+  }
+ ],
+ "total": 600
+}

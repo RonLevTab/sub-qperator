@@ -1,39 +1,14 @@
+/* One card: the sections are tabs on its top edge. */
 .settings {
-  display: grid;
+  display: flex;
   flex: 1;
-  grid-template-columns: 188px minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
+  flex-direction: column;
   min-height: 0;
-}
-
-.settings__nav {
-  display: grid;
-  align-content: start;
-  gap: 2px;
-  padding: 16px 10px;
-  border-right: 1px solid var(--border);
-  background: var(--surface);
-}
-
-.settings__nav a {
-  padding: 7px 10px;
-  border-radius: var(--radius-sm);
-  color: var(--text-2);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.settings__nav a:hover {
-  background: var(--surface-2);
-  color: var(--text);
-}
-
-.settings__nav a.active {
-  background: var(--accent-soft);
-  color: var(--text);
+  overflow: hidden;
 }
 
 .settings__body {
+  flex: 1;
   min-height: 0;
   overflow: auto;
 }
@@ -45,7 +20,7 @@
   align-content: start;
   gap: 14px;
   max-width: 1280px;
-  padding: 18px 22px 48px;
+  padding: 20px 24px 40px;
 }
 
 .sect__head {
@@ -238,6 +213,7 @@
 [data-part="history"] { background: var(--history); }
 [data-part="recent"] { background: color-mix(in srgb, var(--history) 55%, var(--surface)); }
 [data-part="corrections"] { background: var(--flag); }
+[data-part="focus"] { background: color-mix(in srgb, var(--history) 65%, var(--text)); }
 [data-part="mail"] { background: var(--mail); }
 
 .dtable__name {
@@ -291,7 +267,7 @@
   padding: 14px 16px;
 }
 
-.ccard--off {
+.card.ccard--off {
   background: var(--surface-2);
 }
 
@@ -361,7 +337,7 @@
 }
 
 .ccard__set {
-  color: var(--accent);
+  color: var(--success);
 }
 
 .ccard__unset {
@@ -383,7 +359,7 @@
 }
 
 .ccard__ok svg {
-  color: var(--accent);
+  color: var(--success);
 }
 
 .ccard__bad svg {
@@ -586,7 +562,9 @@
 
 .segmented input:checked + span {
   background: var(--surface);
-  box-shadow: 0 0 0 1px var(--border-strong);
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 1px 2px rgb(15 18 24 / 0.08);
   color: var(--text);
   font-weight: 500;
 }

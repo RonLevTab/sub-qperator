@@ -1,6 +1,4 @@
-import { Link } from "react-router-dom";
 import type { OrderDetail, Usage } from "../../api/types";
-import { Icon } from "../../components/Icon";
 import { StatusChip } from "../../components/StatusChip";
 import { compact, formatInt, seconds, share, usd } from "../../lib/format";
 import { WINDOW_TOKENS } from "../../lib/savant";
@@ -10,9 +8,6 @@ export function ReviewHeader({ order }: { order: OrderDetail }) {
   return (
     <header className="rhead">
       <div className="rhead__line">
-        <Link to="/" className="btn btn--ghost btn--icon" aria-label="Back to orders">
-          <Icon name="arrowLeft" />
-        </Link>
         <StatusChip status={order.status} reason={order.status_reason ?? order.triage?.reason} />
         <h1 className="rhead__title">
           {(several && order.mail_summary) || order.summary || order.mail.subject || "(no subject)"}

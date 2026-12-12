@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useBeforeUnload, useBlocker } from "react-router-dom";
 import { Button } from "../../components/Button";
 import { Dialog } from "../../components/Dialog";
 import { plural, usd } from "../../lib/format";
@@ -72,22 +73,22 @@ export function ApproveDialog({ warnings, onClose, onApprove }: ApproveProps) {
   );
 }
 
-interface LeaveProps {
-  open: boolean;
-  onStay: () => void;
-  onLeave: () => void;
-}
-
-export function LeaveDialog({ open, onStay, onLeave }: LeaveProps) {
+/** Asks before leaving the page while `when` holds; closing the tab gets the browser's own question. */
+export function LeaveGuard({ when }: { when: boolean }) {
+  const blocker = useBlocker(({ currentLocation, nextLocation }) => when && currentLocation.pathname !== nextLocation.pathname);
+  useBeforeUnload((e) => {
+    if (when) e.preventDefault();
+  });
+  const stay = () => blocker.reset?.();
   return (
     <Dialog
-      open={open}
+      open={blocker.state === "blocked"}
       title="Leave without saving?"
-      onClose={onStay}
+      onClose={stay}
       actions={
         <>
-          <Button onClick={onStay}>Keep editing</Button>
-          <Button onClick={onLeave}>Leave</Button>
+          <Button onClick={stay}>Keep editing</Button>
+          <Button onClick={() => blocker.proceed?.()}>Leave</Button>
         </>
       }
     >

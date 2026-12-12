@@ -1,5 +1,5 @@
 import { api } from "../../api/client";
-import type { MasterRecord, Row, Value } from "../../api/types";
+import type { MasterRecord, Value } from "../../api/types";
 import { profileOnce } from "../../lib/profile";
 
 export interface CodeRow {
@@ -9,24 +9,17 @@ export interface CodeRow {
 }
 
 const seen = new Map<string, CodeRow>();
-
-const text = (row: Row, column: string) => (row[column] == null ? null : String(row[column]));
+const RECORD = ["name", "street", "postcode", "city", "country"];
 
 /** Directory rows matching `q`, remembered so a picked code can show its record. */
 export async function searchCodes(table: string, q: string): Promise<CodeRow[]> {
-  const [profile, rows] = await Promise.all([profileOnce().catch(() => null), api.tableRows(table, q, 20)]);
+  const [profile, found] = await Promise.all([profileOnce().catch(() => null), api.tableRows(table, q, 20)]);
   const key = profile?.tables.find((t) => t.name === table)?.key ?? "code";
-  return rows.map((row) => {
-    const master = {
-      name: text(row, "name"),
-      street: text(row, "street"),
-      postcode: text(row, "postcode"),
-      city: text(row, "city"),
-      country: text(row, "country"),
-    };
-    const found = { code: String(row[key] ?? ""), label: describe(master), master };
-    seen.set(`${table}:${found.code}`, found);
-    return found;
+  return found.rows.map((row) => {
+    const master = Object.fromEntries(RECORD.filter((column) => row[column]).map((column) => [column, row[column]]));
+    const hit = { code: row[key] ?? "", label: describe(master), master };
+    seen.set(`${table}:${hit.code}`, hit);
+    return hit;
   });
 }
 

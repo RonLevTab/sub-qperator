@@ -117,7 +117,7 @@ function UsageCard({ usage }: { usage: UsageSummary }) {
     title: "Cost per day at list price",
     y_format: "number",
     categories: usage.by_day.map((d) => d.day.slice(5)),
-    series: [{ name: "Cost", values: usage.by_day.map((d) => d.cost) }],
+    series: [{ name: "Cost", values: usage.by_day.map((d) => d.cost_usd) }],
   };
   const stats = [
     ["Readings", formatInt(usage.calls)],

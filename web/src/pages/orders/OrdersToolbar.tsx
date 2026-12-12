@@ -5,8 +5,8 @@ import { Icon } from "../../components/Icon";
 import { STATUS_LABEL } from "../../components/StatusChip";
 import { isTyping, useGlobalKey } from "../../lib/hooks";
 
-const FILTERS: (OrderStatus | undefined)[] = [undefined, "review", "queued", "running", "held", "failed", "approved", "not_order"];
-const LABEL = (s: OrderStatus | undefined) => (!s ? "All" : s === "not_order" ? "Not orders" : STATUS_LABEL[s]);
+const FILTERS: (OrderStatus | "")[] = ["", "review", "queued", "running", "held", "failed", "approved", "not_order"];
+const LABEL = (s: OrderStatus | "") => (!s ? "All orders" : s === "not_order" ? "Not orders" : STATUS_LABEL[s]);
 
 interface Props {
   counts?: Partial<Record<OrderStatus, number>>;
@@ -27,23 +27,6 @@ export function OrdersToolbar({ counts = {}, status, search, onStatus, onSearch,
   const all = Object.values(counts).reduce((sum, n) => sum + (n ?? 0), 0);
   return (
     <div className="otool">
-      <Button variant="primary" icon="plus" write onClick={onNew}>
-        New order
-      </Button>
-      <div className="otool__filters" role="group" aria-label="Filter by status">
-        {FILTERS.map((f) => (
-          <button
-            key={f ?? "all"}
-            type="button"
-            className={`fchip fchip--${f ?? "all"}`}
-            aria-pressed={status === f}
-            onClick={() => onStatus(f)}
-          >
-            {LABEL(f)}
-            <span className="fchip__n">{f ? (counts[f] ?? 0) : all}</span>
-          </button>
-        ))}
-      </div>
       <label className="otool__search">
         <Icon name="search" />
         <span className="sr-only">Search orders</span>
@@ -57,6 +40,19 @@ export function OrdersToolbar({ counts = {}, status, search, onStatus, onSearch,
         />
         <kbd aria-hidden="true">/</kbd>
       </label>
+      <label className={status ? "filter filter--on" : "filter"}>
+        <Icon name="filter" />
+        <span className="sr-only">Filter by status</span>
+        <select value={status ?? ""} onChange={(e) => onStatus((e.target.value || undefined) as OrderStatus | undefined)}>
+          {FILTERS.map((f) => (
+            <option key={f || "all"} value={f}>
+              {LABEL(f)} ({f ? (counts[f] ?? 0) : all})
+            </option>
+          ))}
+        </select>
+        <Icon name="chevronDown" size={14} />
+      </label>
+      <Button variant="primary" icon="plus" write aria-label="New order" title="New order" onClick={onNew} />
     </div>
   );
 }

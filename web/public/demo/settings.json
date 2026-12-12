@@ -1,7 +1,0 @@
-{
- "effort": "low",
- "history_format": "csv",
- "budget_cap_usd": 15,
- "reply_on_approve": false,
- "poll_seconds": 60
-}

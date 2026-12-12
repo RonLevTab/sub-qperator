@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import type { Flag, Issue, OrderDetail, OrderField, Value, Values } from "../../api/types";
+import { ApiError } from "../../api/client";
+import type { Flag, OrderField, Value, Values } from "../../api/types";
 import { isEmpty, sameValue, type Parsed } from "../../lib/values";
 
 const MANDATORY_EMPTY: Flag = { code: "required_empty", message: "A mandatory field is empty.", level: "warn" };
@@ -14,10 +15,14 @@ export function openFlags(field: OrderField, value: Value): Flag[] {
 export const payload = (values: Values): Values =>
   Object.fromEntries(Object.entries(values).map(([k, v]) => [k, typeof v === "string" ? v.trim() || null : v]));
 
-/** A 422's messages, by the field key its location names. */
-export function fieldErrors(issues: Issue[], keys: string[]): Record<string, string> {
+/** The errors worth showing: not yet on the box being typed in, unless the operator already tried to send. */
+export const visibleErrors = (errors: Record<string, string>, editing: string | null, attempted = false) =>
+  Object.fromEntries(Object.entries(errors).filter(([key]) => attempted || key !== editing));
+
+/** A failed request's 422 messages, by the field key their location names. */
+export function fieldErrors(error: unknown, keys: string[]): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const issue of issues) {
+  for (const issue of error instanceof ApiError ? error.issues : []) {
     const key = issue.loc.map(String).find((k) => keys.includes(k));
     if (key) out[key] = issue.msg;
   }
@@ -30,8 +35,8 @@ const without = (errors: Record<string, string>, key: string) => {
   return next;
 };
 
-export function useReviewForm(order: OrderDetail) {
-  const saved = useMemo(() => Object.fromEntries(order.fields.map((f) => [f.key, f.value])) as Values, [order.fields]);
+export function useReviewForm(fields: OrderField[]) {
+  const saved = useMemo(() => Object.fromEntries(fields.map((f) => [f.key, f.value])) as Values, [fields]);
   const [values, setValues] = useState(saved);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -53,8 +58,8 @@ export function useReviewForm(order: OrderDetail) {
     change,
     reset: (field: OrderField) => change(field.key, { value: field.model_value }),
     edited: (field: OrderField) => !sameValue(values[field.key], field.model_value),
-    dirty: order.fields.some((f) => !sameValue(values[f.key], saved[f.key])),
-    warnings: order.fields.flatMap((field) =>
+    dirty: fields.some((f) => !sameValue(values[f.key], saved[f.key])),
+    warnings: fields.flatMap((field) =>
       openFlags(field, values[field.key] ?? null)
         .filter((flag) => flag.level === "warn")
         .map((flag) => ({ field, flag })),

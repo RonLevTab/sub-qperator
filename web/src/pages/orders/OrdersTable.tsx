@@ -3,16 +3,14 @@ import { Link, useNavigate } from "react-router-dom";
 import type { OrderListItem } from "../../api/types";
 import { useHealth } from "../../app/health";
 import { Icon } from "../../components/Icon";
-import { StatusChip } from "../../components/StatusChip";
+import { StatusChip, isReading } from "../../components/StatusChip";
 import { cx } from "../../lib/cx";
 import { clock, compact, received, seconds, senderName, share, usd } from "../../lib/format";
 import { useNow } from "../../lib/hooks";
 
-const reading = (o: OrderListItem) => o.status === "queued" || o.status === "running";
-
-export function OrdersTable({ items, fresh }: { items: OrderListItem[]; fresh: string[] }) {
+export function OrdersTable({ items, fresh }: { items: OrderListItem[]; fresh: number[] }) {
   const deskTokens = useHealth()?.desk.est_tokens;
-  const now = useNow(items.some(reading) ? 1000 : null);
+  const now = useNow(items.some((o) => isReading(o.status)) ? 1000 : null);
   const step = (e: KeyboardEvent<HTMLTableSectionElement>) => {
     const sibling = { ArrowDown: "nextElementSibling", ArrowUp: "previousElementSibling" }[e.key] as
       | "nextElementSibling"
@@ -86,7 +84,7 @@ function OrderRow({ order: o, fresh, now, deskTokens }: RowProps) {
       <td>
         <StatusChip status={o.status} reason={o.triage_reason} />
       </td>
-      {reading(o) ? <ReadingCell order={o} now={now} deskTokens={deskTokens} /> : <Metrics order={o} />}
+      {isReading(o.status) ? <ReadingCell order={o} now={now} deskTokens={deskTokens} /> : <Metrics order={o} />}
     </tr>
   );
 }
@@ -94,9 +92,9 @@ function OrderRow({ order: o, fresh, now, deskTokens }: RowProps) {
 function ReadingCell({ order, now, deskTokens }: Omit<RowProps, "fresh">) {
   const since = Date.parse(order.started_at ?? order.received_at);
   const text =
-    order.status === "queued"
-      ? "Waiting for Savant"
-      : `Savant is reading ${deskTokens ? `${compact(deskTokens)} tokens` : "the whole desk"}`;
+    order.status === "running"
+      ? `Savant is reading ${deskTokens ? `${compact(deskTokens)} tokens` : "the whole desk"}`
+      : "Waiting for Savant";
   return (
     <td colSpan={6} className="orow__reading">
       {text}

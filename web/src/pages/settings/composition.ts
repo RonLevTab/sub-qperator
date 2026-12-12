@@ -7,6 +7,7 @@ export const PARTS: { id: PromptBlock; label: string }[] = [
   { id: "history", label: "History" },
   { id: "recent", label: "Recent approvals" },
   { id: "corrections", label: "Corrections" },
+  { id: "focus", label: "Similar past orders" },
   { id: "mail", label: "The mail" },
 ];
 

@@ -1,0 +1,26 @@
+{
+ "name": "departments",
+ "columns": [
+  "code",
+  "name"
+ ],
+ "rows": [
+  {
+   "code": "FRESH",
+   "name": "Fresh and chilled"
+  },
+  {
+   "code": "FOOD",
+   "name": "Food, ambient"
+  },
+  {
+   "code": "STEEL",
+   "name": "Steel and coils"
+  },
+  {
+   "code": "CHEM",
+   "name": "Chemicals"
+  }
+ ],
+ "total": 8
+}

@@ -1,0 +1,92 @@
+[
+ {
+  "kind": "webhook",
+  "name": "forwarding",
+  "enabled": true,
+  "settings": {
+   "provider": "cloudmailin"
+  },
+  "secret_env": {
+   "token": "CONTEXTDESK_WEBHOOK_TOKEN"
+  },
+  "secrets_set": {
+   "token": true
+  },
+  "hook_path": "/api/hooks/forwarding"
+ },
+ {
+  "kind": "imap",
+  "name": "orders-mailbox",
+  "enabled": false,
+  "settings": {
+   "host": "outlook.office365.com",
+   "port": 993,
+   "username": "orders@desk.example",
+   "folder": "INBOX",
+   "ssl": true
+  },
+  "secret_env": {
+   "password": "CONTEXTDESK_IMAP_PASSWORD"
+  },
+  "secrets_set": {
+   "password": false
+  },
+  "hook_path": null
+ },
+ {
+  "kind": "folder",
+  "name": "drop-folder",
+  "enabled": true,
+  "settings": {
+   "path": "inbox/"
+  },
+  "secret_env": {},
+  "secrets_set": {},
+  "hook_path": null
+ },
+ {
+  "kind": "outbox",
+  "name": "outbox",
+  "enabled": true,
+  "settings": {
+   "path": "outbox/"
+  },
+  "secret_env": {},
+  "secrets_set": {},
+  "hook_path": null
+ },
+ {
+  "kind": "http",
+  "name": "tms-import",
+  "enabled": false,
+  "settings": {
+   "url": "https://tms.desk.example/import"
+  },
+  "secret_env": {
+   "token": "CONTEXTDESK_TMS_TOKEN"
+  },
+  "secrets_set": {
+   "token": false
+  },
+  "hook_path": null
+ },
+ {
+  "kind": "smtp",
+  "name": "reply",
+  "enabled": false,
+  "settings": {
+   "host": "smtp.office365.com",
+   "port": 587,
+   "username": "orders@desk.example",
+   "from": "orders@desk.example",
+   "starttls": true
+  },
+  "secret_env": {
+   "password": "CONTEXTDESK_SMTP_PASSWORD"
+  },
+  "secrets_set": {
+   "password": false
+  },
+  "hook_path": null
+ }
+]

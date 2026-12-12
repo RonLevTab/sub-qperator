@@ -34,7 +34,7 @@ export function TemplatePanel({ output, builtIn }: { output: OutputDef; builtIn:
   // The static demo previews from recorded files, which only approved orders have.
   const choices = (orders.data?.items ?? []).filter((o) => o.status === "approved" || (o.status === "review" && !STATIC));
   const typed = useDebounced(text, 400);
-  const chosen = orderId || choices[0]?.id || "";
+  const chosen = Number(orderId) || choices[0]?.id || 0;
 
   useEffect(() => {
     if (!custom || !output.template) return;

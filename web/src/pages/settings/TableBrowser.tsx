@@ -6,8 +6,9 @@ import { useDebounced, useResource } from "../../lib/hooks";
 export function TableBrowser({ name, onClose }: { name: string; onClose: () => void }) {
   const [search, setSearch] = useState("");
   const q = useDebounced(search.trim(), 250);
-  const rows = useResource(() => api.tableRows(name, q, 50), [name, q], { keep: true });
-  const columns = [...new Set((rows.data ?? []).flatMap((r) => Object.keys(r)))];
+  const table = useResource(() => api.tableRows(name, q, 50), [name, q], { keep: true });
+  const rows = table.data?.rows ?? [];
+  const columns = table.data?.columns.length ? table.data.columns : [...new Set(rows.flatMap((r) => Object.keys(r)))];
   return (
     <div className="card browse">
       <div className="browse__head">
@@ -22,7 +23,7 @@ export function TableBrowser({ name, onClose }: { name: string; onClose: () => v
         />
         <Button variant="ghost" icon="x" aria-label="Close" onClick={onClose} />
       </div>
-      {rows.error && <p className="alert">{rows.error.message}</p>}
+      {table.error && <p className="alert">{table.error.message}</p>}
       <div className="browse__scroll">
         <table className="grid">
           <thead>
@@ -33,10 +34,10 @@ export function TableBrowser({ name, onClose }: { name: string; onClose: () => v
             </tr>
           </thead>
           <tbody>
-            {(rows.data ?? []).map((r, i) => (
+            {rows.map((r, i) => (
               <tr key={i}>
                 {columns.map((c) => (
-                  <td key={c}>{r[c] == null ? "" : String(r[c])}</td>
+                  <td key={c}>{r[c] ?? ""}</td>
                 ))}
               </tr>
             ))}

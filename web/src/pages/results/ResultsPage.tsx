@@ -7,13 +7,23 @@ import { ChartCard } from "./ChartCard";
 import "./results.css";
 
 export function ResultsPage() {
+  return (
+    <div className="page">
+      <div className="card results">
+        <ResultsBody />
+      </div>
+    </div>
+  );
+}
+
+function ResultsBody() {
   const results = useResource(api.results, []);
   if (!results.data) return results.error ? <p className="alert results__error">{results.error.message}</p> : <Loader text="Loading results" />;
   const { headline = [], charts = [], tables = [] } = results.data;
   if (!headline.length && !charts.length && !tables.length)
     return <Empty title="No benchmark results yet.">They appear here once the benchmark has run on the held-out mails.</Empty>;
   return (
-    <div className="results">
+    <>
       <h1>Results</h1>
       {headline.length > 0 && (
         <div className="tiles">
@@ -36,7 +46,7 @@ export function ResultsPage() {
       {tables.map((t) => (
         <ResultTableView key={t.id} table={t} />
       ))}
-    </div>
+    </>
   );
 }
 

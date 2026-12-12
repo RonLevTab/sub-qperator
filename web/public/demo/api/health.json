@@ -1,0 +1,40 @@
+{
+ "ok": true,
+ "llm": "replay",
+ "model": "subq-savant-1.4",
+ "free": true,
+ "budget": {
+  "cap": 15,
+  "spent": 0,
+  "free": true
+ },
+ "desk": {
+  "rows": 14000,
+  "est_tokens": 1184266,
+  "blocks": {
+   "instructions": 2140,
+   "fields": 1880,
+   "directories": 31236,
+   "history": 1118560,
+   "recent": 1240,
+   "corrections": 160,
+   "focus": 27850,
+   "mail": 1200
+  },
+  "recent": 1,
+  "corrections": 2,
+  "version": "a41c9e27d03b5f68"
+ },
+ "triage": true,
+ "queue": {
+  "received": 0,
+  "queued": 0,
+  "running": 0,
+  "review": 2,
+  "approved": 1,
+  "failed": 0,
+  "held": 0,
+  "not_order": 1
+ },
+ "note": "No API key: mails are answered from recorded Savant readings; a mail without one fails."
+}

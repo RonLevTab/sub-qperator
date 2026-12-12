@@ -121,9 +121,11 @@ export function FieldRow({ field: f, index, count, directories, errors = {}, onC
 }
 
 function Limits({ field: f, errors, onChange }: { field: FieldDef; errors: Record<string, string>; onChange: (patch: Partial<FieldDef>) => void }) {
+  // The bounds travel as decimal text, the length as a whole number.
   const setNumber = (key: "min" | "max" | "max_length", text: string) => {
     const patch: Partial<FieldDef> = {};
-    patch[key] = text === "" ? null : Number(text);
+    if (key === "max_length") patch.max_length = text === "" ? null : Number(text);
+    else patch[key] = text === "" ? null : text;
     onChange(patch);
   };
   const number = (key: "min" | "max" | "max_length", label: string) => (
