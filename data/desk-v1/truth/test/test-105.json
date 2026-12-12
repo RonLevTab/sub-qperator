@@ -1,0 +1,195 @@
+{
+  "mail_id": "test-105",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-11T09:38:50+01:00",
+  "sender": "Simona Rossi <simona.rossi@sabaro.example>",
+  "customer_code": "SABARFOOMOD01",
+  "lane": [
+    "BEPUU004",
+    "ITBRS001"
+  ],
+  "style": "form",
+  "language": "it",
+  "template_ids": [
+    "it.package-plt.1",
+    "it.subject-ref.1",
+    "it.form-title.3",
+    "it.label-load-site.3",
+    "it.label-load-date.2",
+    "it.label-unload-site.1",
+    "it.label-unload-date.2",
+    "it.label-unload-reference.1",
+    "it.label-package.1",
+    "it.label-weight.2",
+    "it.label-loading-meters.1",
+    "it.label-customer-reference.3",
+    "it.decoy.3",
+    "it.signoff.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "SABARFOOMOD01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "sabaro.example"
+    },
+    "invoice_party_code": {
+      "expected": "SABARFOOMOD01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "VK801150",
+      "basis": "mail",
+      "stated": true,
+      "surface": "VK801150"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "EXP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEPUU004",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Fabrieksstraat 185, 2870 Puurs"
+    },
+    "load_date": {
+      "expected": "2026-12-15",
+      "basis": "mail",
+      "stated": true,
+      "surface": "15/12/2026"
+    },
+    "load_time": {
+      "expected": "13:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "VK801150",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "ITBRS001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Brescia"
+    },
+    "unload_date": {
+      "expected": "2026-12-18",
+      "basis": "mail",
+      "stated": true,
+      "surface": "18/12/2026"
+    },
+    "unload_time": {
+      "expected": "06:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "80918993",
+      "basis": "mail",
+      "stated": true,
+      "surface": "80918993"
+    },
+    "goods_description": {
+      "expected": "MINERAL WATER PET",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "FOOD",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "mail",
+      "stated": true,
+      "surface": "pallet"
+    },
+    "package_count": {
+      "expected": "23",
+      "basis": "mail",
+      "stated": true,
+      "surface": "23 pallet"
+    },
+    "gross_weight_kg": {
+      "expected": "22120",
+      "basis": "mail",
+      "stated": true,
+      "surface": "22.120 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "mail",
+      "stated": true,
+      "surface": "13,6 LDM"
+    }
+  },
+  "challenges": [
+    "ambiguous_site",
+    "mail_overrides_habit",
+    "reference_shape"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "address",
+        "candidates": [
+          "BEPUU004"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "city",
+        "candidates": [
+          "ITBRS001",
+          "ITBRS003",
+          "ITBRS007"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "sabaro.example",
+    "lane_last_order": "2026-11-20",
+    "overrides": {
+      "gross_weight_kg": {
+        "stated": "22120",
+        "habit": "25000"
+      }
+    },
+    "decoys": [
+      "J030052"
+    ]
+  }
+}

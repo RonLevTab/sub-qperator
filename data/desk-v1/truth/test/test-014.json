@@ -1,0 +1,202 @@
+{
+  "mail_id": "test-014",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-04T13:21:59+01:00",
+  "sender": "Stijn Smets <stijn.smets@rijdijk-logistics.example>",
+  "customer_code": "BERVAPAPBRE01",
+  "lane": [
+    "BEGNT002",
+    "NLBRE006"
+  ],
+  "style": "warehouse",
+  "language": "nl",
+  "template_ids": [
+    "nl.goods-board.1",
+    "nl.package-plt.2",
+    "nl.load-indicator-ftl.2",
+    "nl.subject-route.3",
+    "nl.greeting-formal.3",
+    "nl.warehouse-unnamed.2",
+    "nl.label-load-site.2",
+    "nl.label-load-date.1",
+    "nl.label-load-time.2",
+    "nl.label-unload-site.1",
+    "nl.label-unload-date.2",
+    "nl.label-goods.2",
+    "nl.label-package.2",
+    "nl.label-load-indicator.1",
+    "nl.label-customer-reference.3",
+    "nl.dock-line.2",
+    "nl.hours-line.2",
+    "nl.decoy.6",
+    "nl.signoff.3",
+    "nl.role.3",
+    "nl.sig-tel.2",
+    "nl.sig-vat.2",
+    "nl.disclaimer.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "BERVAPAPBRE01",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "invoice_party_code": {
+      "expected": "BERVAPAPBRE01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "SO/2026/53119",
+      "basis": "mail",
+      "stated": true,
+      "surface": "SO/2026/53119"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "complete lading"
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEGNT002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Rijdijk Logistics Warehouse 4, Zuidkaai 24, 9041 Gent"
+    },
+    "load_date": {
+      "expected": "2026-12-07",
+      "basis": "mail",
+      "stated": true,
+      "surface": "op maandag"
+    },
+    "load_time": {
+      "expected": "06:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "6u30"
+    },
+    "load_reference": {
+      "expected": "SO/2026/53119",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "NLBRE006",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Bervaart Paper, Breda"
+    },
+    "unload_date": {
+      "expected": "2026-12-08",
+      "basis": "mail",
+      "stated": true,
+      "surface": "08-12-26"
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "CORRUGATED BOXES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "karton"
+    },
+    "product_group": {
+      "expected": "PAPER/PACK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "mail",
+      "stated": true,
+      "surface": "europallets"
+    },
+    "package_count": {
+      "expected": "33",
+      "basis": "mail",
+      "stated": true,
+      "surface": "33 europallets"
+    },
+    "gross_weight_kg": {
+      "expected": "8000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "old_lane",
+    "reference_shape",
+    "relative_date",
+    "unseen_template"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BEGNT002"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "NLBRE006"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": false,
+    "sender_domain": "rijdijk-logistics.example",
+    "lane_last_order": "2026-04-21",
+    "decoys": [
+      "J903082"
+    ],
+    "unseen_ids": [
+      "nl.role.3",
+      "nl.signoff.3"
+    ]
+  }
+}

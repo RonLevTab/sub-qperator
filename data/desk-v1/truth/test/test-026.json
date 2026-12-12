@@ -1,0 +1,202 @@
+{
+  "mail_id": "test-026",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-07T09:46:21+01:00",
+  "sender": "Jens Koch <jens.koch@tannfurt-spedition.example>",
+  "customer_code": "ALTBUFOODUS01",
+  "lane": [
+    "DEHAM001",
+    "BEKAL010"
+  ],
+  "style": "warehouse",
+  "language": "de",
+  "template_ids": [
+    "de.when-vague.3",
+    "de.goods-drinks.1",
+    "de.equipment-13-6-tautliner.1",
+    "de.subject-plain.3",
+    "de.greeting-formal.2",
+    "de.warehouse-unnamed.2",
+    "de.label-load-site.1",
+    "de.label-load-date.1",
+    "de.label-unload-site.2",
+    "de.label-unload-time.2",
+    "de.label-goods.2",
+    "de.label-weight.2",
+    "de.label-equipment.1",
+    "de.label-customer-reference.1",
+    "de.dock-line.1",
+    "de.decoy.5",
+    "de.unload-open.2",
+    "de.signoff.3",
+    "de.role.3",
+    "de.sig-tel.2",
+    "de.disclaimer.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "ALTBUFOODUS01",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "invoice_party_code": {
+      "expected": "ALTBUFOODUS01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "VK398847",
+      "basis": "mail",
+      "stated": true,
+      "surface": "VK398847"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Planenauflieger"
+    },
+    "load_site_code": {
+      "expected": "DEHAM001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Tannfurt Spedition Terminal 8, Zum Güterbahnhof 153, 20457 Hamburg"
+    },
+    "load_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": "nächste Woche"
+    },
+    "load_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BEKAL010",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Hardael Groothandel, Havenstraat 140, 9120 Kallo"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "06:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "6:30 Uhr"
+    },
+    "unload_reference": {
+      "expected": "VK398847",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "MINERAL WATER PET",
+      "basis": "habit",
+      "stated": false,
+      "surface": "Getränke"
+    },
+    "product_group": {
+      "expected": "FOOD",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "17",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "17000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "17to"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "principal_unnamed",
+    "mail_overrides_habit",
+    "reference_shape",
+    "date_is_week"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "DEHAM001"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BEKAL010"
+        ]
+      }
+    },
+    "load_date_kind": "vague",
+    "principal_named": false,
+    "sender_domain": "tannfurt-spedition.example",
+    "lane_last_order": "2026-11-18",
+    "overrides": {
+      "gross_weight_kg": {
+        "stated": "17000",
+        "habit": "25000"
+      }
+    },
+    "decoys": [
+      "Q-2026-3364"
+    ]
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "mail_id": "test-071",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-09T12:55:00+01:00",
+  "sender": "Tom Visser <tom.visser@zwalmere-opslag.example>",
+  "customer_code": "LOMBAAUTANR01",
+  "lane": [
+    "BEGNT007",
+    "FRETZ003"
+  ],
+  "style": "warehouse",
+  "language": "nl",
+  "template_ids": [
+    "nl.load-indicator-ftl.1",
+    "nl.subject-ref.1",
+    "nl.greeting-formal.4",
+    "nl.warehouse-unnamed.2",
+    "nl.label-load-site.3",
+    "nl.label-load-date.2",
+    "nl.label-load-time.1",
+    "nl.label-unload-site.1",
+    "nl.label-unload-date.2",
+    "nl.label-unload-time.2",
+    "nl.label-load-indicator.2",
+    "nl.label-customer-reference.1",
+    "nl.hours-line.1",
+    "nl.announce-line.1",
+    "nl.signoff.4",
+    "nl.role.4",
+    "nl.sig-tel.1",
+    "nl.sig-vat.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "LOMBAAUTANR01",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "invoice_party_code": {
+      "expected": "LOMBAAUTANR01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "VK747075",
+      "basis": "mail",
+      "stated": true,
+      "surface": "VK747075"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "volle vracht"
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEGNT007",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Zwalmere"
+    },
+    "load_date": {
+      "expected": "2026-12-10",
+      "basis": "mail",
+      "stated": true,
+      "surface": "10-12-26"
+    },
+    "load_time": {
+      "expected": "06:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "6u30"
+    },
+    "load_reference": {
+      "expected": "VK747075",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "FRETZ003",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Serfort Centrale d'Achat (Metz)"
+    },
+    "unload_date": {
+      "expected": "2026-12-11",
+      "basis": "mail",
+      "stated": true,
+      "surface": "11/12"
+    },
+    "unload_time": {
+      "expected": "09:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "09:00"
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "CAR SEATS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "AUTOMOTIVE",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "CRATE",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "36",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "5000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "principal_unnamed",
+    "drifted_habit"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "abbrev",
+        "candidates": [
+          "BEGNT007"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "FRETZ003"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "zwalmere-opslag.example",
+    "drift": [
+      {
+        "kind": "equipment_switch",
+        "field": "equipment_type",
+        "day": "2026-06-22",
+        "new": "13.6 TAUTLINER",
+        "history_mode": "13.6 MEGA"
+      }
+    ],
+    "lane_last_order": "2026-10-14"
+  }
+}

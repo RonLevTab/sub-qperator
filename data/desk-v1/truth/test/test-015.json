@@ -1,0 +1,190 @@
+{
+  "mail_id": "test-015",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-04T13:47:17+01:00",
+  "sender": "Griet Van Damme <griet.vandamme@velstede-logistics.example>",
+  "customer_code": "CASONAUTVLC01",
+  "lane": [
+    "BEGNT003",
+    "ESMAD003"
+  ],
+  "style": "warehouse",
+  "language": "nl",
+  "template_ids": [
+    "nl.goods-parts.2",
+    "nl.package-crate.2",
+    "nl.load-indicator-ftl.2",
+    "nl.subject-plain.3",
+    "nl.greeting-formal.3",
+    "nl.warehouse-unnamed.1",
+    "nl.label-load-site.2",
+    "nl.label-load-date.1",
+    "nl.label-load-time.1",
+    "nl.label-unload-site.3",
+    "nl.label-unload-date.2",
+    "nl.label-unload-time.1",
+    "nl.label-goods.1",
+    "nl.label-package.1",
+    "nl.label-load-indicator.1",
+    "nl.label-customer-reference.1",
+    "nl.dock-line.1",
+    "nl.signoff.4",
+    "nl.role.1",
+    "nl.sig-tel.1",
+    "nl.sig-vat.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "CASONAUTVLC01",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "invoice_party_code": {
+      "expected": "CASONAUTVLC01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "26-76025",
+      "basis": "mail",
+      "stated": true,
+      "surface": "26-76025"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "complete lading"
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEGNT003",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Velstede Logistics, Gent"
+    },
+    "load_date": {
+      "expected": "2026-12-04",
+      "basis": "mail",
+      "stated": true,
+      "surface": "04-12-2026"
+    },
+    "load_time": {
+      "expected": "09:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "09:00"
+    },
+    "load_reference": {
+      "expected": "26-76025",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "ESMAD003",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Rioedo Logística S.L., Madrid"
+    },
+    "unload_date": {
+      "expected": "2026-12-07",
+      "basis": "mail",
+      "stated": true,
+      "surface": "maandag 7 december"
+    },
+    "unload_time": {
+      "expected": "06:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "6u30"
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "GEARBOXES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "auto-onderdelen"
+    },
+    "product_group": {
+      "expected": "AUTOMOTIVE",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "CRATE",
+      "basis": "mail",
+      "stated": true,
+      "surface": "gitterboxen"
+    },
+    "package_count": {
+      "expected": "24",
+      "basis": "mail",
+      "stated": true,
+      "surface": "24 gitterboxen"
+    },
+    "gross_weight_kg": {
+      "expected": "16000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "principal_unnamed"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BEGNT003"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "ESMAD003"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "velstede-logistics.example",
+    "lane_last_order": "2026-11-13"
+  }
+}

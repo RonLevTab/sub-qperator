@@ -1,0 +1,197 @@
+{
+  "mail_id": "test-051",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-08T12:56:13+01:00",
+  "sender": "Chris Jones <chris.jones@lyndale.example>",
+  "customer_code": "LYNDACHELBA01",
+  "lane": [
+    "BEKRT002",
+    "GBBHX007"
+  ],
+  "style": "formal",
+  "language": "en",
+  "template_ids": [
+    "en.package-plt.2",
+    "en.equipment-13-6-tautliner.1",
+    "en.subject-plain.3",
+    "en.greeting-formal.2",
+    "en.intro.1",
+    "en.label-load-site.2",
+    "en.label-load-date.2",
+    "en.label-unload-site.1",
+    "en.label-package.2",
+    "en.label-weight.2",
+    "en.label-equipment.2",
+    "en.label-customer-reference.1",
+    "en.decoy.5",
+    "en.closing.3",
+    "en.signoff.3",
+    "en.role.5",
+    "en.sig-tel.2",
+    "en.sig-vat.1",
+    "en.disclaimer.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "LYNDACHELBA01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "lyndale.example"
+    },
+    "invoice_party_code": {
+      "expected": "LYNDACHELBA01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "26-78588",
+      "basis": "mail",
+      "stated": true,
+      "surface": "26-78588"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "mail",
+      "stated": true,
+      "surface": "tautliner"
+    },
+    "load_site_code": {
+      "expected": "BEKRT002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Merdonk Logistics, Kanaaldijk 72, 8500 Kortrijk"
+    },
+    "load_date": {
+      "expected": "2026-12-09",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Wed 9 Dec"
+    },
+    "load_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "GBBHX007",
+      "basis": "directory",
+      "stated": true,
+      "surface": "165 Trade Street, B6 7JU Birmingham"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "10:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "WATER-BASED ADHESIVES",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "mail",
+      "stated": true,
+      "surface": "euro pallets"
+    },
+    "package_count": {
+      "expected": "23",
+      "basis": "mail",
+      "stated": true,
+      "surface": "23 euro pallets"
+    },
+    "gross_weight_kg": {
+      "expected": "15920",
+      "basis": "mail",
+      "stated": true,
+      "surface": "15.920 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "mail_overrides_habit",
+    "reference_shape"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BEKRT002"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "address",
+        "candidates": [
+          "GBBHX007"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "lyndale.example",
+    "lane_last_order": "2026-11-30",
+    "overrides": {
+      "gross_weight_kg": {
+        "stated": "15920",
+        "habit": "18000"
+      }
+    },
+    "decoys": [
+      "2026/31701"
+    ]
+  }
+}

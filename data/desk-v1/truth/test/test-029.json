@@ -1,0 +1,178 @@
+{
+  "mail_id": "test-029",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-07T10:59:59+01:00",
+  "sender": "Stefan Schulz <stefan.schulz@siegwerth-polymere.example>",
+  "customer_code": "SIEGWCHEDUS01",
+  "lane": [
+    "DEDUS012",
+    "BEMON005"
+  ],
+  "style": "short",
+  "language": "de",
+  "template_ids": [
+    "de.goods-granulate.1",
+    "de.subject-ref.2",
+    "de.load-usual.3",
+    "de.unload-line.4",
+    "de.cargo-line.4",
+    "de.delivery-line.2",
+    "de.ref-line.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "siegwerth-polymere.example"
+    },
+    "invoice_party_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "DEL8437076",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DEL8437076"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 MEGA",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "DEDUS012",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_date": {
+      "expected": "2026-12-18",
+      "basis": "mail",
+      "stated": true,
+      "surface": "18.12.2026"
+    },
+    "load_time": {
+      "expected": "10:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "10:00 Uhr"
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BEMON005",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Garange Distribution, Mons"
+    },
+    "unload_date": {
+      "expected": "2026-12-21",
+      "basis": "mail",
+      "stated": true,
+      "surface": "21.12.26"
+    },
+    "unload_time": {
+      "expected": "07:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "BL075678",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BL075678"
+    },
+    "goods_description": {
+      "expected": "PET RESIN BOTTLE GRADE",
+      "basis": "habit",
+      "stated": false,
+      "surface": "Granulat"
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "BIGBAG",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "22",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "21880",
+      "basis": "mail",
+      "stated": true,
+      "surface": "21.880 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "drifted_habit"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BEMON005"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "siegwerth-polymere.example",
+    "drift": [
+      {
+        "kind": "equipment_switch",
+        "field": "equipment_type",
+        "day": "2026-05-18",
+        "new": "13.6 MEGA",
+        "history_mode": "13.6 TAUTLINER"
+      }
+    ],
+    "lane_last_order": "2026-10-12"
+  }
+}

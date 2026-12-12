@@ -1,0 +1,186 @@
+{
+  "mail_id": "test-016",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-04T14:04:42+01:00",
+  "sender": "Antoine Rousseau <antoine.rousseau@beaulac.example>",
+  "customer_code": "BEAULCONCRL01",
+  "lane": [
+    "BECRL008",
+    "NLRTM009"
+  ],
+  "style": "form",
+  "language": "fr",
+  "template_ids": [
+    "fr.package-plt.2",
+    "fr.subject-ref.1",
+    "fr.form-title.2",
+    "fr.label-load-site.3",
+    "fr.label-load-date.1",
+    "fr.label-load-reference.1",
+    "fr.label-unload-site.3",
+    "fr.label-unload-date.1",
+    "fr.label-unload-time.2",
+    "fr.label-unload-reference.1",
+    "fr.label-goods.3",
+    "fr.label-package.1",
+    "fr.label-weight.1",
+    "fr.label-customer-reference.2",
+    "fr.signoff.4",
+    "fr.role.4",
+    "fr.sig-tel.1",
+    "fr.sig-vat.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "BEAULCONCRL01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "beaulac.example"
+    },
+    "invoice_party_code": {
+      "expected": "BEAULCONCRL01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "B2026-2448",
+      "basis": "mail",
+      "stated": true,
+      "surface": "B2026-2448"
+    },
+    "office_code": {
+      "expected": "GNT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "EXP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BECRL008",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Beaulac Matériaux, 157 Quai des Usines, 6041 Charleroi"
+    },
+    "load_date": {
+      "expected": "2026-12-14",
+      "basis": "mail",
+      "stated": true,
+      "surface": "lundi 14 décembre"
+    },
+    "load_time": {
+      "expected": "09:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "PU686721",
+      "basis": "mail",
+      "stated": true,
+      "surface": "PU686721"
+    },
+    "unload_site_code": {
+      "expected": "NLRTM009",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Korbroek Groothandel (Rotterdam)"
+    },
+    "unload_date": {
+      "expected": "2026-12-15",
+      "basis": "mail",
+      "stated": true,
+      "surface": "mardi 15 décembre"
+    },
+    "unload_time": {
+      "expected": "11:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "11h"
+    },
+    "unload_reference": {
+      "expected": "LS369331",
+      "basis": "mail",
+      "stated": true,
+      "surface": "LS369331"
+    },
+    "goods_description": {
+      "expected": "CLAY ROOF TILES",
+      "basis": "mail",
+      "stated": true,
+      "surface": "CLAY ROOF TILES"
+    },
+    "product_group": {
+      "expected": "CONSTRUCT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "mail",
+      "stated": true,
+      "surface": "europalettes"
+    },
+    "package_count": {
+      "expected": "24",
+      "basis": "mail",
+      "stated": true,
+      "surface": "24 europalettes"
+    },
+    "gross_weight_kg": {
+      "expected": "22300",
+      "basis": "mail",
+      "stated": true,
+      "surface": "22 300 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "new_lane"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BECRL008"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "NLRTM009"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "beaulac.example",
+    "lane_last_order": ""
+  }
+}

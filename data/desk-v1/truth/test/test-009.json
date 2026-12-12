@@ -1,0 +1,192 @@
+{
+  "mail_id": "test-009",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-04T11:52:22+01:00",
+  "sender": "Sophie Lefèvre <sophie.lefevre@belac-foods.example>",
+  "customer_code": "BELACFOOLIL01",
+  "lane": [
+    "FRLIL013",
+    "DEDUI008"
+  ],
+  "style": "formal",
+  "language": "fr",
+  "template_ids": [
+    "fr.goods-chilled.2",
+    "fr.equipment-13-6-reefer.2",
+    "fr.subject-route.3",
+    "fr.greeting-formal.4",
+    "fr.intro.1",
+    "fr.label-load-site.3",
+    "fr.label-load-date.1",
+    "fr.label-load-time.2",
+    "fr.label-unload-site.3",
+    "fr.label-goods.1",
+    "fr.label-equipment.1",
+    "fr.closing.2",
+    "fr.signoff.4",
+    "fr.role.2",
+    "fr.sig-tel.1",
+    "fr.disclaimer.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "BELACFOOLIL01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "belac-foods.example"
+    },
+    "invoice_party_code": {
+      "expected": "BELACFOOLIL01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "office_code": {
+      "expected": "GNT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "XTR",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 REEFER",
+      "basis": "mail",
+      "stated": true,
+      "surface": "semi frigorifique"
+    },
+    "load_site_code": {
+      "expected": "FRLIL013",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Lille"
+    },
+    "load_date": {
+      "expected": "2026-12-16",
+      "basis": "mail",
+      "stated": true,
+      "surface": "mercredi 16 décembre"
+    },
+    "load_time": {
+      "expected": "10:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "10h00"
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "DEDUI008",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Feldwald Logistikzentrum (Duisburg)"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "CHILLED DAIRY DESSERTS",
+      "basis": "habit",
+      "stated": false,
+      "surface": "produits laitiers"
+    },
+    "product_group": {
+      "expected": "FOOD",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "33",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "18000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "ambiguous_site",
+    "unseen_template"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "city",
+        "candidates": [
+          "FRLIL002",
+          "FRLIL004",
+          "FRLIL008",
+          "FRLIL012",
+          "FRLIL013"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "DEDUI008"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "belac-foods.example",
+    "lane_last_order": "2026-10-07",
+    "unseen_ids": [
+      "fr.intro.1"
+    ]
+  }
+}

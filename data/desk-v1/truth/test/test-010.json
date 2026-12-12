@@ -1,0 +1,189 @@
+{
+  "mail_id": "test-010",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-04T12:00:04+01:00",
+  "sender": "Thomas Koch <thomas.koch@siegwerth-polymere.example>",
+  "customer_code": "SIEGWCHEDUS01",
+  "lane": [
+    "DENUE001",
+    "BEANR017"
+  ],
+  "style": "short",
+  "language": "de",
+  "template_ids": [
+    "de.when-vague.4",
+    "de.goods-liquid.1",
+    "de.subject-ref.1",
+    "de.greeting.1",
+    "de.load-line.3",
+    "de.unload-line.1",
+    "de.cargo-line.3",
+    "de.delivery-line.2",
+    "de.ref-line.1",
+    "de.closing.3"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "siegwerth-polymere.example"
+    },
+    "invoice_party_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "DEL7867519",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DEL7867519"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "DENUE001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Tannhof Lagerhaus Terminal 5, Hafenstraße 213, 90451 Nürnberg"
+    },
+    "load_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": "so schnell wie möglich"
+    },
+    "load_time": {
+      "expected": "08:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "08:30 Uhr"
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BEANR017",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Antwerpen"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "09:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "BL762730",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BL762730"
+    },
+    "goods_description": {
+      "expected": "WATER-BASED ADHESIVES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "Chemikalien"
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "26",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "18000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "ambiguous_site",
+    "date_is_week"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "DENUE001"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "city",
+        "candidates": [
+          "BEANR003",
+          "BEANR008",
+          "BEANR009",
+          "BEANR010",
+          "BEANR012",
+          "BEANR013",
+          "BEANR014",
+          "BEANR016",
+          "BEANR017",
+          "BEANR018",
+          "BEANR019"
+        ]
+      }
+    },
+    "load_date_kind": "vague",
+    "principal_named": true,
+    "sender_domain": "siegwerth-polymere.example",
+    "lane_last_order": "2026-11-10"
+  }
+}

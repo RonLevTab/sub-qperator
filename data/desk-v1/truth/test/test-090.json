@@ -1,0 +1,216 @@
+{
+  "mail_id": "test-090",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-10T10:23:27+01:00",
+  "sender": "Camille Rousseau <camille.rousseau@belac-foods.example>",
+  "customer_code": "BELACFOOLIL01",
+  "lane": [
+    "FRLIL013",
+    "BEANR017"
+  ],
+  "style": "quoted:formal",
+  "language": "fr",
+  "template_ids": [
+    "fr.package-plt.2",
+    "fr.load-indicator-ltl.1",
+    "fr.subject-plain.1",
+    "fr.greeting-formal.4",
+    "fr.intro.3",
+    "fr.label-load-site.1",
+    "fr.label-load-date.1",
+    "fr.label-unload-site.3",
+    "fr.label-unload-date.1",
+    "fr.label-package.1",
+    "fr.label-weight.2",
+    "fr.label-load-indicator.2",
+    "fr.label-customer-reference.3",
+    "fr.dev-groupage.1",
+    "fr.closing.2",
+    "fr.signoff.2",
+    "fr.role.1",
+    "fr.sig-tel.2",
+    "fr.disclaimer.2",
+    "fr.subject-ref.1",
+    "fr.load-line.1",
+    "fr.unload-line.4",
+    "fr.cargo-line.1",
+    "fr.ref-line.4",
+    "fr.closing.3",
+    "fr.quoted-intro.3",
+    "fr.reply-header.1",
+    "fr.re-prefix.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "BELACFOOLIL01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "belac-foods.example"
+    },
+    "invoice_party_code": {
+      "expected": "BELACFOOLIL01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "TR116825",
+      "basis": "mail",
+      "stated": true,
+      "surface": "TR116825"
+    },
+    "office_code": {
+      "expected": "GNT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "LTL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "groupage"
+    },
+    "equipment_type": {
+      "expected": "13.6 REEFER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "FRLIL013",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Belac Foods Usine de Lille (Lille)"
+    },
+    "load_date": {
+      "expected": "2026-12-14",
+      "basis": "mail",
+      "stated": true,
+      "surface": "14/12/2026"
+    },
+    "load_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "TR116825",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BEANR017",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Heirmans"
+    },
+    "unload_date": {
+      "expected": "2026-12-15",
+      "basis": "mail",
+      "stated": true,
+      "surface": "15/12/2026"
+    },
+    "unload_time": {
+      "expected": "09:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "TR116825",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "CHILLED DAIRY DESSERTS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "FOOD",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "mail",
+      "stated": true,
+      "surface": "europalettes"
+    },
+    "package_count": {
+      "expected": "4",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4 europalettes"
+    },
+    "gross_weight_kg": {
+      "expected": "2250",
+      "basis": "mail",
+      "stated": true,
+      "surface": "2 250 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "old_lane",
+    "mail_overrides_habit",
+    "quoted_stale_order"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "FRLIL013"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "abbrev",
+        "candidates": [
+          "BEANR017"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "belac-foods.example",
+    "lane_last_order": "2025-09-11",
+    "overrides": {
+      "load_indicator": {
+        "stated": "LTL",
+        "habit": "FTL"
+      },
+      "package_count": {
+        "stated": "4",
+        "habit": "33"
+      },
+      "gross_weight_kg": {
+        "stated": "2250",
+        "habit": "14000"
+      }
+    },
+    "stale_order": {
+      "order_no": "SF410601",
+      "customer_reference": "TR783127"
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "mail_id": "test-102",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-11T09:17:48+01:00",
+  "sender": "Helen Taylor <helen.taylor@lyndale.example>",
+  "customer_code": "LYNDACHELBA01",
+  "lane": [
+    "GBLBA002",
+    "BEKAL008"
+  ],
+  "style": "short",
+  "language": "en",
+  "template_ids": [
+    "en.goods-liquid.2",
+    "en.subject-plain.3",
+    "en.greeting.4",
+    "en.load-usual.2",
+    "en.unload-line.2",
+    "en.cargo-line.2",
+    "en.ldm-line.2",
+    "en.unload-open.2",
+    "en.closing.4"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "LYNDACHELBA01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "lyndale.example"
+    },
+    "invoice_party_code": {
+      "expected": "LYNDACHELBA01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "GBLBA002",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_date": {
+      "expected": "2026-12-17",
+      "basis": "mail",
+      "stated": true,
+      "surface": "on Thursday"
+    },
+    "load_time": {
+      "expected": "13:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "13:00"
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BEKAL008",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Kallo"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "06:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "6:00"
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "WATER-BASED ADHESIVES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "liquid chemicals"
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "26",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "16000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "mail",
+      "stated": true,
+      "surface": "13.6 lm"
+    }
+  },
+  "challenges": [
+    "ambiguous_site",
+    "relative_date"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "unload_site_code": {
+        "kind": "city",
+        "candidates": [
+          "BEKAL001",
+          "BEKAL007",
+          "BEKAL008",
+          "BEKAL010"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": true,
+    "sender_domain": "lyndale.example",
+    "lane_last_order": "2026-11-23"
+  }
+}

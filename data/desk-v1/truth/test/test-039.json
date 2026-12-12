@@ -1,0 +1,193 @@
+{
+  "mail_id": "test-039",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-08T09:50:06+01:00",
+  "sender": "An Jacobs <an.jacobs@dorberg-warehousing.example>",
+  "customer_code": "MERHOCONGNK01",
+  "lane": [
+    "BELOM001",
+    "BEPUU004"
+  ],
+  "style": "warehouse",
+  "language": "nl",
+  "template_ids": [
+    "nl.goods-tiles.1",
+    "nl.subject-ref.1",
+    "nl.greeting-formal.1",
+    "nl.warehouse-unnamed.1",
+    "nl.label-load-site.1",
+    "nl.label-load-date.2",
+    "nl.label-load-time.1",
+    "nl.label-load-reference.2",
+    "nl.label-unload-site.1",
+    "nl.label-unload-reference.1",
+    "nl.label-goods.3",
+    "nl.label-weight.1",
+    "nl.label-customer-reference.2",
+    "nl.ppe-line.2",
+    "nl.announce-line.1",
+    "nl.decoy.6",
+    "nl.signoff.1",
+    "nl.role.2",
+    "nl.sig-tel.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "MERHOCONGNK01",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "invoice_party_code": {
+      "expected": "MERHOCONGNK01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "4600404707",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4600404707"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "DOM",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BELOM001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Dorberg Warehousing DC Lommel, Lommel"
+    },
+    "load_date": {
+      "expected": "2026-12-09",
+      "basis": "mail",
+      "stated": true,
+      "surface": "woensdag 9 december"
+    },
+    "load_time": {
+      "expected": "16:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "16u00"
+    },
+    "load_reference": {
+      "expected": "7300940",
+      "basis": "mail",
+      "stated": true,
+      "surface": "7300940"
+    },
+    "unload_site_code": {
+      "expected": "BEPUU004",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Holdael Distributie, Puurs"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "10:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "DN4301605",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DN4301605"
+    },
+    "goods_description": {
+      "expected": "CERAMIC WALL TILES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "tegels"
+    },
+    "product_group": {
+      "expected": "CONSTRUCT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "22",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "27650",
+      "basis": "mail",
+      "stated": true,
+      "surface": "27.650 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "principal_unnamed",
+    "old_lane",
+    "reference_shape"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BELOM001"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BEPUU004"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "dorberg-warehousing.example",
+    "lane_last_order": "2026-04-30",
+    "decoys": [
+      "INV202662122"
+    ]
+  }
+}

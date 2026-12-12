@@ -1,0 +1,206 @@
+{
+  "mail_id": "test-115",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-11T14:17:21+01:00",
+  "sender": "Antoine Bernard <antoine.bernard@beaulac.example>",
+  "customer_code": "BEAULCONCRL01",
+  "lane": [
+    "BECRL008",
+    "ITMOD001"
+  ],
+  "style": "formal",
+  "language": "fr",
+  "template_ids": [
+    "fr.goods-building.1",
+    "fr.package-plt.1",
+    "fr.subject-plain.3",
+    "fr.greeting-formal.4",
+    "fr.intro.3",
+    "fr.load-usual.3",
+    "fr.label-unload-site.2",
+    "fr.label-unload-date.2",
+    "fr.label-goods.3",
+    "fr.label-package.1",
+    "fr.label-weight.2",
+    "fr.label-customer-reference.1",
+    "fr.decoy.4",
+    "fr.closing.2",
+    "fr.signoff.1",
+    "fr.role.4",
+    "fr.sig-tel.2",
+    "fr.sig-vat.1",
+    "fr.disclaimer.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "BEAULCONCRL01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "beaulac.example"
+    },
+    "invoice_party_code": {
+      "expected": "BEAULCONCRL01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "B2026-8374",
+      "basis": "mail",
+      "stated": true,
+      "surface": "B2026-8374"
+    },
+    "office_code": {
+      "expected": "GNT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "EXP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BECRL008",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_date": {
+      "expected": "2026-12-17",
+      "basis": "mail",
+      "stated": true,
+      "surface": "17/12/2026"
+    },
+    "load_time": {
+      "expected": "09:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "09h00"
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "ITMOD001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Galerio"
+    },
+    "unload_date": {
+      "expected": "2026-12-21",
+      "basis": "mail",
+      "stated": true,
+      "surface": "21/12/2026"
+    },
+    "unload_time": {
+      "expected": "10:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "FACING BRICKS PREMIUM",
+      "basis": "habit",
+      "stated": false,
+      "surface": "matériaux de construction"
+    },
+    "product_group": {
+      "expected": "CONSTRUCT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "mail",
+      "stated": true,
+      "surface": "palettes"
+    },
+    "package_count": {
+      "expected": "18",
+      "basis": "mail",
+      "stated": true,
+      "surface": "18 palettes"
+    },
+    "gross_weight_kg": {
+      "expected": "21270",
+      "basis": "mail",
+      "stated": true,
+      "surface": "21 270 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "drifted_habit",
+    "old_lane",
+    "mail_overrides_habit",
+    "reference_shape"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "unload_site_code": {
+        "kind": "abbrev",
+        "candidates": [
+          "ITMOD001"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "beaulac.example",
+    "drift": [
+      {
+        "kind": "goods_rename",
+        "field": "goods_description",
+        "day": "2026-05-22",
+        "new": "FACING BRICKS PREMIUM",
+        "history_mode": "FACING BRICKS"
+      }
+    ],
+    "lane_last_order": "2025-10-21",
+    "overrides": {
+      "package_count": {
+        "stated": "18",
+        "habit": "22"
+      },
+      "gross_weight_kg": {
+        "stated": "21270",
+        "habit": "26000"
+      }
+    },
+    "decoys": [
+      "J304622"
+    ]
+  }
+}

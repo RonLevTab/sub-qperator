@@ -1,0 +1,176 @@
+{
+  "mail_id": "test-061",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-09T09:32:31+01:00",
+  "sender": "Chris Jones <chris.jones@lyndale.example>",
+  "customer_code": "LYNDACHELBA01",
+  "lane": [
+    "BEKRT002",
+    "GBLBA002"
+  ],
+  "style": "short",
+  "language": "en",
+  "template_ids": [
+    "en.subject-ref.4",
+    "en.greeting.1",
+    "en.load-line.3",
+    "en.unload-line.1",
+    "en.ref-line.2",
+    "en.unload-open.2",
+    "en.closing.3"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "LYNDACHELBA01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "lyndale.example"
+    },
+    "invoice_party_code": {
+      "expected": "LYNDACHELBA01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "26-15948",
+      "basis": "mail",
+      "stated": true,
+      "surface": "26-15948"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEKRT002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Merdonk Logistics, Kanaaldijk 72, 8500 Kortrijk"
+    },
+    "load_date": {
+      "expected": "2026-12-10",
+      "basis": "mail",
+      "stated": true,
+      "surface": "10 December 2026"
+    },
+    "load_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "GBLBA002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "LCP"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "07:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "WATER-BASED ADHESIVES",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "26",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "18000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "ambiguous_site"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BEKRT002"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "abbrev",
+        "candidates": [
+          "GBLBA002",
+          "GBLBA003"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "lyndale.example",
+    "lane_last_order": "2026-11-30"
+  }
+}

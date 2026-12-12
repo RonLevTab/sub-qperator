@@ -1,0 +1,23 @@
+From: Davide De Luca <davide.deluca@lomari-automotive.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Cc: Matteo Russo <matteo.russo@lomari-automotive.example>
+Date: Tue, 08 Dec 2026 10:45:42 +0100
+Subject: Order DEL1127763
+Message-ID: <02b5dc427efa0ab65b8a@lomari-automotive.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Booking request
+
+Please pick up at the usual loading place on Thursday.
+Delivery address: Verdael Logistiek Centrum BV, Antwerpen
+Product:          car parts
+Packages:         26 crates
+Weight:           16 t
+Our reference:    DEL1127763
+
+Contract no. C-82185
+
+Best regards,
+Davide

@@ -1,0 +1,159 @@
+lang: de
+calendar:
+  weekdays: [Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag]
+  weekdays_short: [Mo., Di., Mi., Do., Fr., Sa., So.]
+  months: [Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember]
+  months_short: [Jan., Feb., März, Apr., Mai, Juni, Juli, Aug., Sep., Okt., Nov., Dez.]
+  tomorrow: "morgen"
+  on_weekday: "am {day}"
+  date_prep: "am "
+  date_prep_weekday: "am "
+  time_prep: "ab "
+  decimal: ","
+phrases:
+  greeting: ["Hallo,", "Guten Morgen,", "Hallo zusammen,", "Moin,"]
+  greeting_formal: ["Sehr geehrte Damen und Herren,", "Liebe Kolleginnen und Kollegen,", "Guten Tag,",
+                    "Sehr geehrtes Dispo-Team,"]
+  intro:
+    - "Bitte organisieren Sie folgenden Transport für uns:"
+    - "Wir möchten einen LKW für die folgende Ladung buchen."
+    - "Anbei unser neuer Transportauftrag."
+    - "Bitte disponieren Sie den folgenden Transport."
+  load_line:
+    - "Bitte laden bei {load}{when}{time}."
+    - "Können Sie bei {load}{when}{time} abholen?"
+    - "Ware steht bereit bei {load}{when}{time}."
+    - "Beladung bei {load}{when}{time}."
+  load_usual:
+    - "Bitte laden an der üblichen Ladestelle{when}{time}."
+    - "Abholung wie immer{when}{time}."
+    - "Beladung an der bekannten Adresse{when}{time}."
+    - "Gleiche Ladestelle wie immer{when}{time}."
+  unload_line:
+    - "Lieferung an {unload}{when}{time}."
+    - "Geht nach {unload}{when}{time}."
+    - "Zustellung bei {unload}{when}{time}."
+    - "Empfänger: {unload}{when}{time}."
+  unload_usual: ["Lieferung an die bekannte Adresse{when}{time}.", "Gleiche Entladestelle wie beim letzten Mal{when}{time}."]
+  cargo_line: ["Ware: {cargo}.", "Ladung: {cargo}.", "Es handelt sich um {cargo}.", "Details: {cargo}."]
+  ref_line: ["Unsere Referenz: {v}", "Bitte unsere Bestellnummer {v} angeben.", "Auftragsnummer {v}", "Ref. {v}"]
+  pickup_line:
+    - "Abholnummer: {v}"
+    - "Der Fahrer muss die Abholnummer {v} angeben."
+    - "Ladereferenz {v} bei der Beladung nennen."
+  release_line: ["Freistellnummer: {v}", "Freistellung {v} für die Beladung."]
+  delivery_line: ["Lieferschein: {v}", "Lieferscheinnummer {v} beim Empfänger."]
+  equipment_line: ["Fahrzeug: {v}.", "Wir benötigen einen {v}.", "Bitte einen {v} schicken."]
+  li_line: ["Ladungsart: {v}.", "Es handelt sich um eine {v}."]
+  ldm_line: ["Lademeter: {v}.", "Benötigt {v}."]
+  dev_equipment: ["Diesmal brauchen wir bitte einen {v}.", "Ausnahmsweise diesmal einen {v}."]
+  dev_fewer: ["Diesmal nur {v}.", "Nur {v} bei dieser Ladung."]
+  dev_half: ["Diesmal nur {v}.", "Diese Ladung ist leichter: {v}."]
+  dev_groupage: ["Diese kann als {v} laufen.", "Kleine Sendung, {v} reicht."]
+  when_vague: ["in KW {week}", "asap", "nächste Woche", "so schnell wie möglich"]
+  unload_open: ["Liefertermin nach Absprache.", "Bitte Liefertermin mitteilen."]
+  closing: ["Vielen Dank im Voraus.", "Danke.", "Besten Dank für die Unterstützung.", "Bitte um kurze Bestätigung."]
+  signoff: ["Mit freundlichen Grüßen", "Viele Grüße", "Beste Grüße", "Gruß"]
+  form_title: ["TRANSPORTAUFTRAG", "Buchungsanfrage", "Auftragsformular"]
+  forward_note:
+    - "Zur Info, bitte buchen."
+    - "Siehe unten, könnt ihr das planen?"
+    - "Bitte bearbeiten, danke."
+    - "Kundenauftrag unten, bitte übernehmen."
+  forward_header:
+    - "-----Ursprüngliche Nachricht-----\nVon: {from}\nGesendet: {date}\nAn: {to}\nBetreff: {subject}"
+    - "---------- Weitergeleitete Nachricht ---------\nVon: {from}\nDatum: {date}\nBetreff: {subject}\nAn: {to}"
+  reply_header:
+    - "Am {date} schrieb {from}:"
+    - "-----Ursprüngliche Nachricht-----\nVon: {from}\nGesendet: {date}\nBetreff: {subject}"
+  quoted_intro: ["Bitte die nächste Ladung buchen:", "Nächste bitte:", "Noch eine Ladung für euch:"]
+  warehouse_named:
+    - "Im Auftrag unseres Auftraggebers {principal} bitten wir Sie, folgende Ware in unserem Lager abzuholen:"
+    - "Für unseren Kunden {principal} bitte folgende Abholung organisieren:"
+  warehouse_unnamed:
+    - "Im Auftrag unseres Auftraggebers bitten wir Sie, folgende Ware in unserem Lager abzuholen:"
+    - "Für unseren Kunden bitte folgende Abholung organisieren:"
+  dock_line: ["Beladung an Rampe {v}.", "Tor {v}, bitte an der Pforte melden."]
+  hours_line: ["Öffnungszeiten: {open} - {close}.", "Wir laden zwischen {open} und {close}."]
+  ppe_line: ["Sicherheitsschuhe und Warnweste sind Pflicht.", "PSA-Pflicht: Sicherheitsschuhe, Weste, Helm."]
+  announce_line: ["Bitte den Fahrer 24 Stunden vorher avisieren.", "Bitte Kennzeichen vorab mitteilen."]
+  decoy: ["Unsere Akte: {v}", "Angebot {v}", "Vertrag Nr. {v}", "Vorheriger Lieferschein {v}", "Vorgangsnummer {v}",
+          "Lagerreferenz {v}"]
+  disclaimer:
+    - "Diese E-Mail und etwaige Anhänge sind vertraulich und ausschließlich für den Empfänger bestimmt. Sollten Sie diese Nachricht irrtümlich erhalten haben, informieren Sie bitte den Absender und löschen Sie sie."
+    - "Wir arbeiten ausschließlich auf Grundlage unserer Allgemeinen Geschäftsbedingungen. Diese Nachricht kann vertrauliche Informationen enthalten."
+  iphone: ["Von meinem iPhone gesendet"]
+  role: ["Logistik", "Versand", "Disposition", "Kundenservice", "Supply Chain Management"]
+  alias_plant: ["unser Werk {city}", "unser Standort {city}"]
+  subject_ref: ["Transportauftrag {ref}", "Auftrag {ref}", "Buchung {ref}", "Abholung {ref}"]
+  subject_route: ["LKW {load} - {unload}", "Neue Ladung {load} > {unload}", "Transport {load} / {unload}"]
+  subject_plain: ["Transportanfrage", "Neue Buchung", "LKW benötigt"]
+  sig_tel: ["Tel.", "Telefon"]
+  sig_fax: ["Fax"]
+  sig_vat: ["USt-IdNr."]
+  fwd_prefix: ["WG:", "Fwd:"]
+  re_prefix: ["AW:", "Re:"]
+  label_customer_reference: ["Unsere Referenz", "Bestellnummer", "Auftragsnr."]
+  label_load_site: ["Ladestelle", "Abholadresse", "Beladeort"]
+  label_load_date: ["Ladedatum", "Abholdatum"]
+  label_load_time: ["Ladezeit", "Beladung ab"]
+  label_load_reference: ["Abholnummer", "Ladereferenz"]
+  label_unload_site: ["Entladestelle", "Lieferadresse", "Empfänger"]
+  label_unload_date: ["Liefertermin", "Entladedatum"]
+  label_unload_time: ["Entladezeit", "Anlieferung ab"]
+  label_unload_reference: ["Lieferschein", "Lieferreferenz"]
+  label_goods: ["Ware", "Warenbezeichnung", "Produkt"]
+  label_package: ["Packstücke", "Verpackung"]
+  label_weight: ["Bruttogewicht", "Gewicht"]
+  label_loading_meters: ["Lademeter", "LDM"]
+  label_equipment: ["Fahrzeugtyp", "Equipment"]
+  label_load_indicator: ["Ladungsart", "FTL/LTL"]
+vocab:
+  equipment:
+    13.6 TAUTLINER: ["Planenauflieger", "Tautliner", "Planensattel"]
+    13.6 MEGA: ["Megatrailer", "Jumbo"]
+    13.6 REEFER: ["Kühlauflieger", "Kühler", "Frigo"]
+    45FT BOX: ["45-Fuß-Container", "45ft Box"]
+    COIL TRAILER: ["Coilmulde", "Coil-Auflieger"]
+    WALKING FLOOR: ["Schubboden", "Walking Floor"]
+    BULK TIPPER: ["Kipper", "Kippsattel"]
+    7.7 BOX: ["Koffer-LKW 7,7 m", "Koffer-LKW"]
+  load_indicator:
+    FTL: ["Komplettladung", "volle Ladung", "FTL"]
+    LTL: ["Teilladung", "Sammelgut", "LTL"]
+  package:
+    PLT: ["Palette|Paletten", "Europalette|Europaletten"]
+    LOAD: ["Ladung lose|Ladungen lose"]
+    BAG: ["Sack|Säcke"]
+    BIGBAG: ["Big Bag|Big Bags", "BigBag|BigBags"]
+    IBC: ["IBC|IBC"]
+    DRUM: ["Fass|Fässer"]
+    COIL: ["Coil|Coils", "Ring|Ringe"]
+    ROLL: ["Rolle|Rollen"]
+    CRATE: ["Gitterbox|Gitterboxen", "Kiste|Kisten"]
+    PCS: ["Stück|Stück", "Teil|Teile"]
+  goods:
+    granulate: ["Granulat", "Kunststoffgranulat"]
+    powder: ["Pulver", "Pigmente"]
+    liquid: ["Chemikalien", "Flüssigware"]
+    pasta: ["Nudeln", "Teigwaren"]
+    frozen: ["TK-Ware", "Tiefkühlware"]
+    chilled: ["Kühlware", "Molkereiprodukte"]
+    food: ["Lebensmittel", "Trockensortiment"]
+    drinks: ["Getränke"]
+    paper: ["Papier", "Papierrollen"]
+    board: ["Karton", "Verpackungsmaterial"]
+    coils: ["Coils", "Stahlcoils"]
+    steel: ["Stahl", "Stahlprodukte"]
+    tiles: ["Fliesen"]
+    building: ["Baustoffe"]
+    bulk: ["Schüttgut"]
+    furniture: ["Möbel"]
+    retail: ["Handelsware", "Konsumgüter"]
+    fertilizer: ["Dünger", "Düngemittel"]
+    feed: ["Futter", "Futtermittel"]
+    biomass: ["Pellets", "Hackschnitzel"]
+    grain: ["Getreide", "Weizen"]
+    potatoes: ["Kartoffeln", "Pflanzkartoffeln"]
+    parts: ["Teile", "Autoteile"]
+    tyres: ["Reifen"]

@@ -1,0 +1,196 @@
+{
+  "mail_id": "test-086",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-10T09:19:06+01:00",
+  "sender": "Tobias Schulz <tobias.schulz@siegwerth-polymere.example>",
+  "customer_code": "SIEGWCHEDUS01",
+  "lane": [
+    "DEDUS012",
+    "FRGNV005"
+  ],
+  "style": "forward:form",
+  "language": "de",
+  "template_ids": [
+    "de.goods-liquid.2",
+    "de.equipment-13-6-tautliner.1",
+    "de.subject-ref.1",
+    "de.form-title.2",
+    "de.label-load-site.1",
+    "de.label-load-date.2",
+    "de.label-load-time.1",
+    "de.label-unload-site.3",
+    "de.label-unload-date.1",
+    "de.label-unload-reference.2",
+    "de.label-goods.1",
+    "de.label-weight.2",
+    "de.label-equipment.2",
+    "de.label-customer-reference.2",
+    "de.signoff.3",
+    "de.forward-note.2",
+    "de.forward-header.1",
+    "de.fwd-prefix.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "siegwerth-polymere.example"
+    },
+    "invoice_party_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "DEL8370549",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DEL8370549"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "XTR",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Planenauflieger"
+    },
+    "load_site_code": {
+      "expected": "DEDUS012",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Siegwerth Polymere, Düsseldorf"
+    },
+    "load_date": {
+      "expected": "2026-12-30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "30.12.26"
+    },
+    "load_time": {
+      "expected": "10:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "10 Uhr"
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "FRGNV005",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Serois Plateforme Logistique SAS, 21 Rue du Canal, 92230 Gennevilliers, Frankreich"
+    },
+    "unload_date": {
+      "expected": "2026-12-31",
+      "basis": "mail",
+      "stated": true,
+      "surface": "31.12."
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "BL347188",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BL347188"
+    },
+    "goods_description": {
+      "expected": "WATER-BASED ADHESIVES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "Flüssigware"
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "26",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "17490",
+      "basis": "mail",
+      "stated": true,
+      "surface": "17.490 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "mail_overrides_habit"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "DEDUS012"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "FRGNV005"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "siegwerth-polymere.example",
+    "lane_last_order": "2026-11-18",
+    "overrides": {
+      "equipment_type": {
+        "stated": "13.6 TAUTLINER",
+        "habit": "13.6 MEGA"
+      },
+      "gross_weight_kg": {
+        "stated": "17490",
+        "habit": "22000"
+      }
+    }
+  }
+}

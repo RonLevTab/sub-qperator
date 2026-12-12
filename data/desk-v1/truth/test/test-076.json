@@ -1,0 +1,184 @@
+{
+  "mail_id": "test-076",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-09T15:45:28+01:00",
+  "sender": "Paolo Ferrari <paolo.ferrari@torardi-agricola.example>",
+  "customer_code": "TORARAGRPCZ01",
+  "lane": [
+    "ITPCZ001",
+    "BEANR015"
+  ],
+  "style": "short",
+  "language": "it",
+  "template_ids": [
+    "it.goods-feed.1",
+    "it.subject-ref.1",
+    "it.load-line.3",
+    "it.unload-line.4",
+    "it.cargo-line.4",
+    "it.ref-line.4",
+    "it.closing.3"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "TORARAGRPCZ01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "torardi-agricola.example"
+    },
+    "invoice_party_code": {
+      "expected": "TORARAGRPCZ01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "TR087525",
+      "basis": "mail",
+      "stated": true,
+      "surface": "TR087525"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "BULK TIPPER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "ITPCZ001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Torardi Agricola, Via del Lavoro 170, 29122 Piacenza"
+    },
+    "load_date": {
+      "expected": "2026-12-14",
+      "basis": "mail",
+      "stated": true,
+      "surface": "14/12"
+    },
+    "load_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "TOR-TR087525",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BEANR015",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Anversa"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "07:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "SOYBEAN MEAL",
+      "basis": "habit",
+      "stated": false,
+      "surface": "mangimi"
+    },
+    "product_group": {
+      "expected": "AGRI",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "LOAD",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "1",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "27000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "old_lane",
+    "ambiguous_site"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "ITPCZ001"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "city",
+        "candidates": [
+          "BEANR005",
+          "BEANR009",
+          "BEANR010",
+          "BEANR012",
+          "BEANR014",
+          "BEANR015",
+          "BEANR016",
+          "BEANR017",
+          "BEANR019"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "torardi-agricola.example",
+    "lane_last_order": "2026-07-28"
+  }
+}

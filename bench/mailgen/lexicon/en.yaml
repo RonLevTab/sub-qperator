@@ -1,0 +1,160 @@
+lang: en
+calendar:
+  weekdays: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+  weekdays_short: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
+  months: [January, February, March, April, May, June, July, August, September, October, November, December]
+  months_short: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+  tomorrow: "tomorrow"
+  on_weekday: "on {day}"
+  date_prep: "on "
+  date_prep_weekday: "on "
+  time_prep: "from "
+  decimal: "."
+phrases:
+  greeting: ["Hi,", "Hello,", "Good morning,", "Hi team,"]
+  greeting_formal: ["Dear Sir or Madam,", "Dear colleagues,", "Dear transport team,", "Dear all,"]
+  intro:
+    - "Please arrange the following transport for us:"
+    - "We would like to book a truck for the load below."
+    - "Kindly organise the following transport."
+    - "Please find our new transport order below."
+  load_line:
+    - "Please pick up at {load}{when}{time}."
+    - "Can you collect at {load}{when}{time}?"
+    - "We have a load ready at {load}{when}{time}."
+    - "Loading at {load}{when}{time}."
+  load_usual:
+    - "Please pick up at the usual loading place{when}{time}."
+    - "Collection as always{when}{time}."
+    - "Loading at the usual place{when}{time}."
+    - "Same pick-up address as always{when}{time}."
+  unload_line:
+    - "Delivery to {unload}{when}{time}."
+    - "It goes to {unload}{when}{time}."
+    - "To be delivered at {unload}{when}{time}."
+    - "Destination: {unload}{when}{time}."
+  unload_usual: ["Delivery to the usual address{when}{time}.", "Same delivery address as last time{when}{time}."]
+  cargo_line: ["Cargo: {cargo}.", "Goods: {cargo}.", "It is {cargo}.", "Load details: {cargo}."]
+  ref_line: ["Our reference: {v}", "Please use our PO {v}.", "Order no. {v}", "Ref. {v}"]
+  pickup_line:
+    - "Pickup number: {v}"
+    - "Please quote pickup no. {v} at loading."
+    - "The driver must give pickup reference {v}."
+  release_line: ["Release number: {v}", "Release no. {v} for the loading."]
+  delivery_line: ["Delivery note: {v}", "Delivery number {v} at the consignee."]
+  equipment_line: ["Truck type: {v}.", "We need a {v}.", "Please send a {v}."]
+  li_line: ["Type: {v}.", "It is a {v}."]
+  ldm_line: ["Loading metres: {v}.", "It takes {v}."]
+  dev_equipment: ["This time we need a {v}, please.", "Exceptionally a {v} this time."]
+  dev_fewer: ["This time it is only {v}.", "Only {v} on this one."]
+  dev_half: ["Only {v} this time.", "This one is lighter: {v}."]
+  dev_groupage: ["This one can go as {v}.", "Small one this time, {v} is fine."]
+  when_vague: ["in week {week}", "asap", "next week", "as soon as possible"]
+  unload_open: ["Delivery date to be agreed.", "Please let us know the delivery date."]
+  closing: ["Thanks in advance.", "Thank you.", "Many thanks for your help.", "Please confirm."]
+  signoff: ["Kind regards,", "Best regards,", "Regards,", "Thanks,"]
+  form_title: ["TRANSPORT ORDER", "Booking request", "Order form"]
+  forward_note:
+    - "FYI, please book."
+    - "See below, can you plan this one?"
+    - "Please handle, thanks."
+    - "Customer order below, please take care."
+  forward_header:
+    - "---------- Forwarded message ---------\nFrom: {from}\nDate: {date}\nSubject: {subject}\nTo: {to}"
+    - "-----Original Message-----\nFrom: {from}\nSent: {date}\nTo: {to}\nSubject: {subject}"
+  reply_header:
+    - "On {date}, {from} wrote:"
+    - "-----Original Message-----\nFrom: {from}\nSent: {date}\nSubject: {subject}"
+  quoted_intro: ["Please book the next load:", "Next one, please:", "Another load for you:"]
+  warehouse_named:
+    - "On behalf of our principal {principal}, please collect the following goods at our warehouse:"
+    - "For our client {principal} we kindly ask you to arrange the following collection:"
+  warehouse_unnamed:
+    - "On behalf of our principal, please collect the following goods at our warehouse:"
+    - "For our client we kindly ask you to arrange the following collection:"
+  dock_line: ["Loading at dock {v}.", "Dock {v}, please report at the gate."]
+  hours_line: ["Opening hours: {open} - {close}.", "We load between {open} and {close}."]
+  ppe_line:
+    - "Safety shoes and a high-visibility vest are mandatory on site."
+    - "Drivers need safety shoes, vest and helmet."
+  announce_line: ["Please announce the driver 24 hours in advance.", "Please send the truck plate number in advance."]
+  decoy: ["Our file: {v}", "Quotation {v}", "Contract no. {v}", "Previous delivery note {v}", "Job no. {v}",
+          "Warehouse ref. {v}"]
+  disclaimer:
+    - "This e-mail and any attachments are confidential and intended only for the addressee. If you have received it by mistake, please inform the sender and delete it."
+    - "All our services are carried out under our general terms and conditions. This message may contain confidential information."
+  iphone: ["Sent from my iPhone"]
+  role: ["Logistics Coordinator", "Customer Service", "Transport Planner", "Supply Chain Manager", "Shipping Department"]
+  alias_plant: ["our plant in {city}", "our site in {city}"]
+  subject_ref: ["Transport order {ref}", "Order {ref}", "Booking {ref}", "Pick-up request {ref}"]
+  subject_route: ["Truck {load} - {unload}", "New load {load} > {unload}", "Transport {load} / {unload}"]
+  subject_plain: ["Transport request", "New booking", "Truck needed"]
+  sig_tel: ["Tel.", "Phone"]
+  sig_fax: ["Fax"]
+  sig_vat: ["VAT"]
+  fwd_prefix: ["Fwd:", "FW:"]
+  re_prefix: ["Re:", "RE:"]
+  label_customer_reference: ["Our reference", "PO number", "Order no."]
+  label_load_site: ["Loading place", "Pick-up address", "Loading"]
+  label_load_date: ["Loading date", "Pick-up date"]
+  label_load_time: ["Loading time", "Pick-up from"]
+  label_load_reference: ["Pickup no.", "Loading reference"]
+  label_unload_site: ["Delivery address", "Unloading place", "Consignee"]
+  label_unload_date: ["Delivery date", "Unloading date"]
+  label_unload_time: ["Delivery time", "Unloading from"]
+  label_unload_reference: ["Delivery note", "Delivery ref."]
+  label_goods: ["Goods", "Commodity", "Product"]
+  label_package: ["Packages", "Packing"]
+  label_weight: ["Gross weight", "Weight"]
+  label_loading_meters: ["Loading metres", "LDM"]
+  label_equipment: ["Equipment", "Truck type"]
+  label_load_indicator: ["Load type", "FTL/LTL"]
+vocab:
+  equipment:
+    13.6 TAUTLINER: ["tautliner", "curtainsider", "13.6 m tautliner"]
+    13.6 MEGA: ["mega trailer", "mega"]
+    13.6 REEFER: ["reefer", "fridge trailer"]
+    45FT BOX: ["45ft box", "45' container"]
+    COIL TRAILER: ["coil trailer", "coil liner"]
+    WALKING FLOOR: ["walking floor", "moving floor trailer"]
+    BULK TIPPER: ["tipper", "bulk tipper"]
+    7.7 BOX: ["7.7 m box truck", "small box truck"]
+  load_indicator:
+    FTL: ["full truck load", "complete load", "FTL"]
+    LTL: ["groupage", "part load", "LTL"]
+  package:
+    PLT: ["pallet|pallets", "euro pallet|euro pallets"]
+    LOAD: ["load in bulk|loads in bulk"]
+    BAG: ["bag|bags", "sack|sacks"]
+    BIGBAG: ["big bag|big bags", "FIBC|FIBCs"]
+    IBC: ["IBC|IBCs"]
+    DRUM: ["drum|drums", "barrel|barrels"]
+    COIL: ["coil|coils"]
+    ROLL: ["reel|reels", "roll|rolls"]
+    CRATE: ["crate|crates", "gitterbox|gitterboxes"]
+    PCS: ["piece|pieces", "pc|pcs"]
+  goods:
+    granulate: ["granulate", "plastic granules"]
+    powder: ["powder", "pigments"]
+    liquid: ["chemicals", "liquid chemicals"]
+    pasta: ["pasta"]
+    frozen: ["frozen goods", "frozen food"]
+    chilled: ["chilled goods", "dairy"]
+    food: ["food products", "groceries"]
+    drinks: ["drinks", "beverages"]
+    paper: ["paper", "paper rolls"]
+    board: ["cardboard", "packaging material"]
+    coils: ["coils", "steel coils"]
+    steel: ["steel", "steel products"]
+    tiles: ["tiles"]
+    building: ["building materials"]
+    bulk: ["bulk material", "aggregates"]
+    furniture: ["furniture"]
+    retail: ["goods", "consumer goods"]
+    fertilizer: ["fertilizer"]
+    feed: ["feed", "animal feed"]
+    biomass: ["pellets", "wood fuel"]
+    grain: ["grain", "wheat"]
+    potatoes: ["potatoes"]
+    parts: ["parts", "car parts"]
+    tyres: ["tyres"]

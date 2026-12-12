@@ -1,0 +1,198 @@
+{
+  "mail_id": "test-056",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-09T07:45:10+01:00",
+  "sender": "Stefan Becker <stefan.becker@waldbeck-lagerhaus.example>",
+  "customer_code": "EDERBSTEDTM01",
+  "lane": [
+    "DEKOE001",
+    "FRLYS004"
+  ],
+  "style": "warehouse",
+  "language": "de",
+  "template_ids": [
+    "de.goods-coils.1",
+    "de.load-indicator-ftl.1",
+    "de.subject-ref.4",
+    "de.greeting-formal.1",
+    "de.warehouse-named.1",
+    "de.label-load-site.2",
+    "de.label-load-date.2",
+    "de.label-load-time.2",
+    "de.label-unload-site.2",
+    "de.label-goods.1",
+    "de.label-weight.2",
+    "de.label-load-indicator.2",
+    "de.label-customer-reference.1",
+    "de.dock-line.2",
+    "de.hours-line.1",
+    "de.ppe-line.1",
+    "de.decoy.3",
+    "de.decoy.4",
+    "de.unload-open.1",
+    "de.signoff.4",
+    "de.role.2",
+    "de.sig-tel.2",
+    "de.sig-vat.1",
+    "de.disclaimer.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "EDERBSTEDTM01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Ederbeck Stahlhandel GmbH"
+    },
+    "invoice_party_code": {
+      "expected": "EDERBSTEDTM01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "26-57972",
+      "basis": "mail",
+      "stated": true,
+      "surface": "26-57972"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Komplettladung"
+    },
+    "equipment_type": {
+      "expected": "COIL TRAILER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "DEKOE001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Waldbeck Lagerhaus, Lagerweg 226, 50829 Köln, Deutschland"
+    },
+    "load_date": {
+      "expected": "2026-12-09",
+      "basis": "mail",
+      "stated": true,
+      "surface": "9.12."
+    },
+    "load_time": {
+      "expected": "11:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "11 Uhr"
+    },
+    "load_reference": {
+      "expected": "EDE-26-57972",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "FRLYS004",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Maroux Entrepôts, 47 Boulevard de l'Europe, 69007 Lyon"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "08:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "26-57972",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "COLD ROLLED COILS",
+      "basis": "habit",
+      "stated": false,
+      "surface": "Coils"
+    },
+    "product_group": {
+      "expected": "STEEL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "COIL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "2",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "24930",
+      "basis": "mail",
+      "stated": true,
+      "surface": "24.930 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "new_lane",
+    "reference_shape"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "DEKOE001"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "FRLYS004"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "waldbeck-lagerhaus.example",
+    "lane_last_order": "",
+    "decoys": [
+      "Q-2026-7635",
+      "K-1991/26"
+    ]
+  }
+}

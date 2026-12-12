@@ -1,0 +1,44 @@
+From: Andreas Weber <andreas.weber@lahnrode-baustoffe.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Fri, 11 Dec 2026 14:36:30 +0100
+Subject: Abholung TR823559
+Message-ID: <fb67a1cd80304933def8@lahnrode-baustoffe.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==7fc7cd0a1c2d1e3db569e7d4=="
+
+--==7fc7cd0a1c2d1e3db569e7d4==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hallo,
+
+Bitte organisieren Sie folgenden Transport für uns:
+
+Abholadresse                                            | Abholdatum                | Beladung ab | Entladestelle | Entladezeit | Gewicht   | Lademeter | Unsere Referenz
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Lahnrode Baustoffe, Rheinuferstraße 153, 90451 Nürnberg | Freitag, den 11. Dezember | 6:30 Uhr    | Lille         | 06:30 Uhr   | 24.000 kg | 13,6 lm   | TR823559
+
+Beste Grüße
+Andreas Weber
+Versand
+Lahnrode Baustoffe GmbH
+Rheinuferstraße 153
+90451 Nürnberg
+Deutschland
+Tel. +49 911 23553-99
+Fax +49 911 81269-66
+USt-IdNr. DE963054085
+
+--==7fc7cd0a1c2d1e3db569e7d4==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><p>Hallo,</p>
+<p>Bitte organisieren Sie folgenden Transport für uns:</p>
+<table border="1" cellpadding="4"><tr><th>Abholadresse</th><th>Abholdatum</th><th>Beladung ab</th><th>Entladestelle</th><th>Entladezeit</th><th>Gewicht</th><th>Lademeter</th><th>Unsere Referenz</th></tr>
+<tr><td>Lahnrode Baustoffe, Rheinuferstraße 153, 90451 Nürnberg</td><td>Freitag, den 11. Dezember</td><td>6:30 Uhr</td><td>Lille</td><td>06:30 Uhr</td><td>24.000 kg</td><td>13,6 lm</td><td>TR823559</td></tr></table>
+
+<p>Beste Grüße<br>Andreas Weber<br>Versand<br>Lahnrode Baustoffe GmbH<br>Rheinuferstraße 153<br>90451 Nürnberg<br>Deutschland<br>Tel. +49 911 23553-99<br>Fax +49 911 81269-66<br>USt-IdNr. DE963054085</p></body></html>
+
+--==7fc7cd0a1c2d1e3db569e7d4==--

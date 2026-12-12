@@ -1,0 +1,586 @@
+code,name,street,postcode,city,country,active
+BEAAL501,Kordijk Voeding,Europalaan 38,9300,Aalst,BE,Y
+BEANR501,Kemvliet Opslag,Energieweg 191,2000,Antwerpen,BE,Y
+BEANR502,Brawijk Opslag Hal 3,Handelsweg 171,2030,Antwerpen,BE,Y
+BEANR503,Rupeldael Distributie NV,Dokweg 239,2060,Antwerpen,BE,Y
+BEANR504,Verlaar Logistiek Centrum,Spoorweglaan 9,2040,Antwerpen,BE,Y
+BEANR505,Rupelkamp Bouwcenter,Ambachtsweg 52,2000,Antwerpen,BE,Y
+BEANR506,Walmans Distributie,Noorderlaan 149,2000,Antwerpen,BE,Y
+BEANR507,Korvliet Groothandel BV,Transportweg 93,2040,Antwerpen,BE,Y
+BEANR508,Schellaar Handelshuis,Dokweg 129,2040,Antwerpen,BE,Y
+BEANR509,Linrode Distributie BV,Zuidkaai 203,2000,Antwerpen,BE,Y
+BEANR510,Rupelbaut Groothandel BV,Oostkaai 27,2018,Antwerpen,BE,Y
+BEANR511,Brenmans Retail DC BV,Industrieweg 188,2000,Antwerpen,BE,Y
+BEANR512,Kemwijk Retail DC,Zuidkaai 39,2040,Antwerpen,BE,Y
+BEANR513,Mervliet Handelshuis,Kanaalstraat 79,2060,Antwerpen,BE,Y
+BEANR514,Brieelle Alimentaire Usine de Antwerpen,Molenweg 65,2000,Antwerpen,BE,Y
+BEANR515,Dorveld Foods,Logistiekweg 191,2040,Antwerpen,BE,Y
+BEANR516,Heirlaar Components Plant 1,Ambachtsweg 32,2030,Antwerpen,BE,Y
+BEANR517,Heirlaar Components Plant 2,Ambachtsweg 43,2018,Antwerpen,BE,Y
+BEANR518,Demerlaar Bouwmaterialen,Transportweg 66,2000,Antwerpen,BE,Y
+BEANR519,Ooslaar Steel,Kanaaldijk 49,2030,Antwerpen,BE,Y
+BEANR520,Mermere Coatings,Dokweg 73,2060,Antwerpen,BE,Y
+BEANR521,Demerberg Bouwmaterialen,Havenstraat 116,2030,Antwerpen,BE,Y
+BEANR522,Demervliet Staal,Ambachtsweg 186,2018,Antwerpen,BE,Y
+BEANR523,Wesmere Chemie,Spoorweglaan 218,2040,Antwerpen,BE,Y
+BEANR524,Demerdael Verpakkingen,Molenweg 31,2018,Antwerpen,BE,Y
+BEANR525,Noorstede Bouwmaterialen,Westkaai 240,2000,Antwerpen,BE,Y
+BEANR526,Demerrode Retail Site Antwerpen,Industrieweg 169,2000,Antwerpen,BE,Y
+BEANR527,Zwalhout Bouwmaterialen,Spoorweglaan 130,2030,Antwerpen,BE,Y
+BEANR528,Guaana Food Group Site Antwerpen,Kanaalstraat 52,2030,Antwerpen,BE,Y
+BEANR529,Guaana Food Group Plant 2,Oostkaai 214,2000,Antwerpen,BE,Y
+BEANR530,Fonoux Engrais Usine de Antwerpen,Noorderlaan 105,2000,Antwerpen,BE,Y
+BEBER501,Netekamp Groothandel,Havenstraat 193,3580,Beringen,BE,Y
+BEBER502,Demervaart Logistiek Centrum,Dokweg 57,3580,Beringen,BE,Y
+BEBRG501,Brenmere Logistiek Centrum,Noorderlaan 33,8000,Brugge,BE,Y
+BEBRG502,Netedonk Logistiek Centrum,Energieweg 124,8000,Brugge,BE,Y
+BEBRG503,Brenlaar Foods,Energieweg 125,8000,Brugge,BE,Y
+BEBRG504,Beauange Bouwstoffen Plant 1,Havenstraat 150,8000,Brugge,BE,Y
+BEBRU501,Serac Entreposage,Oostkaai 88,1070,Brussel,BE,Y
+BEBRU502,Wuppstedt Spedition,Distributieweg 3,1000,Brussel,BE,Y
+BEBRU503,Dekbroek Distributie NV,Transportweg 13,1070,Brussel,BE,Y
+BEBRU504,Duinvliet Groothandel,Logistiekweg 189,1070,Brussel,BE,Y
+BEBRU505,Demerwijk Chemie,Transportweg 64,1000,Brussel,BE,Y
+BEBRU506,Korberg Components,Distributieweg 76,1070,Brussel,BE,Y
+BEBRU507,Ooslaar Steel Site Brussel,Distributieweg 118,1000,Brussel,BE,Y
+BECRL501,Sercourt Négoce NV,203 Rue de la Gare,6000,Charleroi,BE,Y
+BECRL502,Vignery Entrepôts,34 Rue de l'Industrie,6041,Charleroi,BE,Y
+BECRL503,Lavchamp Matériaux,205 Chemin de Halage,6041,Charleroi,BE,Y
+BECRL504,Heirkamp Stahlhandel,6 Avenue du Port,6041,Charleroi,BE,Y
+BECRL505,Ardoelle Polymères,57 Rue de la Gare,6041,Charleroi,BE,Y
+BECRL506,Clairlieu Chimie,80 Rue de la Gare,6041,Charleroi,BE,Y
+BECRL507,Marière Papeterie,25 Rue de l'Industrie,6000,Charleroi,BE,Y
+BEGEE501,Holmere Groothandel,Spoorweglaan 147,2440,Geel,BE,Y
+BEGEE502,Heirbaut Foods Fabriek Geel,Handelsweg 223,2440,Geel,BE,Y
+BEGNK501,Harbroek Distributie,Noorderlaan 64,3600,Genk,BE,Y
+BEGNK502,Wesrode Logistiek Centrum,Nijverheidsstraat 227,3600,Genk,BE,Y
+BEGNK503,Lomveld Handelshuis,Distributieweg 229,3600,Genk,BE,Y
+BEGNK504,Heirvliet Logistiek Centrum,Nijverheidsstraat 13,3600,Genk,BE,Y
+BEGNK505,Noormere Retail DC,Nijverheidsstraat 182,3600,Genk,BE,Y
+BEGNK506,Rupelberg Bouwcenter,Molenweg 231,3600,Genk,BE,Y
+BEGNK507,Weslaar Agri,Oostkaai 83,3600,Genk,BE,Y
+BEGNT501,Leiedijk Logistics DC Gent,Transportweg 222,9042,Gent,BE,Y
+BEGNT502,Velbaut Logistiek Centrum BV,Logistiekweg 64,9041,Gent,BE,Y
+BEGNT503,Schelmans Bouwcenter BV,Kanaaldijk 62,9000,Gent,BE,Y
+BEGNT504,Walbaut Logistiek Centrum,Kanaalstraat 23,9000,Gent,BE,Y
+BEGNT505,Bermans Bouwcenter,Energieweg 102,9000,Gent,BE,Y
+BEGNT506,Schelbaut Groothandel,Transportweg 226,9041,Gent,BE,Y
+BEGNT507,Heirvaart Groothandel,Logistiekweg 86,9000,Gent,BE,Y
+BEGNT508,Demerlaar Bouwmaterialen Site Gent,Zuidkaai 97,9042,Gent,BE,Y
+BEGNT509,Rijveld Chemie Plant 1,Noorderlaan 192,9042,Gent,BE,Y
+BEGNT510,Rijveld Chemie Site Gent,Kanaaldijk 197,9042,Gent,BE,Y
+BEGNT511,Holdonk Foods,Transportweg 70,9042,Gent,BE,Y
+BEGNT512,Bradael Chemie,Molenweg 106,9041,Gent,BE,Y
+BEGNT513,Verlac Polymères Usine de Gent,Westkaai 148,9000,Gent,BE,Y
+BEHSL501,Rupelmere Retail DC,Ambachtsweg 135,3500,Hasselt,BE,Y
+BEHSL502,Kembroek Bouwcenter,Handelsweg 177,3500,Hasselt,BE,Y
+BEHSL503,Noorkamp Bouwcenter BV,Industrieweg 16,3500,Hasselt,BE,Y
+BEHSL504,Lomrode Groothandel,Kanaaldijk 64,3500,Hasselt,BE,Y
+BEHSL505,Kordonk Voeding Site Hasselt,Distributieweg 163,3500,Hasselt,BE,Y
+BEHSL506,Wesmere Chemie Plant 2,Kanaaldijk 2,3500,Hasselt,BE,Y
+BEHSL507,Dordonk Coatings Site Hasselt,Havenstraat 30,3500,Hasselt,BE,Y
+BEKAL501,Berkamp Opslag DC Kallo,Europalaan 90,9120,Kallo,BE,Y
+BEKAL502,Berkamp Opslag,Noorderlaan 191,9120,Kallo,BE,Y
+BEKAL503,Oosdael Retail DC,Kanaalstraat 116,9120,Kallo,BE,Y
+BEKAL504,Rijvaart Logistiek Centrum,Ambachtsweg 99,9120,Kallo,BE,Y
+BEKAL505,Dordael Distributie BV,Nijverheidsstraat 138,9120,Kallo,BE,Y
+BEKAL506,Harmans Staal Plant 1,Spoorweglaan 233,9120,Kallo,BE,Y
+BEKAL507,Harmans Staal Site Kallo,Logistiekweg 7,9120,Kallo,BE,Y
+BEKAL508,Zwaldael Coatings Site Kallo,Havenstraat 110,9120,Kallo,BE,Y
+BEKAL509,Zwaldael Coatings Plant 2,Fabrieksstraat 146,9120,Kallo,BE,Y
+BEKAL510,Linvliet Paper,Havenstraat 97,9120,Kallo,BE,Y
+BEKRT501,Bervliet Distributie,Distributieweg 142,8500,Kortrijk,BE,Y
+BEKRT502,Oosberg Bouwmaterialen Plant 1,Kanaaldijk 217,8500,Kortrijk,BE,Y
+BEKRT503,Bermere Veevoeders,Spoorweglaan 126,8500,Kortrijk,BE,Y
+BELEU501,Kemvliet Opslag,Havenstraat 205,3001,Leuven,BE,Y
+BELEU502,Merwijk Retail DC NV,Dokweg 145,3001,Leuven,BE,Y
+BELEU503,Solar Baustoffe Fabriek Leuven,Transportweg 37,3000,Leuven,BE,Y
+BELEU504,Zwalvliet Coatings Site Leuven,Ambachtsweg 182,3000,Leuven,BE,Y
+BELEU505,Fererio Building Products,Spoorweglaan 27,3001,Leuven,BE,Y
+BELEU506,Dekhoeve Components,Kanaaldijk 66,3001,Leuven,BE,Y
+BELEU507,Lahntal Handel,Westkaai 123,3001,Leuven,BE,Y
+BELGG501,Serac Entreposage,196 Allée des Transporteurs,4040,Liège,BE,Y
+BELGG502,Serac Entreposage,35 Rue de l'Artisanat,4040,Liège,BE,Y
+BELGG503,Domignac Entrepôts,3 Chemin de Halage,4020,Liège,BE,Y
+BELGG504,Domignac Entrepôts,26 Chemin de Halage,4000,Liège,BE,Y
+BELGG505,Roseau Plateforme Logistique,190 Rue de la Gare,4040,Liège,BE,Y
+BELGG506,Belery Négoce,218 Boulevard de l'Europe,4040,Liège,BE,Y
+BELGG507,Verois Distribution,131 Rue de l'Artisanat,4020,Liège,BE,Y
+BELGG508,Fonrive Plateforme Logistique,91 Avenue du Port,4040,Liège,BE,Y
+BELGG509,Vermont Alimentaire,144 Chemin de Halage,4000,Liège,BE,Y
+BELGG510,Siegwerth Handel Site 1,8 Rue des Usines,4020,Liège,BE,Y
+BELGG511,Sommoux Distribution,200 Quai des Usines,4040,Liège,BE,Y
+BELGG512,Montière Emballages,99 Rue du Canal,4040,Liège,BE,Y
+BELGG513,Niddwald Voeding Usine de Liège,131 Quai des Usines,4020,Liège,BE,Y
+BELGG514,Vercourt Équipements Usine de Liège,41 Rue du Canal,4000,Liège,BE,Y
+BELOM501,Duindonk Logistiek Centrum NV,Industrieweg 147,3920,Lommel,BE,Y
+BELOM502,Rupelmans Handelshuis,Fabrieksstraat 83,3920,Lommel,BE,Y
+BELOM503,Dorlaar Chemie Fabriek Lommel,Ambachtsweg 39,3920,Lommel,BE,Y
+BELOM504,Heirthove Verpakkingen Site Lommel,Logistiekweg 77,3920,Lommel,BE,Y
+BELOM505,Siegwerth Handel Usine de Lommel,Havenstraat 173,3920,Lommel,BE,Y
+BELOM506,Sieghagen Building Products Plant 1,Energieweg 77,3920,Lommel,BE,Y
+BELOM507,Linkamp Bouwstoffen,Ambachtsweg 197,3920,Lommel,BE,Y
+BEMEC501,Leiedijk Logistics Lager 5,Handelsweg 64,2800,Mechelen,BE,Y
+BEMEC502,Leiewijk Groothandel,Nijverheidsstraat 60,2800,Mechelen,BE,Y
+BEMEC503,Dorvaart Retail DC,Logistiekweg 162,2800,Mechelen,BE,Y
+BEMEC504,Veldonk Distributie BV,Zuidkaai 199,2800,Mechelen,BE,Y
+BEMEC505,Kemvaart Handelshuis,Energieweg 42,2800,Mechelen,BE,Y
+BEMEC506,Marière Papeterie Site 2,Nijverheidsstraat 227,2800,Mechelen,BE,Y
+BEMON501,Serrive Négoce,87 Chemin de Halage,7000,Mons,BE,Y
+BEMON502,Corval Grossiste NV,194 Rue des Entrepôts,7000,Mons,BE,Y
+BEMON503,Saulval Négoce BV,129 Chemin de Halage,7000,Mons,BE,Y
+BEMON504,Valard Distribution,155 Rue du Canal,7000,Mons,BE,Y
+BEMON505,Demerwijk Chemie Site Mons,195 Avenue du Port,7000,Mons,BE,Y
+BEMON506,Fonoux Engrais,192 Boulevard de l'Europe,7000,Mons,BE,Y
+BEMON507,Domoux Chimie Usine de Mons,150 Avenue de la Logistique,7000,Mons,BE,Y
+BEMON508,Vercourt Équipements,181 Avenue du Port,7000,Mons,BE,Y
+BEMON509,Verlac Polymères Usine de Mons,196 Rue de l'Artisanat,7000,Mons,BE,Y
+BENAM501,Brierive Plateforme Logistique,2 Avenue de la Logistique,5000,Namur,BE,Y
+BENAM502,Marac Grossiste,80 Allée des Transporteurs,5000,Namur,BE,Y
+BENAM503,Heirthove Verpakkingen Fabriek Namur,13 Boulevard de l'Europe,5000,Namur,BE,Y
+BENAM504,Montville Foods,235 Rue de la Gare,5000,Namur,BE,Y
+BETES501,Oosmere Handelshuis BV,Ambachtsweg 235,3980,Tessenderlo,BE,Y
+BETES502,Walkamp Groothandel NV,Distributieweg 120,3980,Tessenderlo,BE,Y
+BETES503,Demerbaut Polymers,Kanaalstraat 150,3980,Tessenderlo,BE,Y
+BETOU501,Sauloux Distribution,189 Boulevard de l'Europe,7500,Tournai,BE,Y
+BETOU502,Sauloux Distribution,188 Rue des Entrepôts,7500,Tournai,BE,Y
+BETOU503,Saulois Plateforme Logistique,19 Rue de la Gare,7500,Tournai,BE,Y
+BETOU504,Solar Baustoffe Plant 4,31 Quai des Usines,7500,Tournai,BE,Y
+BETOU505,Brieelle Alimentaire,37 Rue des Usines,7500,Tournai,BE,Y
+BETOU506,Saulange Matériaux,200 Boulevard de l'Europe,7500,Tournai,BE,Y
+BETOU507,Vignchamp Chimie,166 Avenue du Port,7500,Tournai,BE,Y
+BETOU508,Corchamp Papeterie Usine de Tournai,58 Avenue de la Logistique,7500,Tournai,BE,Y
+BEWIL501,Dorhoeve Distributie,Spoorweglaan 74,2830,Willebroek,BE,Y
+BEZEE501,Zwalrode Opslag Lager 1,Logistiekweg 41,8380,Zeebrugge,BE,Y
+BEZEE502,Waldael Warehousing Terminal 3,Logistiekweg 45,8380,Zeebrugge,BE,Y
+BEZEE503,Walrode Retail DC,Kanaalstraat 187,8380,Zeebrugge,BE,Y
+BEZEE504,Berrode Distributie,Noorderlaan 37,8380,Zeebrugge,BE,Y
+BEZEE505,Brendijk Handelshuis,Industrieweg 39,8380,Zeebrugge,BE,Y
+BEZEE506,Leieberg Retail DC,Europalaan 27,8380,Zeebrugge,BE,Y
+BEZEE507,Brenlaar Foods Site Zeebrugge,Distributieweg 204,8380,Zeebrugge,BE,Y
+BEZEE508,Zwalhoeve Polymers,Dokweg 228,8380,Zeebrugge,BE,Y
+BEZEE509,Brenwijk Foods,Logistiekweg 159,8380,Zeebrugge,BE,Y
+BEZWD501,Zwalkamp Retail DC BV,Logistiekweg 148,2070,Zwijndrecht,BE,Y
+BEZWD502,Harveld Bouwcenter,Transportweg 30,2070,Zwijndrecht,BE,Y
+BEZWD503,Brakamp Retail DC,Kanaalstraat 135,2070,Zwijndrecht,BE,Y
+BEZWD504,Solar Baustoffe Plant 1,Spoorweglaan 153,2070,Zwijndrecht,BE,Y
+BEZWD505,Solar Baustoffe Plant 2,Kanaalstraat 223,2070,Zwijndrecht,BE,Y
+DEAAH501,Niddbrink Handels GmbH GmbH,Speditionsstraße 2,52068,Aachen,DE,Y
+DEAAH502,Kronwald Distribution GmbH,Werkstraße 147,52068,Aachen,DE,Y
+DEAAH503,Wendwald Handels GmbH GmbH,Hansestraße 114,52068,Aachen,DE,Y
+DEAAH504,Tanntal Papier,Bahnhofstraße 165,52068,Aachen,DE,Y
+DEAAH505,Ostrode Vertrieb Werk Aachen,Speditionsstraße 195,52068,Aachen,DE,Y
+DEAAH506,Werrafeld Polymere,Lagerweg 64,52068,Aachen,DE,Y
+DEBRM501,Waldloh Handels GmbH,Hansestraße 128,28197,Bremen,DE,Y
+DEBRM502,Lahnhof Distribution GmbH,Hafenstraße 188,28197,Bremen,DE,Y
+DEBRM503,Hochmann Logistikzentrum,Lagerweg 15,28197,Bremen,DE,Y
+DEBRM504,Tannstedt Handel Werk Nord,Bahnhofstraße 108,28197,Bremen,DE,Y
+DEBRM505,Lavrive Voeding,Lagerweg 168,28197,Bremen,DE,Y
+DEDTM501,Lahnwerth Logistikzentrum,Lagerweg 123,44147,Dortmund,DE,Y
+DEDTM502,Lahnwerth Logistikzentrum,Zum Güterbahnhof 34,44147,Dortmund,DE,Y
+DEDTM503,Wendbusch Feinkost Werk Nord,Bahnhofstraße 213,44147,Dortmund,DE,Y
+DEDUI501,Lahnbeck Handels GmbH,Hafenstraße 126,47138,Duisburg,DE,Y
+DEDUI502,Kronheim Distribution,Hansestraße 58,47138,Duisburg,DE,Y
+DEDUI503,Tannbach Großhandel,Werkstraße 93,47059,Duisburg,DE,Y
+DEDUI504,Lindenwerth Distribution,Bahnhofstraße 237,47138,Duisburg,DE,Y
+DEDUI505,Kronau Logistikzentrum GmbH,Hansestraße 56,47138,Duisburg,DE,Y
+DEDUI506,Wuppbrink Zentrallager GmbH,Industriestraße 142,47059,Duisburg,DE,Y
+DEDUI507,Siegbrink Handels GmbH GmbH,Hansestraße 138,47138,Duisburg,DE,Y
+DEDUI508,Altrode Großhandel,Werkstraße 93,47059,Duisburg,DE,Y
+DEDUI509,Werraau Großhandel,Industriestraße 122,47059,Duisburg,DE,Y
+DEDUI510,Rheinbach Zentrallager,Am Kanal 218,47059,Duisburg,DE,Y
+DEDUI511,Wuppbusch Logistikzentrum,Industriestraße 168,47059,Duisburg,DE,Y
+DEDUI512,Lahnloh Chemie Werk Süd,Zum Güterbahnhof 29,47138,Duisburg,DE,Y
+DEDUI513,Lahnloh Chemie Werk Süd 2,Hansestraße 125,47138,Duisburg,DE,Y
+DEDUI514,Lahntal Components,Industriestraße 238,47138,Duisburg,DE,Y
+DEDUI515,Lindenbrink Verpackung Werk 1,Bahnhofstraße 14,47138,Duisburg,DE,Y
+DEDUI516,Wendfurt Feinkost,Lagerweg 43,47059,Duisburg,DE,Y
+DEDUI517,Rheinwald Baustoffe,Logistikring 81,47138,Duisburg,DE,Y
+DEDUI518,Wuppwerth Handel,Logistikring 99,47138,Duisburg,DE,Y
+DEDUS501,Hochbrink Spedition Terminal 5,Bahnhofstraße 140,40221,Düsseldorf,DE,Y
+DEDUS502,Emsbeck Distribution,Gewerbering 4,40221,Düsseldorf,DE,Y
+DEDUS503,Alttal Handels GmbH,Speditionsstraße 84,40221,Düsseldorf,DE,Y
+DEDUS504,Hochloh Baustoffhandel,Industriestraße 181,40221,Düsseldorf,DE,Y
+DEDUS505,Lahnfeld Logistikzentrum,Bahnhofstraße 192,40221,Düsseldorf,DE,Y
+DEDUS506,Ederloh Baustoffhandel,Bahnhofstraße 67,40221,Düsseldorf,DE,Y
+DEDUS507,Niddbusch Zentrallager,Hansestraße 42,40221,Düsseldorf,DE,Y
+DEDUS508,Kronbach Automotive,Rheinuferstraße 10,40221,Düsseldorf,DE,Y
+DEDUS509,Lindenhagen Lebensmittel Werk Nord,Zum Güterbahnhof 122,40221,Düsseldorf,DE,Y
+DEDUS510,Hochhof Handel,Werkstraße 196,40221,Düsseldorf,DE,Y
+DEDUS511,Hallbrink Feinkost,Industriestraße 140,40221,Düsseldorf,DE,Y
+DEFRA501,Hochbrink Spedition Hal 2,Werkstraße 230,60314,Frankfurt am Main,DE,Y
+DEFRA502,Kronrode Zentrallager,Industriestraße 183,60314,Frankfurt am Main,DE,Y
+DEFRA503,Niddloh Baustoffhandel GmbH,Industriestraße 58,60314,Frankfurt am Main,DE,Y
+DEFRA504,Emsinger Papier,Gewerbering 121,60314,Frankfurt am Main,DE,Y
+DEFRA505,Lindenbeck Automotive,Bahnhofstraße 66,60314,Frankfurt am Main,DE,Y
+DEFRA506,Feldinger Keramik,Bahnhofstraße 72,60314,Frankfurt am Main,DE,Y
+DEFRA507,Lavrive Voeding Werk Frankfurt am Main,Zum Güterbahnhof 28,60314,Frankfurt am Main,DE,Y
+DEHAJ501,Tanntal Papier Werk 2,Logistikring 220,30179,Hannover,DE,Y
+DEHAM501,Brennwald Logistikzentrum,Industriestraße 205,21129,Hamburg,DE,Y
+DEHAM502,Tannbeck Logistikzentrum,Zum Güterbahnhof 113,21129,Hamburg,DE,Y
+DEHAM503,Brennmann Handels GmbH,Lagerweg 33,21129,Hamburg,DE,Y
+DEHAM504,Bervaart Metals Werk Hamburg,Speditionsstraße 137,21129,Hamburg,DE,Y
+DEHAM505,Wendhagen Kunststoffe,Zum Güterbahnhof 186,20457,Hamburg,DE,Y
+DEHAM506,Lindenfurt Baustoffe Werk 1,Rheinuferstraße 50,20457,Hamburg,DE,Y
+DEKOE501,Ederkamp Lagerhaus,Zum Güterbahnhof 207,51149,Köln,DE,Y
+DEKOE502,Brennwald Logistikzentrum,Hansestraße 87,51149,Köln,DE,Y
+DEKOE503,Ruhrfurt Logistikzentrum,Lagerweg 135,50829,Köln,DE,Y
+DEKOE504,Kronhof Logistikzentrum,Gewerbering 223,51149,Köln,DE,Y
+DEKOE505,Kronbusch Handels GmbH,Rheinuferstraße 86,51149,Köln,DE,Y
+DEKOE506,Lahnheim Handels GmbH,Bahnhofstraße 42,51149,Köln,DE,Y
+DEKOE507,Brennloh Zentrallager,Industriestraße 183,51149,Köln,DE,Y
+DEKOE508,Feldfurt Logistikzentrum GmbH,Hafenstraße 35,51149,Köln,DE,Y
+DEKOE509,Rheinheim Logistikzentrum,Industriestraße 210,51149,Köln,DE,Y
+DEKOE510,Hallhorst Großhandel,Lagerweg 118,51149,Köln,DE,Y
+DEKOE511,Rheinwerth Feinkost,Speditionsstraße 191,51149,Köln,DE,Y
+DEKOE512,Emstal Stahlhandel,Lagerweg 226,50829,Köln,DE,Y
+DEKOE513,Lindenbrink Verpackung Werk Nord,Logistikring 73,50829,Köln,DE,Y
+DEKOE514,Siegmann Keramik Werk Süd,Logistikring 113,50829,Köln,DE,Y
+DEKOE515,Siegmann Keramik Werk Süd 2,Werkstraße 3,50829,Köln,DE,Y
+DEKOE516,Emsbach Fahrzeugteile Werk Köln,Am Kanal 117,51149,Köln,DE,Y
+DEKOE517,Emsbach Fahrzeugteile Werk Nord,Werkstraße 230,51149,Köln,DE,Y
+DEKRE501,Wuppstedt Spedition,Logistikring 111,47829,Krefeld,DE,Y
+DEKRE502,Lippwerth Großhandel,Rheinuferstraße 157,47809,Krefeld,DE,Y
+DEKRE503,Kronhorst Logistikzentrum,Zum Güterbahnhof 175,47829,Krefeld,DE,Y
+DEKRE504,Lippbusch Distribution,Lagerweg 56,47809,Krefeld,DE,Y
+DEKRE505,Lahnwald Logistikzentrum,Rheinuferstraße 218,47809,Krefeld,DE,Y
+DEKRE506,Hochwerth Stahlhandel Werk 1,Speditionsstraße 9,47829,Krefeld,DE,Y
+DEKRE507,Altloh Agrar Werk Nord,Werkstraße 226,47809,Krefeld,DE,Y
+DEKRE508,Altloh Agrar Werk Krefeld,Logistikring 126,47809,Krefeld,DE,Y
+DELEV501,Rheinbusch Baustoffhandel GmbH,Bahnhofstraße 149,51373,Leverkusen,DE,Y
+DELEV502,Halltal Handels GmbH,Hansestraße 36,51373,Leverkusen,DE,Y
+DELEV503,Feldinger Keramik Werk Leverkusen,Hafenstraße 31,51373,Leverkusen,DE,Y
+DELEV504,Rheinhorst Kunststoffe Werk Leverkusen,Rheinuferstraße 153,51373,Leverkusen,DE,Y
+DELEV505,Lahnstedt Stahlhandel Werk Nord,Hafenstraße 155,51373,Leverkusen,DE,Y
+DELEV506,Ruhrloh Vertrieb Werk Süd,Am Kanal 228,51373,Leverkusen,DE,Y
+DELEV507,Ruhrloh Vertrieb Werk Nord,Am Kanal 228,51373,Leverkusen,DE,Y
+DELUD501,Waldfurt Logistikzentrum,Hansestraße 130,67063,Ludwigshafen,DE,Y
+DELUD502,Wendwerth Polymere Werk Ludwigshafen,Speditionsstraße 162,67063,Ludwigshafen,DE,Y
+DELUD503,Emsinger Papier Werk 3,Bahnhofstraße 108,67063,Ludwigshafen,DE,Y
+DELUD504,Tannstedt Handel Werk Ludwigshafen,Gewerbering 148,67063,Ludwigshafen,DE,Y
+DELUD505,Rheinhorst Kunststoffe Werk Ludwigshafen,Hafenstraße 209,67063,Ludwigshafen,DE,Y
+DELUD506,Hallbrink Feinkost Werk 2,Gewerbering 234,67063,Ludwigshafen,DE,Y
+DEMHG501,Wuppstedt Spedition,Rheinuferstraße 142,68159,Mannheim,DE,Y
+DEMHG502,Lahninger Großhandel,Gewerbering 216,68159,Mannheim,DE,Y
+DEMHG503,Waldbach Baustoffhandel GmbH,Lagerweg 191,68159,Mannheim,DE,Y
+DEMHG504,Lindenbeck Automotive Werk 2,Speditionsstraße 181,68159,Mannheim,DE,Y
+DEMUC501,Niddfurt Handels GmbH,Hafenstraße 184,80939,München,DE,Y
+DEMUC502,Emsfeld Baustoffhandel GmbH,Zum Güterbahnhof 227,80939,München,DE,Y
+DEMUC503,Emsinger Papier Werk Süd,Rheinuferstraße 211,80939,München,DE,Y
+DEMUC504,Siegfeld Chemie Werk Süd,Gewerbering 156,80939,München,DE,Y
+DENSS501,Werrawald Großhandel,Rheinuferstraße 180,41460,Neuss,DE,Y
+DENSS502,Lindenwerth Distribution,Zum Güterbahnhof 89,41460,Neuss,DE,Y
+DENSS503,Lindenloh Handel,Rheinuferstraße 99,41460,Neuss,DE,Y
+DENSS504,Werrahorst Feinkost Werk Nord,Speditionsstraße 181,41460,Neuss,DE,Y
+DENSS505,Werrahorst Feinkost Werk Neuss,Speditionsstraße 84,41460,Neuss,DE,Y
+DENSS506,Ederhagen Stahlhandel,Industriestraße 96,41460,Neuss,DE,Y
+DENSS507,Hallkamp Baustoffe,Werkstraße 197,41460,Neuss,DE,Y
+DENSS508,Lindenhagen Lebensmittel Werk Süd,Rheinuferstraße 121,41460,Neuss,DE,Y
+DENUE501,Lippbeck Großhandel GmbH,Hansestraße 62,90451,Nürnberg,DE,Y
+DENUE502,Rheinkamp Großhandel,Am Kanal 116,90451,Nürnberg,DE,Y
+DENUE503,Brookholm Voeding,Hafenstraße 70,90451,Nürnberg,DE,Y
+DESTR501,Waldstedt Distribution,Werkstraße 239,70327,Stuttgart,DE,Y
+DESTR502,Rheinstedt Baustoffhandel,Am Kanal 6,70327,Stuttgart,DE,Y
+DESTR503,Wendwerth Polymere Werk 1,Speditionsstraße 201,70327,Stuttgart,DE,Y
+DESTR504,Wendwerth Polymere Werk 2,Logistikring 59,70327,Stuttgart,DE,Y
+DESTR505,Bervaart Metals,Gewerbering 42,70327,Stuttgart,DE,Y
+DESTR506,Wendbusch Feinkost,Hafenstraße 202,70327,Stuttgart,DE,Y
+DESTR507,Whitham Polymere,Werkstraße 178,70327,Stuttgart,DE,Y
+ESBCN501,Monoz Distribución,Avenida del Puerto 34,08040,Barcelona,ES,Y
+ESBCN502,Soloz Comercial,Calle de la Industria 137,08040,Barcelona,ES,Y
+ESBCN503,Mirales Almacenes,Calle Logística 227,08040,Barcelona,ES,Y
+ESBCN504,Berega Comercial S.L.,Calle de la Industria 232,08040,Barcelona,ES,Y
+ESBCN505,Linega Foods Planta 2,Calle Logística 235,08040,Barcelona,ES,Y
+ESBCN506,Guaoz Alimentación,Calle Logística 202,08040,Barcelona,ES,Y
+ESBCN507,Torero Foods Planta 2,Avenida de Europa 206,08040,Barcelona,ES,Y
+ESMAD501,Monosa Comercial,Calle Logística 32,28021,Madrid,ES,Y
+ESMAD502,Guaero Logística,Calle del Comercio 65,28021,Madrid,ES,Y
+ESMAD503,Monilla Comercial,Calle de la Industria 177,28021,Madrid,ES,Y
+ESVLC501,Mireña Almacenes S.L.,Calle Logística 52,46024,Valencia,ES,Y
+ESVLC502,Linedo Metales Planta 2,Avenida de Europa 28,46024,Valencia,ES,Y
+ESZAZ501,Solana Comercial,Avenida del Puerto 135,50197,Zaragoza,ES,Y
+ESZAZ502,Toreña Comercial,Calle Logística 121,50197,Zaragoza,ES,Y
+ESZAZ503,Linonda Almacenes,Calle de la Industria 144,50197,Zaragoza,ES,Y
+ESZAZ504,Casita Distribución,Avenida del Puerto 183,50197,Zaragoza,ES,Y
+ESZAZ505,Linega Foods,Calle de la Industria 209,50197,Zaragoza,ES,Y
+ESZAZ506,Beauange Lebensmittel,Avenida del Puerto 75,50197,Zaragoza,ES,Y
+ESZAZ507,Linedo Metales,Avenida del Puerto 134,50197,Zaragoza,ES,Y
+ESZAZ508,Torero Foods,Avenida del Puerto 130,50197,Zaragoza,ES,Y
+ESZAZ509,Guaonda Cerámicas,Avenida de Europa 55,50197,Zaragoza,ES,Y
+FRDKK501,Beauval Plateforme Logistique SAS,231 Chemin de Halage,59140,Dunkerque,FR,Y
+FRDKK502,Valmont Entrepôts SAS,10 Rue de l'Industrie,59140,Dunkerque,FR,Y
+FRDKK503,Roschamp Distribution SAS,88 Quai des Usines,59140,Dunkerque,FR,Y
+FRDKK504,Marrive Grossiste,4 Avenue de la Logistique,59140,Dunkerque,FR,Y
+FRDKK505,Clairfort Grossiste,68 Avenue du Port,59640,Dunkerque,FR,Y
+FRDKK506,Marlieu Céramiques Site 1,86 Boulevard de l'Europe,59640,Dunkerque,FR,Y
+FRDKK507,Valac Chimie Usine de Dunkerque,228 Rue du Commerce,59640,Dunkerque,FR,Y
+FRDKK508,Velhoeve Home,142 Rue du Commerce,59640,Dunkerque,FR,Y
+FRETZ501,Loreau Centrale d'Achat,77 Avenue du Port,57050,Metz,FR,Y
+FRETZ502,Sommard Grossiste SAS,124 Rue de l'Artisanat,57050,Metz,FR,Y
+FRETZ503,Sermont Distribution,92 Rue de l'Artisanat,57050,Metz,FR,Y
+FRETZ504,Garrive Distribution,32 Allée des Transporteurs,57050,Metz,FR,Y
+FRETZ505,Garrive Distribution,55 Rue de la Gare,57050,Metz,FR,Y
+FRETZ506,Clairange Plateforme Logistique,15 Avenue de la Logistique,57050,Metz,FR,Y
+FRETZ507,Corard Emballages,95 Rue du Commerce,57050,Metz,FR,Y
+FRETZ508,Lavac Automobile,125 Avenue du Port,57050,Metz,FR,Y
+FRETZ509,Sommois Automobile Site 1,239 Rue de l'Artisanat,57050,Metz,FR,Y
+FRGNV501,Ardoière Plateforme Logistique,220 Rue des Usines,92230,Gennevilliers,FR,Y
+FRGNV502,Loreau Centrale d'Achat,156 Rue des Usines,92230,Gennevilliers,FR,Y
+FRGNV503,Valval Entrepôts SAS,114 Chemin de Halage,92230,Gennevilliers,FR,Y
+FRGNV504,Lavac Automobile Site 2,54 Rue des Usines,92230,Gennevilliers,FR,Y
+FRGNV505,Vignlieu Chimie Site 2,127 Allée des Transporteurs,92230,Gennevilliers,FR,Y
+FRLEH501,Brieignac Équipements,36 Rue de l'Industrie,76600,Le Havre,FR,Y
+FRLEH502,Whitham Kunststoffe Site 1,6 Rue du Commerce,76600,Le Havre,FR,Y
+FRLEH503,Lippbrink Fahrzeugteile,140 Quai des Usines,76600,Le Havre,FR,Y
+FRLIL501,Roselle Distribution,51 Allée des Transporteurs,59000,Lille,FR,Y
+FRLIL502,Clairchamp Entrepôts SAS,75 Avenue de la Logistique,59160,Lille,FR,Y
+FRLIL503,Saulac Plateforme Logistique,47 Avenue de la Logistique,59160,Lille,FR,Y
+FRLIL504,Briefort Entrepôts,86 Avenue du Port,59000,Lille,FR,Y
+FRLIL505,Corière Foods Site 1,65 Rue du Commerce,59000,Lille,FR,Y
+FRLIL506,Garelle Chimie Usine de Lille,138 Rue de l'Industrie,59000,Lille,FR,Y
+FRLIL507,Beauac Équipements,226 Avenue du Port,59160,Lille,FR,Y
+FRLIL508,Beaueau Alimentaire Site 1,141 Rue de l'Artisanat,59160,Lille,FR,Y
+FRLIL509,Beaueau Alimentaire Usine de Lille,201 Avenue de la Logistique,59000,Lille,FR,Y
+FRLYS501,Roscourt Négoce,70 Quai des Usines,69007,Lyon,FR,Y
+FRLYS502,Ardonay Distribution SAS,215 Rue de l'Artisanat,69007,Lyon,FR,Y
+FRLYS503,Verac Distribution,171 Rue du Commerce,69007,Lyon,FR,Y
+FRLYS504,Lorignac Négoce,89 Rue de l'Industrie,69007,Lyon,FR,Y
+FRLYS505,Vignval Centrale d'Achat,11 Rue de l'Artisanat,69007,Lyon,FR,Y
+FRLYS506,Vigneau Centrale d'Achat,216 Rue des Usines,69120,Lyon,FR,Y
+FRLYS507,Lavval Plateforme Logistique SAS,120 Allée des Transporteurs,69007,Lyon,FR,Y
+FRLYS508,Montois Négoce,142 Rue de l'Artisanat,69007,Lyon,FR,Y
+FRLYS509,Vignange Centrale d'Achat,179 Rue de la Gare,69120,Lyon,FR,Y
+FRLYS510,Sommcourt Distributie Site 2,195 Avenue de la Logistique,69120,Lyon,FR,Y
+FRMRS501,Lorac Négoce,121 Rue du Commerce,13015,Marseille,FR,Y
+FRMRS502,Lorac Négoce,151 Rue du Canal,13015,Marseille,FR,Y
+FRMRS503,Cormont Papeterie Usine de Marseille,169 Boulevard de l'Europe,13015,Marseille,FR,Y
+FRORL501,Lorelle Grossiste,108 Avenue de la Logistique,45000,Orléans,FR,Y
+FRORL502,Ardonay Distribution SAS,133 Rue de la Gare,45000,Orléans,FR,Y
+FRORL503,Brieange Distribution,132 Boulevard de l'Europe,45000,Orléans,FR,Y
+FRORL504,Cormont Papeterie Usine de Orléans,20 Allée des Transporteurs,45000,Orléans,FR,Y
+FRORL505,Valac Chimie,137 Boulevard de l'Europe,45000,Orléans,FR,Y
+FRORL506,Serchamp Chimie,198 Rue des Entrepôts,45000,Orléans,FR,Y
+FRORL507,Foneau Polymères,136 Allée des Transporteurs,45000,Orléans,FR,Y
+FRORL508,Garignac Aciers,230 Avenue de la Logistique,45000,Orléans,FR,Y
+FRRBX501,Verval Grossiste,144 Rue des Entrepôts,59100,Roubaix,FR,Y
+FRRBX502,Corrive Métal,176 Chemin de Halage,59100,Roubaix,FR,Y
+FRRHE501,Rosière Grossiste SAS,73 Avenue de la Logistique,51100,Reims,FR,Y
+FRRHE502,Sommlieu Centrale d'Achat,11 Avenue de la Logistique,51100,Reims,FR,Y
+FRRHE503,Garoux Grossiste,213 Avenue de la Logistique,51100,Reims,FR,Y
+FRRHE504,Ardoard Polymères,49 Chemin de Halage,51100,Reims,FR,Y
+FRRHE505,Ardoois Équipements,175 Avenue de la Logistique,51100,Reims,FR,Y
+FRSXB501,Montac Négoce,18 Allée des Transporteurs,67100,Strasbourg,FR,Y
+FRSXB502,Fonelle Plateforme Logistique SAS,191 Rue de la Gare,67100,Strasbourg,FR,Y
+FRSXB503,Clairière Centrale d'Achat,214 Rue de la Gare,67100,Strasbourg,FR,Y
+FRSXB504,Fonois Grossiste,152 Rue de l'Artisanat,67100,Strasbourg,FR,Y
+FRSXB505,Marard Négoce SAS,225 Rue de l'Industrie,67100,Strasbourg,FR,Y
+FRSXB506,Clairlac Distribution,203 Avenue de la Logistique,67100,Strasbourg,FR,Y
+FRSXB507,Rosval Agri Usine de Strasbourg,189 Rue des Entrepôts,67100,Strasbourg,FR,Y
+FRSXB508,Rosval Agri Usine de Strasbourg 2,127 Allée des Transporteurs,67100,Strasbourg,FR,Y
+FRSXB509,Corard Emballages Usine de Strasbourg,87 Rue des Usines,67100,Strasbourg,FR,Y
+FRSXB510,Lorard Foods,5 Quai des Usines,67100,Strasbourg,FR,Y
+FRSXB511,Brieière Matériaux Usine de Strasbourg,73 Allée des Transporteurs,67100,Strasbourg,FR,Y
+FRURO501,Beaucourt Entrepôts,129 Rue du Commerce,76100,Rouen,FR,Y
+FRURO502,Vigneau Centrale d'Achat,17 Rue de l'Artisanat,76100,Rouen,FR,Y
+FRURO503,Fonard Centrale d'Achat,98 Allée des Transporteurs,76100,Rouen,FR,Y
+FRURO504,Vignlieu Chimie,71 Avenue de la Logistique,76100,Rouen,FR,Y
+FRVAL501,Belmont Entrepôts SAS,155 Boulevard de l'Europe,59300,Valenciennes,FR,Y
+FRVAL502,Beaulieu Plateforme Logistique,200 Boulevard de l'Europe,59300,Valenciennes,FR,Y
+FRVAL503,Garmont Distribution,131 Rue des Entrepôts,59300,Valenciennes,FR,Y
+FRVAL504,Lavange Polymères,64 Avenue du Port,59300,Valenciennes,FR,Y
+FRVAL505,Saulery Emballages,142 Rue des Usines,59300,Valenciennes,FR,Y
+FRVAL506,Sommcourt Distributie,128 Rue du Canal,59300,Valenciennes,FR,Y
+GBBHX501,Wardbury Supplies,119 Trade Street,B6 7JU,Birmingham,GB,Y
+GBBHX502,Wardford Retail Birmingham Works,189 Distribution Park,B6 7JU,Birmingham,GB,Y
+GBBHX503,Hartcombe Agri,142 Distribution Park,B6 7JU,Birmingham,GB,Y
+GBBHX504,Leiemans Voeding,202 Distribution Park,B6 7JU,Birmingham,GB,Y
+GBFXT501,Selbury Wholesale,6 Distribution Park,IP11 3SY,Felixstowe,GB,Y
+GBFXT502,Brookworth Logistics Centre Ltd,22 Dock Road,IP11 3SY,Felixstowe,GB,Y
+GBLBA501,Stanley Logistics Centre Ltd,73 Station Road,LS9 0PS,Leeds,GB,Y
+GBLBA502,Wardford Retail,126 Station Road,LS9 0PS,Leeds,GB,Y
+GBLBA503,Sommcourt Papier,219 Canal Street,LS9 0PS,Leeds,GB,Y
+GBLBA504,Linmere Handel Plant 1,36 Distribution Park,LS9 0PS,Leeds,GB,Y
+GBMAN501,Pendale Wholesale,56 Harbour Road,M17 1DP,Manchester,GB,Y
+GBMAN502,Penton Trading,79 Mill Lane,M17 1DP,Manchester,GB,Y
+GBMAN503,Whitbury Logistics Centre,64 Trade Street,M17 1DP,Manchester,GB,Y
+GBMAN504,Stanshaw Wholesale,196 Harbour Road,M17 1DP,Manchester,GB,Y
+GBMAN505,Whitton Distribution,224 Mill Lane,M17 1DP,Manchester,GB,Y
+GBMAN506,Penwick Retail DC,17 Station Road,M17 1DP,Manchester,GB,Y
+ITBGY501,Berozzi Grossisti S.p.A.,Via Stazione 107,24126,Bergamo,IT,Y
+ITBGY502,Monucci Supermercati DC S.p.A.,Via dell'Industria 106,24126,Bergamo,IT,Y
+ITBGY503,Adoli Grossisti,Via della Logistica 69,24126,Bergamo,IT,Y
+ITBGY504,Verozzi Chimica,Via del Lavoro 175,24126,Bergamo,IT,Y
+ITBGY505,Dommont Food Group Stabilimento 1,Via dei Trasporti 203,24126,Bergamo,IT,Y
+ITBGY506,Berardi Acciai,Via Europa 116,24126,Bergamo,IT,Y
+ITBGY507,Piini Laterizi,Via del Lavoro 167,24126,Bergamo,IT,Y
+ITBLQ501,Bereri Distribuzione,Via della Logistica 227,40138,Bologna,IT,Y
+ITBLQ502,Luini Grossisti,Via dei Trasporti 106,40138,Bologna,IT,Y
+ITBLQ503,Aderi Commerciale,Via Stazione 161,40138,Bologna,IT,Y
+ITBLQ504,Torelli Automotive,Via della Logistica 99,40138,Bologna,IT,Y
+ITBRS501,Narelli Supermercati DC,Via della Logistica 58,25125,Brescia,IT,Y
+ITBRS502,Vertana Distribuzione,Via del Commercio 58,25125,Brescia,IT,Y
+ITBRS503,Galini Centro Logistico,Via dell'Artigianato 169,25125,Brescia,IT,Y
+ITBRS504,Altwald Fahrzeugteile Stabilimento Brescia,Via dei Trasporti 23,25125,Brescia,IT,Y
+ITBRS505,Toranti Componenti,Viale delle Industrie 202,25125,Brescia,IT,Y
+ITGOA501,Feranti Commerciale,Viale delle Industrie 1,16149,Genova,IT,Y
+ITGOA502,Lomoli Supermercati DC,Via dell'Industria 130,16149,Genova,IT,Y
+ITGOA503,Adaro Centro Logistico,Via del Commercio 212,16149,Genova,IT,Y
+ITGOA504,Casone Distribuzione,Via del Porto 95,16149,Genova,IT,Y
+ITGOA505,Polani Automotive,Via del Commercio 196,16149,Genova,IT,Y
+ITGOA506,Bortana Acciai Stabilimento 3,Via del Porto 144,16149,Genova,IT,Y
+ITGOA507,Casoli Alimentari Stabilimento Genova,Viale delle Industrie 57,16149,Genova,IT,Y
+ITGOA508,Luese Laterizi Stabilimento Genova,Via Europa 148,16149,Genova,IT,Y
+ITGOA509,Monanti Chimica Stabilimento Genova,Via Stazione 17,16149,Genova,IT,Y
+ITGOA510,Monanti Chimica Stabilimento Genova 2,Via dei Trasporti 210,16149,Genova,IT,Y
+ITGOA511,Adetti Commerciale,Via del Porto 190,16149,Genova,IT,Y
+ITMIL501,Cereri Grossisti,Via del Commercio 179,20151,Milano,IT,Y
+ITMIL502,Torone Centro Logistico,Via del Commercio 207,20151,Milano,IT,Y
+ITMIL503,Adari Grossisti,Via Europa 181,20138,Milano,IT,Y
+ITMIL504,Bortana Acciai Stabilimento Milano,Via del Lavoro 29,20151,Milano,IT,Y
+ITMIL505,Netewijk Foods Stabilimento 1,Via Stazione 40,20151,Milano,IT,Y
+ITMIL506,Netewijk Foods Stabilimento Milano,Via dell'Artigianato 105,20151,Milano,IT,Y
+ITMIL507,Torelli Automotive Stabilimento 2,Via della Logistica 204,20151,Milano,IT,Y
+ITMIL508,Valaro Siderurgica,Via dell'Artigianato 22,20138,Milano,IT,Y
+ITMIL509,Lomiano Imballaggi,Via della Logistica 113,20151,Milano,IT,Y
+ITMIL510,Lombaut Foods Stabilimento Milano,Via del Lavoro 54,20138,Milano,IT,Y
+ITMOD501,Sabari Commerciale,Via Stazione 216,41122,Modena,IT,Y
+ITMOD502,Boroni Centro Logistico S.p.A.,Via del Porto 139,41122,Modena,IT,Y
+ITNVR501,Feroli Commerciale S.p.A.,Via dell'Industria 82,28100,Novara,IT,Y
+ITNVR502,Feroli Commerciale S.p.A.,Via Europa 235,28100,Novara,IT,Y
+ITNVR503,Lomiano Imballaggi Stabilimento 2,Via del Porto 207,28100,Novara,IT,Y
+ITPCZ501,Verello Centro Logistico,Via del Porto 51,29122,Piacenza,IT,Y
+ITPCZ502,Saberio Siderurgica Stabilimento Piacenza,Via del Commercio 164,29122,Piacenza,IT,Y
+ITPCZ503,Saberio Siderurgica Stabilimento Piacenza 2,Via del Porto 109,29122,Piacenza,IT,Y
+ITPDV501,Verello Centro Logistico,Via del Porto 203,35127,Padova,IT,Y
+ITPDV502,Bortana Acciai Stabilimento Padova,Via dei Trasporti 115,35127,Padova,IT,Y
+ITPDV503,Bortana Acciai Stabilimento Padova 2,Via dei Trasporti 72,35127,Padova,IT,Y
+ITPDV504,Lombaut Foods,Via dell'Industria 21,35127,Padova,IT,Y
+ITSAS501,Lomucci Centro Logistico,Viale delle Industrie 196,41049,Sassuolo,IT,Y
+ITTRN501,Verari Centro Logistico,Via dei Trasporti 208,10156,Torino,IT,Y
+ITTRN502,Caseri Supermercati DC,Via del Commercio 217,10156,Torino,IT,Y
+ITTRN503,Polani Automotive Stabilimento Torino,Via dell'Artigianato 67,10156,Torino,IT,Y
+ITTRN504,Altwald Fahrzeugteile,Via della Logistica 177,10156,Torino,IT,Y
+ITTRN505,Ceroli Food Stabilimento 1,Via Stazione 113,10156,Torino,IT,Y
+ITTRN506,Ceranti Ceramics,Via dell'Artigianato 121,10156,Torino,IT,Y
+ITVCE501,Nariano Supermercati DC,Via dei Trasporti 22,30175,Venezia,IT,Y
+ITVCE502,Nararo Commerciale,Via del Porto 44,30175,Venezia,IT,Y
+ITVCE503,Adetti Commerciale Stabilimento 2,Viale delle Industrie 150,30175,Venezia,IT,Y
+ITVRN501,Marone Grossisti,Via del Lavoro 70,37135,Verona,IT,Y
+ITVRN502,Pianti Magazzini,Via della Logistica 72,37135,Verona,IT,Y
+ITVRN503,Nartana Centro Logistico,Via del Lavoro 224,37135,Verona,IT,Y
+ITVRN504,Verese Distribuzione,Via dell'Industria 170,37135,Verona,IT,Y
+ITVRN505,Berani Magazzini,Via dell'Artigianato 122,37135,Verona,IT,Y
+ITVRN506,Luese Laterizi Stabilimento Verona,Via dell'Industria 41,37135,Verona,IT,Y
+ITVRN507,Siegbach Coatings,Via del Porto 93,37135,Verona,IT,Y
+ITVRN508,Galona Acciai,Via Stazione 199,37135,Verona,IT,Y
+ITVRN509,Adoni Componenti,Via Stazione 98,37135,Verona,IT,Y
+ITVRN510,Maroni Polimeri Stabilimento Verona,Via del Lavoro 33,37135,Verona,IT,Y
+LUBET501,Domcourt Entrepôts,190 Allée des Transporteurs,3225,Bettembourg,LU,Y
+LUBET502,Montchamp Plateforme Logistique,53 Rue de l'Artisanat,3225,Bettembourg,LU,Y
+LUBET503,Gareau Entrepôts,130 Boulevard de l'Europe,3225,Bettembourg,LU,Y
+LUBET504,Domrive Grossiste,151 Rue de l'Industrie,3225,Bettembourg,LU,Y
+LUBET505,Saulfort Centrale d'Achat,39 Boulevard de l'Europe,3225,Bettembourg,LU,Y
+NLAMS501,Kemdael Distributie,Oostkaai 207,1041 AT,Amsterdam,NL,Y
+NLAMS502,Dekvaart Logistiek Centrum,Kanaalstraat 151,1041 AT,Amsterdam,NL,Y
+NLAMS503,Merhout Polymers Fabriek Amsterdam,Industrieweg 94,1047 HJ,Amsterdam,NL,Y
+NLBRE501,Dordijk Bouwcenter,Dokweg 152,4814 RM,Breda,NL,Y
+NLBRE502,Kormans Groothandel BV,Westkaai 136,4814 RM,Breda,NL,Y
+NLBRE503,Vermere Bouwcenter,Zuidkaai 108,4814 RM,Breda,NL,Y
+NLBRE504,Berdael Voeding,Havenstraat 228,4814 RM,Breda,NL,Y
+NLEIN501,Zwalwijk Logistiek Centrum BV,Spoorweglaan 36,5651 GH,Eindhoven,NL,Y
+NLEIN502,Lommere Bouwcenter,Noorderlaan 172,5651 GH,Eindhoven,NL,Y
+NLEIN503,Wesbroek Veevoeders,Distributieweg 234,5651 GH,Eindhoven,NL,Y
+NLHAG501,Duinbaut Distributie,Transportweg 64,2491 AH,Den Haag,NL,Y
+NLHAG502,Berbaut Bouwcenter,Fabrieksstraat 155,2491 AH,Den Haag,NL,Y
+NLHAG503,Berhout Voeding Fabriek Den Haag,Europalaan 50,2491 AH,Den Haag,NL,Y
+NLMOE501,Brabrug Opslag,Logistiekweg 112,4782 PM,Moerdijk,NL,Y
+NLMOE502,Walthove Groothandel BV,Dokweg 207,4782 SB,Moerdijk,NL,Y
+NLMOE503,Berdonk Distributie BV,Transportweg 220,4782 SB,Moerdijk,NL,Y
+NLMOE504,Heirrode Groothandel,Ambachtsweg 42,4782 SB,Moerdijk,NL,Y
+NLMOE505,Schelthove Distributie,Noorderlaan 223,4782 PM,Moerdijk,NL,Y
+NLMOE506,Brahoeve Distributie,Dokweg 167,4782 PM,Moerdijk,NL,Y
+NLMOE507,Berberg Automotive Fabriek Moerdijk,Noorderlaan 86,4782 SB,Moerdijk,NL,Y
+NLMOE508,Berberg Automotive Fabriek Moerdijk 2,Spoorweglaan 30,4782 SB,Moerdijk,NL,Y
+NLMOE509,Wesvaart Foods Plant 1,Havenstraat 58,4782 PM,Moerdijk,NL,Y
+NLMOE510,Zwallaar Steel Plant 1,Industrieweg 220,4782 SB,Moerdijk,NL,Y
+NLMOE511,Zwallaar Steel Plant 2,Nijverheidsstraat 170,4782 PM,Moerdijk,NL,Y
+NLMST501,Waldael Warehousing,Industrieweg 144,6222 NJ,Maastricht,NL,Y
+NLMST502,Ceranti Handel Plant 1,Europalaan 70,6222 NJ,Maastricht,NL,Y
+NLMST503,Ceranti Handel Fabriek Maastricht,Spoorweglaan 2,6222 NJ,Maastricht,NL,Y
+NLMST504,Heirhoeve Foods Site Maastricht,Ambachtsweg 57,6222 NJ,Maastricht,NL,Y
+NLNIJ501,Waldael Warehousing Warehouse 9,Molenweg 21,6541 CV,Nijmegen,NL,Y
+NLNIJ502,Korbaut Handelshuis,Distributieweg 56,6541 CV,Nijmegen,NL,Y
+NLNIJ503,Brenstede Components Site Nijmegen,Nijverheidsstraat 163,6541 CV,Nijmegen,NL,Y
+NLNIJ504,Duinwijk Agri,Energieweg 196,6541 CV,Nijmegen,NL,Y
+NLROO501,Kemveld Logistiek Centrum,Molenweg 185,4704 RK,Roosendaal,NL,Y
+NLROO502,Walveld Groothandel BV,Havenstraat 164,4704 RK,Roosendaal,NL,Y
+NLROO503,Holhoeve Steel,Handelsweg 24,4704 RK,Roosendaal,NL,Y
+NLROO504,Dorbrug Coatings,Kanaalstraat 12,4704 RK,Roosendaal,NL,Y
+NLROO505,Lomvaart Bouwmaterialen,Handelsweg 157,4704 RK,Roosendaal,NL,Y
+NLRTM501,Brendonk Opslag,Spoorweglaan 161,3197 KK,Rotterdam,NL,Y
+NLRTM502,Dekveld Logistiek Centrum BV,Havenstraat 73,3197 KK,Rotterdam,NL,Y
+NLRTM503,Bravliet Bouwcenter,Energieweg 191,3199 LN,Rotterdam,NL,Y
+NLRTM504,Zwalstede Handelshuis,Energieweg 141,3089 KM,Rotterdam,NL,Y
+NLRTM505,Rijhout Handelshuis,Fabrieksstraat 134,3199 LN,Rotterdam,NL,Y
+NLRTM506,Noormans Logistiek Centrum BV,Nijverheidsstraat 183,3197 KK,Rotterdam,NL,Y
+NLRTM507,Lindijk Groothandel,Zuidkaai 102,3089 KM,Rotterdam,NL,Y
+NLRTM508,Dekbrug Bouwcenter,Oostkaai 38,3199 LN,Rotterdam,NL,Y
+NLRTM509,Fonac Kunststoffe Plant 1,Industrieweg 228,3089 KM,Rotterdam,NL,Y
+NLRTM510,Dekkamp Foods Site Rotterdam,Transportweg 13,3089 KM,Rotterdam,NL,Y
+NLRTM511,Brabroek Bouwmaterialen Fabriek Rotterdam,Fabrieksstraat 72,3089 KM,Rotterdam,NL,Y
+NLRTM512,Brabroek Bouwmaterialen Site Rotterdam,Molenweg 115,3197 KK,Rotterdam,NL,Y
+NLRTM513,Kemdijk Veevoeders Plant 1,Noorderlaan 166,3197 KK,Rotterdam,NL,Y
+NLRTM514,Velbrug Verpakkingen,Kanaalstraat 183,3089 KM,Rotterdam,NL,Y
+NLRTM515,Kordael Foods,Westkaai 64,3199 LN,Rotterdam,NL,Y
+NLRTM516,Torardi Stahlhandel Fabriek Rotterdam,Oostkaai 78,3197 KK,Rotterdam,NL,Y
+NLRTM517,Rijvliet Ceramics Fabriek Rotterdam,Transportweg 130,3089 KM,Rotterdam,NL,Y
+NLRTM518,Veranti Paper,Spoorweglaan 135,3089 KM,Rotterdam,NL,Y
+NLTIL501,Hardijk Retail DC,Westkaai 119,5047 TK,Tilburg,NL,Y
+NLTIL502,Heirbrug Retail DC,Dokweg 69,5047 TK,Tilburg,NL,Y
+NLTIL503,Zwalveld Retail DC,Industrieweg 198,5048 AB,Tilburg,NL,Y
+NLTIL504,Schelmere Groothandel,Noorderlaan 136,5048 AB,Tilburg,NL,Y
+NLTIL505,Berhout Voeding Plant 2,Kanaaldijk 204,5047 TK,Tilburg,NL,Y
+NLTIL506,Walberg Agri Fabriek Tilburg,Nijverheidsstraat 234,5048 AB,Tilburg,NL,Y
+NLTIL507,Korvaart Bouwmaterialen Fabriek Tilburg,Zuidkaai 167,5047 TK,Tilburg,NL,Y
+NLTIL508,Brieval Foods,Zuidkaai 144,5047 TK,Tilburg,NL,Y
+NLTIL509,Dekvliet Staal Site Tilburg,Westkaai 182,5047 TK,Tilburg,NL,Y
+NLUTR501,Brabrug Opslag Terminal 5,Kanaaldijk 77,3542 DE,Utrecht,NL,Y
+NLUTR502,Waldonk Distributie BV,Molenweg 181,3542 DE,Utrecht,NL,Y
+NLUTR503,Berdonk Distributie BV,Europalaan 143,3542 DE,Utrecht,NL,Y
+NLUTR504,Heirveld Logistiek Centrum,Havenstraat 55,3542 DE,Utrecht,NL,Y
+NLUTR505,Walveld Groothandel BV,Energieweg 128,3542 DE,Utrecht,NL,Y
+NLUTR506,Dekvliet Staal,Zuidkaai 105,3542 DE,Utrecht,NL,Y
+NLUTR507,Harstede Chemie,Molenweg 133,3542 DE,Utrecht,NL,Y
+NLUTR508,Merhout Polymers,Kanaaldijk 102,3542 DE,Utrecht,NL,Y
+NLUTR509,Lomvaart Bouwmaterialen Plant 2,Havenstraat 212,3542 DE,Utrecht,NL,Y
+NLVEN501,Netevliet Logistiek Centrum,Energieweg 46,5928 PH,Venlo,NL,Y
+NLVEN502,Korhout Distributie BV,Handelsweg 151,5928 RC,Venlo,NL,Y
+NLVEN503,Korhout Distributie BV,Dokweg 150,5928 PH,Venlo,NL,Y
+NLVEN504,Brenvaart Groothandel BV,Dokweg 226,5928 RC,Venlo,NL,Y
+NLVEN505,Ceranti Handel Plant 2,Distributieweg 203,5928 PH,Venlo,NL,Y
+NLVEN506,Ceranti Handel Plant 3,Dokweg 65,5928 RC,Venlo,NL,Y
+NLVEN507,Berhout Voeding Plant 4,Spoorweglaan 25,5928 RC,Venlo,NL,Y
+NLVEN508,Brenstede Components,Fabrieksstraat 4,5928 PH,Venlo,NL,Y
+NLVEN509,Zwaldonk Veevoeders Site Venlo,Spoorweglaan 55,5928 PH,Venlo,NL,Y
+NLWAA501,Berhout Voeding Fabriek Waalwijk,Kanaalstraat 115,5145 PZ,Waalwijk,NL,Y
+NLWAA502,Weskamp Voeding,Kanaalstraat 191,5145 PZ,Waalwijk,NL,Y
+NLWAA503,Ostfurt Kunststoffe Plant 1,Ambachtsweg 163,5145 PZ,Waalwijk,NL,Y
+PLLCJ501,Wisrol Centrum Logistyczne,ul. Fabryczna 62,92-506,Łódź,PL,Y
+PLLCJ502,Korplast Centrum Logistyczne,ul. Przemysłowa 34,92-506,Łódź,PL,Y
+PLLCJ503,Warpol Papier Zakład 2,ul. Logistyczna 159,92-506,Łódź,PL,Y
+PLLCJ504,Sobpol Budownictwo,ul. Przemysłowa 128,92-506,Łódź,PL,Y
+PLLCJ505,Osthagen Chemicals,ul. Magazynowa 42,92-506,Łódź,PL,Y
+PLPOZ501,Polpol Dystrybucja,ul. Fabryczna 157,61-016,Poznań,PL,Y
+PLPOZ502,Lubstal Dystrybucja,ul. Kolejowa 34,61-016,Poznań,PL,Y
+PLPOZ503,Warpol Papier,ul. Fabryczna 171,61-016,Poznań,PL,Y
+PLPOZ504,Malplast Dystrybucja,ul. Magazynowa 134,61-016,Poznań,PL,Y
+PLPOZ505,Radplast Pasze Zakład 1,ul. Fabryczna 223,62-080,Poznań,PL,Y
+PLWAW501,Gortrans Dystrybucja,ul. Magazynowa 180,02-285,Warszawa,PL,Y
+PLWAW502,Zabstal Handel,ul. Kolejowa 236,02-285,Warszawa,PL,Y
+PLWAW503,Zabmex Handel,ul. Kolejowa 94,02-285,Warszawa,PL,Y
+PLWAW504,Polplast Hurtownia,ul. Portowa 39,02-285,Warszawa,PL,Y
+PLWAW505,Fonac Feinkost,ul. Logistyczna 26,02-285,Warszawa,PL,Y
+PLWAW506,Osthagen Chemicals Zakład 2,ul. Logistyczna 40,02-285,Warszawa,PL,Y
+PLWRO501,Gortrans Dystrybucja,ul. Magazynowa 64,54-614,Wrocław,PL,Y
+PLWRO502,Malchem Hurtownia Sp. z o.o.,ul. Fabryczna 30,54-614,Wrocław,PL,Y
+PLWRO503,Lubmax Komponenty Zakład 1,ul. Fabryczna 30,54-614,Wrocław,PL,Y

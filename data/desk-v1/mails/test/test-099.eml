@@ -1,0 +1,43 @@
+From: Pieter Claes <pieter.claes@mervaart-distributie.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Thu, 10 Dec 2026 14:26:24 +0100
+Subject: Booking B2026-5850
+Message-ID: <5d96c09a0cd2d35afe6c@mervaart-distributie.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==0152f71b766909df195eb63e=="
+
+--==0152f71b766909df195eb63e==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hi team,
+
+Please find our new transport order below.
+
+Loading place                                              | Pick-up date | Pick-up from | Pickup no. | Consignee                                           | Delivery date | Delivery note | Goods | Gross weight | PO number
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Mervaart Distributie Site Breda, Dokweg 153, 4814 RM Breda | Mon 14 Dec   | 9:00         | PK77022077 | Noorbrug Distributie BV, Zuidkaai 38, 8500 Kortrijk | 15.12.2026    | BL980299      | goods | 2 tons       | B2026-5850
+
+Thanks,
+Pieter Claes
+Shipping Department
+Mervaart Distributie BV
+Dokweg 153
+4814 RM Breda
+Netherlands
+Tel. +31 76 778 2553
+www.mervaart-distributie.example
+
+--==0152f71b766909df195eb63e==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><p>Hi team,</p>
+<p>Please find our new transport order below.</p>
+<table border="1" cellpadding="4"><tr><th>Loading place</th><th>Pick-up date</th><th>Pick-up from</th><th>Pickup no.</th><th>Consignee</th><th>Delivery date</th><th>Delivery note</th><th>Goods</th><th>Gross weight</th><th>PO number</th></tr>
+<tr><td>Mervaart Distributie Site Breda, Dokweg 153, 4814 RM Breda</td><td>Mon 14 Dec</td><td>9:00</td><td>PK77022077</td><td>Noorbrug Distributie BV, Zuidkaai 38, 8500 Kortrijk</td><td>15.12.2026</td><td>BL980299</td><td>goods</td><td>2 tons</td><td>B2026-5850</td></tr></table>
+
+<p>Thanks,<br>Pieter Claes<br>Shipping Department<br>Mervaart Distributie BV<br>Dokweg 153<br>4814 RM Breda<br>Netherlands<br>Tel. +31 76 778 2553<br>www.mervaart-distributie.example</p></body></html>
+
+--==0152f71b766909df195eb63e==--

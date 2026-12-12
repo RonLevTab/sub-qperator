@@ -1,0 +1,200 @@
+{
+  "mail_id": "test-057",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-09T08:57:50+01:00",
+  "sender": "Sofie Maes <sofie.maes@scheldt-forwarding.example>",
+  "customer_code": "MERHOCONGNK01",
+  "lane": [
+    "BEGNK014",
+    "ITGOA003"
+  ],
+  "style": "forward:formal",
+  "language": "nl",
+  "template_ids": [
+    "nl.alias-plant.2",
+    "nl.when-vague.4",
+    "nl.subject-ref.2",
+    "nl.greeting-formal.4",
+    "nl.intro.2",
+    "nl.unload-usual.1",
+    "nl.label-load-site.2",
+    "nl.label-load-date.1",
+    "nl.label-load-time.1",
+    "nl.label-load-reference.1",
+    "nl.label-unload-reference.2",
+    "nl.label-weight.1",
+    "nl.label-customer-reference.1",
+    "nl.decoy.4",
+    "nl.decoy.2",
+    "nl.closing.2",
+    "nl.signoff.4",
+    "nl.role.2",
+    "nl.sig-tel.2",
+    "nl.forward-note.4",
+    "nl.forward-header.2",
+    "nl.fwd-prefix.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "MERHOCONGNK01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "merhout.example"
+    },
+    "invoice_party_code": {
+      "expected": "MERHOCONGNK01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "4600814136",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4600814136"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "EXP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEGNK014",
+      "basis": "directory",
+      "stated": true,
+      "surface": "ons depot in Genk"
+    },
+    "load_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": "asap"
+    },
+    "load_time": {
+      "expected": "07:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "7u30"
+    },
+    "load_reference": {
+      "expected": "0158653",
+      "basis": "mail",
+      "stated": true,
+      "surface": "0158653"
+    },
+    "unload_site_code": {
+      "expected": "ITGOA003",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "07:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "DN6875774",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DN6875774"
+    },
+    "goods_description": {
+      "expected": "CERAMIC WALL TILES",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "CONSTRUCT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "22",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "22450",
+      "basis": "mail",
+      "stated": true,
+      "surface": "22.450 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "ambiguous_site",
+    "mail_overrides_habit",
+    "reference_shape",
+    "date_is_week"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "alias_city",
+        "candidates": [
+          "BEGNK014",
+          "BEGNK015",
+          "BEGNK016"
+        ]
+      }
+    },
+    "load_date_kind": "vague",
+    "principal_named": true,
+    "sender_domain": "scheldt-forwarding.example",
+    "lane_last_order": "2026-11-12",
+    "overrides": {
+      "gross_weight_kg": {
+        "stated": "22450",
+        "habit": "26000"
+      }
+    },
+    "decoys": [
+      "Q-2026-9222",
+      "J213933"
+    ]
+  }
+}

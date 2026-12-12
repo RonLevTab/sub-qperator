@@ -1,0 +1,158 @@
+lang: nl
+calendar:
+  weekdays: [maandag, dinsdag, woensdag, donderdag, vrijdag, zaterdag, zondag]
+  weekdays_short: [ma, di, wo, do, vr, za, zo]
+  months: [januari, februari, maart, april, mei, juni, juli, augustus, september, oktober, november, december]
+  months_short: [jan, feb, mrt, apr, mei, jun, jul, aug, sep, okt, nov, dec]
+  tomorrow: "morgen"
+  on_weekday: "op {day}"
+  date_prep: "op "
+  date_prep_weekday: "op "
+  time_prep: "vanaf "
+  decimal: ","
+phrases:
+  greeting: ["Hallo,", "Goedemorgen,", "Dag,", "Hoi,"]
+  greeting_formal: ["Geachte heer, mevrouw,", "Beste collega's,", "Beste,", "Geacht transportteam,"]
+  intro:
+    - "Gelieve het volgende transport voor ons te regelen:"
+    - "Graag boeken wij een vrachtwagen voor onderstaande lading."
+    - "Kunnen jullie onderstaand transport organiseren?"
+    - "Hieronder onze nieuwe transportopdracht."
+  load_line:
+    - "Graag laden bij {load}{when}{time}."
+    - "Kunnen jullie ophalen bij {load}{when}{time}?"
+    - "Er staat een lading klaar bij {load}{when}{time}."
+    - "Laden bij {load}{when}{time}."
+  load_usual:
+    - "Graag laden op het gewone laadadres{when}{time}."
+    - "Ophalen zoals altijd{when}{time}."
+    - "Laden op de gekende plaats{when}{time}."
+    - "Zelfde laadadres als altijd{when}{time}."
+  unload_line:
+    - "Levering bij {unload}{when}{time}."
+    - "Gaat naar {unload}{when}{time}."
+    - "Te leveren bij {unload}{when}{time}."
+    - "Bestemming: {unload}{when}{time}."
+  unload_usual: ["Levering op het gekende adres{when}{time}.", "Zelfde losadres als vorige keer{when}{time}."]
+  cargo_line: ["Lading: {cargo}.", "Goederen: {cargo}.", "Het gaat om {cargo}.", "Details: {cargo}."]
+  ref_line: ["Onze referentie: {v}", "Gelieve ons PO {v} te vermelden.", "Bestelnummer {v}", "Ref. {v}"]
+  pickup_line:
+    - "Ophaalnummer: {v}"
+    - "Chauffeur moet ophaalnummer {v} opgeven."
+    - "Laadreferentie {v} vermelden bij het laden."
+  release_line: ["Vrijgavenummer: {v}", "Vrijgave {v} voor het laden."]
+  delivery_line: ["Leveringsbon: {v}", "Leveringsnummer {v} bij de ontvanger."]
+  equipment_line: ["Type wagen: {v}.", "Wij hebben een {v} nodig.", "Graag een {v}."]
+  li_line: ["Type: {v}.", "Het is een {v}."]
+  ldm_line: ["Laadmeters: {v}.", "Neemt {v} in."]
+  dev_equipment: ["Deze keer hebben we een {v} nodig.", "Uitzonderlijk een {v} deze keer."]
+  dev_fewer: ["Deze keer maar {v}.", "Slechts {v} bij deze lading."]
+  dev_half: ["Deze keer maar {v}.", "Lichtere lading: {v}."]
+  dev_groupage: ["Deze mag als {v}.", "Kleine zending, {v} is goed."]
+  when_vague: ["in week {week}", "zo snel mogelijk", "volgende week", "asap"]
+  unload_open: ["Leverdatum nog af te spreken.", "Laat ons de leverdatum weten."]
+  closing: ["Alvast bedankt.", "Dank u.", "Bedankt voor de opvolging.", "Graag een bevestiging."]
+  signoff: ["Met vriendelijke groeten,", "Groeten,", "Mvg,", "Vriendelijke groet,"]
+  form_title: ["TRANSPORTOPDRACHT", "Boekingsaanvraag", "Opdrachtformulier"]
+  forward_note:
+    - "Ter info, graag inplannen."
+    - "Zie hieronder, kunnen jullie dit plannen?"
+    - "Graag opvolgen, dank je."
+    - "Klantorder hieronder, graag verwerken."
+  forward_header:
+    - "-----Oorspronkelijk bericht-----\nVan: {from}\nVerzonden: {date}\nAan: {to}\nOnderwerp: {subject}"
+    - "---------- Doorgestuurd bericht ---------\nVan: {from}\nDatum: {date}\nOnderwerp: {subject}\nAan: {to}"
+  reply_header:
+    - "Op {date} schreef {from}:"
+    - "-----Oorspronkelijk bericht-----\nVan: {from}\nVerzonden: {date}\nOnderwerp: {subject}"
+  quoted_intro: ["Graag de volgende lading boeken:", "Volgende graag:", "Nog een lading voor jullie:"]
+  warehouse_named:
+    - "In opdracht van onze opdrachtgever {principal} vragen wij u de volgende goederen in ons magazijn op te halen:"
+    - "Voor onze klant {principal} graag volgende ophaling:"
+  warehouse_unnamed:
+    - "In opdracht van onze opdrachtgever vragen wij u de volgende goederen in ons magazijn op te halen:"
+    - "Voor onze klant graag volgende ophaling:"
+  dock_line: ["Laden aan dock {v}.", "Laadkade {v}, aanmelden aan de poort."]
+  hours_line: ["Openingsuren: {open} - {close}.", "Wij laden tussen {open} en {close}."]
+  ppe_line: ["Veiligheidsschoenen en fluohesje zijn verplicht.", "Chauffeur moet PBM dragen: schoenen, hesje, helm."]
+  announce_line: ["Gelieve de chauffeur 24 uur op voorhand aan te melden.", "Graag de nummerplaat vooraf doorsturen."]
+  decoy: ["Ons dossier: {v}", "Offerte {v}", "Contract nr. {v}", "Vorige leveringsbon {v}", "Jobnummer {v}",
+          "Magazijnref. {v}"]
+  disclaimer:
+    - "Dit e-mailbericht en eventuele bijlagen zijn vertrouwelijk en uitsluitend bestemd voor de geadresseerde. Indien u dit bericht per vergissing ontving, gelieve de afzender te verwittigen en het bericht te verwijderen."
+    - "Al onze diensten worden uitgevoerd volgens onze algemene voorwaarden. Dit bericht kan vertrouwelijke informatie bevatten."
+  iphone: ["Verstuurd vanaf mijn iPhone"]
+  role: ["Logistiek coördinator", "Klantendienst", "Transportplanning", "Expeditie", "Supply chain manager"]
+  alias_plant: ["onze fabriek in {city}", "ons depot in {city}"]
+  subject_ref: ["Transportopdracht {ref}", "Order {ref}", "Boeking {ref}", "Ophaling {ref}"]
+  subject_route: ["Vracht {load} - {unload}", "Nieuwe lading {load} > {unload}", "Transport {load} / {unload}"]
+  subject_plain: ["Transportaanvraag", "Nieuwe boeking", "Wagen nodig"]
+  sig_tel: ["Tel.", "T"]
+  sig_fax: ["Fax"]
+  sig_vat: ["BTW", "Btw-nr."]
+  fwd_prefix: ["FW:", "Doorst:"]
+  re_prefix: ["Re:", "Antw:"]
+  label_customer_reference: ["Onze referentie", "PO-nummer", "Bestelnummer"]
+  label_load_site: ["Laadadres", "Ophaaladres", "Laadplaats"]
+  label_load_date: ["Laaddatum", "Ophaaldatum"]
+  label_load_time: ["Laaduur", "Laden vanaf"]
+  label_load_reference: ["Ophaalnummer", "Laadreferentie"]
+  label_unload_site: ["Losadres", "Leveradres", "Ontvanger"]
+  label_unload_date: ["Leverdatum", "Losdatum"]
+  label_unload_time: ["Losuur", "Lossen vanaf"]
+  label_unload_reference: ["Leveringsbon", "Leverref."]
+  label_goods: ["Goederen", "Product", "Omschrijving"]
+  label_package: ["Colli", "Verpakking"]
+  label_weight: ["Brutogewicht", "Gewicht"]
+  label_loading_meters: ["Laadmeter", "LDM"]
+  label_equipment: ["Materiaal", "Type wagen"]
+  label_load_indicator: ["Type lading", "FTL/LTL"]
+vocab:
+  equipment:
+    13.6 TAUTLINER: ["huifwagen", "schuifzeil", "tautliner"]
+    13.6 MEGA: ["megatrailer", "mega trailer"]
+    13.6 REEFER: ["koelwagen", "frigo"]
+    45FT BOX: ["45ft box", "45 voet container"]
+    COIL TRAILER: ["coilwagen", "coiltrailer"]
+    WALKING FLOOR: ["walking floor", "schuifvloer"]
+    BULK TIPPER: ["kipper", "kiepwagen"]
+    7.7 BOX: ["bakwagen 7,7 m", "bakwagen"]
+  load_indicator:
+    FTL: ["volle vracht", "complete lading", "FTL"]
+    LTL: ["groupage", "deellading", "LTL"]
+  package:
+    PLT: ["pallet|pallets", "europallet|europallets"]
+    LOAD: ["lading in bulk|ladingen in bulk"]
+    BAG: ["zak|zakken"]
+    BIGBAG: ["big bag|big bags", "bigbag|bigbags"]
+    IBC: ["IBC|IBC's"]
+    DRUM: ["vat|vaten"]
+    COIL: ["coil|coils"]
+    ROLL: ["rol|rollen", "bobijn|bobijnen"]
+    CRATE: ["kist|kisten", "gitterbox|gitterboxen"]
+    PCS: ["stuk|stuks"]
+  goods:
+    granulate: ["granulaat", "kunststofkorrels"]
+    powder: ["poeder", "pigmenten"]
+    liquid: ["chemicaliën", "vloeistoffen"]
+    pasta: ["pasta", "deegwaren"]
+    frozen: ["diepvries", "diepvriesproducten"]
+    chilled: ["gekoelde producten", "zuivel"]
+    food: ["voedingswaren", "levensmiddelen"]
+    drinks: ["dranken"]
+    paper: ["papier", "papierrollen"]
+    board: ["karton", "verpakkingsmateriaal"]
+    coils: ["coils", "staalrollen"]
+    steel: ["staal", "staalproducten"]
+    tiles: ["tegels"]
+    building: ["bouwmaterialen"]
+    bulk: ["bulkgoed", "stortgoed"]
+    furniture: ["meubelen"]
+    retail: ["goederen", "consumptiegoederen"]
+    fertilizer: ["kunstmest", "meststoffen"]
+    feed: ["veevoeder"]
+    biomass: ["pellets", "houtsnippers"]
+    grain: ["graan", "tarwe"]
+    potatoes: ["aardappelen", "pootgoed"]
+    parts: ["onderdelen", "auto-onderdelen"]
+    tyres: ["banden"]

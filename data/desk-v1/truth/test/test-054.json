@@ -1,0 +1,185 @@
+{
+  "mail_id": "test-054",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-08T16:31:30+01:00",
+  "sender": "Antoine Simon <antoine.simon@beauange.example>",
+  "customer_code": "BEAUACHEDKK01",
+  "lane": [
+    "FRDKK009",
+    "BELOM005"
+  ],
+  "style": "table",
+  "language": "fr",
+  "template_ids": [
+    "fr.goods-liquid.1",
+    "fr.package-ibc.1",
+    "fr.equipment-13-6-tautliner.1",
+    "fr.subject-plain.3",
+    "fr.label-load-site.1",
+    "fr.label-load-date.1",
+    "fr.label-goods.3",
+    "fr.label-package.1",
+    "fr.label-weight.1",
+    "fr.label-equipment.2",
+    "fr.greeting.2",
+    "fr.intro.3",
+    "fr.unload-usual.2",
+    "fr.signoff.1",
+    "fr.role.3",
+    "fr.sig-tel.1",
+    "fr.sig-vat.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "BEAUACHEDKK01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "beauange.example"
+    },
+    "invoice_party_code": {
+      "expected": "BEAUACHEDKK01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "office_code": {
+      "expected": "GNT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "mail",
+      "stated": true,
+      "surface": "bâche"
+    },
+    "load_site_code": {
+      "expected": "FRDKK009",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Beauange Chimie, 86 Quai des Usines, 59640 Dunkerque, France"
+    },
+    "load_date": {
+      "expected": "2026-12-18",
+      "basis": "mail",
+      "stated": true,
+      "surface": "18/12/2026"
+    },
+    "load_time": {
+      "expected": "13:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BELOM005",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_date": {
+      "expected": "2026-12-21",
+      "basis": "mail",
+      "stated": true,
+      "surface": "21/12"
+    },
+    "unload_time": {
+      "expected": "12:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "12h"
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "CAUSTIC SODA 50%",
+      "basis": "habit",
+      "stated": false,
+      "surface": "produits chimiques"
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "IBC",
+      "basis": "mail",
+      "stated": true,
+      "surface": "GRV"
+    },
+    "package_count": {
+      "expected": "14",
+      "basis": "mail",
+      "stated": true,
+      "surface": "14 GRV"
+    },
+    "gross_weight_kg": {
+      "expected": "21000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "21 000 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "mail_overrides_habit"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "FRDKK009"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "beauange.example",
+    "lane_last_order": "2026-11-19",
+    "overrides": {
+      "gross_weight_kg": {
+        "stated": "21000",
+        "habit": "24000"
+      }
+    }
+  }
+}

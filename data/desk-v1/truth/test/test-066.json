@@ -1,0 +1,189 @@
+{
+  "mail_id": "test-066",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-09T10:49:44+01:00",
+  "sender": "Mark Hall <mark.hall@lyndale.example>",
+  "customer_code": "LYNDACHELBA01",
+  "lane": [
+    "GBLBA002",
+    "BEBRG004"
+  ],
+  "style": "forward:form",
+  "language": "en",
+  "template_ids": [
+    "en.goods-granulate.1",
+    "en.package-bigbag.2",
+    "en.load-indicator-ftl.3",
+    "en.subject-ref.3",
+    "en.form-title.1",
+    "en.label-load-site.3",
+    "en.label-load-date.2",
+    "en.label-load-time.2",
+    "en.label-unload-site.3",
+    "en.label-goods.2",
+    "en.label-package.1",
+    "en.label-weight.1",
+    "en.label-load-indicator.2",
+    "en.label-customer-reference.2",
+    "en.signoff.1",
+    "en.role.2",
+    "en.sig-tel.2",
+    "en.sig-vat.1",
+    "en.forward-note.1",
+    "en.forward-header.2",
+    "en.fwd-prefix.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "LYNDACHELBA01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "lyndale.example"
+    },
+    "invoice_party_code": {
+      "expected": "LYNDACHELBA01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "26-36252",
+      "basis": "mail",
+      "stated": true,
+      "surface": "26-36252"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "FTL"
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "GBLBA002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Lyndale Chemicals Plant 1 (Leeds)"
+    },
+    "load_date": {
+      "expected": "2026-12-10",
+      "basis": "mail",
+      "stated": true,
+      "surface": "10-12-26"
+    },
+    "load_time": {
+      "expected": "10:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "10:30"
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BEBRG004",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Montange Centrale d'Achat (Brugge)"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "06:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "PVC COMPOUND K67",
+      "basis": "habit",
+      "stated": false,
+      "surface": "granulate"
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "BIGBAG",
+      "basis": "mail",
+      "stated": true,
+      "surface": "FIBCs"
+    },
+    "package_count": {
+      "expected": "20",
+      "basis": "mail",
+      "stated": true,
+      "surface": "20 FIBCs"
+    },
+    "gross_weight_kg": {
+      "expected": "20260",
+      "basis": "mail",
+      "stated": true,
+      "surface": "20,260 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "old_lane"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "GBLBA002"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BEBRG004"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "lyndale.example",
+    "lane_last_order": "2026-09-03"
+  }
+}

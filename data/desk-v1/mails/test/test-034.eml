@@ -1,0 +1,46 @@
+From: Thomas Koch <thomas.koch@siegwerth-polymere.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Mon, 07 Dec 2026 14:13:04 +0100
+Subject: Transportauftrag DEL3633061
+Message-ID: <216972ebc5488431ed3a@siegwerth-polymere.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==c7b351a73d98f6bbeb59bd8d=="
+
+--==c7b351a73d98f6bbeb59bd8d==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hallo zusammen,
+
+Anbei unser neuer Transportauftrag.
+
+Ladestelle | Abholdatum | Ladezeit  | Lieferreferenz | Produkt  | Fahrzeugtyp | Bestellnummer
+---------------------------------------------------------------------------------------------
+Kallo      | 11.12.     | 07:30 Uhr | BL197871       | Granulat | Megatrailer | DEL3633061
+
+Gleiche Entladestelle wie beim letzten Mal am Montag, den 14. Dezember.
+
+Mit freundlichen Grüßen
+Thomas Koch
+Versand
+Siegwerth Polymere GmbH
+Zum Güterbahnhof 106
+40221 Düsseldorf
+Deutschland
+Telefon +49 211 16673-54
+Fax +49 211 39886-45
+USt-IdNr. DE418051782
+
+--==c7b351a73d98f6bbeb59bd8d==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><p>Hallo zusammen,</p>
+<p>Anbei unser neuer Transportauftrag.</p>
+<table border="1" cellpadding="4"><tr><th>Ladestelle</th><th>Abholdatum</th><th>Ladezeit</th><th>Lieferreferenz</th><th>Produkt</th><th>Fahrzeugtyp</th><th>Bestellnummer</th></tr>
+<tr><td>Kallo</td><td>11.12.</td><td>07:30 Uhr</td><td>BL197871</td><td>Granulat</td><td>Megatrailer</td><td>DEL3633061</td></tr></table>
+<p>Gleiche Entladestelle wie beim letzten Mal am Montag, den 14. Dezember.</p>
+<p>Mit freundlichen Grüßen<br>Thomas Koch<br>Versand<br>Siegwerth Polymere GmbH<br>Zum Güterbahnhof 106<br>40221 Düsseldorf<br>Deutschland<br>Telefon +49 211 16673-54<br>Fax +49 211 39886-45<br>USt-IdNr. DE418051782</p></body></html>
+
+--==c7b351a73d98f6bbeb59bd8d==--

@@ -1,0 +1,172 @@
+{
+  "mail_id": "test-075",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-09T15:12:45+01:00",
+  "sender": "Kris Janssens <kris.janssens@merhout.example>",
+  "customer_code": "MERHOCONGNK01",
+  "lane": [
+    "BEGNK014",
+    "PLWAW002"
+  ],
+  "style": "short",
+  "language": "nl",
+  "template_ids": [
+    "nl.when-vague.4",
+    "nl.package-plt.1",
+    "nl.subject-ref.1",
+    "nl.load-usual.4",
+    "nl.unload-line.2",
+    "nl.cargo-line.2",
+    "nl.pickup-line.2",
+    "nl.delivery-line.2",
+    "nl.ref-line.1",
+    "nl.unload-open.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "MERHOCONGNK01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "merhout.example"
+    },
+    "invoice_party_code": {
+      "expected": "MERHOCONGNK01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "4600193724",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4600193724"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "EXP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEGNK014",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": "asap"
+    },
+    "load_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "3481985",
+      "basis": "mail",
+      "stated": true,
+      "surface": "3481985"
+    },
+    "unload_site_code": {
+      "expected": "PLWAW002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Zabmet Centrum Logistyczne (Warschau)"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "DN3977677",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DN3977677"
+    },
+    "goods_description": {
+      "expected": "CERAMIC WALL TILES",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "CONSTRUCT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "mail",
+      "stated": true,
+      "surface": "pallets"
+    },
+    "package_count": {
+      "expected": "22",
+      "basis": "mail",
+      "stated": true,
+      "surface": "22 pallets"
+    },
+    "gross_weight_kg": {
+      "expected": "26000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "date_is_week"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "PLWAW002"
+        ]
+      }
+    },
+    "load_date_kind": "vague",
+    "principal_named": false,
+    "sender_domain": "merhout.example",
+    "lane_last_order": "2026-10-15"
+  }
+}

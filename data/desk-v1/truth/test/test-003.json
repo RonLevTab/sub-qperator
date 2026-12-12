@@ -1,0 +1,193 @@
+{
+  "mail_id": "test-003",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-04T09:14:04+01:00",
+  "sender": "Chris Jones <chris.jones@lyndale.example>",
+  "customer_code": "LYNDACHELBA01",
+  "lane": [
+    "GBLBA002",
+    "BEANR007"
+  ],
+  "style": "form",
+  "language": "en",
+  "template_ids": [
+    "en.package-ibc.1",
+    "en.subject-plain.1",
+    "en.form-title.1",
+    "en.label-load-site.3",
+    "en.label-load-date.1",
+    "en.label-load-time.1",
+    "en.label-unload-site.1",
+    "en.label-unload-date.1",
+    "en.label-package.1",
+    "en.label-weight.2",
+    "en.signoff.3",
+    "en.role.2",
+    "en.sig-tel.1",
+    "en.sig-vat.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "LYNDACHELBA01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "lyndale.example"
+    },
+    "invoice_party_code": {
+      "expected": "LYNDACHELBA01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "GBLBA002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Lyndale Chemicals Plant 1 (Leeds)"
+    },
+    "load_date": {
+      "expected": "2026-12-08",
+      "basis": "mail",
+      "stated": true,
+      "surface": "08-12-26"
+    },
+    "load_time": {
+      "expected": "10:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "10:00"
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BEANR007",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Brenbrug"
+    },
+    "unload_date": {
+      "expected": "2026-12-10",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Thu 10 Dec"
+    },
+    "unload_time": {
+      "expected": "07:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "WATER-BASED ADHESIVES",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "IBC",
+      "basis": "mail",
+      "stated": true,
+      "surface": "IBCs"
+    },
+    "package_count": {
+      "expected": "16",
+      "basis": "mail",
+      "stated": true,
+      "surface": "16 IBCs"
+    },
+    "gross_weight_kg": {
+      "expected": "16000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "16 tons"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "new_lane",
+    "mail_overrides_habit"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "GBLBA002"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "abbrev",
+        "candidates": [
+          "BEANR007"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "lyndale.example",
+    "lane_last_order": "",
+    "overrides": {
+      "package_count": {
+        "stated": "16",
+        "habit": "20"
+      },
+      "gross_weight_kg": {
+        "stated": "16000",
+        "habit": "20000"
+      }
+    }
+  }
+}

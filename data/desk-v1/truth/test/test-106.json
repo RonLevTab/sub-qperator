@@ -1,0 +1,198 @@
+{
+  "mail_id": "test-106",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-11T09:41:12+01:00",
+  "sender": "Jens Koch <jens.koch@tannfurt-spedition.example>",
+  "customer_code": "SIEGWCHEDUS01",
+  "lane": [
+    "DEDUI001",
+    "BEPUU001"
+  ],
+  "style": "warehouse",
+  "language": "de",
+  "template_ids": [
+    "de.equipment-13-6-tautliner.3",
+    "de.load-indicator-ftl.2",
+    "de.subject-ref.1",
+    "de.greeting-formal.3",
+    "de.warehouse-named.2",
+    "de.label-load-site.2",
+    "de.label-load-date.1",
+    "de.label-load-time.2",
+    "de.label-unload-site.3",
+    "de.label-unload-date.1",
+    "de.label-unload-time.1",
+    "de.label-unload-reference.1",
+    "de.label-weight.2",
+    "de.label-loading-meters.1",
+    "de.label-equipment.1",
+    "de.label-load-indicator.1",
+    "de.label-customer-reference.1",
+    "de.ppe-line.2",
+    "de.signoff.2",
+    "de.role.1",
+    "de.sig-tel.1",
+    "de.sig-fax.1",
+    "de.sig-vat.1",
+    "de.disclaimer.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Siegwerth Polymere"
+    },
+    "invoice_party_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "DEL4803025",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DEL4803025"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "volle Ladung"
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Planensattel"
+    },
+    "load_site_code": {
+      "expected": "DEDUI001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Tannfurt Spedition Lager 2, Duisburg"
+    },
+    "load_date": {
+      "expected": "2026-12-14",
+      "basis": "mail",
+      "stated": true,
+      "surface": "14.12.2026"
+    },
+    "load_time": {
+      "expected": "06:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "06:00 Uhr"
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BEPUU001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Ooskamp Bouwcenter, Puurs"
+    },
+    "unload_date": {
+      "expected": "2026-12-15",
+      "basis": "mail",
+      "stated": true,
+      "surface": "15.12.2026"
+    },
+    "unload_time": {
+      "expected": "09:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "9:30 Uhr"
+    },
+    "unload_reference": {
+      "expected": "BL942747",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BL942747"
+    },
+    "goods_description": {
+      "expected": "EPOXY RESIN LIQUID",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "IBC",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "18",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "19800",
+      "basis": "mail",
+      "stated": true,
+      "surface": "ca. 19,8 t"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "mail",
+      "stated": true,
+      "surface": "13,6 lm"
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "new_lane",
+    "unseen_template"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "DEDUI001"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BEPUU001"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "tannfurt-spedition.example",
+    "lane_last_order": "",
+    "unseen_ids": [
+      "de.role.1",
+      "de.signoff.2"
+    ]
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "mail_id": "test-093",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-10T10:46:42+01:00",
+  "sender": "Marek Kowalski <marek.kowalski@sobmex-stal.example>",
+  "customer_code": "SOBMESTEWAW01",
+  "lane": [
+    "BETES002",
+    "PLWAW008"
+  ],
+  "style": "short",
+  "language": "en",
+  "template_ids": [
+    "en.goods-steel.1",
+    "en.load-indicator-ftl.2",
+    "en.subject-route.2",
+    "en.load-line.3",
+    "en.unload-line.2",
+    "en.cargo-line.2",
+    "en.li-line.2",
+    "en.pickup-line.2",
+    "en.ref-line.2",
+    "en.unload-open.1",
+    "en.closing.3"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "SOBMESTEWAW01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "sobmex-stal.example"
+    },
+    "invoice_party_code": {
+      "expected": "SOBMESTEWAW01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "26-46646",
+      "basis": "mail",
+      "stated": true,
+      "surface": "26-46646"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "EXP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "complete load"
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BETES002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Tessenderlo"
+    },
+    "load_date": {
+      "expected": "2026-12-14",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Mon 14 Dec"
+    },
+    "load_time": {
+      "expected": "06:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "2096105",
+      "basis": "mail",
+      "stated": true,
+      "surface": "2096105"
+    },
+    "unload_site_code": {
+      "expected": "PLWAW008",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Warsaw"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "09:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "WELDED STEEL TUBES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "steel"
+    },
+    "product_group": {
+      "expected": "STEEL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PCS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "30",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "17400",
+      "basis": "mail",
+      "stated": true,
+      "surface": "17,400 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "old_lane",
+    "ambiguous_site"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "city",
+        "candidates": [
+          "BETES002",
+          "BETES004"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "city",
+        "candidates": [
+          "PLWAW002",
+          "PLWAW008"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "sobmex-stal.example",
+    "lane_last_order": "2026-09-18"
+  }
+}

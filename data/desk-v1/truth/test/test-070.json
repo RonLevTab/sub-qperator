@@ -1,0 +1,178 @@
+{
+  "mail_id": "test-070",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-09T12:38:47+01:00",
+  "sender": "Stijn Verhoeven <stijn.verhoeven@merhout.example>",
+  "customer_code": "MERHOCONGNK01",
+  "lane": [
+    "BEGNK014",
+    "BELOM004"
+  ],
+  "style": "short",
+  "language": "nl",
+  "template_ids": [
+    "nl.goods-tiles.1",
+    "nl.subject-plain.2",
+    "nl.load-line.1",
+    "nl.unload-line.4",
+    "nl.cargo-line.3",
+    "nl.pickup-line.3",
+    "nl.delivery-line.1",
+    "nl.ref-line.3"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "MERHOCONGNK01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "merhout.example"
+    },
+    "invoice_party_code": {
+      "expected": "MERHOCONGNK01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "4600809980",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4600809980"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "DOM",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEGNK014",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Genk"
+    },
+    "load_date": {
+      "expected": "2026-12-11",
+      "basis": "mail",
+      "stated": true,
+      "surface": "11-12-2026"
+    },
+    "load_time": {
+      "expected": "07:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "7u30"
+    },
+    "load_reference": {
+      "expected": "5763934",
+      "basis": "mail",
+      "stated": true,
+      "surface": "5763934"
+    },
+    "unload_site_code": {
+      "expected": "BELOM004",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Walvaart"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "07:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "DN7589574",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DN7589574"
+    },
+    "goods_description": {
+      "expected": "CERAMIC WALL TILES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "tegels"
+    },
+    "product_group": {
+      "expected": "CONSTRUCT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "22",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "26000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "ambiguous_site"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "city",
+        "candidates": [
+          "BEGNK014",
+          "BEGNK015",
+          "BEGNK016"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "abbrev",
+        "candidates": [
+          "BELOM004"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "merhout.example",
+    "lane_last_order": "2026-11-24"
+  }
+}

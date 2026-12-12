@@ -1,0 +1,197 @@
+{
+  "mail_id": "test-042",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-08T10:15:01+01:00",
+  "sender": "Giulia Costa <giulia.costa@marini-carta.example>",
+  "customer_code": "MARINPAPTRN01",
+  "lane": [
+    "ITVRN005",
+    "LULUX001"
+  ],
+  "style": "quoted:short",
+  "language": "it",
+  "template_ids": [
+    "it.package-plt.2",
+    "it.subject-ref.3",
+    "it.greeting.3",
+    "it.load-line.3",
+    "it.unload-line.4",
+    "it.cargo-line.1",
+    "it.ldm-line.1",
+    "it.ref-line.4",
+    "it.decoy.5",
+    "it.decoy.3",
+    "it.decoy.2",
+    "it.subject-plain.3",
+    "it.greeting.2",
+    "it.load-line.2",
+    "it.unload-line.2",
+    "it.cargo-line.4",
+    "it.quoted-intro.2",
+    "it.reply-header.2",
+    "it.re-prefix.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "MARINPAPTRN01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "marini-carta.example"
+    },
+    "invoice_party_code": {
+      "expected": "MARINPAPTRN01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "B2026-8444",
+      "basis": "mail",
+      "stated": true,
+      "surface": "B2026-8444"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "XTR",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "ITVRN005",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Marini Carta Stabilimento Verona, Via del Commercio 119, 37135 Verona, Italia"
+    },
+    "load_date": {
+      "expected": "2026-12-09",
+      "basis": "mail",
+      "stated": true,
+      "surface": "9/12"
+    },
+    "load_time": {
+      "expected": "08:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "B2026-8444",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "LULUX001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Beaurive Plateforme Logistique SAS, 210 Rue de l'Industrie, 1273 Luxembourg, Lussemburgo"
+    },
+    "unload_date": {
+      "expected": "2026-12-14",
+      "basis": "mail",
+      "stated": true,
+      "surface": "14/12/2026"
+    },
+    "unload_time": {
+      "expected": "08:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "B2026-8444",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "STRETCH FILM",
+      "basis": "mail",
+      "stated": true,
+      "surface": "STRETCH FILM"
+    },
+    "product_group": {
+      "expected": "PAPER/PACK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "mail",
+      "stated": true,
+      "surface": "bancali"
+    },
+    "package_count": {
+      "expected": "21",
+      "basis": "mail",
+      "stated": true,
+      "surface": "21 bancali"
+    },
+    "gross_weight_kg": {
+      "expected": "18000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "mail",
+      "stated": true,
+      "surface": "13,6 lm"
+    }
+  },
+  "challenges": [
+    "reference_shape",
+    "quoted_stale_order"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "ITVRN005"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "LULUX001"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "marini-carta.example",
+    "lane_last_order": "2026-11-16",
+    "decoys": [
+      "Q-2026-7204",
+      "INV202638445",
+      "C-35074"
+    ],
+    "stale_order": {
+      "order_no": "SF410393",
+      "customer_reference": "B2026-0300"
+    }
+  }
+}

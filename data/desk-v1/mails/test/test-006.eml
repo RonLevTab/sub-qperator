@@ -1,0 +1,44 @@
+From:
+ Tomasz =?utf-8?q?Wi=C5=9Bniewski?= <tomasz.wisniewski@radtrans-plast.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Fri, 04 Dec 2026 10:18:46 +0100
+Subject: Transport Warszawa / Puurs
+Message-ID: <5cc859186d7baaf3a80f@radtrans-plast.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==1f75eb52b6b6e8be37b5e431=="
+
+--==1f75eb52b6b6e8be37b5e431==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hi team,
+
+Please arrange the following transport for us:
+
+Pick-up address                                            | Loading date | Loading time | Unloading place           | Unloading date | Delivery time | Delivery note | Packing  | Gross weight
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Radtrans Plast, ul. Magazynowa 38, 02-285 Warszawa, Poland | 4/12         | 8:00         | Holwijk Retail DC (Puurs) | Mon 7 Dec      | 8:00          | DN3573553     | 24 FIBCs | 24 t
+
+Thanks,
+Tomasz Wiśniewski
+Customer Service
+Radtrans Plast Sp. z o.o.
+ul. Magazynowa 38
+02-285 Warszawa
+Poland
+Tel. +48 22 466 21 53
+www.radtrans-plast.example
+
+--==1f75eb52b6b6e8be37b5e431==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><p>Hi team,</p>
+<p>Please arrange the following transport for us:</p>
+<table border="1" cellpadding="4"><tr><th>Pick-up address</th><th>Loading date</th><th>Loading time</th><th>Unloading place</th><th>Unloading date</th><th>Delivery time</th><th>Delivery note</th><th>Packing</th><th>Gross weight</th></tr>
+<tr><td>Radtrans Plast, ul. Magazynowa 38, 02-285 Warszawa, Poland</td><td>4/12</td><td>8:00</td><td>Holwijk Retail DC (Puurs)</td><td>Mon 7 Dec</td><td>8:00</td><td>DN3573553</td><td>24 FIBCs</td><td>24 t</td></tr></table>
+
+<p>Thanks,<br>Tomasz Wiśniewski<br>Customer Service<br>Radtrans Plast Sp. z o.o.<br>ul. Magazynowa 38<br>02-285 Warszawa<br>Poland<br>Tel. +48 22 466 21 53<br>www.radtrans-plast.example</p></body></html>
+
+--==1f75eb52b6b6e8be37b5e431==--

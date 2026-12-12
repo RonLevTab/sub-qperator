@@ -1,0 +1,45 @@
+From: Antoine Simon <antoine.simon@beauange.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Tue, 08 Dec 2026 16:31:30 +0100
+Subject: Besoin d'un camion
+Message-ID: <1d76ad1081edc8cb76fc@beauange.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==0ec3043bf6bc51b5d66f1323=="
+
+--==0ec3043bf6bc51b5d66f1323==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Bonjour à tous,
+
+Veuillez trouver ci-dessous notre nouvel ordre de transport.
+
+Lieu de chargement                                           | Date de chargement | Produit            | Colis  | Poids brut | Type de véhicule
+-----------------------------------------------------------------------------------------------------------------------------------------------
+Beauange Chimie, 86 Quai des Usines, 59640 Dunkerque, France | 18/12/2026         | produits chimiques | 14 GRV | 21 000 kg  | bâche
+
+Même adresse de livraison que la dernière fois le 21/12 à partir de 12h.
+
+Cordialement,
+Antoine Simon
+Planification transport
+Beauange Chimie SAS
+86 Quai des Usines
+59640 Dunkerque
+France
+Tél. +33 3 28 43 76
+N° TVA FR68 508686213
+
+--==0ec3043bf6bc51b5d66f1323==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><p>Bonjour à tous,</p>
+<p>Veuillez trouver ci-dessous notre nouvel ordre de transport.</p>
+<table border="1" cellpadding="4"><tr><th>Lieu de chargement</th><th>Date de chargement</th><th>Produit</th><th>Colis</th><th>Poids brut</th><th>Type de véhicule</th></tr>
+<tr><td>Beauange Chimie, 86 Quai des Usines, 59640 Dunkerque, France</td><td>18/12/2026</td><td>produits chimiques</td><td>14 GRV</td><td>21 000 kg</td><td>bâche</td></tr></table>
+<p>Même adresse de livraison que la dernière fois le 21/12 à partir de 12h.</p>
+<p>Cordialement,<br>Antoine Simon<br>Planification transport<br>Beauange Chimie SAS<br>86 Quai des Usines<br>59640 Dunkerque<br>France<br>Tél. +33 3 28 43 76<br>N° TVA FR68 508686213</p></body></html>
+
+--==0ec3043bf6bc51b5d66f1323==--

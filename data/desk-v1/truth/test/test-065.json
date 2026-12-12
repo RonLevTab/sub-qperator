@@ -1,0 +1,195 @@
+{
+  "mail_id": "test-065",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-09T10:09:03+01:00",
+  "sender": "Piotr Wiśniewski <piotr.wisniewski@dekdijk-group.example>",
+  "customer_code": "DEKDICHEWAW01",
+  "lane": [
+    "PLWAW006",
+    "BELOM005"
+  ],
+  "style": "forward:table",
+  "language": "en",
+  "template_ids": [
+    "en.goods-liquid.2",
+    "en.equipment-13-6-tautliner.1",
+    "en.subject-route.1",
+    "en.label-load-site.3",
+    "en.label-load-date.2",
+    "en.label-unload-site.3",
+    "en.label-unload-date.2",
+    "en.label-unload-time.2",
+    "en.label-goods.3",
+    "en.label-weight.2",
+    "en.label-equipment.1",
+    "en.label-customer-reference.1",
+    "en.greeting.4",
+    "en.intro.4",
+    "en.signoff.3",
+    "en.role.5",
+    "en.sig-tel.1",
+    "en.forward-note.4",
+    "en.forward-header.2",
+    "en.fwd-prefix.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "DEKDICHEWAW01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "dekdijk-group.example"
+    },
+    "invoice_party_code": {
+      "expected": "DEKDIHQBRG01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "4600245948",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4600245948"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "mail",
+      "stated": true,
+      "surface": "tautliner"
+    },
+    "load_site_code": {
+      "expected": "PLWAW006",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Dekdijk Chemie, Warszawa"
+    },
+    "load_date": {
+      "expected": "2026-12-16",
+      "basis": "mail",
+      "stated": true,
+      "surface": "16 December 2026"
+    },
+    "load_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "4600245948",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BELOM005",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Lommel"
+    },
+    "unload_date": {
+      "expected": "2026-12-18",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Fri 18 Dec"
+    },
+    "unload_time": {
+      "expected": "06:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "06:30"
+    },
+    "unload_reference": {
+      "expected": "4600245948",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "EPOXY RESIN LIQUID",
+      "basis": "habit",
+      "stated": false,
+      "surface": "liquid chemicals"
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "DRUM",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "80",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "17600",
+      "basis": "mail",
+      "stated": true,
+      "surface": "17.600 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "ambiguous_site"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "PLWAW006"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "city",
+        "candidates": [
+          "BELOM003",
+          "BELOM004",
+          "BELOM005",
+          "BELOM006"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "dekdijk-group.example",
+    "shared_domain": [
+      "DEKDIAGRGEE01",
+      "DEKDICHEWAW01"
+    ],
+    "lane_last_order": "2026-11-16"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "mail_id": "test-043",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-08T10:18:30+01:00",
+  "sender": "Tom Visser <tom.visser@linmere.example>",
+  "customer_code": "LINMECHEKRT01",
+  "lane": [
+    "BEKRT007",
+    "DEMUC002"
+  ],
+  "style": "form",
+  "language": "nl",
+  "template_ids": [
+    "nl.goods-liquid.1",
+    "nl.package-drum.1",
+    "nl.subject-route.2",
+    "nl.form-title.1",
+    "nl.label-load-site.3",
+    "nl.label-load-date.1",
+    "nl.label-load-time.2",
+    "nl.label-unload-site.1",
+    "nl.label-unload-time.2",
+    "nl.label-goods.1",
+    "nl.label-package.2",
+    "nl.label-weight.1",
+    "nl.label-customer-reference.2",
+    "nl.signoff.1",
+    "nl.role.5",
+    "nl.sig-tel.1",
+    "nl.sig-vat.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "LINMECHEKRT01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "linmere.example"
+    },
+    "invoice_party_code": {
+      "expected": "LINMECHEKRT01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "08071781",
+      "basis": "mail",
+      "stated": true,
+      "surface": "08071781"
+    },
+    "office_code": {
+      "expected": "GNT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "EXP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEKRT007",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Linmere Chemie, Kortrijk"
+    },
+    "load_date": {
+      "expected": "2026-12-11",
+      "basis": "mail",
+      "stated": true,
+      "surface": "vrijdag 11 december"
+    },
+    "load_time": {
+      "expected": "08:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "8u00"
+    },
+    "load_reference": {
+      "expected": "08071781",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "DEMUC002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Kronkamp Zentrallager, Lagerweg 148, 80939 München"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "10:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "10 uur"
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "INDUSTRIAL LUBRICANTS",
+      "basis": "habit",
+      "stated": false,
+      "surface": "chemicaliën"
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "DRUM",
+      "basis": "mail",
+      "stated": true,
+      "surface": "vaten"
+    },
+    "package_count": {
+      "expected": "72",
+      "basis": "mail",
+      "stated": true,
+      "surface": "72 vaten"
+    },
+    "gross_weight_kg": {
+      "expected": "14400",
+      "basis": "mail",
+      "stated": true,
+      "surface": "ca. 14,4 t"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "mail_overrides_habit"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BEKRT007"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "DEMUC002"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "linmere.example",
+    "lane_last_order": "2026-11-06",
+    "overrides": {
+      "gross_weight_kg": {
+        "stated": "14400",
+        "habit": "16000"
+      }
+    }
+  }
+}

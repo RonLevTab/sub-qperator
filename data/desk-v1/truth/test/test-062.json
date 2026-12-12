@@ -1,0 +1,170 @@
+{
+  "mail_id": "test-062",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-09T09:37:45+01:00",
+  "sender": "Camille Renard <camille.renard@beauange.example>",
+  "customer_code": "BEAUACHEDKK01",
+  "lane": [
+    "FRDKK009",
+    "BETES004"
+  ],
+  "style": "short",
+  "language": "fr",
+  "template_ids": [
+    "fr.equipment-13-6-tautliner.1",
+    "fr.subject-plain.3",
+    "fr.greeting.2",
+    "fr.load-usual.3",
+    "fr.unload-line.4",
+    "fr.equipment-line.3",
+    "fr.ref-line.1",
+    "fr.closing.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "BEAUACHEDKK01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "beauange.example"
+    },
+    "invoice_party_code": {
+      "expected": "BEAUACHEDKK01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "PO-272486",
+      "basis": "mail",
+      "stated": true,
+      "surface": "PO-272486"
+    },
+    "office_code": {
+      "expected": "GNT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "mail",
+      "stated": true,
+      "surface": "bâche"
+    },
+    "load_site_code": {
+      "expected": "FRDKK009",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_date": {
+      "expected": "2026-12-11",
+      "basis": "mail",
+      "stated": true,
+      "surface": "vendredi 11 décembre"
+    },
+    "load_time": {
+      "expected": "13:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "PO-272486",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BETES004",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Brenhout Logistiek Centrum (Tessenderlo)"
+    },
+    "unload_date": {
+      "expected": "2026-12-14",
+      "basis": "mail",
+      "stated": true,
+      "surface": "14/12/2026"
+    },
+    "unload_time": {
+      "expected": "09:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "09h30"
+    },
+    "unload_reference": {
+      "expected": "PO-272486",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "CAUSTIC SODA 50%",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "IBC",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "16",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "24000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "old_lane"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BETES004"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "beauange.example",
+    "lane_last_order": "2026-09-21"
+  }
+}

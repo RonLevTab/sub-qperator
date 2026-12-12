@@ -1,0 +1,176 @@
+{
+  "mail_id": "test-044",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-08T10:22:52+01:00",
+  "sender": "James Brown <james.brown@halmere-ceramics.example>",
+  "customer_code": "HALMECONBHX01",
+  "lane": [
+    "GBBHX012",
+    "ITSAS004"
+  ],
+  "style": "short",
+  "language": "en",
+  "template_ids": [
+    "en.goods-tiles.1",
+    "en.subject-plain.1",
+    "en.load-line.3",
+    "en.unload-line.3",
+    "en.cargo-line.2",
+    "en.delivery-line.1",
+    "en.ref-line.3",
+    "en.closing.3"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "HALMECONBHX01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "halmere-ceramics.example"
+    },
+    "invoice_party_code": {
+      "expected": "MERHOCONGNK01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "TR367554",
+      "basis": "mail",
+      "stated": true,
+      "surface": "TR367554"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "XTR",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "GBBHX012",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Halmere Ceramics (Birmingham)"
+    },
+    "load_date": {
+      "expected": "2026-12-09",
+      "basis": "mail",
+      "stated": true,
+      "surface": "tomorrow"
+    },
+    "load_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "TR367554",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "ITSAS004",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Sassuolo"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "08:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "LS124579",
+      "basis": "mail",
+      "stated": true,
+      "surface": "LS124579"
+    },
+    "goods_description": {
+      "expected": "CLAY ROOF TILES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "tiles"
+    },
+    "product_group": {
+      "expected": "CONSTRUCT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "24",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "25000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "relative_date"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "GBBHX012"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "city",
+        "candidates": [
+          "ITSAS004"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": true,
+    "sender_domain": "halmere-ceramics.example",
+    "lane_last_order": "2026-10-30"
+  }
+}

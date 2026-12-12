@@ -1,0 +1,192 @@
+{
+  "mail_id": "test-118",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-11T15:23:26+01:00",
+  "sender": "Sabine Schröder <sabine.schroder@tannhof-lagerhaus.example>",
+  "customer_code": "SIEGWCHEDUS01",
+  "lane": [
+    "DEHAM002",
+    "BEMON004"
+  ],
+  "style": "warehouse",
+  "language": "de",
+  "template_ids": [
+    "de.package-plt.1",
+    "de.subject-ref.4",
+    "de.greeting-formal.3",
+    "de.warehouse-named.2",
+    "de.label-load-site.3",
+    "de.label-load-date.1",
+    "de.label-unload-site.3",
+    "de.label-unload-date.1",
+    "de.label-unload-reference.2",
+    "de.label-package.1",
+    "de.label-weight.1",
+    "de.label-loading-meters.1",
+    "de.label-customer-reference.2",
+    "de.dock-line.1",
+    "de.announce-line.2",
+    "de.decoy.3",
+    "de.signoff.4",
+    "de.role.5",
+    "de.sig-tel.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Siegwerth Polymere GmbH"
+    },
+    "invoice_party_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "DEL1961471",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DEL1961471"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "DEHAM002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Tannhof Lagerhaus, Hamburg"
+    },
+    "load_date": {
+      "expected": "2026-12-18",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Freitag, den 18. Dezember"
+    },
+    "load_time": {
+      "expected": "07:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BEMON004",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Foncourt Entrepôts, Mons"
+    },
+    "unload_date": {
+      "expected": "2026-12-21",
+      "basis": "mail",
+      "stated": true,
+      "surface": "21.12.2026"
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "BL406215",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BL406215"
+    },
+    "goods_description": {
+      "expected": "WATER-BASED ADHESIVES",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Paletten"
+    },
+    "package_count": {
+      "expected": "25",
+      "basis": "mail",
+      "stated": true,
+      "surface": "25 Paletten"
+    },
+    "gross_weight_kg": {
+      "expected": "17310",
+      "basis": "mail",
+      "stated": true,
+      "surface": "17.310 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "mail",
+      "stated": true,
+      "surface": "13,6 LDM"
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "old_lane",
+    "reference_shape"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "DEHAM002"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BEMON004"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "tannhof-lagerhaus.example",
+    "lane_last_order": "2026-08-27",
+    "decoys": [
+      "J952351"
+    ]
+  }
+}

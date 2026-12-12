@@ -1,0 +1,179 @@
+{
+  "mail_id": "test-111",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-11T11:07:34+01:00",
+  "sender": "Nicolas Bernard <nicolas.bernard@montelle.example>",
+  "customer_code": "MONTECHEVAL01",
+  "lane": [
+    "FRVAL006",
+    "BEMON005"
+  ],
+  "style": "short",
+  "language": "fr",
+  "template_ids": [
+    "fr.subject-plain.1",
+    "fr.greeting.2",
+    "fr.load-usual.3",
+    "fr.unload-line.3",
+    "fr.release-line.1",
+    "fr.iphone.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "MONTECHEVAL01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "montelle.example"
+    },
+    "invoice_party_code": {
+      "expected": "MONTECHEVAL01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "office_code": {
+      "expected": "GNT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "FRVAL006",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_date": {
+      "expected": "2026-12-14",
+      "basis": "mail",
+      "stated": true,
+      "surface": "lundi"
+    },
+    "load_time": {
+      "expected": "08:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "FR2221942",
+      "basis": "mail",
+      "stated": true,
+      "surface": "FR2221942"
+    },
+    "unload_site_code": {
+      "expected": "BEMON005",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Mons"
+    },
+    "unload_date": {
+      "expected": "2026-12-15",
+      "basis": "mail",
+      "stated": true,
+      "surface": "15/12"
+    },
+    "unload_time": {
+      "expected": "07:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "7h"
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "TITANIUM DIOXIDE RUTILE HQ",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "24",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "24000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "drifted_habit",
+    "old_lane",
+    "relative_date"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "unload_site_code": {
+        "kind": "city",
+        "candidates": [
+          "BEMON005"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": false,
+    "sender_domain": "montelle.example",
+    "drift": [
+      {
+        "kind": "goods_rename",
+        "field": "goods_description",
+        "day": "2026-09-10",
+        "new": "TITANIUM DIOXIDE RUTILE HQ",
+        "history_mode": "TITANIUM DIOXIDE RUTILE"
+      }
+    ],
+    "lane_last_order": "2026-09-22"
+  }
+}

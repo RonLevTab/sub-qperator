@@ -1,0 +1,28 @@
+From: Chris Jones <chris.jones@lyndale.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Fri, 04 Dec 2026 09:14:04 +0100
+Subject: Transport request
+Message-ID: <34959f8824e50480500f@lyndale.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+TRANSPORT ORDER
+
+Loading:          Lyndale Chemicals Plant 1 (Leeds)
+Loading date:     08-12-26
+Loading time:     10:00
+Delivery address: Brenbrug
+Delivery date:    Thu 10 Dec
+Packages:         16 IBCs
+Weight:           16 tons
+
+Regards,
+Chris Jones
+Customer Service
+Lyndale Chemicals Ltd
+163 Station Road
+LS9 0PS Leeds
+United Kingdom
+Tel. +44 113 496 0648
+VAT GB 426 7989 56

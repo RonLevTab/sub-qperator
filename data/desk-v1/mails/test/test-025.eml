@@ -1,0 +1,43 @@
+From: Jean Moreau <jean.moreau@belac-foods.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Mon, 07 Dec 2026 09:22:56 +0100
+Subject: Ordre de transport 2026335008
+Message-ID: <7e41979cf7e7bb3d0125@belac-foods.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==3afb82f81acc9dddd2a4934c=="
+
+--==3afb82f81acc9dddd2a4934c==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Bonjour à tous,
+
+Pouvez-vous organiser le transport suivant ?
+
+Adresse d'enlèvement                             | Date de chargement | Destinataire               | Date de déchargement | Conditionnement | Poids brut | Type de chargement | Notre référence
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Merdonk Logistics, Industrieweg 229, 2000 Anvers | 15/12/2026         | Belac Foods Site 1 (Lille) | 16/12                | 32 palettes     | 17 450 kg  | complet            | 2026335008
+
+Cordialement,
+Jean Moreau
+Planification transport
+Belac Foods SAS
+220 Rue du Canal
+59000 Lille
+France
+Téléphone +33 3 20 63 64
+Fax +33 3 20 53 74
+
+--==3afb82f81acc9dddd2a4934c==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><p>Bonjour à tous,</p>
+<p>Pouvez-vous organiser le transport suivant ?</p>
+<table border="1" cellpadding="4"><tr><th>Adresse d&#x27;enlèvement</th><th>Date de chargement</th><th>Destinataire</th><th>Date de déchargement</th><th>Conditionnement</th><th>Poids brut</th><th>Type de chargement</th><th>Notre référence</th></tr>
+<tr><td>Merdonk Logistics, Industrieweg 229, 2000 Anvers</td><td>15/12/2026</td><td>Belac Foods Site 1 (Lille)</td><td>16/12</td><td>32 palettes</td><td>17 450 kg</td><td>complet</td><td>2026335008</td></tr></table>
+
+<p>Cordialement,<br>Jean Moreau<br>Planification transport<br>Belac Foods SAS<br>220 Rue du Canal<br>59000 Lille<br>France<br>Téléphone +33 3 20 63 64<br>Fax +33 3 20 53 74</p></body></html>
+
+--==3afb82f81acc9dddd2a4934c==--

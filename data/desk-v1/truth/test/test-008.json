@@ -1,0 +1,173 @@
+{
+  "mail_id": "test-008",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-04T11:21:43+01:00",
+  "sender": "Katrien Aerts <katrien.aerts@scheldt-forwarding.example>",
+  "customer_code": "TORARAGRPCZ01",
+  "lane": [
+    "ITPCZ001",
+    "BELOM006"
+  ],
+  "style": "forward:short",
+  "language": "it",
+  "template_ids": [
+    "it.package-load.1",
+    "it.subject-ref.1",
+    "it.load-line.2",
+    "it.unload-usual.1",
+    "it.cargo-line.3",
+    "it.ref-line.2",
+    "nl.forward-note.2",
+    "nl.forward-header.1",
+    "nl.fwd-prefix.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "TORARAGRPCZ01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "torardi-agricola.example"
+    },
+    "invoice_party_code": {
+      "expected": "TORARAGRPCZ01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "TR210531",
+      "basis": "mail",
+      "stated": true,
+      "surface": "TR210531"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "BULK TIPPER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "ITPCZ001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Torardi Agricola, Via del Lavoro 170, 29122 Piacenza"
+    },
+    "load_date": {
+      "expected": "2026-12-07",
+      "basis": "mail",
+      "stated": true,
+      "surface": "lunedì"
+    },
+    "load_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "TOR-TR210531",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BELOM006",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_date": {
+      "expected": "2026-12-10",
+      "basis": "mail",
+      "stated": true,
+      "surface": "10/12/2026"
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "SOYBEAN MEAL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "SOYBEAN MEAL"
+    },
+    "product_group": {
+      "expected": "AGRI",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "LOAD",
+      "basis": "mail",
+      "stated": true,
+      "surface": "carico sfuso"
+    },
+    "package_count": {
+      "expected": "1",
+      "basis": "mail",
+      "stated": true,
+      "surface": "1 carico sfuso"
+    },
+    "gross_weight_kg": {
+      "expected": "25000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "old_lane",
+    "relative_date"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "ITPCZ001"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": false,
+    "sender_domain": "scheldt-forwarding.example",
+    "lane_last_order": "2026-08-12"
+  }
+}

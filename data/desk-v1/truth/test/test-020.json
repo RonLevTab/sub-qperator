@@ -1,0 +1,176 @@
+{
+  "mail_id": "test-020",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-05T12:56:49+01:00",
+  "sender": "Sabine Fischer <sabine.fischer@ederbeck.example>",
+  "customer_code": "EDERBSTEDTM01",
+  "lane": [
+    "DEDTM008",
+    "FRLYS006"
+  ],
+  "style": "short",
+  "language": "en",
+  "template_ids": [
+    "en.goods-coils.2",
+    "en.package-coil.1",
+    "en.subject-plain.2",
+    "en.greeting.4",
+    "en.load-line.4",
+    "en.unload-line.2",
+    "en.cargo-line.3",
+    "en.ref-line.3",
+    "en.closing.4",
+    "en.iphone.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "EDERBSTEDTM01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "ederbeck.example"
+    },
+    "invoice_party_code": {
+      "expected": "EDERBSTEDTM01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "26-30328",
+      "basis": "mail",
+      "stated": true,
+      "surface": "26-30328"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "COIL TRAILER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "DEDTM008",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Bahnhofstraße 161, 44147 Dortmund"
+    },
+    "load_date": {
+      "expected": "2026-12-08",
+      "basis": "mail",
+      "stated": true,
+      "surface": "08.12.2026"
+    },
+    "load_time": {
+      "expected": "10:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "EDE-26-30328",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "FRLYS006",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Corcourt Centrale d'Achat, 141 Rue de l'Industrie, 69007 Lyon, France"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "12:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "12:00"
+    },
+    "unload_reference": {
+      "expected": "26-30328",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "COLD ROLLED COILS",
+      "basis": "habit",
+      "stated": false,
+      "surface": "steel coils"
+    },
+    "product_group": {
+      "expected": "STEEL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "COIL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "coils"
+    },
+    "package_count": {
+      "expected": "2",
+      "basis": "mail",
+      "stated": true,
+      "surface": "2 coils"
+    },
+    "gross_weight_kg": {
+      "expected": "24000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "24.000 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "address",
+        "candidates": [
+          "DEDTM008"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "FRLYS006"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "ederbeck.example",
+    "lane_last_order": "2026-11-12"
+  }
+}

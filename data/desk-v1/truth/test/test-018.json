@@ -1,0 +1,193 @@
+{
+  "mail_id": "test-018",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-04T16:19:56+01:00",
+  "sender": "Paolo Ferrari <paolo.ferrari@torardi-agricola.example>",
+  "customer_code": "TORARAGRPCZ01",
+  "lane": [
+    "ITBRS008",
+    "NLVEN004"
+  ],
+  "style": "form",
+  "language": "it",
+  "template_ids": [
+    "it.package-load.1",
+    "it.load-indicator-ftl.3",
+    "it.subject-ref.1",
+    "it.form-title.2",
+    "it.label-load-site.3",
+    "it.label-load-date.2",
+    "it.label-unload-site.1",
+    "it.label-unload-date.2",
+    "it.label-unload-time.2",
+    "it.label-goods.2",
+    "it.label-package.1",
+    "it.label-weight.1",
+    "it.label-load-indicator.1",
+    "it.label-customer-reference.1",
+    "it.signoff.1",
+    "it.role.4",
+    "it.sig-tel.2",
+    "it.sig-vat.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "TORARAGRPCZ01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "torardi-agricola.example"
+    },
+    "invoice_party_code": {
+      "expected": "TORARAGRPCZ01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "TR563430",
+      "basis": "mail",
+      "stated": true,
+      "surface": "TR563430"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "XTR",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "FTL"
+    },
+    "equipment_type": {
+      "expected": "BULK TIPPER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "ITBRS008",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Torardi Agricola Stabilimento 2 (Brescia)"
+    },
+    "load_date": {
+      "expected": "2026-12-07",
+      "basis": "mail",
+      "stated": true,
+      "surface": "lunedì"
+    },
+    "load_time": {
+      "expected": "09:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "TOR-TR563430",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "NLVEN004",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Oosbroek Groothandel, Zuidkaai 1, 5928 PH Venlo, Paesi Bassi"
+    },
+    "unload_date": {
+      "expected": "2026-12-10",
+      "basis": "mail",
+      "stated": true,
+      "surface": "10/12/2026"
+    },
+    "unload_time": {
+      "expected": "07:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "7.30"
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "SOYBEAN MEAL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "SOYBEAN MEAL"
+    },
+    "product_group": {
+      "expected": "AGRI",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "LOAD",
+      "basis": "mail",
+      "stated": true,
+      "surface": "carico sfuso"
+    },
+    "package_count": {
+      "expected": "1",
+      "basis": "mail",
+      "stated": true,
+      "surface": "1 carico sfuso"
+    },
+    "gross_weight_kg": {
+      "expected": "18000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "18.000 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "mail_overrides_habit",
+    "relative_date"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "ITBRS008"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "NLVEN004"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": false,
+    "sender_domain": "torardi-agricola.example",
+    "lane_last_order": "2026-11-18",
+    "overrides": {
+      "gross_weight_kg": {
+        "stated": "18000",
+        "habit": "28000"
+      }
+    }
+  }
+}

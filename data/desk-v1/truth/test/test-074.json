@@ -1,0 +1,189 @@
+{
+  "mail_id": "test-074",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-09T14:20:44+01:00",
+  "sender": "Joris Jansen <joris.jansen@merdonk-logistics.example>",
+  "customer_code": "BELACFOOLIL01",
+  "lane": [
+    "BEANR001",
+    "FRLIL012"
+  ],
+  "style": "warehouse",
+  "language": "nl",
+  "template_ids": [
+    "nl.subject-plain.3",
+    "nl.greeting-formal.4",
+    "nl.warehouse-unnamed.2",
+    "nl.label-load-site.1",
+    "nl.label-load-date.2",
+    "nl.label-load-time.2",
+    "nl.label-unload-site.3",
+    "nl.label-unload-time.1",
+    "nl.label-weight.2",
+    "nl.label-customer-reference.1",
+    "nl.dock-line.1",
+    "nl.ppe-line.1",
+    "nl.decoy.4",
+    "nl.signoff.1",
+    "nl.role.1",
+    "nl.sig-tel.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "BELACFOOLIL01",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "invoice_party_code": {
+      "expected": "BELACFOOLIL01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "TR747217",
+      "basis": "mail",
+      "stated": true,
+      "surface": "TR747217"
+    },
+    "office_code": {
+      "expected": "GNT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "EXP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 REEFER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEANR001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Industrieweg 229, 2000 Antwerpen"
+    },
+    "load_date": {
+      "expected": "2026-12-15",
+      "basis": "mail",
+      "stated": true,
+      "surface": "15-12-2026"
+    },
+    "load_time": {
+      "expected": "07:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "7u00"
+    },
+    "load_reference": {
+      "expected": "TR747217",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "FRLIL012",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Belac Foods Site 1, 220 Rue du Canal, 59000 Lille"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "06:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "6 uur"
+    },
+    "unload_reference": {
+      "expected": "TR747217",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "CHILLED DAIRY DESSERTS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "FOOD",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "33",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "17450",
+      "basis": "mail",
+      "stated": true,
+      "surface": "17.450 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "reference_shape"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "address",
+        "candidates": [
+          "BEANR001"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "FRLIL012"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "merdonk-logistics.example",
+    "lane_last_order": "2026-10-13",
+    "decoys": [
+      "WH-26-34477",
+      "2026/17707"
+    ]
+  }
+}

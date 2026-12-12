@@ -1,0 +1,183 @@
+{
+  "mail_id": "test-019",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-04T16:48:31+01:00",
+  "sender": "Dirk Visser <dirk.visser@mervaart-distributie.example>",
+  "customer_code": "MERVARETBRE01",
+  "lane": [
+    "NLBRE005",
+    "DEHAJ005"
+  ],
+  "style": "form",
+  "language": "en",
+  "template_ids": [
+    "en.goods-retail.1",
+    "en.package-plt.2",
+    "en.subject-ref.3",
+    "en.form-title.2",
+    "en.label-load-site.3",
+    "en.label-load-date.2",
+    "en.label-load-time.1",
+    "en.label-load-reference.2",
+    "en.label-unload-site.1",
+    "en.label-unload-date.2",
+    "en.label-unload-time.2",
+    "en.label-unload-reference.1",
+    "en.label-goods.3",
+    "en.label-package.1",
+    "en.label-weight.2",
+    "en.label-customer-reference.1",
+    "en.signoff.3"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "MERVARETBRE01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "mervaart-distributie.example"
+    },
+    "invoice_party_code": {
+      "expected": "MERVARETBRE01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "B2026-7645",
+      "basis": "mail",
+      "stated": true,
+      "surface": "B2026-7645"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "NLBRE005",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Fabrieksstraat 119, 4814 RM Breda"
+    },
+    "load_date": {
+      "expected": "2026-12-07",
+      "basis": "mail",
+      "stated": true,
+      "surface": "07.12.2026"
+    },
+    "load_time": {
+      "expected": "08:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "08:00"
+    },
+    "load_reference": {
+      "expected": "PK21097360",
+      "basis": "mail",
+      "stated": true,
+      "surface": "PK21097360"
+    },
+    "unload_site_code": {
+      "expected": "DEHAJ005",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Hannover"
+    },
+    "unload_date": {
+      "expected": "2026-12-08",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Tue 8 Dec"
+    },
+    "unload_time": {
+      "expected": "08:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "8:30"
+    },
+    "unload_reference": {
+      "expected": "BL925822",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BL925822"
+    },
+    "goods_description": {
+      "expected": "DIY ARTICLES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "goods"
+    },
+    "product_group": {
+      "expected": "RETAIL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "mail",
+      "stated": true,
+      "surface": "euro pallets"
+    },
+    "package_count": {
+      "expected": "31",
+      "basis": "mail",
+      "stated": true,
+      "surface": "31 euro pallets"
+    },
+    "gross_weight_kg": {
+      "expected": "11270",
+      "basis": "mail",
+      "stated": true,
+      "surface": "11,270 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "address",
+        "candidates": [
+          "NLBRE005"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "city",
+        "candidates": [
+          "DEHAJ005"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "mervaart-distributie.example",
+    "lane_last_order": "2026-10-29"
+  }
+}

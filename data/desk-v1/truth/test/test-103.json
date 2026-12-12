@@ -1,0 +1,196 @@
+{
+  "mail_id": "test-103",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-11T09:20:28+01:00",
+  "sender": "Wim Verstraeten <wim.verstraeten@velstede-logistics.example>",
+  "customer_code": "BEAUACHEDKK01",
+  "lane": [
+    "BEGNT003",
+    "BEBRU006"
+  ],
+  "style": "warehouse",
+  "language": "nl",
+  "template_ids": [
+    "nl.equipment-13-6-mega.2",
+    "nl.subject-route.2",
+    "nl.greeting-formal.1",
+    "nl.warehouse-unnamed.2",
+    "nl.label-load-site.3",
+    "nl.label-load-date.1",
+    "nl.label-unload-site.2",
+    "nl.label-unload-date.1",
+    "nl.label-goods.3",
+    "nl.label-weight.2",
+    "nl.label-loading-meters.2",
+    "nl.label-equipment.1",
+    "nl.label-customer-reference.1",
+    "nl.dev-equipment.2",
+    "nl.dock-line.2",
+    "nl.announce-line.1",
+    "nl.signoff.2",
+    "nl.role.2",
+    "nl.sig-tel.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "BEAUACHEDKK01",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "invoice_party_code": {
+      "expected": "BEAUACHEDKK01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "PO-237359",
+      "basis": "mail",
+      "stated": true,
+      "surface": "PO-237359"
+    },
+    "office_code": {
+      "expected": "GNT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 MEGA",
+      "basis": "mail",
+      "stated": true,
+      "surface": "mega trailer"
+    },
+    "load_site_code": {
+      "expected": "BEGNT003",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Velstede Logistics, Dokweg 5, 9041 Gent"
+    },
+    "load_date": {
+      "expected": "2026-12-14",
+      "basis": "mail",
+      "stated": true,
+      "surface": "14-12-2026"
+    },
+    "load_time": {
+      "expected": "09:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "PO-237359",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BEBRU006",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Walstede Groothandel, Logistiekweg 82, 1130 Brussel"
+    },
+    "unload_date": {
+      "expected": "2026-12-14",
+      "basis": "mail",
+      "stated": true,
+      "surface": "maandag 14 december"
+    },
+    "unload_time": {
+      "expected": "07:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "PO-237359",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "CAUSTIC SODA 50%",
+      "basis": "mail",
+      "stated": true,
+      "surface": "CAUSTIC SODA 50%"
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "IBC",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "16",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "24000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "24 ton"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "mail",
+      "stated": true,
+      "surface": "13,6 ldm"
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "principal_unnamed",
+    "old_lane",
+    "mail_overrides_habit"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BEGNT003"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BEBRU006"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "velstede-logistics.example",
+    "lane_last_order": "2025-10-17",
+    "overrides": {
+      "equipment_type": {
+        "stated": "13.6 MEGA",
+        "habit": "13.6 TAUTLINER"
+      }
+    }
+  }
+}

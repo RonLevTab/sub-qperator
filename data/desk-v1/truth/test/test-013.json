@@ -1,0 +1,182 @@
+{
+  "mail_id": "test-013",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-04T12:31:04+01:00",
+  "sender": "Kris Mertens <kris.mertens@rijdijk-logistics.example>",
+  "customer_code": "BERVAPAPBRE01",
+  "lane": [
+    "BEGNT002",
+    "NLAMS001"
+  ],
+  "style": "warehouse",
+  "language": "nl",
+  "template_ids": [
+    "nl.subject-plain.1",
+    "nl.greeting-formal.4",
+    "nl.warehouse-unnamed.1",
+    "nl.label-load-site.2",
+    "nl.label-load-date.2",
+    "nl.label-unload-site.3",
+    "nl.label-unload-date.2",
+    "nl.label-loading-meters.2",
+    "nl.dock-line.2",
+    "nl.hours-line.1",
+    "nl.signoff.4",
+    "nl.role.5",
+    "nl.sig-tel.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "BERVAPAPBRE01",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "invoice_party_code": {
+      "expected": "BERVAPAPBRE01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 MEGA",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEGNT002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Rijdijk Logistics Warehouse 4, Zuidkaai 24, 9041 Gent"
+    },
+    "load_date": {
+      "expected": "2026-12-08",
+      "basis": "mail",
+      "stated": true,
+      "surface": "08-12-2026"
+    },
+    "load_time": {
+      "expected": "08:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "NLAMS001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Veldijk Logistiek Centrum, Distributieweg 142, 1041 AT Amsterdam"
+    },
+    "unload_date": {
+      "expected": "2026-12-09",
+      "basis": "mail",
+      "stated": true,
+      "surface": "09-12-2026"
+    },
+    "unload_time": {
+      "expected": "08:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "CORRUGATED BOXES",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "PAPER/PACK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "33",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "9000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "mail",
+      "stated": true,
+      "surface": "13,6 lm"
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "principal_unnamed"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BEGNT002"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "NLAMS001"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "rijdijk-logistics.example",
+    "lane_last_order": "2026-10-08"
+  }
+}

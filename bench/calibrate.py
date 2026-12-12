@@ -1,0 +1,155 @@
+"""The generated desk against its targets: uv run python -m bench.calibrate data/desk-v1."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from collections import Counter, defaultdict, deque
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+from bench.generate import HARD
+from bench.truth import load_truths
+
+LAST_SIX_MONTHS = "2026-06-01"
+LANE_FIELDS = ("goods_description", "product_group", "equipment_type", "load_indicator", "package_type",
+               "package_count", "gross_weight_kg", "loading_meters")
+NEWEST = 20
+MIN_PRIOR = 10
+
+
+def read_orders(folder: Path) -> list[dict[str, str]]:
+    with (folder / "tables" / "orders.csv").open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def history_stats(orders: list[dict[str, str]]) -> dict[str, Any]:
+    """Over the last six months: FTL share, known routes, idle routes, times, and how far the newest 20 agree."""
+    seen: dict[tuple[str, str, str], str] = {}
+    prior: dict[tuple[str, str, str], deque] = defaultdict(lambda: deque(maxlen=NEWEST))
+    n = ftl = known = idle = load_time = unload_time = 0
+    buckets: dict[str, dict[str, Counter]] = {f: defaultdict(Counter) for f in LANE_FIELDS}
+    for row in orders:
+        lane = (row["customer_code"], row["load_site_code"], row["unload_site_code"])
+        if row["order_date"] >= LAST_SIX_MONTHS:
+            n += 1
+            ftl += row["load_indicator"] == "FTL"
+            load_time += bool(row["load_time"])
+            unload_time += bool(row["unload_time"])
+            if lane in seen:
+                known += 1
+                idle += _days(seen[lane], row["order_date"]) > 60
+            rows = prior[lane]
+            if len(rows) >= MIN_PRIOR:
+                for f in LANE_FIELDS:
+                    value, count = Counter(r[f] for r in rows).most_common(1)[0]
+                    share = count / len(rows)
+                    bucket = "stable" if share >= 0.9 else "middle" if share >= 0.6 else "mixed"
+                    buckets[f][bucket]["orders"] += 1
+                    buckets[f][bucket]["right"] += row[f] == value
+        seen[lane] = row["order_date"]
+        prior[lane].append(row)
+    return {"orders": n, "ftl": ftl / n, "known_route": known / n, "idle_route": idle / n,
+            "load_time": load_time / n, "unload_time": unload_time / n, "buckets": buckets}
+
+
+def _days(a: str, b: str) -> int:
+    return (date.fromisoformat(b) - date.fromisoformat(a)).days
+
+
+def lane_baseline(truths: list[Any], orders: list[dict[str, str]]) -> dict[str, list[bool]]:
+    """Each unstated history field as the mode of the lane's newest 20 orders (the customer's on a new lane)."""
+    by_lane: dict[tuple[str, str, str], list[dict[str, str]]] = defaultdict(list)
+    by_customer: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for row in orders:
+        by_lane[(row["customer_code"], row["load_site_code"], row["unload_site_code"])].append(row)
+        by_customer[row["customer_code"]].append(row)
+    out: dict[str, list[bool]] = defaultdict(list)
+    for t in truths:
+        rows = by_lane.get((t.customer_code, *t.lane)) or by_customer[t.customer_code]
+        newest = rows[-NEWEST:]
+        for f in LANE_FIELDS:
+            ft = t.fields[f]
+            if not ft.stated and ft.basis == "habit":
+                out[f].append(Counter(r[f] for r in newest).most_common(1)[0][0] == ft.expected)
+    return out
+
+
+def mail_stats(folder: Path, split: str, modes: dict[str, Any], orders: list[dict[str, str]]) -> dict[str, Any]:
+    truths = load_truths(folder / "truth" / split)
+    natural = [t for t in truths if not t.booster]
+    basis = Counter(f.basis for t in truths for f in t.fields.values() if not f.stated)
+    ceiling = [m for t in truths for k, m in modes[t.mail_id]["fields"].items() if not m["stated"]
+               and m["basis"] == "habit"]
+    whole = [sum(1 for m in modes[t.mail_id]["fields"].values() if m["hit"]) / len(t.fields) for t in truths]
+    return {
+        "mails": len(truths), "boosters": len(truths) - len(natural),
+        "tags": Counter(c for t in truths for c in t.challenges),
+        "natural_tags": Counter(c for t in natural for c in t.challenges),
+        "unstated": sum(basis.values()) / len(truths),
+        "unstated_by_basis": {k: v / len(truths) for k, v in sorted(basis.items())},
+        "languages": Counter(t.language for t in truths), "styles": Counter(t.style.split(":")[0] for t in truths),
+        "ceiling_p": sum(m["p"] for m in ceiling) / len(ceiling), "ceiling_hit": sum(m["hit"] for m in ceiling)
+        / len(ceiling), "ceiling_order": sum(whole) / len(whole), "ceiling_fields": len(ceiling),
+        "baseline": lane_baseline(truths, orders),
+    }
+
+
+def pct(x: float) -> str:
+    return f"{100 * x:.1f}%"
+
+
+def report(folder: Path) -> str:
+    orders = read_orders(folder)
+    h = history_stats(orders)
+    modes = json.loads((folder / "latent" / "test_modes.json").read_text(encoding="utf-8"))
+    lines = [f"History, last six months ({h['orders']} orders)", "",
+             f"{'measure':44} {'realised':>9}  target",
+             f"{'FTL share':44} {pct(h['ftl']):>9}  ~99%",
+             f"{'route the customer used before':44} {pct(h['known_route']):>9}  ~86%",
+             f"{'known route idle more than 60 days':44} {pct(h['idle_route']):>9}  (old_lane)",
+             f"{'load time keyed':44} {pct(h['load_time']):>9}  ~70%",
+             f"{'unload time keyed':44} {pct(h['unload_time']):>9}  ~70%", "",
+             (f"Newest {NEWEST} orders on the lane (at least {MIN_PRIOR}): share of orders by how far they agree, "
+              "and how often the order is the mode"), "",
+             f"{'field':18} {'stable >=18/20':>22} {'middle 12-17':>22} {'mixed <12':>22}"]
+    for f, b in h["buckets"].items():
+        total = sum(c["orders"] for c in b.values())
+        cells = []
+        for name in ("stable", "middle", "mixed"):
+            c = b.get(name, Counter())
+            cells.append(f"{pct(c['orders'] / total) if total else '-':>7} right {pct(c['right'] / c['orders']) if c['orders'] else '-':>6}")
+        lines.append(f"{f:18} " + " ".join(f"{x:>22}" for x in cells))
+    lines.append(f"{'target':18} {'stable right ~97%':>22} {'':>22} {'mixed right 20-60%':>22}")
+    for split in ("dev", "test"):
+        if not (folder / "truth" / split).exists():
+            continue
+        m = mail_stats(folder, split, modes, orders)
+        lines += ["", f"Mails, {split}: {m['mails']} ({m['boosters']} boosters)",
+                  f"  unstated fields per mail {m['unstated']:.1f} of 21 ("
+                  + ", ".join(f"{k} {v:.1f}" for k, v in m["unstated_by_basis"].items()) + "; target ~9 from history)",
+                  (f"  Bayes ceiling on history-filled fields: mean p {pct(m['ceiling_p'])}, mode right "
+                   f"{pct(m['ceiling_hit'])} of {m['ceiling_fields']}; whole order {pct(m['ceiling_order'])} of fields"),
+                  "  newest-20 lane mode on unstated fields: " + ", ".join(
+                      f"{f} {pct(sum(v) / len(v))} of {len(v)}" for f, v in m["baseline"].items()),
+                  "  languages " + ", ".join(f"{k} {v}" for k, v in m["languages"].most_common()),
+                  "  styles " + ", ".join(f"{k} {v}" for k, v in m["styles"].most_common()),
+                  f"  {'tag':22} {'all':>5} {'natural':>8}"]
+        for tag in sorted(m["tags"], key=lambda t: (t not in HARD, t)):
+            mark = " (hard)" if tag in HARD else ""
+            lines.append(f"  {tag:22} {m['tags'][tag]:>5} {m['natural_tags'][tag]:>8}{mark}")
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    args = parser.parse_args(argv)
+    print(report(args.folder))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

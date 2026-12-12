@@ -1,0 +1,175 @@
+{
+  "mail_id": "test-069",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-09T11:46:15+01:00",
+  "sender": "Camille Michel <camille.michel@brieval-alimentaire.example>",
+  "customer_code": "BRIEVFOOLGG01",
+  "lane": [
+    "DEAAH002",
+    "BELGG016"
+  ],
+  "style": "short",
+  "language": "fr",
+  "template_ids": [
+    "fr.subject-ref.1",
+    "fr.greeting.3",
+    "fr.load-usual.3",
+    "fr.unload-line.2",
+    "fr.delivery-line.2",
+    "fr.ref-line.4",
+    "fr.decoy.6",
+    "fr.decoy.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "BRIEVFOOLGG01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "brieval-alimentaire.example"
+    },
+    "invoice_party_code": {
+      "expected": "BRIEVFOOLGG01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "4600042071",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4600042071"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "DEAAH002",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_date": {
+      "expected": "2026-12-11",
+      "basis": "mail",
+      "stated": true,
+      "surface": "vendredi 11 décembre"
+    },
+    "load_time": {
+      "expected": "13:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "4600042071",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BELGG016",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Brieval Alimentaire, 17 Rue du Commerce, 4000 Liège"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "LS168334",
+      "basis": "mail",
+      "stated": true,
+      "surface": "LS168334"
+    },
+    "goods_description": {
+      "expected": "BEET SUGAR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "FOOD",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "BIGBAG",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "24",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "24000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "old_lane",
+    "reference_shape"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BELGG016"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "brieval-alimentaire.example",
+    "lane_last_order": "2025-08-25",
+    "decoys": [
+      "K-3368/26",
+      "WH-26-33379"
+    ]
+  }
+}

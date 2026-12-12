@@ -1,0 +1,179 @@
+{
+  "mail_id": "test-091",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-10T10:36:56+01:00",
+  "sender": "Thomas Klein <thomas.klein@waldtal.example>",
+  "customer_code": "WALDTFOONSS01",
+  "lane": [
+    "DENSS006",
+    "LULUX001"
+  ],
+  "style": "short",
+  "language": "de",
+  "template_ids": [
+    "de.goods-frozen.1",
+    "de.subject-ref.3",
+    "de.greeting.3",
+    "de.load-line.3",
+    "de.unload-line.3",
+    "de.cargo-line.4",
+    "de.delivery-line.2",
+    "de.ref-line.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "WALDTFOONSS01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "waldtal.example"
+    },
+    "invoice_party_code": {
+      "expected": "WALDTFOONSS01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "4599372375",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4599372375"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 REEFER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "DENSS006",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Waldtal Lebensmittel Werk Nord, Neuss"
+    },
+    "load_date": {
+      "expected": "2026-12-21",
+      "basis": "mail",
+      "stated": true,
+      "surface": "21.12.26"
+    },
+    "load_time": {
+      "expected": "09:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "4599372375",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "LULUX001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Beaurive Plateforme Logistique SAS, Luxembourg"
+    },
+    "unload_date": {
+      "expected": "2026-12-22",
+      "basis": "mail",
+      "stated": true,
+      "surface": "22.12.2026"
+    },
+    "unload_time": {
+      "expected": "08:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "80426521",
+      "basis": "mail",
+      "stated": true,
+      "surface": "80426521"
+    },
+    "goods_description": {
+      "expected": "FROZEN VEGETABLES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "TK-Ware"
+    },
+    "product_group": {
+      "expected": "FOOD",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "33",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "19000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "19 Tonnen"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "unseen_template"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "DENSS006"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "LULUX001"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "waldtal.example",
+    "lane_last_order": "2026-11-18",
+    "unseen_ids": [
+      "de.subject-ref.3"
+    ]
+  }
+}

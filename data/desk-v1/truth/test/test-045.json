@@ -1,0 +1,192 @@
+{
+  "mail_id": "test-045",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-08T10:23:13+01:00",
+  "sender": "Pierre Dupont <pierre.dupont@lavrive.example>",
+  "customer_code": "LAVRISTELYS01",
+  "lane": [
+    "FRLYS008",
+    "BEGNK004"
+  ],
+  "style": "table",
+  "language": "en",
+  "template_ids": [
+    "en.package-coil.1",
+    "en.equipment-coil-trailer.1",
+    "en.load-indicator-ftl.2",
+    "en.subject-ref.2",
+    "en.label-load-site.3",
+    "en.label-load-date.2",
+    "en.label-unload-site.3",
+    "en.label-unload-date.1",
+    "en.label-unload-reference.1",
+    "en.label-goods.2",
+    "en.label-package.2",
+    "en.label-equipment.1",
+    "en.label-load-indicator.2",
+    "en.label-customer-reference.3",
+    "en.greeting.4",
+    "en.intro.1",
+    "en.signoff.2",
+    "en.role.2",
+    "en.sig-tel.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "LAVRISTELYS01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "lavrive.example"
+    },
+    "invoice_party_code": {
+      "expected": "LAVRISTELYS01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "4536382529",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4536382529"
+    },
+    "office_code": {
+      "expected": "GNT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "complete load"
+    },
+    "equipment_type": {
+      "expected": "COIL TRAILER",
+      "basis": "mail",
+      "stated": true,
+      "surface": "coil trailer"
+    },
+    "load_site_code": {
+      "expected": "FRLYS008",
+      "basis": "directory",
+      "stated": true,
+      "surface": "102 Rue du Canal, 69120 Lyon"
+    },
+    "load_date": {
+      "expected": "2026-12-21",
+      "basis": "mail",
+      "stated": true,
+      "surface": "21.12.2026"
+    },
+    "load_time": {
+      "expected": "09:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "LAV-4536382529",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BEGNK004",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Merthove Distributie NV, Spoorweglaan 106, 3600 Genk"
+    },
+    "unload_date": {
+      "expected": "2026-12-22",
+      "basis": "mail",
+      "stated": true,
+      "surface": "22.12.2026"
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "80563873",
+      "basis": "mail",
+      "stated": true,
+      "surface": "80563873"
+    },
+    "goods_description": {
+      "expected": "HOT ROLLED COILS",
+      "basis": "mail",
+      "stated": true,
+      "surface": "HOT ROLLED COILS"
+    },
+    "product_group": {
+      "expected": "STEEL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "COIL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "coil"
+    },
+    "package_count": {
+      "expected": "1",
+      "basis": "mail",
+      "stated": true,
+      "surface": "1 coil"
+    },
+    "gross_weight_kg": {
+      "expected": "24000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "old_lane",
+    "unseen_template"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "address",
+        "candidates": [
+          "FRLYS008"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BEGNK004"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "lavrive.example",
+    "lane_last_order": "2026-07-27",
+    "unseen_ids": [
+      "en.signoff.2",
+      "en.subject-ref.2"
+    ]
+  }
+}

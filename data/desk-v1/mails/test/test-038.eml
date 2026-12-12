@@ -1,0 +1,50 @@
+From: Nele Verstraeten <nele.verstraeten@lombaut-automotive.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Tue, 08 Dec 2026 08:33:55 +0100
+Subject: Order B2026-7566
+Message-ID: <ff631d6257e2120e59da@lombaut-automotive.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==d57e263dfd7b0f606b0d472f=="
+
+--==d57e263dfd7b0f606b0d472f==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Dear all,
+
+Kindly organise the following transport.
+
+• Loading: Ghent
+• Pick-up date: 8/12
+• Loading time: 08:30
+• Delivery address: HRD
+• Goods: parts
+• PO number: B2026-7566
+
+Many thanks for your help.
+
+Thanks,
+Nele Verstraeten
+Transport Planner
+Lombaut Automotive BV
+Transportweg 1
+2060 Antwerpen
+Tel. +32 3 223 69 99
+
+All our services are carried out under our general terms and conditions. This message may contain confidential information.
+
+--==d57e263dfd7b0f606b0d472f==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body>
+<p>Dear all,</p>
+<p>Kindly organise the following transport.</p>
+<p>• Loading: Ghent<br>• Pick-up date: 8/12<br>• Loading time: 08:30<br>• Delivery address: HRD<br>• Goods: parts<br>• PO number: B2026-7566</p>
+<p>Many thanks for your help.</p>
+<p>Thanks,<br>Nele Verstraeten<br>Transport Planner<br>Lombaut Automotive BV<br>Transportweg 1<br>2060 Antwerpen<br>Tel. +32 3 223 69 99</p>
+<p>All our services are carried out under our general terms and conditions. This message may contain confidential information.</p>
+</body></html>
+
+--==d57e263dfd7b0f606b0d472f==--

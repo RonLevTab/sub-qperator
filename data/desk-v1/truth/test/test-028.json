@@ -1,0 +1,179 @@
+{
+  "mail_id": "test-028",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-07T10:23:57+01:00",
+  "sender": "Jörg Fischer <jorg.fischer@niddwald-fahrzeugteile.example>",
+  "customer_code": "NIDDWAUTMUC01",
+  "lane": [
+    "DEMUC004",
+    "BEMON003"
+  ],
+  "style": "short",
+  "language": "en",
+  "template_ids": [
+    "en.goods-parts.2",
+    "en.package-crate.2",
+    "en.subject-ref.3",
+    "en.load-line.2",
+    "en.unload-line.3",
+    "en.cargo-line.3",
+    "en.pickup-line.2",
+    "en.ref-line.1",
+    "en.closing.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "NIDDWAUTMUC01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "niddwald-fahrzeugteile.example"
+    },
+    "invoice_party_code": {
+      "expected": "NIDDWAUTMUC01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "DEL7132265",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DEL7132265"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "DEMUC004",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Niddwald Fahrzeugteile, Werkstraße 3, 80939 München, Germany"
+    },
+    "load_date": {
+      "expected": "2026-12-09",
+      "basis": "mail",
+      "stated": true,
+      "surface": "09.12.2026"
+    },
+    "load_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "5778378",
+      "basis": "mail",
+      "stated": true,
+      "surface": "5778378"
+    },
+    "unload_site_code": {
+      "expected": "BEMON003",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Mons"
+    },
+    "unload_date": {
+      "expected": "2026-12-10",
+      "basis": "mail",
+      "stated": true,
+      "surface": "10/12"
+    },
+    "unload_time": {
+      "expected": "08:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "GEARBOXES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "car parts"
+    },
+    "product_group": {
+      "expected": "AUTOMOTIVE",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "CRATE",
+      "basis": "mail",
+      "stated": true,
+      "surface": "gitterboxes"
+    },
+    "package_count": {
+      "expected": "26",
+      "basis": "mail",
+      "stated": true,
+      "surface": "26 gitterboxes"
+    },
+    "gross_weight_kg": {
+      "expected": "16000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "old_lane",
+    "ambiguous_site"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "DEMUC004"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "city",
+        "candidates": [
+          "BEMON003",
+          "BEMON004"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "niddwald-fahrzeugteile.example",
+    "lane_last_order": "2025-08-25"
+  }
+}

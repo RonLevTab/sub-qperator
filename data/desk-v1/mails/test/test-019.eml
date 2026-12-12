@@ -1,0 +1,26 @@
+From: Dirk Visser <dirk.visser@mervaart-distributie.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Fri, 04 Dec 2026 16:48:31 +0100
+Subject: Booking B2026-7645
+Message-ID: <6b26364dd92cd9f4960f@mervaart-distributie.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Booking request
+
+Loading:           Fabrieksstraat 119, 4814 RM Breda
+Pick-up date:      07.12.2026
+Loading time:      08:00
+Loading reference: PK21097360
+Delivery address:  Hannover
+Unloading date:    Tue 8 Dec
+Unloading from:    8:30
+Delivery note:     BL925822
+Product:           goods
+Packages:          31 euro pallets
+Weight:            11,270 kg
+Our reference:     B2026-7645
+
+Regards,
+Dirk

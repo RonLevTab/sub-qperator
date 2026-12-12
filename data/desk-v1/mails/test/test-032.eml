@@ -1,0 +1,47 @@
+From: Paolo Ferrari <paolo.ferrari@torardi-agricola.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Cc: Silvia Marino <silvia.marino@torardi-agricola.example>
+Date: Mon, 07 Dec 2026 12:41:41 +0100
+Subject: Ordine di trasporto TR254357
+Message-ID: <e2deecffe37666e9d533@torardi-agricola.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==50ff0bb8e19980496b407306=="
+
+--==50ff0bb8e19980496b407306==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Buongiorno a tutti,
+
+Potete organizzare il seguente trasporto?
+
+Luogo di consegna                                               | Data di scarico | Merce                 | Imballo    | Tipo di mezzo    | Nostro riferimento
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+Rioedo Logística S.L., Calle Logística 68, 28021 Madrid, Spagna | 14/12/2026      | COMPOUND FEED PELLETS | 24 big bag | bilico centinato | TR254357
+
+Ritiro come sempre il 09/12/2026.
+
+Saluti,
+Paolo Ferrari
+Ufficio logistica
+Torardi Agricola S.p.A.
+Via del Lavoro 170
+29122 Piacenza
+Italia
+Tel. +39 0523 9377129
+Fax +39 0523 3671624
+www.torardi-agricola.example
+
+--==50ff0bb8e19980496b407306==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><p>Buongiorno a tutti,</p>
+<p>Potete organizzare il seguente trasporto?</p>
+<table border="1" cellpadding="4"><tr><th>Luogo di consegna</th><th>Data di scarico</th><th>Merce</th><th>Imballo</th><th>Tipo di mezzo</th><th>Nostro riferimento</th></tr>
+<tr><td>Rioedo Logística S.L., Calle Logística 68, 28021 Madrid, Spagna</td><td>14/12/2026</td><td>COMPOUND FEED PELLETS</td><td>24 big bag</td><td>bilico centinato</td><td>TR254357</td></tr></table>
+<p>Ritiro come sempre il 09/12/2026.</p>
+<p>Saluti,<br>Paolo Ferrari<br>Ufficio logistica<br>Torardi Agricola S.p.A.<br>Via del Lavoro 170<br>29122 Piacenza<br>Italia<br>Tel. +39 0523 9377129<br>Fax +39 0523 3671624<br>www.torardi-agricola.example</p></body></html>
+
+--==50ff0bb8e19980496b407306==--

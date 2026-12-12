@@ -1,0 +1,191 @@
+{
+  "mail_id": "test-049",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-08T11:02:07+01:00",
+  "sender": "Philippe Lefèvre <philippe.lefevre@marchamp-materiaux.example>",
+  "customer_code": "MARCHCONNAM01",
+  "lane": [
+    "BENAM007",
+    "BENAM002"
+  ],
+  "style": "table",
+  "language": "en",
+  "template_ids": [
+    "en.goods-bulk.2",
+    "en.package-load.1",
+    "en.subject-plain.2",
+    "en.label-load-site.2",
+    "en.label-load-date.2",
+    "en.label-unload-site.3",
+    "en.label-unload-date.1",
+    "en.label-unload-time.1",
+    "en.label-goods.3",
+    "en.label-package.1",
+    "en.label-weight.1",
+    "en.label-loading-meters.2",
+    "en.label-customer-reference.3",
+    "en.greeting.2",
+    "en.intro.2",
+    "en.signoff.1",
+    "en.role.1",
+    "en.sig-tel.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "MARCHCONNAM01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "marchamp-materiaux.example"
+    },
+    "invoice_party_code": {
+      "expected": "MARCHCONNAM01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "TR243524",
+      "basis": "mail",
+      "stated": true,
+      "surface": "TR243524"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "DOM",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "BULK TIPPER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BENAM007",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Marchamp Matériaux, 114 Boulevard de l'Europe, 5000 Namur"
+    },
+    "load_date": {
+      "expected": "2026-12-11",
+      "basis": "mail",
+      "stated": true,
+      "surface": "11.12.2026"
+    },
+    "load_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "MAR-TR243524",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BENAM002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "238 Rue de l'Artisanat, 5000 Namur"
+    },
+    "unload_date": {
+      "expected": "2026-12-11",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Fri 11 Dec"
+    },
+    "unload_time": {
+      "expected": "06:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "6:00"
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "RIVER SAND 0/2",
+      "basis": "habit",
+      "stated": false,
+      "surface": "aggregates"
+    },
+    "product_group": {
+      "expected": "CONSTRUCT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "LOAD",
+      "basis": "mail",
+      "stated": true,
+      "surface": "load in bulk"
+    },
+    "package_count": {
+      "expected": "1",
+      "basis": "mail",
+      "stated": true,
+      "surface": "1 load in bulk"
+    },
+    "gross_weight_kg": {
+      "expected": "23500",
+      "basis": "mail",
+      "stated": true,
+      "surface": "23,500 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "mail",
+      "stated": true,
+      "surface": "13.6 ldm"
+    }
+  },
+  "challenges": [
+    "old_lane",
+    "unseen_template"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BENAM007"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "address",
+        "candidates": [
+          "BENAM002"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "marchamp-materiaux.example",
+    "lane_last_order": "2026-07-03",
+    "unseen_ids": [
+      "en.greeting.2",
+      "en.intro.2"
+    ]
+  }
+}

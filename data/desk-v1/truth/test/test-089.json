@@ -1,0 +1,175 @@
+{
+  "mail_id": "test-089",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-10T09:45:39+01:00",
+  "sender": "Paolo Ferrari <paolo.ferrari@torardi-agricola.example>",
+  "customer_code": "TORARAGRPCZ01",
+  "lane": [
+    "ITBRS008",
+    "ESMAD003"
+  ],
+  "style": "short",
+  "language": "it",
+  "template_ids": [
+    "it.alias-plant.2",
+    "it.package-load.1",
+    "it.subject-plain.2",
+    "it.greeting.3",
+    "it.load-line.4",
+    "it.unload-line.1",
+    "it.cargo-line.4"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "TORARAGRPCZ01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "torardi-agricola.example"
+    },
+    "invoice_party_code": {
+      "expected": "TORARAGRPCZ01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "XTR",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "BULK TIPPER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "ITBRS008",
+      "basis": "directory",
+      "stated": true,
+      "surface": "la nostra sede di Brescia"
+    },
+    "load_date": {
+      "expected": "2026-12-11",
+      "basis": "mail",
+      "stated": true,
+      "surface": "domani"
+    },
+    "load_time": {
+      "expected": "07:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "7.00"
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "ESMAD003",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Rioedo Logística S.L., Madrid"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "SOYBEAN MEAL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "AGRI",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "LOAD",
+      "basis": "mail",
+      "stated": true,
+      "surface": "carico sfuso"
+    },
+    "package_count": {
+      "expected": "1",
+      "basis": "mail",
+      "stated": true,
+      "surface": "1 carico sfuso"
+    },
+    "gross_weight_kg": {
+      "expected": "27000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "relative_date"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "alias_city",
+        "candidates": [
+          "ITBRS008"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "ESMAD003"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": false,
+    "sender_domain": "torardi-agricola.example",
+    "lane_last_order": "2026-10-14"
+  }
+}

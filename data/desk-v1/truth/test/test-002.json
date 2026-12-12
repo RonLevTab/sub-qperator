@@ -1,0 +1,188 @@
+{
+  "mail_id": "test-002",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-04T08:36:37+01:00",
+  "sender": "Claudia Weber <claudia.weber@steinkamp.example>",
+  "customer_code": "STEINSTEBRM01",
+  "lane": [
+    "DEBRM002",
+    "BEGNT012"
+  ],
+  "style": "quoted:form",
+  "language": "de",
+  "template_ids": [
+    "de.equipment-coil-trailer.1",
+    "de.load-indicator-ftl.3",
+    "de.subject-ref.2",
+    "de.form-title.3",
+    "de.unload-usual.1",
+    "de.label-load-site.3",
+    "de.label-load-date.2",
+    "de.label-equipment.1",
+    "de.label-load-indicator.2",
+    "de.label-customer-reference.3",
+    "de.signoff.1",
+    "de.subject-plain.1",
+    "de.greeting.4",
+    "de.load-line.1",
+    "de.unload-line.4",
+    "de.cargo-line.4",
+    "de.ref-line.1",
+    "de.closing.1",
+    "de.quoted-intro.2",
+    "de.reply-header.2",
+    "de.re-prefix.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "STEINSTEBRM01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "steinkamp.example"
+    },
+    "invoice_party_code": {
+      "expected": "STEINSTEBRM01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "SO/2026/67814",
+      "basis": "mail",
+      "stated": true,
+      "surface": "SO/2026/67814"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "FTL"
+    },
+    "equipment_type": {
+      "expected": "COIL TRAILER",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Coilmulde"
+    },
+    "load_site_code": {
+      "expected": "DEBRM002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "SSW"
+    },
+    "load_date": {
+      "expected": "2026-12-17",
+      "basis": "mail",
+      "stated": true,
+      "surface": "17.12.2026"
+    },
+    "load_time": {
+      "expected": "10:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "SO/2026/67814",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BEGNT012",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_date": {
+      "expected": "2026-12-18",
+      "basis": "mail",
+      "stated": true,
+      "surface": "18.12.2026"
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "GALVANISED COILS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "STEEL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "COIL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "1",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "16000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "old_lane",
+    "quoted_stale_order"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "abbrev",
+        "candidates": [
+          "DEBRM002"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "steinkamp.example",
+    "lane_last_order": "2026-01-16",
+    "stale_order": {
+      "order_no": "SF410683",
+      "customer_reference": "SO/2026/63587"
+    }
+  }
+}

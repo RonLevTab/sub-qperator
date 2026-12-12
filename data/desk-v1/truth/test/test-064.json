@@ -1,0 +1,197 @@
+{
+  "mail_id": "test-064",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-09T10:03:58+01:00",
+  "sender": "Stefan Schulz <stefan.schulz@siegwerth-polymere.example>",
+  "customer_code": "SIEGWCHEDUS01",
+  "lane": [
+    "DEDUI012",
+    "ITBRS003"
+  ],
+  "style": "quoted:form",
+  "language": "de",
+  "template_ids": [
+    "de.package-bigbag.1",
+    "de.equipment-45ft-box.2",
+    "de.subject-route.2",
+    "de.form-title.3",
+    "de.label-load-site.1",
+    "de.label-load-date.1",
+    "de.label-load-time.2",
+    "de.label-unload-site.2",
+    "de.label-unload-date.1",
+    "de.label-unload-time.1",
+    "de.label-unload-reference.1",
+    "de.label-package.2",
+    "de.label-weight.1",
+    "de.label-equipment.2",
+    "de.signoff.1",
+    "de.subject-plain.2",
+    "de.load-line.3",
+    "de.unload-line.3",
+    "de.cargo-line.4",
+    "de.ref-line.1",
+    "de.closing.4",
+    "de.iphone.1",
+    "de.quoted-intro.3",
+    "de.reply-header.1",
+    "de.re-prefix.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "siegwerth-polymere.example"
+    },
+    "invoice_party_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "XTR",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "45FT BOX",
+      "basis": "mail",
+      "stated": true,
+      "surface": "45ft Box"
+    },
+    "load_site_code": {
+      "expected": "DEDUI012",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Siegwerth Polymere Werk 2, Am Kanal 91, 47138 Duisburg"
+    },
+    "load_date": {
+      "expected": "2026-12-09",
+      "basis": "mail",
+      "stated": true,
+      "surface": "09.12.26"
+    },
+    "load_time": {
+      "expected": "07:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "7:30 Uhr"
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "ITBRS003",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Rosello Magazzini (Brescia)"
+    },
+    "unload_date": {
+      "expected": "2026-12-14",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Montag, den 14. Dezember"
+    },
+    "unload_time": {
+      "expected": "06:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "6 Uhr"
+    },
+    "unload_reference": {
+      "expected": "BL377394",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BL377394"
+    },
+    "goods_description": {
+      "expected": "PET RESIN BOTTLE GRADE",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "BIGBAG",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Big Bags"
+    },
+    "package_count": {
+      "expected": "22",
+      "basis": "mail",
+      "stated": true,
+      "surface": "22 Big Bags"
+    },
+    "gross_weight_kg": {
+      "expected": "22000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "22 Tonnen"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "quoted_stale_order"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "DEDUI012"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "ITBRS003"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "siegwerth-polymere.example",
+    "lane_last_order": "2026-10-19",
+    "stale_order": {
+      "order_no": "SF410650",
+      "customer_reference": "DEL4376451"
+    }
+  }
+}

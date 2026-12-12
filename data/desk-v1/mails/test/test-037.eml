@@ -1,0 +1,43 @@
+From: Inge Peeters <inge.peeters@merhout.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Mon, 07 Dec 2026 15:48:53 +0100
+Subject: Transportaanvraag
+Message-ID: <ae542c40153e8fff5ff2@merhout.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==7a3859830eab78e06a55187d=="
+
+--==7a3859830eab78e06a55187d==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Goedemorgen,
+
+Kunnen jullie onderstaand transport organiseren?
+
+Ophaaladres               | Laaddatum           | Ophaalnummer | Ontvanger | Leverdatum | Lossen vanaf | Leverref. | Goederen | Colli      | Gewicht   | Materiaal  | Onze referentie
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Zuidkaai 1, 5928 PH Venlo | woensdag 9 december | 9032542      | Brussel   | 10-12-26   | 08:00        | DN2194986 | tegels   | 22 pallets | 24.420 kg | schuifzeil | 4600285016
+
+Magazijnref. K-5792/26
+
+Vriendelijke groet,
+Inge Peeters
+Logistiek coördinator
+Merhout Bouwstoffen NV
+Havenstraat 168
+3600 Genk
+Tel. +32 89 503 96 35
+
+--==7a3859830eab78e06a55187d==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><p>Goedemorgen,</p>
+<p>Kunnen jullie onderstaand transport organiseren?</p>
+<table border="1" cellpadding="4"><tr><th>Ophaaladres</th><th>Laaddatum</th><th>Ophaalnummer</th><th>Ontvanger</th><th>Leverdatum</th><th>Lossen vanaf</th><th>Leverref.</th><th>Goederen</th><th>Colli</th><th>Gewicht</th><th>Materiaal</th><th>Onze referentie</th></tr>
+<tr><td>Zuidkaai 1, 5928 PH Venlo</td><td>woensdag 9 december</td><td>9032542</td><td>Brussel</td><td>10-12-26</td><td>08:00</td><td>DN2194986</td><td>tegels</td><td>22 pallets</td><td>24.420 kg</td><td>schuifzeil</td><td>4600285016</td></tr></table>
+<p>Magazijnref. K-5792/26</p>
+<p>Vriendelijke groet,<br>Inge Peeters<br>Logistiek coördinator<br>Merhout Bouwstoffen NV<br>Havenstraat 168<br>3600 Genk<br>Tel. +32 89 503 96 35</p></body></html>
+
+--==7a3859830eab78e06a55187d==--

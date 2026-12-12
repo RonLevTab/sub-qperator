@@ -1,0 +1,183 @@
+{
+  "mail_id": "test-034",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-07T14:13:04+01:00",
+  "sender": "Thomas Koch <thomas.koch@siegwerth-polymere.example>",
+  "customer_code": "SIEGWCHEDUS01",
+  "lane": [
+    "BEKAL008",
+    "DEHAM002"
+  ],
+  "style": "table",
+  "language": "de",
+  "template_ids": [
+    "de.goods-granulate.1",
+    "de.equipment-13-6-mega.1",
+    "de.subject-ref.1",
+    "de.label-load-site.1",
+    "de.label-load-date.2",
+    "de.label-load-time.1",
+    "de.label-unload-reference.2",
+    "de.label-goods.3",
+    "de.label-equipment.1",
+    "de.label-customer-reference.2",
+    "de.greeting.3",
+    "de.intro.3",
+    "de.unload-usual.2",
+    "de.signoff.1",
+    "de.role.2",
+    "de.sig-tel.2",
+    "de.sig-fax.1",
+    "de.sig-vat.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "siegwerth-polymere.example"
+    },
+    "invoice_party_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "DEL3633061",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DEL3633061"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "EXP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 MEGA",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Megatrailer"
+    },
+    "load_site_code": {
+      "expected": "BEKAL008",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Kallo"
+    },
+    "load_date": {
+      "expected": "2026-12-11",
+      "basis": "mail",
+      "stated": true,
+      "surface": "11.12."
+    },
+    "load_time": {
+      "expected": "07:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "07:30 Uhr"
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "DEHAM002",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_date": {
+      "expected": "2026-12-14",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Montag, den 14. Dezember"
+    },
+    "unload_time": {
+      "expected": "06:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "BL197871",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BL197871"
+    },
+    "goods_description": {
+      "expected": "PET RESIN BOTTLE GRADE",
+      "basis": "habit",
+      "stated": false,
+      "surface": "Granulat"
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "BIGBAG",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "22",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "22000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "new_lane",
+    "ambiguous_site"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "city",
+        "candidates": [
+          "BEKAL006",
+          "BEKAL008",
+          "BEKAL010"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "siegwerth-polymere.example",
+    "lane_last_order": ""
+  }
+}

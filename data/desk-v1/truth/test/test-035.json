@@ -1,0 +1,172 @@
+{
+  "mail_id": "test-035",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-07T14:48:29+01:00",
+  "sender": "Nele Verstraeten <nele.verstraeten@lombaut-automotive.example>",
+  "customer_code": "LOMBAAUTANR01",
+  "lane": [
+    "BEANR021",
+    "FRETZ003"
+  ],
+  "style": "short",
+  "language": "en",
+  "template_ids": [
+    "en.goods-parts.2",
+    "en.subject-plain.1",
+    "en.greeting.4",
+    "en.load-line.2",
+    "en.unload-line.1",
+    "en.cargo-line.4"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "LOMBAAUTANR01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "lombaut-automotive.example"
+    },
+    "invoice_party_code": {
+      "expected": "LOMBAAUTANR01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 MEGA",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEANR021",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Lombaut Automotive Plant 3, Antwerpen"
+    },
+    "load_date": {
+      "expected": "2026-12-07",
+      "basis": "mail",
+      "stated": true,
+      "surface": "7 December 2026"
+    },
+    "load_time": {
+      "expected": "08:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "FRETZ003",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Serfort Centrale d'Achat, 134 Allée des Transporteurs, 57050 Metz"
+    },
+    "unload_date": {
+      "expected": "2026-12-08",
+      "basis": "mail",
+      "stated": true,
+      "surface": "08-12-26"
+    },
+    "unload_time": {
+      "expected": "11:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "11:00"
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "CAR PARTS IN GITTERBOXES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "car parts"
+    },
+    "product_group": {
+      "expected": "AUTOMOTIVE",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "CRATE",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "40",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "12000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BEANR021"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "FRETZ003"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "lombaut-automotive.example",
+    "lane_last_order": "2026-10-23"
+  }
+}

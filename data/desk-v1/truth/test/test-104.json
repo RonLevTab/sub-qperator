@@ -1,0 +1,182 @@
+{
+  "mail_id": "test-104",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-11T09:27:01+01:00",
+  "sender": "Wim Verstraeten <wim.verstraeten@rijvliet-group.example>",
+  "customer_code": "RIJVLPAPBRG01",
+  "lane": [
+    "BEZEE002",
+    "ESMAD004"
+  ],
+  "style": "short",
+  "language": "en",
+  "template_ids": [
+    "en.goods-paper.1",
+    "en.package-roll.1",
+    "en.subject-plain.1",
+    "en.greeting.3",
+    "en.load-line.4",
+    "en.unload-line.2",
+    "en.cargo-line.4",
+    "en.ref-line.2",
+    "en.closing.4"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "RIJVLPAPBRG01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "rijvliet-group.example"
+    },
+    "invoice_party_code": {
+      "expected": "RIJVLPAPBRG01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "VK109450",
+      "basis": "mail",
+      "stated": true,
+      "surface": "VK109450"
+    },
+    "office_code": {
+      "expected": "GNT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "EXP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEZEE002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Zwalbrug"
+    },
+    "load_date": {
+      "expected": "2026-12-14",
+      "basis": "mail",
+      "stated": true,
+      "surface": "14.12.2026"
+    },
+    "load_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "VK109450",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "ESMAD004",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Alcoz Logística, Avenida de Europa 226, 28021 Madrid, Spain"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "KRAFT PAPER REELS",
+      "basis": "habit",
+      "stated": false,
+      "surface": "paper"
+    },
+    "product_group": {
+      "expected": "PAPER/PACK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "ROLL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "reels"
+    },
+    "package_count": {
+      "expected": "22",
+      "basis": "mail",
+      "stated": true,
+      "surface": "22 reels"
+    },
+    "gross_weight_kg": {
+      "expected": "24000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "ambiguous_site"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "abbrev",
+        "candidates": [
+          "BEZEE001",
+          "BEZEE002"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "ESMAD004"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "rijvliet-group.example",
+    "shared_domain": [
+      "RIJVLPAPBRG01",
+      "RIJVLPAPBRU01"
+    ],
+    "lane_last_order": "2026-11-25"
+  }
+}

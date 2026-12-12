@@ -1,0 +1,189 @@
+{
+  "mail_id": "test-120",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-11T16:01:25+01:00",
+  "sender": "Frank Becker <frank.becker@lippfeld.example>",
+  "customer_code": "LIPPFFOONSS01",
+  "lane": [
+    "DENSS008",
+    "BEKAL010"
+  ],
+  "style": "formal",
+  "language": "en",
+  "template_ids": [
+    "en.goods-food.1",
+    "en.package-plt.1",
+    "en.subject-ref.3",
+    "en.greeting-formal.2",
+    "en.intro.4",
+    "en.label-load-site.2",
+    "en.label-load-date.2",
+    "en.label-unload-site.3",
+    "en.label-unload-date.2",
+    "en.label-unload-time.2",
+    "en.label-goods.1",
+    "en.label-package.1",
+    "en.label-weight.2",
+    "en.label-customer-reference.3",
+    "en.closing.3",
+    "en.signoff.3",
+    "en.role.5",
+    "en.sig-tel.1",
+    "en.sig-fax.1",
+    "en.sig-vat.1",
+    "en.disclaimer.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "LIPPFFOONSS01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "lippfeld.example"
+    },
+    "invoice_party_code": {
+      "expected": "LIPPFFOONSS01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "26-86980",
+      "basis": "mail",
+      "stated": true,
+      "surface": "26-86980"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 REEFER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "DENSS008",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Lippfeld"
+    },
+    "load_date": {
+      "expected": "2026-12-15",
+      "basis": "mail",
+      "stated": true,
+      "surface": "15/12"
+    },
+    "load_time": {
+      "expected": "06:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "26-86980",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BEKAL010",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Hardael Groothandel, Havenstraat 140, 9120 Kallo"
+    },
+    "unload_date": {
+      "expected": "2026-12-16",
+      "basis": "mail",
+      "stated": true,
+      "surface": "16/12"
+    },
+    "unload_time": {
+      "expected": "06:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "06:30"
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "MILK CHOCOLATE BARS",
+      "basis": "habit",
+      "stated": false,
+      "surface": "food products"
+    },
+    "product_group": {
+      "expected": "FOOD",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "mail",
+      "stated": true,
+      "surface": "pallets"
+    },
+    "package_count": {
+      "expected": "33",
+      "basis": "mail",
+      "stated": true,
+      "surface": "33 pallets"
+    },
+    "gross_weight_kg": {
+      "expected": "16000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "16.000 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "new_lane"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "abbrev",
+        "candidates": [
+          "DENSS008"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BEKAL010"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "lippfeld.example",
+    "lane_last_order": ""
+  }
+}

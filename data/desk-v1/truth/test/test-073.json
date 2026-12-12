@@ -1,0 +1,215 @@
+{
+  "mail_id": "test-073",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-09T14:16:31+01:00",
+  "sender": "Isabelle Dubois <isabelle.dubois@vernay-group.example>",
+  "customer_code": "VERNAPAPLIL01",
+  "lane": [
+    "FRLIL014",
+    "FRLIL008"
+  ],
+  "style": "quoted:formal",
+  "language": "fr",
+  "template_ids": [
+    "fr.subject-plain.2",
+    "fr.greeting-formal.1",
+    "fr.intro.4",
+    "fr.label-load-site.3",
+    "fr.label-load-date.1",
+    "fr.label-load-time.2",
+    "fr.label-unload-site.2",
+    "fr.label-unload-date.2",
+    "fr.label-weight.2",
+    "fr.label-customer-reference.1",
+    "fr.decoy.1",
+    "fr.closing.2",
+    "fr.signoff.2",
+    "fr.role.1",
+    "fr.sig-tel.2",
+    "fr.subject-ref.3",
+    "fr.goods-paper.2",
+    "fr.load-line.2",
+    "fr.unload-line.3",
+    "fr.cargo-line.1",
+    "fr.ref-line.4",
+    "fr.closing.3",
+    "fr.quoted-intro.3",
+    "fr.reply-header.2",
+    "fr.re-prefix.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "VERNAPAPLIL01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "vernay-group.example"
+    },
+    "invoice_party_code": {
+      "expected": "VERNAPAPLIL01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "4578391195",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4578391195"
+    },
+    "office_code": {
+      "expected": "GNT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "XTR",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "FRLIL014",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Vernay Emballages, 10 Rue du Canal, 59160 Lille"
+    },
+    "load_date": {
+      "expected": "2026-12-11",
+      "basis": "mail",
+      "stated": true,
+      "surface": "vendredi"
+    },
+    "load_time": {
+      "expected": "08:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "08h00"
+    },
+    "load_reference": {
+      "expected": "4578391195",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "FRLIL008",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Lille"
+    },
+    "unload_date": {
+      "expected": "2026-12-14",
+      "basis": "mail",
+      "stated": true,
+      "surface": "14/12/2026"
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "4578391195",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "CARDBOARD SHEETS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "PAPER/PACK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "26",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "14430",
+      "basis": "mail",
+      "stated": true,
+      "surface": "14 430 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "old_lane",
+    "ambiguous_site",
+    "reference_shape",
+    "quoted_stale_order",
+    "relative_date",
+    "unseen_template"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "FRLIL014"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "city",
+        "candidates": [
+          "FRLIL008",
+          "FRLIL014"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": false,
+    "sender_domain": "vernay-group.example",
+    "shared_domain": [
+      "VERNAPAPLIL01",
+      "VERNASTEWAA01"
+    ],
+    "lane_last_order": "2026-04-13",
+    "decoys": [
+      "Q-2026-3146"
+    ],
+    "stale_order": {
+      "order_no": "SF410598",
+      "customer_reference": "4525430874"
+    },
+    "unseen_ids": [
+      "fr.greeting-formal.1",
+      "fr.load-line.2",
+      "fr.subject-ref.3"
+    ]
+  }
+}

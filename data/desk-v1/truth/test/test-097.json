@@ -1,0 +1,196 @@
+{
+  "mail_id": "test-097",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-10T11:45:22+01:00",
+  "sender": "Thomas Koch <thomas.koch@siegwerth-polymere.example>",
+  "customer_code": "SIEGWCHEDUS01",
+  "lane": [
+    "DEHAM002",
+    "BEANR010"
+  ],
+  "style": "formal",
+  "language": "de",
+  "template_ids": [
+    "de.goods-granulate.2",
+    "de.subject-plain.3",
+    "de.greeting-formal.1",
+    "de.intro.4",
+    "de.label-load-site.3",
+    "de.label-load-date.2",
+    "de.label-unload-site.1",
+    "de.label-unload-reference.2",
+    "de.label-goods.2",
+    "de.label-weight.2",
+    "de.label-loading-meters.1",
+    "de.label-customer-reference.1",
+    "de.closing.4",
+    "de.signoff.4",
+    "de.role.4",
+    "de.sig-tel.1",
+    "de.sig-fax.1",
+    "de.disclaimer.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "siegwerth-polymere.example"
+    },
+    "invoice_party_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "DEL9013363",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DEL9013363"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 MEGA",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "DEHAM002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Tannhof Lagerhaus (Hamburg)"
+    },
+    "load_date": {
+      "expected": "2026-12-11",
+      "basis": "mail",
+      "stated": true,
+      "surface": "morgen"
+    },
+    "load_time": {
+      "expected": "07:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BEANR010",
+      "basis": "directory",
+      "stated": true,
+      "surface": "NLC"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "08:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "BL478672",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BL478672"
+    },
+    "goods_description": {
+      "expected": "PET RESIN BOTTLE GRADE",
+      "basis": "habit",
+      "stated": false,
+      "surface": "Kunststoffgranulat"
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "BIGBAG",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "22",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "22650",
+      "basis": "mail",
+      "stated": true,
+      "surface": "22.650 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "mail",
+      "stated": true,
+      "surface": "13,6 ldm"
+    }
+  },
+  "challenges": [
+    "drifted_habit",
+    "relative_date"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "DEHAM002"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "abbrev",
+        "candidates": [
+          "BEANR010"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": true,
+    "sender_domain": "siegwerth-polymere.example",
+    "drift": [
+      {
+        "kind": "equipment_switch",
+        "field": "equipment_type",
+        "day": "2026-05-18",
+        "new": "13.6 MEGA",
+        "history_mode": "13.6 TAUTLINER"
+      }
+    ],
+    "lane_last_order": "2026-11-27"
+  }
+}

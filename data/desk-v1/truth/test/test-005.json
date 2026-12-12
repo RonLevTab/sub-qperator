@@ -1,0 +1,201 @@
+{
+  "mail_id": "test-005",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-04T09:46:10+01:00",
+  "sender": "Frank Becker <frank.becker@lippfeld.example>",
+  "customer_code": "LIPPFFOONSS01",
+  "lane": [
+    "DENSS008",
+    "BEANR014"
+  ],
+  "style": "form",
+  "language": "en",
+  "template_ids": [
+    "en.package-plt.2",
+    "en.subject-plain.1",
+    "en.form-title.2",
+    "en.label-load-site.1",
+    "en.label-load-date.1",
+    "en.label-unload-site.2",
+    "en.label-package.2",
+    "en.label-weight.1",
+    "en.label-customer-reference.1",
+    "en.decoy.4",
+    "en.decoy.3",
+    "en.signoff.4",
+    "en.role.3",
+    "en.sig-tel.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "LIPPFFOONSS01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "lippfeld.example"
+    },
+    "invoice_party_code": {
+      "expected": "LIPPFFOONSS01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "26-13884",
+      "basis": "mail",
+      "stated": true,
+      "surface": "26-13884"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 REEFER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "DENSS008",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Lagerweg 36, 41460 Neuss"
+    },
+    "load_date": {
+      "expected": "2026-12-07",
+      "basis": "mail",
+      "stated": true,
+      "surface": "07.12.2026"
+    },
+    "load_time": {
+      "expected": "06:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "26-13884",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BEANR014",
+      "basis": "directory",
+      "stated": true,
+      "surface": "VLC"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "MILK CHOCOLATE BARS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "FOOD",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "mail",
+      "stated": true,
+      "surface": "euro pallets"
+    },
+    "package_count": {
+      "expected": "21",
+      "basis": "mail",
+      "stated": true,
+      "surface": "21 euro pallets"
+    },
+    "gross_weight_kg": {
+      "expected": "10080",
+      "basis": "mail",
+      "stated": true,
+      "surface": "10,080 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "mail_overrides_habit",
+    "reference_shape",
+    "unseen_template"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "address",
+        "candidates": [
+          "DENSS008"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "abbrev",
+        "candidates": [
+          "BEANR014"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "lippfeld.example",
+    "lane_last_order": "2026-11-16",
+    "overrides": {
+      "package_count": {
+        "stated": "21",
+        "habit": "33"
+      },
+      "gross_weight_kg": {
+        "stated": "10080",
+        "habit": "17000"
+      }
+    },
+    "decoys": [
+      "Q-2026-0374",
+      "K-1798/26"
+    ],
+    "unseen_ids": [
+      "en.role.3"
+    ]
+  }
+}

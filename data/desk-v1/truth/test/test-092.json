@@ -1,0 +1,183 @@
+{
+  "mail_id": "test-092",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-10T10:45:38+01:00",
+  "sender": "Kris Janssens <kris.janssens@merhout.example>",
+  "customer_code": "MERHOCONGNK01",
+  "lane": [
+    "FRLIL004",
+    "BEBRU001"
+  ],
+  "style": "short",
+  "language": "nl",
+  "template_ids": [
+    "nl.goods-tiles.1",
+    "nl.subject-plain.1",
+    "nl.greeting.3",
+    "nl.load-usual.1",
+    "nl.unload-line.1",
+    "nl.cargo-line.1",
+    "nl.pickup-line.2",
+    "nl.delivery-line.1",
+    "nl.ref-line.4",
+    "nl.decoy.6"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "MERHOCONGNK01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "merhout.example"
+    },
+    "invoice_party_code": {
+      "expected": "MERHOCONGNK01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "4600306541",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4600306541"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "FRLIL004",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_date": {
+      "expected": "2026-12-11",
+      "basis": "mail",
+      "stated": true,
+      "surface": "morgen"
+    },
+    "load_time": {
+      "expected": "13:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "13:00"
+    },
+    "load_reference": {
+      "expected": "3552365",
+      "basis": "mail",
+      "stated": true,
+      "surface": "3552365"
+    },
+    "unload_site_code": {
+      "expected": "BEBRU001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Netehoeve Warehousing, Brussel"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "08:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "08:30"
+    },
+    "unload_reference": {
+      "expected": "DN6351279",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DN6351279"
+    },
+    "goods_description": {
+      "expected": "CERAMIC WALL TILES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "tegels"
+    },
+    "product_group": {
+      "expected": "CONSTRUCT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "22",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "25850",
+      "basis": "mail",
+      "stated": true,
+      "surface": "25.850 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "old_lane",
+    "reference_shape",
+    "relative_date",
+    "unseen_template"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BEBRU001"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": true,
+    "sender_domain": "merhout.example",
+    "lane_last_order": "2025-12-18",
+    "decoys": [
+      "AWB 711-21816139"
+    ],
+    "unseen_ids": [
+      "nl.greeting.3",
+      "nl.ref-line.4",
+      "nl.unload-line.1"
+    ]
+  }
+}

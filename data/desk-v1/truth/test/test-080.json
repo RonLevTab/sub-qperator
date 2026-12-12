@@ -1,0 +1,186 @@
+{
+  "mail_id": "test-080",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-10T07:53:27+01:00",
+  "sender": "Paolo Marino <paolo.marino@torardi-agricola.example>",
+  "customer_code": "TORARAGRPCZ01",
+  "lane": [
+    "ITPCZ001",
+    "ESMAD003"
+  ],
+  "style": "formal",
+  "language": "it",
+  "template_ids": [
+    "it.alias-plant.2",
+    "it.goods-feed.1",
+    "it.package-bigbag.1",
+    "it.subject-ref.3",
+    "it.greeting-formal.2",
+    "it.intro.4",
+    "it.label-load-site.3",
+    "it.label-load-date.2",
+    "it.label-load-time.1",
+    "it.label-unload-site.3",
+    "it.label-unload-date.1",
+    "it.label-goods.3",
+    "it.label-package.1",
+    "it.label-weight.2",
+    "it.label-customer-reference.2",
+    "it.closing.3",
+    "it.signoff.2",
+    "it.role.3",
+    "it.sig-tel.1",
+    "it.sig-vat.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "TORARAGRPCZ01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "torardi-agricola.example"
+    },
+    "invoice_party_code": {
+      "expected": "TORARAGRPCZ01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "TR201176",
+      "basis": "mail",
+      "stated": true,
+      "surface": "TR201176"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "XTR",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "ITPCZ001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "la nostra sede di Piacenza"
+    },
+    "load_date": {
+      "expected": "2026-12-14",
+      "basis": "mail",
+      "stated": true,
+      "surface": "14/12/2026"
+    },
+    "load_time": {
+      "expected": "13:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "13.00"
+    },
+    "load_reference": {
+      "expected": "TOR-TR201176",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "ESMAD003",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Calle Logística 68, 28021 Madrid"
+    },
+    "unload_date": {
+      "expected": "2026-12-17",
+      "basis": "mail",
+      "stated": true,
+      "surface": "17/12"
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "COMPOUND FEED PELLETS",
+      "basis": "habit",
+      "stated": false,
+      "surface": "mangimi"
+    },
+    "product_group": {
+      "expected": "AGRI",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "BIGBAG",
+      "basis": "mail",
+      "stated": true,
+      "surface": "big bag"
+    },
+    "package_count": {
+      "expected": "24",
+      "basis": "mail",
+      "stated": true,
+      "surface": "24 big bag"
+    },
+    "gross_weight_kg": {
+      "expected": "24000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "24 tonnellate"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "alias_city",
+        "candidates": [
+          "ITPCZ001"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "address",
+        "candidates": [
+          "ESMAD003"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "torardi-agricola.example",
+    "lane_last_order": "2026-11-09"
+  }
+}

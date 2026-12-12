@@ -1,0 +1,199 @@
+{
+  "mail_id": "test-110",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-11T10:42:18+01:00",
+  "sender": "Nele Verstraeten <nele.verstraeten@lombaut-automotive.example>",
+  "customer_code": "LOMBAAUTANR01",
+  "lane": [
+    "BEGNT002",
+    "NLMOE002"
+  ],
+  "style": "formal",
+  "language": "en",
+  "template_ids": [
+    "en.when-vague.4",
+    "en.subject-ref.1",
+    "en.greeting-formal.4",
+    "en.intro.4",
+    "en.label-load-site.2",
+    "en.label-load-date.1",
+    "en.label-unload-site.2",
+    "en.label-unload-date.2",
+    "en.label-goods.3",
+    "en.label-weight.2",
+    "en.label-customer-reference.1",
+    "en.closing.1",
+    "en.signoff.3",
+    "en.role.1",
+    "en.sig-tel.1",
+    "en.sig-fax.1",
+    "en.sig-vat.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "LOMBAAUTANR01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "lombaut-automotive.example"
+    },
+    "invoice_party_code": {
+      "expected": "LOMBAAUTANR01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "VK394114",
+      "basis": "mail",
+      "stated": true,
+      "surface": "VK394114"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEGNT002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "RLW"
+    },
+    "load_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": "as soon as possible"
+    },
+    "load_time": {
+      "expected": "08:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "VK394114",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "NLMOE002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "VLC"
+    },
+    "unload_date": {
+      "expected": "2026-12-22",
+      "basis": "mail",
+      "stated": true,
+      "surface": "22.12.2026"
+    },
+    "unload_time": {
+      "expected": "08:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "CAR SEATS",
+      "basis": "mail",
+      "stated": true,
+      "surface": "CAR SEATS"
+    },
+    "product_group": {
+      "expected": "AUTOMOTIVE",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "CRATE",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "36",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "5350",
+      "basis": "mail",
+      "stated": true,
+      "surface": "5.350 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "drifted_habit",
+    "date_is_week",
+    "unseen_template"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "abbrev",
+        "candidates": [
+          "BEGNT002"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "abbrev",
+        "candidates": [
+          "NLMOE002"
+        ]
+      }
+    },
+    "load_date_kind": "vague",
+    "principal_named": false,
+    "sender_domain": "lombaut-automotive.example",
+    "drift": [
+      {
+        "kind": "equipment_switch",
+        "field": "equipment_type",
+        "day": "2026-06-22",
+        "new": "13.6 TAUTLINER",
+        "history_mode": "13.6 MEGA"
+      }
+    ],
+    "lane_last_order": "2026-11-27",
+    "unseen_ids": [
+      "en.greeting-formal.4"
+    ]
+  }
+}

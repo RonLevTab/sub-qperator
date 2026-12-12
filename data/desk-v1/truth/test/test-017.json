@@ -1,0 +1,205 @@
+{
+  "mail_id": "test-017",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-04T14:19:11+01:00",
+  "sender": "Jens Koch <jens.koch@tannfurt-spedition.example>",
+  "customer_code": "SIEGWCHEDUS01",
+  "lane": [
+    "DEDUI001",
+    "PLWAW002"
+  ],
+  "style": "warehouse",
+  "language": "de",
+  "template_ids": [
+    "de.goods-granulate.1",
+    "de.package-bigbag.2",
+    "de.equipment-13-6-mega.1",
+    "de.load-indicator-ftl.3",
+    "de.subject-ref.1",
+    "de.greeting-formal.3",
+    "de.warehouse-named.2",
+    "de.label-load-site.2",
+    "de.label-load-date.2",
+    "de.label-load-time.2",
+    "de.label-unload-site.1",
+    "de.label-unload-time.1",
+    "de.label-unload-reference.2",
+    "de.label-goods.1",
+    "de.label-package.1",
+    "de.label-weight.2",
+    "de.label-equipment.1",
+    "de.label-load-indicator.2",
+    "de.label-customer-reference.1",
+    "de.hours-line.2",
+    "de.ppe-line.2",
+    "de.decoy.3",
+    "de.signoff.1",
+    "de.role.4",
+    "de.sig-tel.2",
+    "de.disclaimer.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Siegwerth Polymere GmbH"
+    },
+    "invoice_party_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "DEL7573291",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DEL7573291"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "XTR",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "FTL"
+    },
+    "equipment_type": {
+      "expected": "13.6 MEGA",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Megatrailer"
+    },
+    "load_site_code": {
+      "expected": "DEDUI001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Tannfurt Spedition Lager 2, Speditionsstraße 71, 47138 Duisburg"
+    },
+    "load_date": {
+      "expected": "2026-12-16",
+      "basis": "mail",
+      "stated": true,
+      "surface": "16.12.2026"
+    },
+    "load_time": {
+      "expected": "06:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "6:00 Uhr"
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "PLWAW002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Zabmet Centrum Logistyczne (Warschau)"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "07:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "07:30 Uhr"
+    },
+    "unload_reference": {
+      "expected": "BL861672",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BL861672"
+    },
+    "goods_description": {
+      "expected": "PET RESIN BOTTLE GRADE",
+      "basis": "habit",
+      "stated": false,
+      "surface": "Granulat"
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "BIGBAG",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BigBags"
+    },
+    "package_count": {
+      "expected": "19",
+      "basis": "mail",
+      "stated": true,
+      "surface": "19 BigBags"
+    },
+    "gross_weight_kg": {
+      "expected": "19000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "19to"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "mail_overrides_habit",
+    "reference_shape"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "DEDUI001"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "PLWAW002"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "tannfurt-spedition.example",
+    "lane_last_order": "2026-11-03",
+    "overrides": {
+      "gross_weight_kg": {
+        "stated": "19000",
+        "habit": "22000"
+      }
+    },
+    "decoys": [
+      "INV202645814"
+    ]
+  }
+}

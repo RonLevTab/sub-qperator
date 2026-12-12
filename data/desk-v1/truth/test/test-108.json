@@ -1,0 +1,195 @@
+{
+  "mail_id": "test-108",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-11T09:49:01+01:00",
+  "sender": "Nele Jansen <nele.jansen@dekhout-opslag.example>",
+  "customer_code": "ALTWASTEDUI01",
+  "lane": [
+    "BEANR003",
+    "DEDUI013"
+  ],
+  "style": "warehouse",
+  "language": "nl",
+  "template_ids": [
+    "nl.alias-plant.2",
+    "nl.package-coil.1",
+    "nl.subject-plain.3",
+    "nl.greeting-formal.3",
+    "nl.warehouse-unnamed.2",
+    "nl.label-load-site.3",
+    "nl.label-load-date.1",
+    "nl.label-unload-site.1",
+    "nl.label-unload-date.1",
+    "nl.label-unload-reference.2",
+    "nl.label-package.1",
+    "nl.label-weight.1",
+    "nl.label-customer-reference.2",
+    "nl.dock-line.1",
+    "nl.ppe-line.2",
+    "nl.signoff.1",
+    "nl.role.1",
+    "nl.sig-tel.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "ALTWASTEDUI01",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "invoice_party_code": {
+      "expected": "ALTWASTEDUI01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "PO-929137",
+      "basis": "mail",
+      "stated": true,
+      "surface": "PO-929137"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "EXP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "COIL TRAILER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEANR003",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Antwerpen"
+    },
+    "load_date": {
+      "expected": "2026-12-14",
+      "basis": "mail",
+      "stated": true,
+      "surface": "op maandag"
+    },
+    "load_time": {
+      "expected": "07:30",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "PO-929137",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "DEDUI013",
+      "basis": "directory",
+      "stated": true,
+      "surface": "ons depot in Duisburg"
+    },
+    "unload_date": {
+      "expected": "2026-12-15",
+      "basis": "mail",
+      "stated": true,
+      "surface": "dinsdag 15 december"
+    },
+    "unload_time": {
+      "expected": "06:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "LS445019",
+      "basis": "mail",
+      "stated": true,
+      "surface": "LS445019"
+    },
+    "goods_description": {
+      "expected": "COLD ROLLED COILS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "STEEL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "COIL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "coils"
+    },
+    "package_count": {
+      "expected": "2",
+      "basis": "mail",
+      "stated": true,
+      "surface": "2 coils"
+    },
+    "gross_weight_kg": {
+      "expected": "27000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "27 t"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "principal_unnamed",
+    "old_lane",
+    "ambiguous_site",
+    "relative_date"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "city",
+        "candidates": [
+          "BEANR003",
+          "BEANR008",
+          "BEANR009",
+          "BEANR014",
+          "BEANR017",
+          "BEANR019"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "alias_city",
+        "candidates": [
+          "DEDUI013"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": false,
+    "sender_domain": "dekhout-opslag.example",
+    "lane_last_order": "2025-09-26"
+  }
+}

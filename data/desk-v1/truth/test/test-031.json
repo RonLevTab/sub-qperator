@@ -1,0 +1,184 @@
+{
+  "mail_id": "test-031",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-07T11:25:23+01:00",
+  "sender": "Bart Bogaert <bart.bogaert@holthove-distributie.example>",
+  "customer_code": "HOLTHRETMOE01",
+  "lane": [
+    "BEANR009",
+    "NLMOE005"
+  ],
+  "style": "formal",
+  "language": "nl",
+  "template_ids": [
+    "nl.goods-retail.1",
+    "nl.subject-ref.2",
+    "nl.greeting-formal.3",
+    "nl.intro.4",
+    "nl.label-load-site.1",
+    "nl.label-load-date.2",
+    "nl.label-load-time.1",
+    "nl.label-load-reference.1",
+    "nl.label-unload-site.1",
+    "nl.label-goods.2",
+    "nl.label-customer-reference.3",
+    "nl.closing.1",
+    "nl.signoff.4",
+    "nl.role.2",
+    "nl.sig-tel.1",
+    "nl.disclaimer.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "HOLTHRETMOE01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "holthove-distributie.example"
+    },
+    "invoice_party_code": {
+      "expected": "HOLTHRETMOE01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "2026944978",
+      "basis": "mail",
+      "stated": true,
+      "surface": "2026944978"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "EXP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEANR009",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Verbaut Retail DC NV (Antwerpen)"
+    },
+    "load_date": {
+      "expected": "2026-12-09",
+      "basis": "mail",
+      "stated": true,
+      "surface": "09-12-2026"
+    },
+    "load_time": {
+      "expected": "08:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "8 uur"
+    },
+    "load_reference": {
+      "expected": "PK37233808",
+      "basis": "mail",
+      "stated": true,
+      "surface": "PK37233808"
+    },
+    "unload_site_code": {
+      "expected": "NLMOE005",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Moerdijk"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "09:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "2026944978",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "DIY ARTICLES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "goederen"
+    },
+    "product_group": {
+      "expected": "RETAIL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "33",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "12000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "old_lane"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BEANR009"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "city",
+        "candidates": [
+          "NLMOE005"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "holthove-distributie.example",
+    "lane_last_order": "2026-10-05"
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "mail_id": "test-099",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-10T14:26:24+01:00",
+  "sender": "Pieter Claes <pieter.claes@mervaart-distributie.example>",
+  "customer_code": "MERVARETBRE01",
+  "lane": [
+    "NLBRE004",
+    "BEKRT004"
+  ],
+  "style": "table",
+  "language": "en",
+  "template_ids": [
+    "en.goods-retail.1",
+    "en.subject-ref.3",
+    "en.label-load-site.1",
+    "en.label-load-date.2",
+    "en.label-load-time.2",
+    "en.label-load-reference.1",
+    "en.label-unload-site.3",
+    "en.label-unload-date.1",
+    "en.label-unload-reference.1",
+    "en.label-goods.1",
+    "en.label-weight.1",
+    "en.label-customer-reference.2",
+    "en.greeting.4",
+    "en.intro.4",
+    "en.signoff.4",
+    "en.role.5",
+    "en.sig-tel.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "MERVARETBRE01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "mervaart-distributie.example"
+    },
+    "invoice_party_code": {
+      "expected": "MERVARETBRE01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "B2026-5850",
+      "basis": "mail",
+      "stated": true,
+      "surface": "B2026-5850"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 MEGA",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "NLBRE004",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Mervaart Distributie Site Breda, Dokweg 153, 4814 RM Breda"
+    },
+    "load_date": {
+      "expected": "2026-12-14",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Mon 14 Dec"
+    },
+    "load_time": {
+      "expected": "09:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "9:00"
+    },
+    "load_reference": {
+      "expected": "PK77022077",
+      "basis": "mail",
+      "stated": true,
+      "surface": "PK77022077"
+    },
+    "unload_site_code": {
+      "expected": "BEKRT004",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Noorbrug Distributie BV, Zuidkaai 38, 8500 Kortrijk"
+    },
+    "unload_date": {
+      "expected": "2026-12-15",
+      "basis": "mail",
+      "stated": true,
+      "surface": "15.12.2026"
+    },
+    "unload_time": {
+      "expected": "08:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "BL980299",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BL980299"
+    },
+    "goods_description": {
+      "expected": "TOYS IN CARTONS",
+      "basis": "habit",
+      "stated": false,
+      "surface": "goods"
+    },
+    "product_group": {
+      "expected": "RETAIL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "33",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "2000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "2 tons"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "old_lane"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "NLBRE004"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BEKRT004"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "mervaart-distributie.example",
+    "lane_last_order": "2026-09-29"
+  }
+}

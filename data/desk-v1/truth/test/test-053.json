@@ -1,0 +1,191 @@
+{
+  "mail_id": "test-053",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-08T14:33:03+01:00",
+  "sender": "Tobias Schulz <tobias.schulz@siegwerth-polymere.example>",
+  "customer_code": "SIEGWCHEDUS01",
+  "lane": [
+    "DEDTM007",
+    "BEANR012"
+  ],
+  "style": "form",
+  "language": "de",
+  "template_ids": [
+    "de.package-bigbag.2",
+    "de.subject-plain.3",
+    "de.form-title.3",
+    "de.label-load-site.3",
+    "de.label-load-date.2",
+    "de.label-unload-site.3",
+    "de.label-unload-reference.2",
+    "de.label-package.2",
+    "de.label-customer-reference.1",
+    "de.signoff.3",
+    "de.role.2",
+    "de.sig-tel.2",
+    "de.sig-vat.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "siegwerth-polymere.example"
+    },
+    "invoice_party_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "DEL7527056",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DEL7527056"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 MEGA",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "DEDTM007",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Industriestraße 31, 44147 Dortmund"
+    },
+    "load_date": {
+      "expected": "2026-12-09",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Mittwoch, den 9. Dezember"
+    },
+    "load_time": {
+      "expected": "07:30",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BEANR012",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Kemmere Handelshuis, Industrieweg 221, 2030 Antwerpen"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "07:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "BL535277",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BL535277"
+    },
+    "goods_description": {
+      "expected": "PET RESIN BOTTLE GRADE",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "BIGBAG",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BigBags"
+    },
+    "package_count": {
+      "expected": "22",
+      "basis": "mail",
+      "stated": true,
+      "surface": "22 BigBags"
+    },
+    "gross_weight_kg": {
+      "expected": "22000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "drifted_habit",
+    "old_lane"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "address",
+        "candidates": [
+          "DEDTM007"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BEANR012"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "siegwerth-polymere.example",
+    "drift": [
+      {
+        "kind": "equipment_switch",
+        "field": "equipment_type",
+        "day": "2026-05-18",
+        "new": "13.6 MEGA",
+        "history_mode": "13.6 TAUTLINER"
+      }
+    ],
+    "lane_last_order": "2026-07-20"
+  }
+}

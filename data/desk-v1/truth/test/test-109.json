@@ -1,0 +1,208 @@
+{
+  "mail_id": "test-109",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-11T10:30:32+01:00",
+  "sender": "Nele Maes <nele.maes@wesbroek.example>",
+  "customer_code": "WESBRAUTMOE01",
+  "lane": [
+    "NLMOE003",
+    "BEBRU006"
+  ],
+  "style": "form",
+  "language": "nl",
+  "template_ids": [
+    "nl.goods-parts.2",
+    "nl.equipment-13-6-tautliner.3",
+    "nl.load-indicator-ftl.2",
+    "nl.subject-ref.2",
+    "nl.form-title.1",
+    "nl.label-load-site.2",
+    "nl.label-load-date.1",
+    "nl.label-load-time.2",
+    "nl.label-unload-site.1",
+    "nl.label-unload-date.1",
+    "nl.label-unload-time.2",
+    "nl.label-goods.2",
+    "nl.label-weight.2",
+    "nl.label-equipment.2",
+    "nl.label-load-indicator.2",
+    "nl.label-customer-reference.3",
+    "nl.signoff.3",
+    "nl.role.4",
+    "nl.sig-tel.2",
+    "nl.sig-vat.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "WESBRAUTMOE01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "wesbroek.example"
+    },
+    "invoice_party_code": {
+      "expected": "WESBRAUTMOE01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "14330257",
+      "basis": "mail",
+      "stated": true,
+      "surface": "14330257"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "complete lading"
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "mail",
+      "stated": true,
+      "surface": "tautliner"
+    },
+    "load_site_code": {
+      "expected": "NLMOE003",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Moerdijk"
+    },
+    "load_date": {
+      "expected": "2026-12-16",
+      "basis": "mail",
+      "stated": true,
+      "surface": "16/12"
+    },
+    "load_time": {
+      "expected": "07:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "7u00"
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BEBRU006",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Walstede Groothandel, Logistiekweg 82, 1130 Brussel"
+    },
+    "unload_date": {
+      "expected": "2026-12-17",
+      "basis": "mail",
+      "stated": true,
+      "surface": "17-12-2026"
+    },
+    "unload_time": {
+      "expected": "10:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "10 uur"
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "GEARBOXES EU",
+      "basis": "habit",
+      "stated": false,
+      "surface": "auto-onderdelen"
+    },
+    "product_group": {
+      "expected": "AUTOMOTIVE",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "CRATE",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "17",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "9260",
+      "basis": "mail",
+      "stated": true,
+      "surface": "9.260 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "drifted_habit",
+    "mail_overrides_habit",
+    "unseen_template"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "city",
+        "candidates": [
+          "NLMOE003"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BEBRU006"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "wesbroek.example",
+    "drift": [
+      {
+        "kind": "goods_rename",
+        "field": "goods_description",
+        "day": "2026-08-12",
+        "new": "GEARBOXES EU",
+        "history_mode": "GEARBOXES"
+      }
+    ],
+    "lane_last_order": "2026-11-12",
+    "overrides": {
+      "gross_weight_kg": {
+        "stated": "9260",
+        "habit": "16000"
+      }
+    },
+    "unseen_ids": [
+      "nl.signoff.3"
+    ]
+  }
+}

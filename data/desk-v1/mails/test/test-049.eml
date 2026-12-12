@@ -1,0 +1,43 @@
+From: Philippe =?utf-8?q?Lef=C3=A8vre?=
+ <philippe.lefevre@marchamp-materiaux.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Tue, 08 Dec 2026 11:02:07 +0100
+Subject: New booking
+Message-ID: <6a04adb9c758bc501de3@marchamp-materiaux.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==bef4c90512e2eb0e3b576b0d=="
+
+--==bef4c90512e2eb0e3b576b0d==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hello,
+
+We would like to book a truck for the load below.
+
+Pick-up address                                           | Pick-up date | Consignee                          | Delivery date | Delivery time | Product    | Packages       | Gross weight | LDM      | Order no.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Marchamp Matériaux, 114 Boulevard de l'Europe, 5000 Namur | 11.12.2026   | 238 Rue de l'Artisanat, 5000 Namur | Fri 11 Dec    | 6:00          | aggregates | 1 load in bulk | 23,500 kg    | 13.6 ldm | TR243524
+
+Kind regards,
+Philippe Lefèvre
+Logistics Coordinator
+Marchamp Matériaux BV
+114 Boulevard de l'Europe
+5000 Namur
+Tel. +32 81 325 14 62
+www.marchamp-materiaux.example
+
+--==bef4c90512e2eb0e3b576b0d==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><p>Hello,</p>
+<p>We would like to book a truck for the load below.</p>
+<table border="1" cellpadding="4"><tr><th>Pick-up address</th><th>Pick-up date</th><th>Consignee</th><th>Delivery date</th><th>Delivery time</th><th>Product</th><th>Packages</th><th>Gross weight</th><th>LDM</th><th>Order no.</th></tr>
+<tr><td>Marchamp Matériaux, 114 Boulevard de l&#x27;Europe, 5000 Namur</td><td>11.12.2026</td><td>238 Rue de l&#x27;Artisanat, 5000 Namur</td><td>Fri 11 Dec</td><td>6:00</td><td>aggregates</td><td>1 load in bulk</td><td>23,500 kg</td><td>13.6 ldm</td><td>TR243524</td></tr></table>
+
+<p>Kind regards,<br>Philippe Lefèvre<br>Logistics Coordinator<br>Marchamp Matériaux BV<br>114 Boulevard de l&#x27;Europe<br>5000 Namur<br>Tel. +32 81 325 14 62<br>www.marchamp-materiaux.example</p></body></html>
+
+--==bef4c90512e2eb0e3b576b0d==--

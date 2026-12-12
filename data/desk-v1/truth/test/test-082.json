@@ -1,0 +1,185 @@
+{
+  "mail_id": "test-082",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-10T08:19:54+01:00",
+  "sender": "Matteo Romano <matteo.romano@fererio-chimica.example>",
+  "customer_code": "FERERCHESAS01",
+  "lane": [
+    "ITSAS005",
+    "BEMON005"
+  ],
+  "style": "forward:short",
+  "language": "it",
+  "template_ids": [
+    "it.subject-ref.1",
+    "it.load-line.2",
+    "it.unload-line.2",
+    "it.cargo-line.1",
+    "it.ref-line.2",
+    "it.closing.2",
+    "it.iphone.1",
+    "it.forward-note.4",
+    "it.forward-header.2",
+    "it.fwd-prefix.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "FERERCHESAS01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "fererio-chimica.example"
+    },
+    "invoice_party_code": {
+      "expected": "FERERCHESAS01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "B2026-0724",
+      "basis": "mail",
+      "stated": true,
+      "surface": "B2026-0724"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "ITSAS005",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Fererio Chimica, Sassuolo"
+    },
+    "load_date": {
+      "expected": "2026-12-14",
+      "basis": "mail",
+      "stated": true,
+      "surface": "lunedì"
+    },
+    "load_time": {
+      "expected": "10:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "B2026-0724",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BEMON005",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Garange Distribution, 96 Allée des Transporteurs, 7000 Mons"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "07:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "INDUSTRIAL LUBRICANTS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "DRUM",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "80",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "16000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "16 t"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "mail_overrides_habit",
+    "relative_date"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "ITSAS005"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BEMON005"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": false,
+    "sender_domain": "fererio-chimica.example",
+    "lane_last_order": "2026-11-20",
+    "overrides": {
+      "gross_weight_kg": {
+        "stated": "16000",
+        "habit": "18000"
+      }
+    }
+  }
+}

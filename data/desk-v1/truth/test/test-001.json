@@ -1,0 +1,191 @@
+{
+  "mail_id": "test-001",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-04T07:47:03+01:00",
+  "sender": "Sabine Schröder <sabine.schroder@tannhof-lagerhaus.example>",
+  "customer_code": "SIEGWCHEDUS01",
+  "lane": [
+    "DEHAM002",
+    "GBBHX005"
+  ],
+  "style": "warehouse",
+  "language": "de",
+  "template_ids": [
+    "de.goods-liquid.2",
+    "de.package-plt.2",
+    "de.subject-route.3",
+    "de.greeting-formal.3",
+    "de.warehouse-unnamed.1",
+    "de.label-load-site.1",
+    "de.label-load-date.1",
+    "de.label-load-time.2",
+    "de.label-unload-site.1",
+    "de.label-unload-date.2",
+    "de.label-unload-time.2",
+    "de.label-unload-reference.2",
+    "de.label-goods.3",
+    "de.label-package.2",
+    "de.label-weight.1",
+    "de.label-customer-reference.1",
+    "de.announce-line.1",
+    "de.signoff.4",
+    "de.role.4",
+    "de.sig-tel.1",
+    "de.disclaimer.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "invoice_party_code": {
+      "expected": "SIEGWCHEDUS01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "DEL6399223",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DEL6399223"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "XTR",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "DEHAM002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Hansestraße 218, 20457 Hamburg"
+    },
+    "load_date": {
+      "expected": "2026-12-04",
+      "basis": "mail",
+      "stated": true,
+      "surface": "04.12.26"
+    },
+    "load_time": {
+      "expected": "10:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "10:00 Uhr"
+    },
+    "load_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "GBBHX005",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Wardwick Logistics Centre Ltd, 64 Enterprise Way, B6 7JU Birmingham"
+    },
+    "unload_date": {
+      "expected": "2026-12-07",
+      "basis": "mail",
+      "stated": true,
+      "surface": "7.12."
+    },
+    "unload_time": {
+      "expected": "09:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "9:30 Uhr"
+    },
+    "unload_reference": {
+      "expected": "BL900620",
+      "basis": "mail",
+      "stated": true,
+      "surface": "BL900620"
+    },
+    "goods_description": {
+      "expected": "WATER-BASED ADHESIVES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "Flüssigware"
+    },
+    "product_group": {
+      "expected": "CHEMICALS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Europaletten"
+    },
+    "package_count": {
+      "expected": "26",
+      "basis": "mail",
+      "stated": true,
+      "surface": "26 Europaletten"
+    },
+    "gross_weight_kg": {
+      "expected": "16000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "16 Tonnen"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "principal_unnamed",
+    "new_lane"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "address",
+        "candidates": [
+          "DEHAM002"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "GBBHX005"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": false,
+    "sender_domain": "tannhof-lagerhaus.example",
+    "lane_last_order": ""
+  }
+}

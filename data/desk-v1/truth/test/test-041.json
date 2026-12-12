@@ -1,0 +1,183 @@
+{
+  "mail_id": "test-041",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-08T10:09:46+01:00",
+  "sender": "Sofie Aerts <sofie.aerts@merhout.example>",
+  "customer_code": "MERHOCONGNK01",
+  "lane": [
+    "NLVEN004",
+    "BEBRU001"
+  ],
+  "style": "form",
+  "language": "nl",
+  "template_ids": [
+    "nl.package-plt.1",
+    "nl.subject-plain.1",
+    "nl.form-title.1",
+    "nl.label-load-site.2",
+    "nl.label-load-date.1",
+    "nl.label-load-reference.1",
+    "nl.label-unload-site.2",
+    "nl.label-unload-reference.1",
+    "nl.label-goods.3",
+    "nl.label-package.2",
+    "nl.signoff.2",
+    "nl.role.4",
+    "nl.sig-tel.1",
+    "nl.sig-fax.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "MERHOCONGNK01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "merhout.example"
+    },
+    "invoice_party_code": {
+      "expected": "MERHOCONGNK01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "NLVEN004",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Oosbroek Groothandel, Venlo"
+    },
+    "load_date": {
+      "expected": "2026-12-11",
+      "basis": "mail",
+      "stated": true,
+      "surface": "op vrijdag"
+    },
+    "load_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "2740323",
+      "basis": "mail",
+      "stated": true,
+      "surface": "2740323"
+    },
+    "unload_site_code": {
+      "expected": "BEBRU001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Netehoeve Warehousing (Brussel)"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "08:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "DN7955955",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DN7955955"
+    },
+    "goods_description": {
+      "expected": "CERAMIC WALL TILES",
+      "basis": "mail",
+      "stated": true,
+      "surface": "CERAMIC WALL TILES"
+    },
+    "product_group": {
+      "expected": "CONSTRUCT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "mail",
+      "stated": true,
+      "surface": "pallets"
+    },
+    "package_count": {
+      "expected": "22",
+      "basis": "mail",
+      "stated": true,
+      "surface": "22 pallets"
+    },
+    "gross_weight_kg": {
+      "expected": "26000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "old_lane",
+    "relative_date"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "NLVEN004"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BEBRU001"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": false,
+    "sender_domain": "merhout.example",
+    "lane_last_order": "2026-10-01"
+  }
+}

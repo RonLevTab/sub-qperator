@@ -1,0 +1,182 @@
+{
+  "mail_id": "test-067",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-09T11:25:11+01:00",
+  "sender": "Nicolas Dupont <nicolas.dupont@brieval-alimentaire.example>",
+  "customer_code": "BRIEVFOOLGG01",
+  "lane": [
+    "DEDUI008",
+    "BELGG016"
+  ],
+  "style": "short",
+  "language": "fr",
+  "template_ids": [
+    "fr.load-indicator-ltl.2",
+    "fr.subject-plain.2",
+    "fr.greeting.3",
+    "fr.load-usual.1",
+    "fr.unload-line.2",
+    "fr.dev-groupage.2",
+    "fr.cargo-line.1",
+    "fr.ref-line.2",
+    "fr.closing.3"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "BRIEVFOOLGG01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "brieval-alimentaire.example"
+    },
+    "invoice_party_code": {
+      "expected": "BRIEVFOOLGG01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "4600233112",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4600233112"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "LTL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "partiel"
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "DEDUI008",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_date": {
+      "expected": "2026-12-10",
+      "basis": "mail",
+      "stated": true,
+      "surface": "demain"
+    },
+    "load_time": {
+      "expected": "10:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "10h00"
+    },
+    "load_reference": {
+      "expected": "4600233112",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BELGG016",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Brieval Alimentaire, 17 Rue du Commerce, 4000 Liège"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "07:30",
+      "basis": "mail",
+      "stated": true,
+      "surface": "7h30"
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "BEET SUGAR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "FOOD",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "BIGBAG",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "24",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "6000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "6 tonnes"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "mail_overrides_habit",
+    "relative_date"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "BELGG016"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": true,
+    "sender_domain": "brieval-alimentaire.example",
+    "lane_last_order": "2026-11-19",
+    "overrides": {
+      "load_indicator": {
+        "stated": "LTL",
+        "habit": "FTL"
+      },
+      "gross_weight_kg": {
+        "stated": "6000",
+        "habit": "24000"
+      }
+    }
+  }
+}

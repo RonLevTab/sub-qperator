@@ -1,0 +1,198 @@
+{
+  "mail_id": "test-081",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-10T07:58:45+01:00",
+  "sender": "Hilde Claes <hilde.claes@zwalbrug-warehousing.example>",
+  "customer_code": "RIJVLPAPBRG01",
+  "lane": [
+    "BEZEE002",
+    "BEANR013"
+  ],
+  "style": "warehouse",
+  "language": "nl",
+  "template_ids": [
+    "nl.goods-paper.1",
+    "nl.package-roll.1",
+    "nl.subject-route.1",
+    "nl.greeting-formal.3",
+    "nl.warehouse-unnamed.1",
+    "nl.label-load-site.3",
+    "nl.label-load-date.1",
+    "nl.label-load-time.2",
+    "nl.label-unload-site.3",
+    "nl.label-unload-date.1",
+    "nl.label-unload-reference.1",
+    "nl.label-goods.1",
+    "nl.label-package.1",
+    "nl.label-weight.1",
+    "nl.label-loading-meters.2",
+    "nl.label-customer-reference.1",
+    "nl.ppe-line.2",
+    "nl.announce-line.1",
+    "nl.signoff.4",
+    "nl.role.1",
+    "nl.sig-tel.1",
+    "nl.sig-fax.1",
+    "nl.disclaimer.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "RIJVLPAPBRG01",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "invoice_party_code": {
+      "expected": "RIJVLPAPBRG01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "VK093535",
+      "basis": "mail",
+      "stated": true,
+      "surface": "VK093535"
+    },
+    "office_code": {
+      "expected": "GNT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "DOM",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEZEE002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Zeebrugge"
+    },
+    "load_date": {
+      "expected": "2026-12-15",
+      "basis": "mail",
+      "stated": true,
+      "surface": "op dinsdag"
+    },
+    "load_time": {
+      "expected": "10:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "10 uur"
+    },
+    "load_reference": {
+      "expected": "VK093535",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BEANR013",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Lomthove Groothandel NV, Antwerpen"
+    },
+    "unload_date": {
+      "expected": "2026-12-15",
+      "basis": "mail",
+      "stated": true,
+      "surface": "dinsdag 15 december"
+    },
+    "unload_time": {
+      "expected": "08:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "DN2770304",
+      "basis": "mail",
+      "stated": true,
+      "surface": "DN2770304"
+    },
+    "goods_description": {
+      "expected": "KRAFT PAPER REELS",
+      "basis": "habit",
+      "stated": false,
+      "surface": "papier"
+    },
+    "product_group": {
+      "expected": "PAPER/PACK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "ROLL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "rollen"
+    },
+    "package_count": {
+      "expected": "22",
+      "basis": "mail",
+      "stated": true,
+      "surface": "22 rollen"
+    },
+    "gross_weight_kg": {
+      "expected": "24000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "24 ton"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "mail",
+      "stated": true,
+      "surface": "13,6 lm"
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "principal_unnamed",
+    "new_lane",
+    "relative_date"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "city",
+        "candidates": [
+          "BEZEE002"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BEANR013"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": false,
+    "sender_domain": "zwalbrug-warehousing.example",
+    "shared_domain": [
+      "RIJVLPAPBRG01",
+      "RIJVLPAPBRU01"
+    ],
+    "lane_last_order": ""
+  }
+}

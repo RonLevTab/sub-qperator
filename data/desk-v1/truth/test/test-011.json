@@ -1,0 +1,190 @@
+{
+  "mail_id": "test-011",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-04T12:16:47+01:00",
+  "sender": "Stefan Schneider <stefan.schneider@ederbeck.example>",
+  "customer_code": "EDERBSTEDTM01",
+  "lane": [
+    "DEKOE001",
+    "ITGOA001"
+  ],
+  "style": "form",
+  "language": "en",
+  "template_ids": [
+    "en.package-coil.1",
+    "en.equipment-coil-trailer.2",
+    "en.subject-plain.3",
+    "en.form-title.2",
+    "en.label-load-site.2",
+    "en.label-load-date.2",
+    "en.label-unload-site.2",
+    "en.label-unload-date.2",
+    "en.label-package.2",
+    "en.label-equipment.1",
+    "en.label-customer-reference.1",
+    "en.decoy.3",
+    "en.decoy.4",
+    "en.signoff.4",
+    "en.role.1",
+    "en.sig-tel.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "EDERBSTEDTM01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "ederbeck.example"
+    },
+    "invoice_party_code": {
+      "expected": "EDERBSTEDTM01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "26-91670",
+      "basis": "mail",
+      "stated": true,
+      "surface": "26-91670"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "COIL TRAILER",
+      "basis": "mail",
+      "stated": true,
+      "surface": "coil liner"
+    },
+    "load_site_code": {
+      "expected": "DEKOE001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Waldbeck Lagerhaus, Köln"
+    },
+    "load_date": {
+      "expected": "2026-12-07",
+      "basis": "mail",
+      "stated": true,
+      "surface": "on Monday"
+    },
+    "load_time": {
+      "expected": "09:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "EDE-26-91670",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "ITGOA001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Via Europa 218, 16149 Genova"
+    },
+    "unload_date": {
+      "expected": "2026-12-10",
+      "basis": "mail",
+      "stated": true,
+      "surface": "10.12.2026"
+    },
+    "unload_time": {
+      "expected": "07:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "26-91670",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "COLD ROLLED COILS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "STEEL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "COIL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "coils"
+    },
+    "package_count": {
+      "expected": "2",
+      "basis": "mail",
+      "stated": true,
+      "surface": "2 coils"
+    },
+    "gross_weight_kg": {
+      "expected": "20000",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "new_lane",
+    "reference_shape",
+    "relative_date"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "DEKOE001"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "address",
+        "candidates": [
+          "ITGOA001"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": true,
+    "sender_domain": "ederbeck.example",
+    "lane_last_order": "",
+    "decoys": [
+      "INV202673377",
+      "Q-2026-3902"
+    ]
+  }
+}

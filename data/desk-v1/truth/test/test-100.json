@@ -1,0 +1,187 @@
+{
+  "mail_id": "test-100",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-10T14:42:02+01:00",
+  "sender": "Frank Richter <frank.richter@steinkamp.example>",
+  "customer_code": "STEINSTEBRM01",
+  "lane": [
+    "DEBRM002",
+    "GBBHX006"
+  ],
+  "style": "form",
+  "language": "de",
+  "template_ids": [
+    "de.when-vague.3",
+    "de.equipment-coil-trailer.1",
+    "de.subject-plain.1",
+    "de.form-title.3",
+    "de.label-load-site.2",
+    "de.label-load-date.2",
+    "de.label-load-time.2",
+    "de.label-unload-site.1",
+    "de.label-unload-date.2",
+    "de.label-unload-time.2",
+    "de.label-weight.2",
+    "de.label-loading-meters.1",
+    "de.label-equipment.2",
+    "de.label-customer-reference.2",
+    "de.signoff.3",
+    "de.role.3",
+    "de.sig-tel.1",
+    "de.sig-fax.1",
+    "de.sig-vat.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "STEINSTEBRM01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "steinkamp.example"
+    },
+    "invoice_party_code": {
+      "expected": "STEINSTEBRM01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "SO/2026/79689",
+      "basis": "mail",
+      "stated": true,
+      "surface": "SO/2026/79689"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "XTR",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "COIL TRAILER",
+      "basis": "mail",
+      "stated": true,
+      "surface": "Coilmulde"
+    },
+    "load_site_code": {
+      "expected": "DEBRM002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Steinkamp Stahl Werk Bremen, Industriestraße 122, 28197 Bremen, Deutschland"
+    },
+    "load_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": "nächste Woche"
+    },
+    "load_time": {
+      "expected": "14:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "14:00 Uhr"
+    },
+    "load_reference": {
+      "expected": "SO/2026/79689",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "GBBHX006",
+      "basis": "directory",
+      "stated": true,
+      "surface": "239 Harbour Road, B6 7JU Birmingham"
+    },
+    "unload_date": {
+      "expected": "2027-01-01",
+      "basis": "mail",
+      "stated": true,
+      "surface": "01.01.27"
+    },
+    "unload_time": {
+      "expected": "06:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "6:00 Uhr"
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "GALVANISED COILS",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "product_group": {
+      "expected": "STEEL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "COIL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "2",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "24000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "24to"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "mail",
+      "stated": true,
+      "surface": "13,6 ldm"
+    }
+  },
+  "challenges": [
+    "date_is_week"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "full",
+        "candidates": [
+          "DEBRM002"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "address",
+        "candidates": [
+          "GBBHX006"
+        ]
+      }
+    },
+    "load_date_kind": "vague",
+    "principal_named": true,
+    "sender_domain": "steinkamp.example",
+    "lane_last_order": "2026-10-28"
+  }
+}

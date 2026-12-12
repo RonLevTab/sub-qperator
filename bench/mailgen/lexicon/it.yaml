@@ -1,0 +1,158 @@
+lang: it
+calendar:
+  weekdays: [lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica]
+  weekdays_short: [lun, mar, mer, gio, ven, sab, dom]
+  months: [gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre]
+  months_short: [gen, feb, mar, apr, mag, giu, lug, ago, set, ott, nov, dic]
+  tomorrow: "domani"
+  on_weekday: "{day}"
+  date_prep: "il "
+  date_prep_weekday: ""
+  time_prep: "dalle "
+  decimal: ","
+phrases:
+  greeting: ["Buongiorno,", "Ciao,", "Salve,", "Buongiorno a tutti,"]
+  greeting_formal: ["Gentili Signori,", "Spettabile ditta,", "Gentili colleghi,", "Egregi Signori,"]
+  intro:
+    - "Vi preghiamo di organizzare il seguente trasporto:"
+    - "Desideriamo prenotare un camion per il carico sotto indicato."
+    - "Di seguito il nostro nuovo ordine di trasporto."
+    - "Potete organizzare il seguente trasporto?"
+  load_line:
+    - "Vi preghiamo di caricare presso {load}{when}{time}."
+    - "Potete ritirare presso {load}{when}{time}?"
+    - "La merce è pronta presso {load}{when}{time}."
+    - "Carico presso {load}{when}{time}."
+  load_usual:
+    - "Carico al solito indirizzo{when}{time}."
+    - "Ritiro come sempre{when}{time}."
+    - "Carico presso il solito luogo{when}{time}."
+    - "Stesso indirizzo di carico di sempre{when}{time}."
+  unload_line:
+    - "Consegna presso {unload}{when}{time}."
+    - "Va a {unload}{when}{time}."
+    - "Da consegnare presso {unload}{when}{time}."
+    - "Destinazione: {unload}{when}{time}."
+  unload_usual: ["Consegna al solito indirizzo{when}{time}.", "Stesso indirizzo di scarico dell'ultima volta{when}{time}."]
+  cargo_line: ["Merce: {cargo}.", "Carico: {cargo}.", "Si tratta di {cargo}.", "Dettagli: {cargo}."]
+  ref_line: ["Nostro riferimento: {v}", "Si prega di indicare il nostro ordine {v}.", "N. ordine {v}", "Rif. {v}"]
+  pickup_line:
+    - "Numero di ritiro: {v}"
+    - "L'autista deve comunicare il numero di ritiro {v}."
+    - "Riferimento di carico {v} da indicare al carico."
+  release_line: ["Numero di svincolo: {v}", "Svincolo {v} per il carico."]
+  delivery_line: ["DDT: {v}", "Numero di consegna {v} presso il destinatario."]
+  equipment_line: ["Tipo di mezzo: {v}.", "Mezzo richiesto: {v}.", "Ci serve: {v}."]
+  li_line: ["Tipo di carico: {v}.", "Si tratta di un {v}."]
+  ldm_line: ["Metri di carico: {v}.", "Occupa {v}."]
+  dev_equipment: ["Questa volta ci serve: {v}.", "Eccezionalmente: {v}."]
+  dev_fewer: ["Questa volta solo {v}.", "Solo {v} per questo carico."]
+  dev_half: ["Solo {v} questa volta.", "Carico più leggero: {v}."]
+  dev_groupage: ["Questo può viaggiare come {v}.", "Spedizione piccola, va bene {v}."]
+  when_vague: ["nella settimana {week}", "al più presto", "la prossima settimana", "asap"]
+  unload_open: ["Data di consegna da concordare.", "Vi preghiamo di comunicarci la data di consegna."]
+  closing: ["Grazie in anticipo.", "Grazie.", "Grazie per la collaborazione.", "Attendiamo conferma."]
+  signoff: ["Cordiali saluti,", "Distinti saluti,", "Saluti,", "Buona giornata,"]
+  form_title: ["ORDINE DI TRASPORTO", "Richiesta di prenotazione", "Modulo d'ordine"]
+  forward_note:
+    - "Per info, da prenotare."
+    - "Vedi sotto, potete pianificare?"
+    - "Da gestire, grazie."
+    - "Ordine cliente qui sotto."
+  forward_header:
+    - "---------- Messaggio inoltrato ---------\nDa: {from}\nData: {date}\nOggetto: {subject}\nA: {to}"
+    - "-----Messaggio originale-----\nDa: {from}\nInviato: {date}\nA: {to}\nOggetto: {subject}"
+  reply_header:
+    - "Il giorno {date} {from} ha scritto:"
+    - "-----Messaggio originale-----\nDa: {from}\nInviato: {date}\nOggetto: {subject}"
+  quoted_intro: ["Vi preghiamo di prenotare il prossimo carico:", "Il prossimo, per favore:", "Un altro carico per voi:"]
+  warehouse_named:
+    - "Per conto del nostro committente {principal} vi preghiamo di ritirare la seguente merce presso il nostro magazzino:"
+    - "Per il nostro cliente {principal} vi chiediamo di organizzare il seguente ritiro:"
+  warehouse_unnamed:
+    - "Per conto del nostro committente vi preghiamo di ritirare la seguente merce presso il nostro magazzino:"
+    - "Per il nostro cliente vi chiediamo di organizzare il seguente ritiro:"
+  dock_line: ["Carico alla baia {v}.", "Ribalta {v}, presentarsi in portineria."]
+  hours_line: ["Orari: {open} - {close}.", "Carichiamo tra le {open} e le {close}."]
+  ppe_line: ["Scarpe antinfortunistiche e gilet obbligatori.", "DPI obbligatori: scarpe, gilet, casco."]
+  announce_line: ["Si prega di preavvisare l'autista con 24 ore di anticipo.", "Comunicate la targa in anticipo, grazie."]
+  decoy: ["Nostra pratica: {v}", "Offerta {v}", "Contratto n. {v}", "DDT precedente {v}", "Commessa {v}",
+          "Rif. magazzino {v}"]
+  disclaimer:
+    - "Questo messaggio e gli eventuali allegati sono riservati e destinati esclusivamente al destinatario. Se lo avete ricevuto per errore, vi preghiamo di informare il mittente e di cancellarlo."
+    - "Tutti i nostri servizi sono regolati dalle nostre condizioni generali. Questo messaggio può contenere informazioni riservate."
+  iphone: ["Inviato da iPhone"]
+  role: ["Ufficio logistica", "Customer service", "Pianificazione trasporti", "Ufficio spedizioni", "Responsabile supply chain"]
+  alias_plant: ["il nostro stabilimento di {city}", "la nostra sede di {city}"]
+  subject_ref: ["Ordine di trasporto {ref}", "Ordine {ref}", "Prenotazione {ref}", "Ritiro {ref}"]
+  subject_route: ["Camion {load} - {unload}", "Nuovo carico {load} > {unload}", "Trasporto {load} / {unload}"]
+  subject_plain: ["Richiesta di trasporto", "Nuova prenotazione", "Serve un camion"]
+  sig_tel: ["Tel.", "Telefono"]
+  sig_fax: ["Fax"]
+  sig_vat: ["P.IVA"]
+  fwd_prefix: ["I:", "Fwd:"]
+  re_prefix: ["R:", "Re:"]
+  label_customer_reference: ["Nostro riferimento", "N. ordine", "Rif. ordine"]
+  label_load_site: ["Luogo di carico", "Indirizzo di ritiro", "Carico"]
+  label_load_date: ["Data di carico", "Data di ritiro"]
+  label_load_time: ["Ora di carico", "Carico dalle"]
+  label_load_reference: ["N. di ritiro", "Rif. carico"]
+  label_unload_site: ["Luogo di consegna", "Indirizzo di consegna", "Destinatario"]
+  label_unload_date: ["Data di consegna", "Data di scarico"]
+  label_unload_time: ["Ora di consegna", "Scarico dalle"]
+  label_unload_reference: ["DDT", "Rif. consegna"]
+  label_goods: ["Merce", "Descrizione merce", "Prodotto"]
+  label_package: ["Colli", "Imballo"]
+  label_weight: ["Peso lordo", "Peso"]
+  label_loading_meters: ["Metri di carico", "LDM"]
+  label_equipment: ["Mezzo", "Tipo di mezzo"]
+  label_load_indicator: ["Tipo di carico", "Completo/groupage"]
+vocab:
+  equipment:
+    13.6 TAUTLINER: ["centinato", "telonato", "bilico centinato"]
+    13.6 MEGA: ["mega", "mega trailer"]
+    13.6 REEFER: ["frigo", "camion frigorifero"]
+    45FT BOX: ["cassa 45 piedi", "box 45'"]
+    COIL TRAILER: ["coil trailer", "pianale con buca coil"]
+    WALKING FLOOR: ["piano mobile", "walking floor"]
+    BULK TIPPER: ["ribaltabile", "vasca ribaltabile"]
+    7.7 BOX: ["motrice 7,7 m", "motrice"]
+  load_indicator:
+    FTL: ["carico completo", "completo", "FTL"]
+    LTL: ["groupage", "collettame", "LTL"]
+  package:
+    PLT: ["pallet|pallet", "bancale|bancali"]
+    LOAD: ["carico sfuso|carichi sfusi"]
+    BAG: ["sacco|sacchi"]
+    BIGBAG: ["big bag|big bag"]
+    IBC: ["cisternetta|cisternette", "IBC|IBC"]
+    DRUM: ["fusto|fusti"]
+    COIL: ["coil|coil", "rotolo|rotoli"]
+    ROLL: ["bobina|bobine"]
+    CRATE: ["cassa|casse", "gabbia|gabbie"]
+    PCS: ["pezzo|pezzi"]
+  goods:
+    granulate: ["granulo", "granuli plastici"]
+    powder: ["polvere", "pigmenti"]
+    liquid: ["prodotti chimici", "liquidi"]
+    pasta: ["pasta", "pasta secca"]
+    frozen: ["surgelati"]
+    chilled: ["prodotti freschi", "latticini"]
+    food: ["alimentari", "prodotti alimentari"]
+    drinks: ["bevande"]
+    paper: ["carta", "bobine di carta"]
+    board: ["cartone", "imballaggi"]
+    coils: ["coil", "rotoli di acciaio"]
+    steel: ["acciaio", "prodotti siderurgici"]
+    tiles: ["piastrelle"]
+    building: ["materiali edili"]
+    bulk: ["rinfusa", "inerti"]
+    furniture: ["mobili"]
+    retail: ["merce varia", "beni di consumo"]
+    fertilizer: ["fertilizzante", "concime"]
+    feed: ["mangimi"]
+    biomass: ["pellet", "cippato"]
+    grain: ["cereali", "grano"]
+    potatoes: ["patate", "patate da semina"]
+    parts: ["ricambi", "componenti auto"]
+    tyres: ["pneumatici"]

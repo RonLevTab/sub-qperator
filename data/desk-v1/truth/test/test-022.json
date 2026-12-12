@@ -1,0 +1,200 @@
+{
+  "mail_id": "test-022",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-07T08:44:34+01:00",
+  "sender": "Luca Russo <luca.russo@verone-food.example>",
+  "customer_code": "VERONFOOPCZ01",
+  "lane": [
+    "ITPCZ002",
+    "BEHSL001"
+  ],
+  "style": "short",
+  "language": "it",
+  "template_ids": [
+    "it.when-vague.1",
+    "it.goods-food.2",
+    "it.load-indicator-ltl.2",
+    "it.subject-ref.1",
+    "it.greeting.2",
+    "it.load-line.2",
+    "it.unload-line.4",
+    "it.dev-groupage.1",
+    "it.cargo-line.1",
+    "it.ref-line.2",
+    "it.iphone.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "VERONFOOPCZ01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "verone-food.example"
+    },
+    "invoice_party_code": {
+      "expected": "VERONFOOPCZ01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "43695538",
+      "basis": "mail",
+      "stated": true,
+      "surface": "43695538"
+    },
+    "office_code": {
+      "expected": "ANR",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "IMP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "LTL",
+      "basis": "mail",
+      "stated": true,
+      "surface": "collettame"
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "ITPCZ002",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Verone Food Stabilimento Piacenza, Piacenza"
+    },
+    "load_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": "nella settimana 50"
+    },
+    "load_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "43695538",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "BEHSL001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Merhoeve"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "BEET SUGAR HQ",
+      "basis": "habit",
+      "stated": false,
+      "surface": "prodotti alimentari"
+    },
+    "product_group": {
+      "expected": "FOOD",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "BIGBAG",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "24",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "6000",
+      "basis": "mail",
+      "stated": true,
+      "surface": "6 t"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "drifted_habit",
+    "mail_overrides_habit",
+    "date_is_week"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "ITPCZ002"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "abbrev",
+        "candidates": [
+          "BEHSL001"
+        ]
+      }
+    },
+    "load_date_kind": "vague",
+    "principal_named": true,
+    "sender_domain": "verone-food.example",
+    "drift": [
+      {
+        "kind": "goods_rename",
+        "field": "goods_description",
+        "day": "2026-08-25",
+        "new": "BEET SUGAR HQ",
+        "history_mode": "BEET SUGAR"
+      }
+    ],
+    "lane_last_order": "2026-11-10",
+    "overrides": {
+      "load_indicator": {
+        "stated": "LTL",
+        "habit": "FTL"
+      },
+      "gross_weight_kg": {
+        "stated": "6000",
+        "habit": "24000"
+      }
+    }
+  }
+}

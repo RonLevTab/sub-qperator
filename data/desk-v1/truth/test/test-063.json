@@ -1,0 +1,200 @@
+{
+  "mail_id": "test-063",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-09T10:02:41+01:00",
+  "sender": "Nicolas Rousseau <nicolas.rousseau@roslieu.example>",
+  "customer_code": "ROSLIPAPNAM01",
+  "lane": [
+    "BEKAL004",
+    "GBFXT003"
+  ],
+  "style": "quoted:formal",
+  "language": "fr",
+  "template_ids": [
+    "fr.subject-plain.2",
+    "fr.greeting-formal.3",
+    "fr.intro.2",
+    "fr.load-usual.4",
+    "fr.label-load-reference.2",
+    "fr.label-unload-site.2",
+    "fr.label-goods.3",
+    "fr.label-weight.2",
+    "fr.label-customer-reference.2",
+    "fr.closing.3",
+    "fr.signoff.4",
+    "fr.role.2",
+    "fr.sig-tel.2",
+    "fr.sig-vat.2",
+    "fr.disclaimer.2",
+    "fr.subject-plain.1",
+    "fr.goods-board.2",
+    "fr.load-line.4",
+    "fr.unload-line.3",
+    "fr.cargo-line.4",
+    "fr.ref-line.4",
+    "fr.quoted-intro.1",
+    "fr.reply-header.2",
+    "fr.re-prefix.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "ROSLIPAPNAM01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "roslieu.example"
+    },
+    "invoice_party_code": {
+      "expected": "ROSLIPAPNAM01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "4550716773",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4550716773"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "KA1",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 TAUTLINER",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEKAL004",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_date": {
+      "expected": "2026-12-17",
+      "basis": "mail",
+      "stated": true,
+      "surface": "17/12"
+    },
+    "load_time": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "PU089831",
+      "basis": "mail",
+      "stated": true,
+      "surface": "PU089831"
+    },
+    "unload_site_code": {
+      "expected": "GBFXT003",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Lynfield Retail DC, 169 Mill Lane, IP11 3SY Felixstowe, Royaume-Uni"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "07:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "CORRUGATED BOXES",
+      "basis": "mail",
+      "stated": true,
+      "surface": "CORRUGATED BOXES"
+    },
+    "product_group": {
+      "expected": "PAPER/PACK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PLT",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_count": {
+      "expected": "33",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "gross_weight_kg": {
+      "expected": "8450",
+      "basis": "mail",
+      "stated": true,
+      "surface": "8 450 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "drifted_habit",
+    "quoted_stale_order"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "unload_site_code": {
+        "kind": "full",
+        "candidates": [
+          "GBFXT003"
+        ]
+      }
+    },
+    "load_date_kind": "absolute",
+    "principal_named": true,
+    "sender_domain": "roslieu.example",
+    "drift": [
+      {
+        "kind": "equipment_switch",
+        "field": "equipment_type",
+        "day": "2026-08-21",
+        "new": "13.6 TAUTLINER",
+        "history_mode": "13.6 MEGA"
+      }
+    ],
+    "lane_last_order": "2026-10-14",
+    "stale_order": {
+      "order_no": "SF410681",
+      "customer_reference": "4598316162"
+    }
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "mail_id": "test-007",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-04T11:12:04+01:00",
+  "sender": "Tom Jansen <tom.jansen@netehoeve-warehousing.example>",
+  "customer_code": "LIPPBAUTKOE01",
+  "lane": [
+    "BEMEC001",
+    "DELUD003"
+  ],
+  "style": "warehouse",
+  "language": "nl",
+  "template_ids": [
+    "nl.goods-tyres.1",
+    "nl.package-pcs.1",
+    "nl.subject-plain.2",
+    "nl.greeting-formal.2",
+    "nl.warehouse-named.2",
+    "nl.label-load-site.1",
+    "nl.label-load-date.2",
+    "nl.label-unload-site.2",
+    "nl.label-unload-time.1",
+    "nl.label-goods.2",
+    "nl.label-package.1",
+    "nl.label-weight.2",
+    "nl.label-customer-reference.2",
+    "nl.announce-line.2",
+    "nl.decoy.2",
+    "nl.unload-open.2",
+    "nl.signoff.1",
+    "nl.role.5",
+    "nl.sig-tel.2",
+    "nl.sig-fax.1",
+    "nl.disclaimer.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+    "customer_code": {
+      "expected": "LIPPBAUTKOE01",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Lippbrink Automotive GmbH"
+    },
+    "invoice_party_code": {
+      "expected": "LIPPBAUTKOE01",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "customer_reference": {
+      "expected": "26-63016",
+      "basis": "mail",
+      "stated": true,
+      "surface": "26-63016"
+    },
+    "office_code": {
+      "expected": "GNK",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "department_code": {
+      "expected": "EXP",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "load_indicator": {
+      "expected": "FTL",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "equipment_type": {
+      "expected": "13.6 MEGA",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_site_code": {
+      "expected": "BEMEC001",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Netehoeve Warehousing (Mechelen)"
+    },
+    "load_date": {
+      "expected": "2026-12-09",
+      "basis": "mail",
+      "stated": true,
+      "surface": "op woensdag"
+    },
+    "load_time": {
+      "expected": "10:00",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "load_reference": {
+      "expected": "26-63016",
+      "basis": "rule",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_site_code": {
+      "expected": "DELUD003",
+      "basis": "directory",
+      "stated": true,
+      "surface": "Wupphagen Baustoffhandel (Ludwigshafen)"
+    },
+    "unload_date": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "unload_time": {
+      "expected": "06:00",
+      "basis": "mail",
+      "stated": true,
+      "surface": "6u00"
+    },
+    "unload_reference": {
+      "expected": "",
+      "basis": "none",
+      "stated": false,
+      "surface": ""
+    },
+    "goods_description": {
+      "expected": "PASSENGER CAR TYRES",
+      "basis": "habit",
+      "stated": false,
+      "surface": "banden"
+    },
+    "product_group": {
+      "expected": "AUTOMOTIVE",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    },
+    "package_type": {
+      "expected": "PCS",
+      "basis": "mail",
+      "stated": true,
+      "surface": "stuks"
+    },
+    "package_count": {
+      "expected": "600",
+      "basis": "mail",
+      "stated": true,
+      "surface": "600 stuks"
+    },
+    "gross_weight_kg": {
+      "expected": "4040",
+      "basis": "mail",
+      "stated": true,
+      "surface": "4.040 kg"
+    },
+    "loading_meters": {
+      "expected": "13.6",
+      "basis": "habit",
+      "stated": false,
+      "surface": ""
+    }
+  },
+  "challenges": [
+    "sender_not_customer",
+    "new_lane",
+    "reference_shape",
+    "relative_date",
+    "unseen_template"
+  ],
+  "challenge_detail": {
+    "sites": {
+      "load_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "BEMEC001"
+        ]
+      },
+      "unload_site_code": {
+        "kind": "name_city",
+        "candidates": [
+          "DELUD003"
+        ]
+      }
+    },
+    "load_date_kind": "relative",
+    "principal_named": true,
+    "sender_domain": "netehoeve-warehousing.example",
+    "lane_last_order": "",
+    "decoys": [
+      "AWB 059-84042561"
+    ],
+    "unseen_ids": [
+      "nl.greeting-formal.2"
+    ]
+  }
+}
