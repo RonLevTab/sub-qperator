@@ -7,13 +7,13 @@ Anything uncertain goes on to Savant: dropping a real order costs more than one 
 from __future__ import annotations
 
 import os
-import random
 import time
 from typing import Literal, Protocol
 
 import httpx
 from pydantic import BaseModel
 
+from contextdesk.engine.client import backoff, subq_url
 from contextdesk.types import Mail
 
 CATEGORIES: dict[str, str] = {
@@ -28,6 +28,7 @@ CATEGORIES: dict[str, str] = {
 ORDER_CATEGORIES = frozenset({"transport_order", "order_change"})
 QUESTION = "What is this email, sent to a freight forwarder's order desk?"
 MAX_STATE_CHARS = 60_000
+ATTEMPTS = 4
 
 
 class Triage(BaseModel):
@@ -47,6 +48,12 @@ class Classifier(Protocol):
 def state_of(mail: Mail) -> str:
     names = ", ".join(a.filename for a in mail.attachments) or "none"
     return f"Attachments: {names}\n{mail.text()}"[:MAX_STATE_CHARS]
+
+
+def failed(exc: Exception, model: str) -> Triage:
+    """No answer: the mail is read, since dropping a real order costs more than one extra reading."""
+    return Triage(decision="order", category="unknown", confidence=0.0, order_probability=1.0,
+                  reason=f"Triage failed ({type(exc).__name__}), so the mail is read.", model=model)
 
 
 def decide(category: str, confidence: float, probabilities: dict[str, float], model: str, *, min_order_share: float) -> Triage:
@@ -77,7 +84,7 @@ class SnapClassifier:
     ) -> None:
         self.model = model
         self.min_order_share = min_order_share
-        self._url = (base_url or os.environ.get("SUBQ_BASE_URL", "https://api.subq.ai/v1")).rstrip("/") + "/systemone"
+        self._url = subq_url(base_url) + "/systemone"
         self._http = httpx.Client(
             timeout=timeout_s, headers={"Authorization": f"Bearer {api_key or os.environ['SUBQ_API_KEY']}"}
         )
@@ -91,25 +98,21 @@ class SnapClassifier:
         started = time.monotonic()
         try:
             answer = self._post(body)["answers"]["kind"]
-        except (httpx.HTTPError, KeyError, ValueError) as exc:
-            return Triage(
-                decision="order", category="unknown", confidence=0.0, order_probability=1.0,
-                reason=f"Triage failed ({type(exc).__name__}), so the mail is read.", model=self.model,
-                latency_ms=int((time.monotonic() - started) * 1000),
+            triage = decide(
+                answer["choice"], float(answer.get("confidence", 0.0)), answer.get("probabilities", {}), self.model,
+                min_order_share=self.min_order_share,
             )
-        triage = decide(
-            answer["choice"], float(answer.get("confidence", 0.0)), answer.get("probabilities", {}), self.model,
-            min_order_share=self.min_order_share,
-        )
+        except (httpx.HTTPError, KeyError, ValueError) as exc:
+            triage = failed(exc, self.model)
         triage.latency_ms = int((time.monotonic() - started) * 1000)
         return triage
 
     def _post(self, body: dict) -> dict:
-        for attempt in range(4):
-            response = self._http.post(self._url, json=body)
+        response = self._http.post(self._url, json=body)
+        for attempt in range(1, ATTEMPTS):
             if response.status_code != 429 and response.status_code < 500:
-                response.raise_for_status()
-                return response.json()
-            time.sleep(min(20.0, 2.0 * 2**attempt) * random.uniform(0.6, 1.0))
+                break
+            time.sleep(backoff(attempt))
+            response = self._http.post(self._url, json=body)
         response.raise_for_status()
         return response.json()

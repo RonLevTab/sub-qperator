@@ -8,7 +8,6 @@ entry, the field's ``role`` and its ``fill`` names.
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -17,6 +16,7 @@ from typing import Any
 from pydantic import BaseModel
 
 from contextdesk.fieldtypes import canonical
+from contextdesk.files import safe_name
 from contextdesk.render import basic, custom, iftmin, tms_xml
 from contextdesk.render.custom import TemplateProblem
 from contextdesk.types import Evidence, FieldDef, Mail, OutputDef, Profile
@@ -32,7 +32,6 @@ MEDIA_TYPES: dict[str, str] = {
     "txt": "text/plain",
     "html": "text/html",
 }
-_UNSAFE_NAME = re.compile(r'[\x00-\x1f<>:"/\\|?*]+')
 
 
 @dataclass
@@ -143,8 +142,8 @@ def render_all(profile: Profile, context: Context, *, templates_dir: Path) -> li
 
 def _filename(pattern: str, order_no: str, ext: str) -> str:
     """One file name, never a path, whatever the pattern or the order number hold."""
-    name = _UNSAFE_NAME.sub("_", pattern.replace("{order_no}", order_no).replace("{ext}", ext)).strip(" .")
-    return name or _UNSAFE_NAME.sub("_", f"{order_no}.{ext}")
+    name = pattern.replace("{order_no}", order_no).replace("{ext}", ext)
+    return safe_name(name, safe_name(f"{order_no}.{ext}", f"order.{ext}"))
 
 
 __all__ = ["Context", "RenderedFile", "TemplateProblem", "build_context", "render", "render_all"]

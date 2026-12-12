@@ -2,10 +2,12 @@ from __future__ import annotations
 
 from datetime import date, time
 from decimal import Decimal
+from typing import get_args
 
 import pytest
 
 from contextdesk.fieldtypes import (
+    TYPES,
     Unreadable,
     canonical,
     parse,
@@ -16,8 +18,14 @@ from contextdesk.fieldtypes import (
     read_time,
     read_weight,
 )
+from contextdesk.types import FieldType
 
 REF = date(2026, 12, 1)
+
+
+def test_every_field_type_has_one_entry_in_the_registry() -> None:
+    assert list(TYPES) == list(get_args(FieldType))
+    assert all(spec.form.endswith(".") for spec in TYPES.values())
 
 
 @pytest.mark.parametrize(

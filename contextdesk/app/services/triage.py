@@ -11,18 +11,13 @@ from contextdesk.app.repositories.orders import OrderRepo
 from contextdesk.app.repositories.runs import RunRepo
 from contextdesk.app.repositories.settings import SettingsRepo
 from contextdesk.app.shared.logging import logger
-from contextdesk.engine.triage import Classifier, Triage
+from contextdesk.engine.triage import Classifier, failed
 
 log = logger("triage")
 
 
 # what an operator adds by hand is an order by intent; triage is for mailboxes
 BY_HAND = frozenset({"paste", "typed", "document"})
-
-
-def failed(exc: Exception, model: str) -> Triage:
-    return Triage(decision="order", category="unknown", confidence=0.0, order_probability=1.0,
-                  reason=f"Triage failed ({type(exc).__name__}), so the mail is read.", model=model)
 
 
 class Triager:

@@ -7,6 +7,7 @@ canonical forms Savant must answer in, so it copies forms instead of converting 
 
 from __future__ import annotations
 
+import base64
 import csv
 import hashlib
 import io
@@ -14,9 +15,10 @@ import json
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
+from contextdesk.engine.limits import BYTES_PER_FILE_TOKEN, estimate_tokens
 from contextdesk.engine.schema import value_form
 from contextdesk.fieldtypes import canonical
-from contextdesk.types import Desk, FieldDef, Mail, Profile
+from contextdesk.types import Attachment, Desk, Mail, Profile
 
 PROMPT_VERSION = "4"
 
@@ -45,6 +47,9 @@ ORIGIN_TEXT = {
 }
 
 
+Part = tuple[str, str]  # a titled part of a block, under the section it counts in
+
+
 @dataclass
 class Request:
     messages: list[dict[str, Any]]
@@ -53,6 +58,8 @@ class Request:
     history_format: str
     block_chars: dict[str, int] = field(default_factory=dict)
     history_rows: int = 0
+    est_tokens: int = 0
+    moving_chars: dict[str, int] = field(default_factory=dict)  # recent, corrections, pointer
 
 
 def field_list(profile: Profile) -> str:
@@ -126,52 +133,79 @@ def render_history(profile: Profile, rows: list[dict[str, Any]], fmt: HistoryFor
     return "\n\n".join(blocks)
 
 
-def stable_block(profile: Profile, desk: Desk, fmt: HistoryFormat = "csv") -> str:
-    parts = [field_list(profile)]
+def joined(parts: list[Part]) -> str:
+    return "\n\n".join(text for _, text in parts)
+
+
+def part_chars(parts: list[Part]) -> dict[str, int]:
+    """Characters of each section, its titles included, the blank lines between parts not."""
+    sizes: dict[str, int] = {}
+    for section, text in parts:
+        sizes[section] = sizes.get(section, 0) + len(text)
+    return sizes
+
+
+def stable_parts(profile: Profile, desk: Desk, fmt: HistoryFormat = "csv") -> list[Part]:
+    parts = [("fields", field_list(profile))]
     for table in profile.directories:
         rows = sorted(desk.directories.get(table.name, []), key=lambda r: str(r.get(table.key)))
-        parts.append(f"## Directory: {table.name}\n{table.description}\n{_csv(_columns(rows, [table.key]), rows)}")
+        parts.append(("directories",
+                      f"## Directory: {table.name}\n{table.description}\n{_csv(_columns(rows, [table.key]), rows)}"))
     history = profile.history
     if history is not None:
         if desk.history:
-            body = render_history(profile, desk.history, fmt)
-            parts.append(
-                f"## History: {history.name}, {desk.history_scope} ({len(desk.history)} orders)\n{history.description}\n{body}"
-            )
+            title = f"## History: {history.name}, {desk.history_scope} ({len(desk.history)} orders)"
+            parts.append(("history", f"{title}\n{history.description}\n{render_history(profile, desk.history, fmt)}"))
         else:
-            parts.append(f"## History: {history.name}\nNo past orders are given for this mail.")
-    return "\n\n".join(parts)
+            parts.append(("history", f"## History: {history.name}\nNo past orders are given for this mail."))
+    return parts
 
 
-def moving_block(profile: Profile, desk: Desk) -> str:
-    parts: list[str] = []
+def stable_block(profile: Profile, desk: Desk, fmt: HistoryFormat = "csv") -> str:
+    return joined(stable_parts(profile, desk, fmt))
+
+
+def moving_parts(profile: Profile, desk: Desk) -> list[Part]:
+    parts: list[Part] = []
     if desk.recent:
         columns = history_columns(profile)
-        parts.append(f"## Orders approved since the history above ({len(desk.recent)})\n{_csv(columns, desk.recent)}")
+        parts.append(("recent",
+                      f"## Orders approved since the history above ({len(desk.recent)})\n{_csv(columns, desk.recent)}"))
     if desk.corrections:
         rows = [c.model_dump(mode="json") for c in desk.corrections]
         columns = ["order_no", "customer_code", "field", "model_value", "human_value", "at"]
-        parts.append(f"## Operator corrections: what the desk changed in earlier readings\n{_csv(columns, rows)}")
-    if desk.focus:
-        parts.extend(pointer(profile, desk))
-    return "\n\n".join(parts)
+        parts.append(("corrections",
+                      f"## Operator corrections: what the desk changed in earlier readings\n{_csv(columns, rows)}"))
+    if desk.pointer:
+        parts.extend(("pointer", text) for text in pointer_parts(profile, desk))
+    return parts
 
 
-def pointer(profile: Profile, desk: Desk) -> list[str]:
+def _record_columns(profile: Profile) -> list[str]:
+    """A customer record as the pointer names it: its code, then its name, city and country."""
+    key, customers = profile.customer_key, profile.customers
+    if key is None or customers is None:
+        return []
+    fill = profile.field(key).fill
+    return [customers.key, *(fill[s] for s in ("name", "city", "country") if s in fill)]
+
+
+def pointer_parts(profile: Profile, desk: Desk) -> list[str]:
     """The sender's newest orders, newest first, then the other past orders like the mail."""
+    table = profile.history
+    assert table is not None
     columns = history_columns(profile)
-    codes = {str(r.get("code")) for r in desk.sender}
+    record = _record_columns(profile)
+    codes = {str(r.get(record[0])) for r in desk.sender_records} if record else set()
     own = sorted(
-        (r for r in desk.focus if r.get("customer_code") in codes),
-        key=lambda r: (str(r.get("order_date")), str(r.get("order_no"))),
+        (r for r in desk.pointer if r.get(table.customer) in codes),
+        key=lambda r: (str(r.get(table.date)), str(r.get(table.key))),
         reverse=True,
     )
-    rest = [r for r in desk.focus if r.get("customer_code") not in codes]
+    rest = [r for r in desk.pointer if r.get(table.customer) not in codes]
     parts = []
-    if desk.sender:
-        names = "; ".join(
-            ", ".join(str(r.get(k)) for k in ("code", "name", "city", "country") if r.get(k)) for r in desk.sender
-        )
+    if desk.sender_records:
+        names = "; ".join(", ".join(str(r.get(k)) for k in record if r.get(k)) for r in desk.sender_records)
         parts.append(f"## The sender\nThe mail's address is in the directory as: {names}.")
     if own:
         parts.append(f"## The sender's newest orders ({len(own)}), newest first\n{_csv(columns, own)}")
@@ -189,20 +223,21 @@ def mail_block(mail: Mail, note: str | None = None, previous: list[dict[str, Any
     if previous is not None:
         parts.append(f"## Your previous reading of this mail\n{json.dumps(previous, ensure_ascii=False)}")
     if note:
-        parts.append(f"## The operator's note on that reading\n{note}")
+        parts.append(f"## The operator's note on {'that reading' if previous is not None else 'this mail'}\n{note}")
     parts.append("Fill the orders this mail asks for.")
     return "\n\n".join(parts)
 
 
+def _files(mail: Mail, blobs: dict[str, bytes] | None) -> list[tuple[Attachment, bytes]]:
+    """The attachments Savant reads itself (PDF, Word, images), with their bytes."""
+    return [(a, blobs[a.sha256]) for a in mail.attachments if a.to_model and blobs and a.sha256 in blobs]
+
+
 def file_parts(mail: Mail, blobs: dict[str, bytes] | None) -> list[dict[str, Any]]:
     """PDF, Word and image attachments travel as file parts, so Savant reads them itself."""
-    import base64
-
     parts: list[dict[str, Any]] = []
-    for a in mail.attachments:
-        if not a.to_model or not blobs or a.sha256 not in blobs:
-            continue
-        data = base64.b64encode(blobs[a.sha256]).decode("ascii")
+    for a, payload in _files(mail, blobs):
+        data = base64.b64encode(payload).decode("ascii")
         if a.content_type.startswith("image/"):
             parts.append({"type": "image_url", "image_url": {"url": f"data:{a.content_type};base64,{data}"}})
         else:
@@ -222,7 +257,8 @@ def build_messages(
     stable: str | None = None,
 ) -> Request:
     stable_text = stable if stable is not None else stable_block(profile, desk, history_format)
-    moving = moving_block(profile, desk)
+    moved = moving_parts(profile, desk)
+    moving = joined(moved)
     tail = mail_block(mail, note, previous)
     messages: list[dict[str, Any]] = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": stable_text}]
     if moving:
@@ -230,15 +266,15 @@ def build_messages(
     files = file_parts(mail, blobs)
     messages.append({"role": "user", "content": [{"type": "text", "text": tail}, *files] if files else tail})
     key = hashlib.sha256((PROMPT_VERSION + SYSTEM + stable_text).encode("utf-8")).hexdigest()[:32]
+    chars = {"system": len(SYSTEM), "stable": len(stable_text), "moving": len(moving), "mail": len(tail)}
+    file_tokens = sum(len(payload) // BYTES_PER_FILE_TOKEN for _, payload in _files(mail, blobs))
     return Request(
         messages=messages,
         cache_key=f"cd-{key}",
         prompt_version=PROMPT_VERSION,
         history_format=history_format,
-        block_chars={"system": len(SYSTEM), "stable": len(stable_text), "moving": len(moving), "mail": len(tail)},
+        block_chars=chars,
         history_rows=len(desk.history),
+        est_tokens=estimate_tokens(sum(chars.values())) + file_tokens,
+        moving_chars=part_chars(moved),
     )
-
-
-def describe_field(field: FieldDef) -> str:
-    return f"{field.key}: {value_form(field)}"

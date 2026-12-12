@@ -9,17 +9,9 @@ from typing import Any
 from pydantic import BaseModel, ValidationError
 
 from contextdesk.app.shared.errors import FieldError, Invalid
-from contextdesk.fieldtypes import canonical
+from contextdesk.engine.checks import Codes, required, value_flags
+from contextdesk.fieldtypes import TYPES, canonical
 from contextdesk.types import FieldDef, Flag, Profile
-
-STRING_TYPES = ("text", "reference", "code", "enum")
-
-
-def customer_key(profile: Profile) -> str | None:
-    history = profile.history
-    if history is not None and history.customer in profile.keys:
-        return history.customer
-    return next((f.key for f in profile.fields if f.role == "customer"), None)
 
 
 def typed(profile: Profile, data: dict[str, Any] | None) -> dict[str, Any]:
@@ -49,21 +41,11 @@ def first_set(*candidates: dict[str, Any] | None) -> dict[str, Any]:
     return next((c for c in candidates if c is not None), {})
 
 
-def check(field: FieldDef, value: Any, codes: dict[str, dict[str, str]]) -> tuple[Any, Flag | None]:
-    """The checks an approved value must pass; a code comes back in its directory's spelling."""
-    if value is None:
-        return None, Flag(code="required_empty", message="A mandatory field is empty.") if field.required else None
-    if field.type == "code" and field.table:
-        known = codes.get(field.table, {}).get(str(value).casefold())
-        if known is None:
-            return value, Flag(code="unknown_code", message=f"{value} is not a code in {field.table}.")
-        value = known
-    numeric = isinstance(value, int | Decimal) and not isinstance(value, bool)
-    if numeric and ((field.min is not None and value < field.min) or (field.max is not None and value > field.max)):
-        return value, Flag(code="out_of_range", message=f"{canonical(value)} is outside the allowed range.")
-    if isinstance(value, str) and field.max_length and len(value) > field.max_length:
-        return value, Flag(code="too_long", message=f"Longer than {field.max_length} characters.")
-    return value, None
+def check(field: FieldDef, value: Any, codes: Codes) -> tuple[Any, list[Flag]]:
+    """The engine's checks of a value a person gave; a code comes back in its directory's spelling."""
+    value, flags = value_flags(field, value, codes)
+    missing = required(field, value)
+    return value, [*flags, missing] if missing else flags
 
 
 def _read(field: FieldDef, model: type[BaseModel], raw: Any) -> tuple[Any, str | None]:
@@ -72,7 +54,7 @@ def _read(field: FieldDef, model: type[BaseModel], raw: Any) -> tuple[Any, str |
         raw = raw.strip()
     if raw is None or raw == "":
         return None, None
-    if field.type in STRING_TYPES and isinstance(raw, int | float) and not isinstance(raw, bool):
+    if TYPES[field.type].model is str and isinstance(raw, int | float) and not isinstance(raw, bool):
         raw = str(raw)
     if field.type == "enum":
         match = next((v for v in field.values if v.casefold() == str(raw).casefold()), None)
@@ -83,7 +65,7 @@ def _read(field: FieldDef, model: type[BaseModel], raw: Any) -> tuple[Any, str |
         return None, exc.errors()[0]["msg"]
 
 
-def validate(profile: Profile, data: dict[str, Any], codes: dict[str, dict[str, str]] | None = None) -> dict[str, Any]:
+def validate(profile: Profile, data: dict[str, Any], codes: Codes | None = None) -> dict[str, Any]:
     """Typed values from the review form. With ``codes`` (to approve) every check must pass too."""
     model = profile.order_model()
     errors = [FieldError(("body", "values", k), "Not a field of this profile.", "unknown_field")
@@ -94,9 +76,8 @@ def validate(profile: Profile, data: dict[str, Any], codes: dict[str, dict[str, 
         if problem is not None:
             errors.append(FieldError(("body", "values", field.key), problem, "type"))
         elif codes is not None:
-            value, flag = check(field, value, codes)
-            if flag is not None:
-                errors.append(FieldError(("body", "values", field.key), flag.message, flag.code))
+            value, flags = check(field, value, codes)
+            errors += [FieldError(("body", "values", field.key), flag.message, flag.code) for flag in flags]
         values[field.key] = value
     if errors:
         raise Invalid("Some values cannot be saved.", errors)

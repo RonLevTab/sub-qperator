@@ -7,12 +7,13 @@ from collections.abc import Callable
 from jinja2 import TemplateSyntaxError
 
 from contextdesk.app.models import AppSettings
-from contextdesk.app.repositories.files import SetupFiles, plain_name
+from contextdesk.app.repositories.files import SetupFiles
 from contextdesk.app.repositories.orders import OrderRepo
 from contextdesk.app.repositories.settings import SettingsRepo
 from contextdesk.app.schemas import ProfileOut, TemplateOut
 from contextdesk.app.shared.errors import BadTemplate, FieldError, Invalid, NotFound, unique_names
 from contextdesk.engine.prompt import field_list
+from contextdesk.files import plain_name
 from contextdesk.profile import profile_hash
 from contextdesk.render.custom import environment
 from contextdesk.types import OutputDef, Profile

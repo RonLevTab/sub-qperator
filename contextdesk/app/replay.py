@@ -65,13 +65,13 @@ class ReplayClient:
         return sum(1 for _ in self.folder.glob("*.json")) if self.folder.is_dir() else 0
 
     def complete(self, messages: list[dict[str, Any]], *, response_format: dict[str, Any] | None, effort: str,
-                 max_tokens: int, cache_key: str | None, metadata: dict[str, str] | None = None) -> RawAnswer:
+                 max_tokens: int, cache_key: str | None) -> RawAnswer:
         record = self._find(key_of(_mail_text(messages)))
         if record is None:
-            return RawAnswer(None, None, None, {}, 0, 1, self.model, error="No recorded reading for this mail.",
-                             extra={"replayed": True})
-        return RawAnswer(record.content, record.reasoning, record.finish_reason, record.usage, record.latency_ms,
-                         record.attempts, record.model, extra={"replayed": True, "run_id": record.run_id})
+            return RawAnswer(model=self.model, error="No recorded reading for this mail.", extra={"replayed": True})
+        return RawAnswer(content=record.content, reasoning=record.reasoning, finish_reason=record.finish_reason,
+                         usage=record.usage, latency_ms=record.latency_ms, attempts=record.attempts,
+                         model=record.model, extra={"replayed": True, "run_id": record.run_id})
 
     def _find(self, key: str) -> ReplayRecord | None:
         path = self.folder / f"{key}.json"

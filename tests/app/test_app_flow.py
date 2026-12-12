@@ -4,10 +4,15 @@ from __future__ import annotations
 
 import json
 
+import pytest
 from appkit import PASTED, FakeClient, eml, text_of
 from fastapi.testclient import TestClient
 
 from contextdesk.app.container import Services
+from contextdesk.app.services import health as health_module
+from contextdesk.app.services.reading import readable
+from contextdesk.engine.client import KEY_REFUSED, RATE_LIMITED, TIMED_OUT, http_error
+from contextdesk.engine.shape import NO_ORDER, SCHEMA_MISMATCH
 
 
 def paste(api: TestClient, text: str = PASTED) -> int:
@@ -99,6 +104,8 @@ def test_approve_refuses_an_empty_mandatory_field_and_an_unknown_code(api: TestC
     assert refused.status_code == 422
     assert {(e["loc"][-1], e["type"]) for e in refused.json()["detail"]} == {
         ("customer_reference", "required_empty"), ("load_site_code", "unknown_code")}
+    count = api.post(f"/api/orders/{order_id}/approve", json={"values": {"package_count": 1000}}).json()["detail"]
+    assert [(e["type"], e["msg"]) for e in count] == [("out_of_range", "1000 is outside 1 to 999.")]  # the engine's
 
 
 def test_the_next_request_carries_the_approved_row_and_correction_after_the_cached_prefix(
@@ -132,6 +139,20 @@ def test_run_again_sends_the_note_and_the_previous_reading(api: TestClient, serv
     assert (detail["status"], detail["rerun_note"]) == ("review", "The weight is 23.5 t.")
 
 
+def test_run_again_after_a_failed_reading_still_sends_the_note(api: TestClient, services: Services,
+                                                              fake: FakeClient):
+    fake.error = "HTTP 500: overloaded"
+    order_id = paste(api)
+    services.worker.drain()
+    fake.error = None
+    api.post(f"/api/orders/{order_id}/rerun", json={"note": "The weight is 23.5 t."})
+    services.worker.drain()
+
+    last = text_of(fake.calls[-1].messages[-1])
+    assert "## The operator's note on this mail\nThe weight is 23.5 t." in last and "Your previous reading" not in last
+    assert api.get(f"/api/orders/{order_id}").json()["status"] == "review"
+
+
 def test_a_failed_reading_is_failed_with_a_readable_reason(api: TestClient, services: Services, fake: FakeClient):
     fake.error = "HTTP 401: invalid key"
     order_id = paste(api)
@@ -140,6 +161,18 @@ def test_a_failed_reading_is_failed_with_a_readable_reason(api: TestClient, serv
     assert (detail["status"], detail["status_reason"]) == ("failed", "SubQ refused the API key.")
     usage = api.get("/api/usage").json()
     assert (usage["calls"], usage["failed_calls"]) == (1, 1)
+
+
+def test_an_empty_answer_is_asked_again_once_and_recorded_as_one_reading(api: TestClient, services: Services,
+                                                                       fake: FakeClient):
+    fake.content = json.dumps({"summary": "A newsletter.", "orders": []})
+    order_id = paste(api)
+    services.worker.drain()
+    assert len(fake.calls) == 2
+    detail = api.get(f"/api/orders/{order_id}").json()
+    assert (detail["status"], detail["status_reason"]) == ("failed", "Savant found no order to book in this mail.")
+    assert detail["usage"]["attempts"] == 2 and detail["usage"]["prompt_tokens"] == 122_000
+    assert api.get("/api/usage").json()["calls"] == 1
 
 
 def test_a_mail_is_stored_once(api: TestClient):
@@ -190,6 +223,19 @@ def test_health_and_usage(api: TestClient, services: Services):
     assert api.get("/api/results").json() == {}
 
 
+def test_health_measures_the_desk_again_only_after_a_change(api: TestClient, services: Services, monkeypatch):
+    built: list[int] = []
+    real = health_module.build_messages
+    monkeypatch.setattr(health_module, "build_messages", lambda *a, **k: built.append(1) or real(*a, **k))
+    first = api.get("/api/health").json()["desk"]
+    assert api.get("/api/health").json()["desk"] == first and len(built) == 1
+    order_id = paste(api)
+    services.worker.drain()
+    assert api.get("/api/health").json()["desk"]["blocks"]["mail"] > first["blocks"]["mail"] and len(built) == 2
+    api.post(f"/api/orders/{order_id}/approve", json={"values": {"gross_weight_kg": 23500}})
+    assert api.get("/api/health").json()["desk"]["recent"] == 1 and len(built) == 3
+
+
 def test_output_preview_renders_for_one_order(api: TestClient, services: Services):
     order_id = paste(api)
     services.worker.drain()
@@ -203,3 +249,16 @@ def test_output_preview_renders_for_one_order(api: TestClient, services: Service
     assert broken.status_code == 422
     assert broken.json()["detail"]["line"] == 2 and broken.json()["detail"]["message"]
     assert api.post("/api/outputs/preview", json={**unsaved, "output": "nope"}).status_code == 404
+
+
+@pytest.mark.parametrize(("error", "reason"), [
+    (f"{http_error(401)}: invalid key", "SubQ refused the API key."),
+    (f"{KEY_REFUSED}: no", "SubQ refused the API key."),
+    (f"{RATE_LIMITED}: busy", "SubQ kept refusing the call as over its limits; run it again later."),
+    (f"{TIMED_OUT}: read", "Savant did not answer in time; run it again."),
+    (f"{SCHEMA_MISMATCH}: 1 error", "Savant's answer did not fit the order's fields."),
+    (NO_ORDER, "Savant found no order to book in this mail."),
+    ("something else", "something else"),
+])
+def test_an_engine_error_reads_as_its_reason(error: str, reason: str):
+    assert readable(error) == reason

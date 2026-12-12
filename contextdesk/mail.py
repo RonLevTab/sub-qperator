@@ -9,12 +9,14 @@ from __future__ import annotations
 import hashlib
 import html
 import re
+from collections.abc import Iterator
 from datetime import UTC, datetime
 from email import policy
 from email.message import EmailMessage, Message
 from email.parser import BytesParser
 from email.utils import getaddresses, parsedate_to_datetime
 
+from contextdesk.files import safe_name
 from contextdesk.types import Attachment, Mail
 
 DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
@@ -50,18 +52,13 @@ def xlsx_to_text(payload: bytes) -> str:
     return "\n\n".join(parts)[:MAX_INLINE_TEXT]
 
 
-def safe_name(name: str | None, fallback: str) -> str:
-    cleaned = re.sub(r"[\x00-\x1f\x7f/\\]+", " ", name or "").strip()
-    return re.sub(r"\s+", " ", cleaned)[:200] or fallback
-
-
 def html_to_text(markup: str) -> str:
     text = re.sub(r"(?is)<(script|style|head)[^>]*>.*?</\1>", " ", markup)
     text = re.sub(r"(?i)<br\s*/?>|</p>|</div>|</tr>|</h\d>|</li>", "\n", text)
     text = re.sub(r"(?i)</t[dh]>", " | ", text)
     text = re.sub(r"<[^>]+>", " ", text)
     text = html.unescape(text)
-    text = re.sub(r"[ \t ]+", " ", text)
+    text = re.sub(r"[ \t\u00a0]+", " ", text)
     return re.sub(r"\n\s*\n\s*\n+", "\n\n", text).strip()
 
 
@@ -89,69 +86,94 @@ def _text_of(part: Message) -> str:
     return content if isinstance(content, str) else content.decode("utf-8", errors="replace")
 
 
-def _walk(message: Message, body: list[str], attachments: list[Attachment], blobs: dict[str, bytes], depth: int = 0) -> None:
+def _leaves(message: Message, depth: int = 0) -> Iterator[str | Message]:
+    """The parts that are read, in reading order; a forwarded message (two levels deep) opens with its header."""
     if message.get_content_type() == "message/rfc822" and depth < 2:
         inner = message.get_payload()
-        inner_msg = inner[0] if isinstance(inner, list) else inner
-        body.append(
+        inner = inner[0] if isinstance(inner, list) else inner
+        yield (
             "\n---------- Forwarded message ----------\n"
-            f"From: {inner_msg.get('From', '')}\nDate: {inner_msg.get('Date', '')}\n"
-            f"Subject: {inner_msg.get('Subject', '')}\nTo: {inner_msg.get('To', '')}\n"
+            f"From: {inner.get('From', '')}\nDate: {inner.get('Date', '')}\n"
+            f"Subject: {inner.get('Subject', '')}\nTo: {inner.get('To', '')}\n"
         )
-        _walk(inner_msg, body, attachments, blobs, depth + 1)
-        return
-    if message.is_multipart():
-        subtype = message.get_content_subtype()
-        parts = message.get_payload()
-        if subtype == "alternative":
-            plain = [p for p in parts if p.get_content_type() == "text/plain"]
-            chosen = plain[0] if plain else parts[-1]
-            _walk(chosen, body, attachments, blobs, depth)
-            return
-        for part in parts:
-            _walk(part, body, attachments, blobs, depth)
-        return
-    ctype = message.get_content_type()
-    disposition = (message.get_content_disposition() or "").lower()
-    filename = message.get_filename()
-    if disposition != "attachment" and not filename and ctype in ("text/plain", "text/html"):
-        text = _lines(_text_of(message))
-        body.append(html_to_text(text) if ctype == "text/html" else text)
-        return
-    payload = message.get_payload(decode=True) or b""
+        yield from _leaves(inner, depth + 1)
+    elif message.is_multipart():
+        for part in _shown(message):
+            yield from _leaves(part, depth)
+    else:
+        yield message
+
+
+def _shown(message: Message) -> list[Message]:
+    """All parts of a multipart; of an alternative only one, the plain text if there is one."""
+    parts = message.get_payload()
+    if message.get_content_subtype() != "alternative":
+        return parts
+    plain = [p for p in parts if p.get_content_type() == "text/plain"]
+    return [plain[0] if plain else parts[-1]]
+
+
+def _body_text(part: Message) -> str | None:
+    """The text of an inline text part; None for an attachment."""
+    disposition = (part.get_content_disposition() or "").lower()
+    ctype = part.get_content_type()
+    if disposition == "attachment" or part.get_filename() or ctype not in ("text/plain", "text/html"):
+        return None
+    text = _lines(_text_of(part))
+    return html_to_text(text) if ctype == "text/html" else text
+
+
+def _attachment(part: Message, n: int) -> tuple[Attachment, bytes]:
+    payload = part.get_payload(decode=True) or b""
     if not isinstance(payload, bytes):
         payload = str(payload).encode("utf-8")
-    digest = hashlib.sha256(payload).hexdigest()
-    name = safe_name(filename, f"attachment-{len(attachments) + 1}")
+    name = safe_name(part.get_filename(), f"attachment-{n}")
     lower = name.lower()
     suffix = lower[lower.rfind("."):] if "." in lower else ""
+    ctype = part.get_content_type()
     if ctype not in (*TEXT_TYPES, "text/html", *MODEL_TYPES, XLSX) and suffix in BY_SUFFIX:
         ctype = BY_SUFFIX[suffix]  # mail clients often send files as application/octet-stream
-    text = None
+    attachment = Attachment(filename=name, content_type=ctype, size=len(payload),
+                            sha256=hashlib.sha256(payload).hexdigest(), text=_inline_text(ctype, suffix, payload),
+                            to_model=ctype in MODEL_TYPES)
+    return attachment, payload
+
+
+def _inline_text(ctype: str, suffix: str, payload: bytes) -> str | None:
+    """An attachment Savant is shown as text: plain text, HTML or a workbook."""
     if ctype in TEXT_TYPES or suffix in TEXT_SUFFIXES:
-        text = _lines(payload.decode("utf-8", errors="replace"))[:MAX_INLINE_TEXT]
-    elif ctype == "text/html":
-        text = html_to_text(_lines(payload.decode("utf-8", errors="replace")))[:MAX_INLINE_TEXT]
-    elif ctype == XLSX:
+        return _lines(payload.decode("utf-8", errors="replace"))[:MAX_INLINE_TEXT]
+    if ctype == "text/html":
+        return html_to_text(_lines(payload.decode("utf-8", errors="replace")))[:MAX_INLINE_TEXT]
+    if ctype == XLSX:
         try:
-            text = xlsx_to_text(payload)
+            return xlsx_to_text(payload)
         except Exception as exc:  # noqa: BLE001 - a broken workbook must not lose the mail
-            text = f"(this workbook could not be read: {type(exc).__name__})"
-    to_model = ctype in MODEL_TYPES
-    if to_model:
-        blobs[digest] = payload
-    attachments.append(
-        Attachment(filename=name, content_type=ctype, size=len(payload), sha256=digest, text=text, to_model=to_model)
-    )
+            return f"(this workbook could not be read: {type(exc).__name__})"
+    return None
+
+
+def _contents(message: Message) -> tuple[list[str], list[Attachment], dict[str, bytes]]:
+    """The body's texts, the attachments, and the bytes of those Savant reads itself."""
+    body: list[str] = []
+    attachments: list[Attachment] = []
+    blobs: dict[str, bytes] = {}
+    for leaf in _leaves(message):
+        text = leaf if isinstance(leaf, str) else _body_text(leaf)
+        if text is not None:
+            body.append(text)
+            continue
+        attachment, payload = _attachment(leaf, len(attachments) + 1)
+        attachments.append(attachment)
+        if attachment.to_model:
+            blobs[attachment.sha256] = payload
+    return body, attachments, blobs
 
 
 def parse_mime(raw: bytes, connector: str = "upload") -> tuple[Mail, dict[str, bytes]]:
     """A raw RFC 5322 message as a ``Mail`` and the bytes of the attachments Savant reads itself."""
     message: EmailMessage = BytesParser(policy=policy.default).parsebytes(raw)  # type: ignore[assignment]
-    body: list[str] = []
-    attachments: list[Attachment] = []
-    blobs: dict[str, bytes] = {}
-    _walk(message, body, attachments, blobs)
+    body, attachments, blobs = _contents(message)
     message_id = (message.get("Message-ID") or "").strip() or None
     references = re.findall(r"<[^>]+>", str(message.get("References") or ""))
     mail = Mail(

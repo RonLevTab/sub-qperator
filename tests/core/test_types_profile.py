@@ -58,6 +58,10 @@ def test_base_profile_is_valid() -> None:
         (lambda d: d["fields"].append({"key": "Bad-Key", "label": "B", "type": "text"}), "snake_case"),
         (lambda d: d["fields"].append({"key": "t", "label": "T", "type": "text", "values": ["a"]}), "only an enum field has values"),
         (lambda d: d["tables"].append({"name": "h", "role": "history", "file": "h.csv", "key": "k"}), "names its customer and date"),
+        (lambda d: d["tables"][1].update(file="../x.csv"), "plain file name"),
+        (lambda d: d["tables"][1].update(file="sub/c.csv"), "plain file name"),
+        (lambda d: d["tables"][1].update(file="C:c.csv"), "plain file name"),
+        (lambda d: d["tables"][1].update(file=".c.csv"), "plain file name"),
     ],
 )
 def test_invalid_profiles_fail_clearly(change, message: str) -> None:

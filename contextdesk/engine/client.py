@@ -19,16 +19,37 @@ import openai
 DEFAULT_BASE_URL = "https://api.subq.ai/v1"
 DEFAULT_MODEL = "subq-savant-1.4"
 
+# how a failed call's error begins, so a reader can tell why without parsing the text
+RATE_LIMITED = openai.RateLimitError.__name__
+TIMED_OUT = openai.APITimeoutError.__name__
+KEY_REFUSED = openai.AuthenticationError.__name__
+
+
+def http_error(status: int) -> str:
+    return f"HTTP {status}"
+
+
+def subq_url(given: str | None = None) -> str:
+    """SubQ's address: the one given, else ``SUBQ_BASE_URL``, else the public API."""
+    return (given or os.environ.get("SUBQ_BASE_URL", DEFAULT_BASE_URL)).rstrip("/")
+
+
+def backoff(attempt: int, *, rate_limited: bool = False) -> float:
+    """Seconds to wait after a failed attempt. A 429 carries no Retry-After, and a request refused over
+    the concurrent-token limit waits for one in flight to end."""
+    wait = min(120.0, 20.0 * attempt) if rate_limited else min(60.0, 2.0 * 2 ** (attempt - 1))
+    return wait * random.uniform(0.7, 1.0)
+
 
 @dataclass
 class RawAnswer:
-    content: str | None
-    reasoning: str | None
-    finish_reason: str | None
-    usage: dict[str, int]
-    latency_ms: int
-    attempts: int
-    model: str
+    content: str | None = None
+    reasoning: str | None = None
+    finish_reason: str | None = None
+    usage: dict[str, int] = field(default_factory=dict)
+    latency_ms: int = 0
+    attempts: int = 1
+    model: str = ""
     error: str | None = None
     extra: dict[str, Any] = field(default_factory=dict)
 
@@ -42,7 +63,6 @@ class LLMClient(Protocol):
         effort: str,
         max_tokens: int,
         cache_key: str | None,
-        metadata: dict[str, str] | None = None,
     ) -> RawAnswer: ...
 
 
@@ -84,7 +104,7 @@ class SubQClient:
         self.max_attempts = max_attempts
         self._client = openai.OpenAI(
             api_key=api_key or os.environ["SUBQ_API_KEY"],
-            base_url=base_url or os.environ.get("SUBQ_BASE_URL", DEFAULT_BASE_URL),
+            base_url=subq_url(base_url),
             timeout=timeout_s,
             max_retries=0,
         )
@@ -97,7 +117,6 @@ class SubQClient:
         effort: str = "high",
         max_tokens: int = 32000,
         cache_key: str | None = None,
-        metadata: dict[str, str] | None = None,
     ) -> RawAnswer:
         body: dict[str, Any] = {"reasoning_effort": effort}
         if cache_key:
@@ -110,8 +129,6 @@ class SubQClient:
         }
         if response_format is not None:
             kwargs["response_format"] = response_format
-        if metadata:
-            kwargs["metadata"] = metadata
         started = time.monotonic()
         last_error = ""
         rate_limited = False
@@ -119,16 +136,17 @@ class SubQClient:
             try:
                 response = self._client.chat.completions.create(**kwargs)
             except openai.RateLimitError as exc:
-                last_error = f"RateLimitError: {str(exc)[:300]}"
+                last_error = f"{RATE_LIMITED}: {str(exc)[:300]}"
                 rate_limited = True
             except (openai.APITimeoutError, openai.APIConnectionError, openai.InternalServerError) as exc:
                 last_error = f"{type(exc).__name__}: {str(exc)[:300]}"
                 rate_limited = False
             except openai.APIStatusError as exc:
                 if exc.status_code in (408, 409, 425, 429) or exc.status_code >= 500:
-                    last_error = f"HTTP {exc.status_code}: {str(exc)[:300]}"
+                    last_error = f"{http_error(exc.status_code)}: {str(exc)[:300]}"
                 else:
-                    return RawAnswer(None, None, None, {}, _ms(started), attempt, self.model, f"HTTP {exc.status_code}: {str(exc)[:500]}")
+                    return RawAnswer(latency_ms=_ms(started), attempts=attempt, model=self.model,
+                                     error=f"{http_error(exc.status_code)}: {str(exc)[:500]}")
             else:
                 choice = response.choices[0]
                 message = choice.message
@@ -143,10 +161,9 @@ class SubQClient:
                     model=getattr(response, "model", self.model) or self.model,
                 )
             if attempt < self.max_attempts:
-                # A 429 has no Retry-After; a refused concurrent-token request waits for one in flight to end.
-                wait = min(120.0, 20.0 * attempt) if rate_limited else min(60.0, 2.0 * 2 ** (attempt - 1))
-                time.sleep(wait * random.uniform(0.7, 1.0))
-        return RawAnswer(None, None, None, {}, _ms(started), self.max_attempts, self.model, last_error or "failed")
+                time.sleep(backoff(attempt, rate_limited=rate_limited))
+        return RawAnswer(latency_ms=_ms(started), attempts=self.max_attempts, model=self.model,
+                         error=last_error or "failed")
 
 
 def _ms(started: float) -> int:

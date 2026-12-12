@@ -97,12 +97,12 @@ def test_the_past_orders_most_like_the_mail_follow_the_cached_prefix(api: TestCl
     api.post("/api/mails", json={"text": PLAN})
     services.worker.drain()
 
-    focused, plain = fake.calls
-    assert focused.cache_key == plain.cache_key
-    assert "past orders like this mail" not in text_of(focused.messages[1])
-    moving = text_of(focused.messages[2])
+    pointed, plain = fake.calls
+    assert pointed.cache_key == plain.cache_key
+    assert "past orders like this mail" not in text_of(pointed.messages[1])
+    moving = text_of(pointed.messages[2])
     assert moving.startswith("## The sender\n") and "## The sender's newest orders (" in moving
-    assert len(plain.messages) == 3  # no memory and no focus: system, desk, mail
+    assert len(plain.messages) == 3  # no memory and no pointer: system, desk, mail
     assert api.get("/api/health").json()["desk"]["blocks"]["focus"] == 0
 
 

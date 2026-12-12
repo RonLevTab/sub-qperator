@@ -10,7 +10,7 @@ from typing import Any
 
 from contextdesk.app.models import FilePayload, OrderRecord, OrderStatus, OrderSummary, StoredMail
 from contextdesk.app.repositories.deliveries import DeliveryRepo
-from contextdesk.app.repositories.files import MailFiles, SetupFiles, plain_name
+from contextdesk.app.repositories.files import MailFiles, SetupFiles
 from contextdesk.app.repositories.mails import MailRepo
 from contextdesk.app.repositories.orders import OrderRepo
 from contextdesk.app.repositories.runs import RunRepo
@@ -30,10 +30,11 @@ from contextdesk.app.schemas import (
 from contextdesk.app.services.delivery import Delivery, template_of
 from contextdesk.app.services.desk import BaseDesk, DeskCache, recency
 from contextdesk.app.services.memory import DeskMemory
-from contextdesk.app.services.values import as_json, check, customer_key, first_set, jsonable, typed
+from contextdesk.app.services.values import as_json, check, first_set, jsonable, typed
 from contextdesk.app.shared.errors import BadTemplate, NotFound
 from contextdesk.desk import directory_keys
 from contextdesk.fieldtypes import canonical
+from contextdesk.files import plain_name
 from contextdesk.render import MEDIA_TYPES
 from contextdesk.types import Evidence, FieldDef, Flag, OutputDef, Profile
 
@@ -41,12 +42,10 @@ HABIT_ORDERS = 20
 
 
 def _customer_names(profile: Profile, base: BaseDesk) -> dict[str, str]:
-    key = customer_key(profile)
-    field = profile.field(key) if key else None
-    if field is None or field.table is None:
+    key, table = profile.customer_key, profile.customers
+    if key is None or table is None:
         return {}
-    table = profile.table(field.table)
-    column = field.fill.get("name", "name")
+    column = profile.field(key).fill.get("name", "name")
     return {str(r.get(table.key)): str(r.get(column) or "") for r in base.desk.directories.get(table.name, [])}
 
 
@@ -97,7 +96,7 @@ class Queue:
         recent = {str(r.get(key)): r for r in self.memory.recent(profile, base)}
         cited = sorted({o for f in fields for o in f.past_orders})
         rows = {no: row for no in cited if (row := base.orders.get(no) or recent.get(no))}
-        customer = next((f.value for f in fields if f.key == customer_key(profile)), None)
+        customer = next((f.value for f in fields if f.key == profile.customer_key), None)
         run = self.runs.latest(order.mail_id)
         label = extraction.summary if extraction else None
         return OrderDetail(
@@ -137,7 +136,7 @@ class Queue:
         shown = as_json(profile, current)
         said = as_json(profile, read)
         codes = directory_keys(profile, base.desk)
-        key = customer_key(profile)
+        key = profile.customer_key
         history = self._customer_rows(profile, base, current.get(key) if key else None)
         out = []
         for f in profile.fields:
@@ -279,8 +278,7 @@ def _flags(f: FieldDef, value: Any, evidence: Evidence | None, edited: bool,
     """Savant's flags while the value is Savant's; once a person changed it, the checks of the new value."""
     if evidence is not None and not edited:
         return evidence.flags
-    flag = check(f, value, codes)[1]
-    return [flag] if flag else []
+    return check(f, value, codes)[1]
 
 
 def _master(profile: Profile, f: FieldDef, value: Any, base: BaseDesk) -> dict[str, str] | None:

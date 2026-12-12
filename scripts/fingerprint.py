@@ -13,11 +13,11 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from bench.arms import CANDIDATES
+from bench.arms import CANDIDATES, keyed
 from bench.truth import load_truth
 from contextdesk.desk import load_desk
 from contextdesk.engine.client import RawAnswer
-from contextdesk.engine.focus import Retriever, focus_rows, sender
+from contextdesk.engine.pointer import Retriever, with_pointer
 from contextdesk.engine.prompt import Request, build_messages, stable_block
 from contextdesk.engine.shape import shape
 from contextdesk.mail import parse_mime
@@ -45,14 +45,15 @@ def prompts(profile: Profile, folder: Path, desk: Desk) -> dict[str, str]:
     for path in sorted((folder / "mails" / "dev").glob("*.eml")):
         mail, blobs = parse_mime(path.read_bytes())
         key, text, domain = f"{folder.name}/{path.stem}", mail.text(), mail.sender_domain
-        pointed = replace(desk, focus=focus_rows(retriever, text, domain), sender=sender(retriever, domain))
+        pointed = with_pointer(desk, retriever, mail)
         truth = load_truth(folder / "truth" / "dev" / f"{path.stem}.json")[0]
-        keyed = retriever.keyed(truth.customer_code, expected(truth, "load_site_code"), expected(truth, "unload_site_code"), text, CANDIDATES)
+        lane = (expected(truth, "load_site_code"), expected(truth, "unload_site_code"))
+        rows = keyed(retriever, truth.customer_code, *lane, text, CANDIDATES)
         out[f"{key}/mail"] = digest(build_messages(profile, bare, mail, blobs=blobs).messages)
         out[f"{key}/full"] = digest(build_messages(profile, desk, mail, blobs=blobs, stable=stable).messages)
         out[f"{key}/full_focus"] = digest(build_messages(profile, pointed, mail, blobs=blobs, stable=stable).messages)
         out[f"{key}/bm25"] = digest([r.get("order_no") for r in retriever.bm25(text, domain, CANDIDATES)])
-        out[f"{key}/keyed"] = digest([r.get("order_no") for r in keyed])
+        out[f"{key}/keyed"] = digest([r.get("order_no") for r in rows])
     return out
 
 

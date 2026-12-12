@@ -15,6 +15,7 @@ class MemoryRepo(Protocol):
     def rows(self) -> list[DeskRow]: ...
     def add_corrections(self, order_id: int, corrections: list[Correction]) -> None: ...
     def corrections(self) -> list[Correction]: ...
+    def version(self) -> tuple[int, int]: ...
 
 
 class SqliteMemory:
@@ -51,3 +52,10 @@ class SqliteMemory:
                 "FROM corrections ORDER BY id"
             ).fetchall()
         return [Correction.model_validate(dict(r)) for r in rows]
+
+    def version(self) -> tuple[int, int]:
+        """The newest row and correction; both tables only grow."""
+        with self.db.read() as c:
+            row = c.execute("SELECT (SELECT coalesce(max(id), 0) FROM desk_rows), "
+                            "(SELECT coalesce(max(id), 0) FROM corrections)").fetchone()
+        return int(row[0]), int(row[1])

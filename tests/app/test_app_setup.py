@@ -15,6 +15,16 @@ def test_an_invalid_profile_is_refused_with_the_paths_of_its_errors(api: TestCli
     assert refused.json()["detail"][0]["loc"][:4] == ["body", "fields", 0, "key"]
 
 
+def test_a_table_file_outside_the_tables_folder_is_refused(api: TestClient):
+    profile = api.get("/api/profile").json()["profile"]
+    kept = profile["tables"][1]["file"]
+    profile["tables"][1]["file"] = "../escape.csv"
+    refused = api.put("/api/profile", json=profile)
+    assert refused.status_code == 422
+    assert refused.json()["detail"][0]["loc"][:4] == ["body", "tables", 1, "file"]
+    assert api.get("/api/profile").json()["profile"]["tables"][1]["file"] == kept
+
+
 def test_changing_the_fields_warns_that_the_cached_prefix_changes(api: TestClient):
     current = api.get("/api/profile").json()
     profile = current["profile"]

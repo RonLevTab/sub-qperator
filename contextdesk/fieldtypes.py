@@ -3,19 +3,24 @@
 Savant writes every value as a string in one canonical form per type (dates ``YYYY-MM-DD``, times
 ``HH:MM``, weights whole kilograms, decimals with a dot). ``parse`` turns that string into the typed
 value and accepts a few near forms, saying so. ``read_surface`` reads what a mail itself printed
-("24.000 kg", "Tue 8 Dec", "13,6 ldm") so a value can be checked against its own quote.
+("24.000 kg", "Tue 8 Dec", "13,6 ldm") so a value can be checked against its own quote. ``TYPES`` holds,
+per type, all of it: the form the prompt states, the type an order holds, and the reader.
 """
 
 from __future__ import annotations
 
 import re
 import unicodedata
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date, time
 from decimal import Decimal, InvalidOperation
-from typing import Any
+from typing import TYPE_CHECKING, Annotated, Any
 
-from contextdesk.types import FieldDef
+from pydantic import PlainSerializer
+
+if TYPE_CHECKING:
+    from contextdesk.types import FieldDef
 
 
 @dataclass(frozen=True)
@@ -67,7 +72,7 @@ def _fold(text: str) -> str:
 def _number(text: str, *, decimal_unit: bool = False) -> Decimal:
     """Read one written number. A lone separator before exactly three digits groups thousands,
     unless the unit is one where decimals are the norm (tonnes, metres)."""
-    s = re.sub(r"[   ]", " ", text.strip())
+    s = re.sub(r"[\u00a0\u202f]", " ", text.strip())
     if re.fullmatch(r"\d{1,3}( \d{3})+", s):
         return Decimal(s.replace(" ", ""))
     s = s.replace(" ", "")
@@ -189,46 +194,6 @@ def _clean_text(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-_CANONICAL = {
-    "date": re.compile(r"^\d{4}-\d{2}-\d{2}$"),
-    "time": re.compile(r"^\d{2}:\d{2}$"),
-    "integer": re.compile(r"^\d{1,9}$"),
-    "weight": re.compile(r"^\d{1,7}$"),
-    "decimal": re.compile(r"^\d{1,6}(\.\d{1,3})?$"),
-}
-
-
-def parse(field: FieldDef, raw: str, ref: date | None = None) -> Parsed:
-    """The wire string to the typed value. ``""`` is None. Raises ``Unreadable``."""
-    s = raw.strip()
-    if s == "":
-        return Parsed(None)
-    t = field.type
-    canonical = _CANONICAL.get(t)
-    exact = bool(canonical and canonical.match(s))
-    try:
-        if t == "date":
-            return Parsed(date.fromisoformat(s) if exact else read_date(s, ref), not exact)
-        if t == "time":
-            return Parsed(time.fromisoformat(s) if exact else read_time(s), not exact)
-    except ValueError as exc:
-        raise Unreadable(s) from exc
-    if t == "integer":
-        return Parsed(int(s) if exact else read_integer(s), not exact)
-    if t == "weight":
-        return Parsed(int(s) if exact else read_weight(s), not exact)
-    if t == "decimal":
-        return Parsed(Decimal(s).normalize() if exact else read_decimal(s), not exact)
-    if t == "enum":
-        if s in field.values:
-            return Parsed(s)
-        folded = {v.casefold(): v for v in field.values}
-        if s.casefold() in folded:
-            return Parsed(folded[s.casefold()], True)
-        raise Unreadable(f"{s!r} is not one of the allowed values")
-    return Parsed(_clean_text(s), _clean_text(s) != s)
-
-
 def canonical(value: Any) -> str:
     """The typed value back to its wire form, the form the prompt's history rows use too."""
     if value is None:
@@ -238,33 +203,98 @@ def canonical(value: Any) -> str:
     if isinstance(value, time):
         return value.strftime("%H:%M")
     if isinstance(value, Decimal):
-        text = format(value.normalize(), "f")
-        return text
+        return format(value.normalize(), "f")
     return str(value)
+
+
+Clock = Annotated[time, PlainSerializer(canonical, return_type=str, when_used="json")]
+Number = Annotated[Decimal, PlainSerializer(lambda d: float(d), return_type=float, when_used="json")]
+
+
+@dataclass(frozen=True)
+class Reader:
+    """How a value is read: its canonical form as is, any near form (and what a mail printed) by ``near``."""
+
+    exact: re.Pattern[str]
+    from_exact: Callable[[str], Any]
+    near: Callable[[str, date | None], Any]
+
+
+@dataclass(frozen=True)
+class TypeSpec:
+    """One field type: the form Savant writes it in, its type in an order (so its JSON form), its reader."""
+
+    form: str
+    model: Any
+    reader: Reader | None = None  # None: text, its spacing tidied; an enum, one of its values
+
+
+TYPES: dict[str, TypeSpec] = {
+    "text": TypeSpec("Text in the desk's own words.", str),
+    "reference": TypeSpec(
+        "A reference made of this mail's own numbers, as printed or in the shape the desk writes this customer's "
+        "references; never a past order's.", str),
+    "code": TypeSpec("A code from the {table} table.", str),
+    "enum": TypeSpec("One of the allowed values.", str),
+    "date": TypeSpec(
+        "One day, as an ISO 8601 date YYYY-MM-DD; a day named in words counts from the mail's date, and a week or "
+        "a span is no single day.",
+        date, Reader(re.compile(r"^\d{4}-\d{2}-\d{2}$"), date.fromisoformat, read_date)),
+    "time": TypeSpec("A 24-hour time, HH:MM.", Clock,
+                     Reader(re.compile(r"^\d{2}:\d{2}$"), time.fromisoformat, lambda text, ref: read_time(text))),
+    "integer": TypeSpec("A whole number, digits only.", int,
+                        Reader(re.compile(r"^\d{1,9}$"), int, lambda text, ref: read_integer(text))),
+    "weight": TypeSpec("Whole kilograms, digits only.", int,
+                       Reader(re.compile(r"^\d{1,7}$"), int, lambda text, ref: read_weight(text))),
+    "decimal": TypeSpec("A number with a dot for decimals.", Number,
+                        Reader(re.compile(r"^\d{1,6}(\.\d{1,3})?$"), lambda text: Decimal(text).normalize(),
+                               lambda text, ref: read_decimal(text))),
+}
+
+
+def parse(field: FieldDef, raw: str, ref: date | None = None) -> Parsed:
+    """The wire string to the typed value. ``""`` is None. Raises ``Unreadable``."""
+    s = raw.strip()
+    if s == "":
+        return Parsed(None)
+    reader = TYPES[field.type].reader
+    if reader is None:
+        return _allowed(field, s) if field.type == "enum" else Parsed(_clean_text(s), _clean_text(s) != s)
+    if not reader.exact.match(s):
+        return Parsed(reader.near(s, ref), True)
+    try:
+        return Parsed(reader.from_exact(s))
+    except ValueError as exc:  # the canonical shape of no real value, as 2026-02-31
+        raise Unreadable(s) from exc
+
+
+def _allowed(field: FieldDef, s: str) -> Parsed:
+    if s in field.values:
+        return Parsed(s)
+    folded = {v.casefold(): v for v in field.values}
+    if s.casefold() in folded:
+        return Parsed(folded[s.casefold()], True)
+    raise Unreadable(f"{s!r} is not one of the allowed values")
 
 
 def read_surface(field: FieldDef, quote: str, ref: date | None = None) -> Any | None:
     """What a quote from the mail says, in the field's type; None when it cannot be told."""
-    if not quote.strip():
+    reader = TYPES[field.type].reader
+    if reader is None or not quote.strip():
         return None
     try:
-        if field.type == "date":
-            return read_date(quote, ref)
-        if field.type == "time":
-            return read_time(quote)
-        if field.type == "weight":
-            return read_weight(quote)
-        if field.type == "integer":
-            return read_integer(quote)
-        if field.type == "decimal":
-            return read_decimal(quote)
+        return reader.near(quote, ref)
     except Unreadable:
         return None
-    return None
 
 
 __all__ = [
+    "TYPES",
+    "Clock",
+    "Number",
     "Parsed",
+    "Reader",
+    "TypeSpec",
     "Unreadable",
     "canonical",
     "parse",

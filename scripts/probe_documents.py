@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from contextdesk.engine import extract
+from contextdesk.engine import read
 from contextdesk.engine.client import SubQClient, load_env
 from contextdesk.mail import parse_mime
 from contextdesk.profile import load_profile
@@ -128,10 +128,11 @@ def main() -> None:
     report = {}
     for kind in DOCS:
         mail, blobs = parse_mime(mail_with(kind))
-        extraction, raw, _ = extract(profile, desk, mail, client, effort="low", blobs=blobs)
-        got = {k: extraction.values.get(k) for k in EXPECTED}
+        reading, raw, _ = read(profile, desk, mail, client, effort="low", blobs=blobs)
+        values = reading.orders[0].values if reading.orders else {}
+        got = {k: values.get(k) for k in EXPECTED}
         right = sum(1 for k, v in EXPECTED.items() if got.get(k) == v)
-        report[kind] = {"right": f"{right}/{len(EXPECTED)}", "got": got, "error": extraction.error,
+        report[kind] = {"right": f"{right}/{len(EXPECTED)}", "got": got, "error": reading.error,
                         "prompt_tokens": raw.usage.get("prompt_tokens"), "latency_s": round(raw.latency_ms / 1000)}
         print(kind, json.dumps(report[kind], default=str), flush=True)
     (ROOT / "runs" / "probes").mkdir(parents=True, exist_ok=True)

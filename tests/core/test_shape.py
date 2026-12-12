@@ -6,9 +6,10 @@ from decimal import Decimal
 
 from _support import LABEL, SUMMARY, field_answer, order_dict, raw_answer, raw_json, raw_orders
 
-from contextdesk.engine import extract
+from contextdesk.engine import read
+from contextdesk.engine.limits import cost_usd
 from contextdesk.engine.prompt import build_messages
-from contextdesk.engine.shape import cost_usd, shape
+from contextdesk.engine.shape import shape
 
 
 def _read(profile, desk, mail, raw):
@@ -295,9 +296,9 @@ class _FakeClient:
         return self.raw
 
 
-def test_extract_returns_reading_raw_and_request(profile, desk, mail) -> None:
+def test_read_returns_reading_raw_and_request(profile, desk, mail) -> None:
     client = _FakeClient(_two_loads(profile))
-    reading, raw, request = extract(profile, desk, mail, client)
+    reading, raw, request = read(profile, desk, mail, client, effort="low")
     assert len(reading.orders) == 2 and raw is client.raw
     assert reading.request.cache_key == request.cache_key
     [kw] = client.calls

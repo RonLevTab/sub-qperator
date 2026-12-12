@@ -9,8 +9,8 @@ from pathlib import Path
 from typing import Any
 
 from contextdesk.desk import load_desk
-from contextdesk.engine.focus import Retriever
-from contextdesk.engine.prompt import HistoryFormat, stable_block
+from contextdesk.engine.pointer import Retriever
+from contextdesk.engine.prompt import HistoryFormat, joined, part_chars, stable_parts
 from contextdesk.fieldtypes import canonical
 from contextdesk.profile import profile_hash
 from contextdesk.types import Desk, Profile, TableDef
@@ -34,7 +34,7 @@ class DeskCache:
         self.tables = tables
         self._lock = threading.Lock()
         self._base: BaseDesk | None = None
-        self._stable: dict[str, str] = {}
+        self._stable: dict[str, tuple[str, dict[str, int]]] = {}
         self._digests: dict[tuple[str, int, int], str] = {}
 
     def version(self, profile: Profile) -> str:
@@ -57,11 +57,19 @@ class DeskCache:
 
     def stable(self, profile: Profile, fmt: HistoryFormat) -> str:
         """The cacheable prefix, built once per desk version and history format."""
+        return self._stable_of(profile, fmt)[0]
+
+    def stable_chars(self, profile: Profile, fmt: HistoryFormat) -> dict[str, int]:
+        """The characters of that prefix's sections: fields, directories, history."""
+        return self._stable_of(profile, fmt)[1]
+
+    def _stable_of(self, profile: Profile, fmt: HistoryFormat) -> tuple[str, dict[str, int]]:
         version = self.version(profile)
         with self._lock:
             base = self._load(profile, version)
             if fmt not in self._stable:
-                self._stable[fmt] = stable_block(profile, base.desk, fmt)
+                parts = stable_parts(profile, base.desk, fmt)
+                self._stable[fmt] = (joined(parts), part_chars(parts))
             return self._stable[fmt]
 
     def _load(self, profile: Profile, version: str) -> BaseDesk:

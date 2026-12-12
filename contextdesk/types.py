@@ -10,11 +10,14 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from datetime import date, datetime, time
+from datetime import datetime
 from decimal import Decimal
-from typing import Annotated, Any, Literal
+from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, PlainSerializer, create_model, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, create_model, field_validator, model_validator
+
+from contextdesk.fieldtypes import TYPES, Number
+from contextdesk.files import plain_name
 
 FieldType = Literal["text", "reference", "code", "enum", "date", "time", "integer", "weight", "decimal"]
 Source = Literal["mail", "history", "directory", "empty"]
@@ -26,9 +29,6 @@ FlagLevel = Literal["warn", "info"]
 
 SOURCES: tuple[str, ...] = ("mail", "history", "directory", "empty")
 KEY_PATTERN = re.compile(r"^[a-z][a-z0-9_]{0,47}$")
-
-Number = Annotated[Decimal, PlainSerializer(lambda d: float(d), return_type=float, when_used="json")]
-Clock = Annotated[time, PlainSerializer(lambda t: t.strftime("%H:%M"), return_type=str, when_used="json")]
 
 
 class Strict(BaseModel):
@@ -93,6 +93,13 @@ class TableDef(Strict):
     date: str | None = None
     domain: str | None = None
     description: str = ""
+
+    @field_validator("file")
+    @classmethod
+    def _plain_file(cls, file: str) -> str:
+        if not plain_name(file):
+            raise ValueError(f"a table file is a plain file name in the tables folder, such as orders.csv: {file!r}")
+        return file
 
     @model_validator(mode="after")
     def _history_columns(self) -> TableDef:
@@ -175,6 +182,21 @@ class Profile(Strict):
     def directories(self) -> list[TableDef]:
         return [t for t in self.tables if t.role == "directory"]
 
+    @property
+    def customer_key(self) -> str | None:
+        """The field that holds the customer: the history's customer column, else the field whose role is customer."""
+        history = self.history
+        if history is not None and history.customer in self.keys:
+            return history.customer
+        return next((f.key for f in self.fields if f.role == "customer"), None)
+
+    @property
+    def customers(self) -> TableDef | None:
+        """The directory the customer's codes come from."""
+        key = self.customer_key
+        table = self.field(key).table if key else None
+        return self.table(table) if table else None
+
     def table(self, name: str) -> TableDef:
         for t in self.tables:
             if t.name == name:
@@ -186,18 +208,6 @@ class Profile(Strict):
         return _order_model(self)
 
 
-_PY_TYPES: dict[str, Any] = {
-    "text": str,
-    "reference": str,
-    "code": str,
-    "enum": str,
-    "date": date,
-    "time": Clock,
-    "integer": int,
-    "weight": int,
-    "decimal": Number,
-}
-
 _ORDER_MODELS: dict[str, type[BaseModel]] = {}
 
 
@@ -206,7 +216,7 @@ def _order_model(profile: Profile) -> type[BaseModel]:
     cached = _ORDER_MODELS.get(signature)
     if cached is not None:
         return cached
-    fields: dict[str, Any] = {f.key: (_PY_TYPES[f.type] | None, None) for f in profile.fields}
+    fields: dict[str, Any] = {f.key: (TYPES[f.type].model | None, None) for f in profile.fields}
     model = create_model(  # type: ignore[call-overload]
         f"Order_{re.sub(r'[^A-Za-z0-9]', '_', profile.name)}",
         __config__=ConfigDict(extra="forbid"),
@@ -295,8 +305,8 @@ class Desk:
     recent: list[dict[str, Any]] = field(default_factory=list)
     corrections: list[Correction] = field(default_factory=list)
     history_scope: str = "every order the desk keyed"
-    focus: list[dict[str, Any]] = field(default_factory=list)
-    sender: list[dict[str, Any]] = field(default_factory=list)
+    pointer: list[dict[str, Any]] = field(default_factory=list)
+    sender_records: list[dict[str, Any]] = field(default_factory=list)
 
 
 # --- What Savant answers, and what code makes of it ---------------------------------------------

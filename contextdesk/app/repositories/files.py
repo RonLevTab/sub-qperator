@@ -2,30 +2,15 @@
 
 from __future__ import annotations
 
-import os
-import re
 from pathlib import Path
 
 import yaml
 
 from contextdesk.app.models import StoredMail
+from contextdesk.files import plain_name, write_atomic
 from contextdesk.profile import load_profile, to_yaml
 from contextdesk.render.custom import BUILTIN_TEMPLATES
 from contextdesk.types import ConnectorDef, Profile
-
-_PLAIN_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$")
-
-
-def write_atomic(path: Path, data: bytes) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(f".{path.name}.part")
-    temporary.write_bytes(data)
-    os.replace(temporary, path)
-
-
-def plain_name(name: str) -> bool:
-    """A file name with no folder in it, safe to join to a folder."""
-    return bool(_PLAIN_NAME.match(name)) and ".." not in name
 
 
 class MailFiles:
@@ -104,3 +89,6 @@ class SetupFiles:
 
     def output(self, order_no: str, filename: str) -> Path:
         return self.outputs / order_no / filename
+
+    def save_output(self, order_no: str, filename: str, data: bytes) -> None:
+        write_atomic(self.output(order_no, filename), data)

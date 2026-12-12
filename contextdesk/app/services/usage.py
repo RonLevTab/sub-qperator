@@ -2,10 +2,8 @@
 
 from __future__ import annotations
 
-import threading
 from collections import defaultdict
-from collections.abc import Callable, Iterator
-from contextlib import contextmanager
+from collections.abc import Callable
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
@@ -14,37 +12,24 @@ from typing import Any
 from contextdesk.app.models import RunRecord
 from contextdesk.app.repositories.runs import RunRepo
 from contextdesk.app.schemas import BudgetOut, UsageDay, UsageSummary
-from contextdesk.app.shared.errors import Held
-from contextdesk.engine.limits import BudgetExceeded, BudgetGuard
+from contextdesk.engine.limits import BudgetGuard
 
 
 class Budget:
-    """The engine's ledger and cap, plus reservations, so parallel calls cannot together pass the cap."""
+    """The engine's budget guard under the cap the settings hold."""
 
     def __init__(self, ledger: Path, *, free: bool, cap: Callable[[], float]) -> None:
         self._cap = cap
         self._guard = BudgetGuard(ledger, cap_usd=Decimal(str(cap())), free=free)
-        self._reserved = Decimal(0)
-        self._lock = threading.Lock()
 
     @property
     def free(self) -> bool:
         return self._guard.free
 
-    @contextmanager
-    def reserve(self, worst_case_usd: Decimal) -> Iterator[None]:
-        with self._lock:
-            self._guard.cap_usd = Decimal(str(self._cap()))
-            try:
-                self._guard.check(worst_case_usd + self._reserved)
-            except BudgetExceeded as exc:
-                raise Held(f"Held by the budget: {exc}.") from exc
-            self._reserved += worst_case_usd
-        try:
-            yield
-        finally:
-            with self._lock:
-                self._reserved -= worst_case_usd
+    def guard(self) -> BudgetGuard:
+        """The guard, capped by the settings as they are now."""
+        self._guard.cap_usd = Decimal(str(self._cap()))
+        return self._guard
 
     def record(self, entry: dict[str, Any]) -> None:
         self._guard.record(entry)

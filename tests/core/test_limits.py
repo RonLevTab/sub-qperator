@@ -7,7 +7,7 @@ from decimal import Decimal
 
 import pytest
 
-from contextdesk.engine.limits import BudgetExceeded, BudgetGuard, TokenGate, estimate_tokens
+from contextdesk.engine.limits import BudgetExceeded, BudgetGuard, TokenGate, estimate_tokens, worst_case_usd
 
 
 def _run(gate: TokenGate, sizes: list[int]) -> tuple[int, int]:
@@ -80,18 +80,33 @@ def test_estimate_tokens() -> None:
 def test_budget_raises_over_cap(tmp_path) -> None:
     guard = BudgetGuard(ledger=tmp_path / "ledger" / "calls.jsonl", cap_usd=Decimal(1))
     guard.record({"cost_usd": "0.70"})
-    guard.check(Decimal("0.30"))
+    with guard.reserved(Decimal("0.30")):
+        pass
     with pytest.raises(BudgetExceeded):
-        guard.check(Decimal("0.31"))
+        guard.reserve(Decimal("0.31"))
+
+
+def test_calls_in_flight_count_against_the_cap_until_released(tmp_path) -> None:
+    guard = BudgetGuard(ledger=tmp_path / "calls.jsonl", cap_usd=Decimal(1))
+    guard.reserve(Decimal("0.60"))
+    with pytest.raises(BudgetExceeded, match="in flight 0.60"):
+        guard.reserve(Decimal("0.50"))
+    guard.release(Decimal("0.60"))
+    guard.reserve(Decimal("0.50"))
 
 
 def test_budget_free_is_noop_and_not_counted(tmp_path) -> None:
     ledger = tmp_path / "calls.jsonl"
     free = BudgetGuard(ledger=ledger, cap_usd=Decimal(1), free=True)
     free.record({"cost_usd": "5"})
-    free.check(Decimal(100))
+    with free.reserved(Decimal(100)):
+        pass
     paid = BudgetGuard(ledger=ledger, cap_usd=Decimal(1))
     assert paid.spent() == Decimal(0)
+
+
+def test_the_worst_case_is_uncached_input_and_the_longest_answer() -> None:
+    assert worst_case_usd(1_000_000) == Decimal("0.124000")
 
 
 def test_budget_record_appends_json_lines(tmp_path) -> None:

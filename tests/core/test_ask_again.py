@@ -2,11 +2,14 @@ from __future__ import annotations
 
 import json
 from dataclasses import replace
+from decimal import Decimal
 
+import pytest
 from _support import answer_dict, raw_answer, raw_json
 
-from contextdesk.engine import answered, call_answered
+from contextdesk.engine import call_answered, read, worth_asking_again
 from contextdesk.engine.client import RawAnswer
+from contextdesk.engine.limits import BudgetExceeded, BudgetGuard, TokenGate, worst_case_usd
 from contextdesk.engine.prompt import Request
 
 REQUEST = Request(messages=[{"role": "user", "content": "mail"}], cache_key="cd-test", prompt_version="2", history_format="csv")
@@ -19,7 +22,7 @@ class FakeClient:
         self.answers = list(answers)
         self.calls = 0
 
-    def complete(self, messages, *, response_format, effort, max_tokens, cache_key, metadata=None) -> RawAnswer:
+    def complete(self, messages, *, response_format, effort, max_tokens, cache_key) -> RawAnswer:
         self.calls += 1
         return self.answers.pop(0)
 
@@ -32,14 +35,14 @@ def _cut(content: str = '{"summary": "x", "ord') -> RawAnswer:
     return replace(raw_answer(content), finish_reason="length")
 
 
-def test_answered_reads_the_answer(profile):
-    assert answered(raw_json(profile))
-    assert answered(raw_answer(None, error="HTTP 500"))
-    assert not answered(_empty())
-    assert not answered(_cut(json.dumps(answer_dict(profile))))
-    assert not answered(raw_answer(None))
-    assert not answered(raw_answer("not json"))
-    assert not answered(raw_answer("[1, 2]"))
+def test_worth_asking_again_reads_the_answer(profile):
+    assert not worth_asking_again(raw_json(profile))
+    assert not worth_asking_again(raw_answer(None, error="HTTP 500"))
+    assert worth_asking_again(_empty())
+    assert worth_asking_again(_cut(json.dumps(answer_dict(profile))))
+    assert worth_asking_again(raw_answer(None))
+    assert worth_asking_again(raw_answer("not json"))
+    assert worth_asking_again(raw_answer("[1, 2]"))
 
 
 def test_an_answer_with_orders_is_one_call(profile):
@@ -65,7 +68,7 @@ def test_a_cut_off_answer_is_asked_again(profile):
     raw = call_answered(profile, REQUEST, client)
     assert client.calls == 2
     assert raw.finish_reason == "stop"
-    assert answered(raw)
+    assert not worth_asking_again(raw)
 
 
 def test_cut_off_twice_returns_the_last_answer(profile):
@@ -82,3 +85,50 @@ def test_an_error_is_not_asked_again(profile):
     raw = call_answered(profile, REQUEST, client)
     assert client.calls == 1
     assert raw.error == "RateLimitError: busy"
+
+
+def test_read_asks_again_and_shapes_the_second_answer(profile, desk, mail):
+    client = FakeClient(_cut(), raw_json(profile))
+    reading, raw, request = read(profile, desk, mail, client, effort="low")
+    assert client.calls == 2 and raw.attempts == 2
+    assert reading.error is None and len(reading.orders) == 1
+    assert reading.request.cache_key == request.cache_key and request.est_tokens > 0
+
+
+class Watching:
+    """A client that sees what the gate and the budget hold while it is called."""
+
+    def __init__(self, answer: RawAnswer, gate: TokenGate, budget: BudgetGuard) -> None:
+        self.answer, self.gate, self.budget, self.seen = answer, gate, budget, []
+
+    def complete(self, messages, *, response_format, effort, max_tokens, cache_key) -> RawAnswer:
+        self.seen.append((self.gate.in_flight, self.budget._reserved, max_tokens))
+        return self.answer
+
+
+def test_read_holds_the_gate_and_the_worst_case_only_while_it_calls(profile, desk, mail, tmp_path):
+    gate, budget = TokenGate(), BudgetGuard(tmp_path / "ledger.jsonl", cap_usd=Decimal(10))
+    client = Watching(raw_json(profile), gate, budget)
+    _, _, request = read(profile, desk, mail, client, effort="low", gate=gate, budget=budget)
+    assert client.seen == [((1, request.est_tokens), worst_case_usd(request.est_tokens), 48_000)]
+    assert gate.in_flight == (0, 0) and budget._reserved == 0
+
+
+def test_read_refused_by_the_budget_never_calls(profile, desk, mail, tmp_path):
+    client = FakeClient(raw_json(profile))
+    with pytest.raises(BudgetExceeded):
+        read(profile, desk, mail, client, effort="low", budget=BudgetGuard(tmp_path / "l.jsonl", cap_usd=Decimal(0)))
+    assert client.calls == 0
+
+
+class Raising:
+    model = "broken"
+
+    def complete(self, messages, **kw) -> RawAnswer:
+        raise ConnectionError("no route")
+
+
+def test_a_client_that_raises_gives_a_reading_with_the_error(profile, desk, mail):
+    reading, raw, _ = read(profile, desk, mail, Raising(), effort="low")
+    assert raw.error == "ConnectionError: no route" and raw.model == "broken"
+    assert reading.error == raw.error and reading.orders == []

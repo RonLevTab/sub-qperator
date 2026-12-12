@@ -117,11 +117,12 @@ class FakeClient:
     calls: list[Call] = field(default_factory=list)
 
     def complete(self, messages: list[dict[str, Any]], *, response_format: dict[str, Any] | None, effort: str,
-                 max_tokens: int, cache_key: str | None, metadata: dict[str, str] | None = None) -> RawAnswer:
+                 max_tokens: int, cache_key: str | None) -> RawAnswer:
         self.calls.append(Call(messages, cache_key, effort))
         if self.error:
-            return RawAnswer(None, None, None, {}, 5, 1, self.model, error=self.error)
-        return RawAnswer(self.content, "thought it through", "stop", dict(USAGE), 1234, 1, self.model)
+            return RawAnswer(latency_ms=5, model=self.model, error=self.error)
+        return RawAnswer(content=self.content, reasoning="thought it through", finish_reason="stop",
+                         usage=dict(USAGE), latency_ms=1234, model=self.model)
 
 
 def fake_client(profile: Profile) -> FakeClient:

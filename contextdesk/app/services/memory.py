@@ -9,7 +9,7 @@ from contextdesk.app.models import DeskRow
 from contextdesk.app.repositories.memory import MemoryRepo
 from contextdesk.app.services.desk import BaseDesk
 from contextdesk.app.services.values import as_json, typed
-from contextdesk.engine.focus import focus_rows, sender
+from contextdesk.engine.pointer import with_pointer
 from contextdesk.fieldtypes import canonical
 from contextdesk.types import Correction, Desk, Mail, Profile
 
@@ -18,16 +18,14 @@ class DeskMemory:
     def __init__(self, repo: MemoryRepo) -> None:
         self.repo = repo
 
-    def desk(self, profile: Profile, base: BaseDesk, mail: Mail | None = None, focus: int = 0) -> Desk:
-        """The desk one request reads: the base tables, what was approved and corrected since, the mail's focus rows."""
-        return Desk(
-            history=base.desk.history,
-            directories=base.desk.directories,
-            recent=self.recent(profile, base),
-            corrections=self.repo.corrections(),
-            focus=focus_rows(base.retriever, mail.text(), mail.sender_domain, focus) if mail and focus > 0 else [],
-            sender=sender(base.retriever, mail.sender_domain) if mail and focus > 0 else [],
-        )
+    def desk(self, profile: Profile, base: BaseDesk, mail: Mail | None = None, pointer_rows: int = 0) -> Desk:
+        """The desk one request reads: the base tables, what was approved and corrected since, the mail's pointer."""
+        desk = Desk(history=base.desk.history, directories=base.desk.directories, recent=self.recent(profile, base),
+                    corrections=self.repo.corrections())
+        return with_pointer(desk, base.retriever, mail, pointer_rows) if mail and pointer_rows > 0 else desk
+
+    def version(self) -> tuple[int, int]:
+        return self.repo.version()
 
     def recent(self, profile: Profile, base: BaseDesk) -> list[dict[str, Any]]:
         """Approved orders as typed history rows, except those a newer table snapshot already holds."""

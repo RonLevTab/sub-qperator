@@ -22,10 +22,8 @@ import hashlib
 import hmac
 import json
 import logging
-import os
 import re
 import smtplib
-import tempfile
 import time
 import uuid
 from dataclasses import dataclass, field
@@ -55,6 +53,7 @@ from contextdesk.connectors.base import (
     tls_context,
 )
 from contextdesk.connectors.oauth import access_token, xoauth2
+from contextdesk.files import safe_name, write_atomic
 from contextdesk.types import ConnectorDef
 
 if TYPE_CHECKING:
@@ -65,8 +64,6 @@ log = logging.getLogger(__name__)
 EVENT = "order.approved"
 HTTP_TIMEOUT_S = 20
 BACKOFF_S = 1.0
-_UNSAFE = re.compile(r'[\x00-\x1f\x7f<>:"/\\|?*]+')
-_RESERVED = re.compile(r"(?i)^(con|prn|aux|nul|com\d|lpt\d)(\..*)?$")
 
 
 @dataclass
@@ -91,7 +88,7 @@ def deliver(defn: ConnectorDef, files: list[RenderedFile], *, order_no: str, pay
 
 def _outbox(defn: ConnectorDef, files: list[RenderedFile], order_no: str) -> DeliveryResult:
     root = Path(required_text(defn, "path")).expanduser()
-    target = root / safe_filename(order_no, "order") if bool_setting(defn, "per_order", False) else root
+    target = root / safe_name(order_no, "order") if bool_setting(defn, "per_order", False) else root
     written: list[str] = []
     try:
         target.mkdir(parents=True, exist_ok=True)
@@ -99,41 +96,15 @@ def _outbox(defn: ConnectorDef, files: list[RenderedFile], order_no: str) -> Del
         return DeliveryResult(False, str(target), f"cannot create the folder: {exc.strerror or exc}")
     taken: set[str] = set()
     for file in files:
-        name = _unique(safe_filename(file.filename, "file"), taken)
+        name = _unique(safe_name(file.filename, "file"), taken)
         final = target / name
         try:
-            _write_atomic(final, _bytes(file.content))
+            write_atomic(final, _bytes(file.content))
         except OSError as exc:
             return DeliveryResult(False, str(target), f"could not write {name}: {exc.strerror or exc}", written)
         written.append(str(final))
     detail = f"wrote {len(written)} file(s)" if written else "no files to write"
     return DeliveryResult(True, str(target), detail, written)
-
-
-def _write_atomic(final: Path, data: bytes) -> None:
-    fd, tmp = tempfile.mkstemp(dir=final.parent, prefix=f".{final.name}.", suffix=".tmp")
-    try:
-        with os.fdopen(fd, "wb") as handle:
-            handle.write(data)
-            handle.flush()
-            os.fsync(handle.fileno())
-        os.replace(tmp, final)
-    except BaseException:
-        try:
-            os.unlink(tmp)
-        except OSError:
-            pass
-        raise
-
-
-def safe_filename(name: str, fallback: str) -> str:
-    """A plain, visible file name: separators become ``_``, no characters Windows refuses, no device names."""
-    cleaned = _UNSAFE.sub("_", name or "").strip().lstrip(".").rstrip(". ")
-    if not cleaned.strip("_"):
-        return fallback
-    if _RESERVED.match(cleaned):
-        cleaned = "_" + cleaned
-    return cleaned[:200]
 
 
 def _unique(name: str, taken: set[str]) -> str:

@@ -16,7 +16,7 @@ from contextdesk.app.services.delivery import Delivery
 from contextdesk.app.services.desk import BaseDesk, DeskCache
 from contextdesk.app.services.memory import DeskMemory
 from contextdesk.app.services.queue import Queue
-from contextdesk.app.services.values import as_json, customer_key, first_set, typed, validate
+from contextdesk.app.services.values import as_json, first_set, typed, validate
 from contextdesk.app.shared.errors import Conflict
 from contextdesk.desk import directory_keys
 from contextdesk.types import Profile
@@ -57,7 +57,7 @@ class Review:
         approved = validate(profile, self._merged(profile, order, values), codes=directory_keys(profile, base.desk))
         reading = order.extraction
         read = typed(profile, reading.values) if reading and not reading.error else None
-        key = customer_key(profile)
+        key = profile.customer_key
         customer = approved.get(key) if key else None
         now = self.clock()
         with self.tx():

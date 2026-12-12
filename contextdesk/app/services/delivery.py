@@ -11,7 +11,7 @@ from typing import Any
 
 from contextdesk.app.models import DeliveryRecord
 from contextdesk.app.repositories.deliveries import DeliveryRepo
-from contextdesk.app.repositories.files import SetupFiles, write_atomic
+from contextdesk.app.repositories.files import SetupFiles
 from contextdesk.app.schemas import DeliveryOut, OutputFile
 from contextdesk.app.services.values import jsonable
 from contextdesk.app.shared.errors import BadTemplate
@@ -76,7 +76,7 @@ class Delivery:
         for output in (o for o in profile.outputs if o.enabled):
             try:
                 rendered = self.render(output, context)
-                write_atomic(self.setup.output(order_no, rendered.filename), rendered.content.encode("utf-8"))
+                self.setup.save_output(order_no, rendered.filename, rendered.content.encode("utf-8"))
             except (BadTemplate, OSError) as exc:
                 problem = _problem(exc)
                 outputs.append(OutputFile(name=output.name, filename="", error=problem))
@@ -84,7 +84,7 @@ class Delivery:
             files.append(rendered)
             outputs.append(OutputFile(name=output.name, filename=rendered.filename))
         manifest = {o.name: o.filename for o in outputs if not o.error}
-        write_atomic(self.setup.output(order_no, MANIFEST), json.dumps(manifest).encode("utf-8"))
+        self.setup.save_output(order_no, MANIFEST, json.dumps(manifest).encode("utf-8"))
         return files, outputs
 
     def stored(self, order_no: str, name: str) -> Path | None:

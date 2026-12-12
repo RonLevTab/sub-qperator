@@ -2,10 +2,8 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterator
-from contextlib import contextmanager
+from collections.abc import Callable
 from datetime import UTC, datetime
-from decimal import Decimal
 from typing import Any
 
 from contextdesk.app.models import OrderRecord, OrderStatus, RunRecord, StoredMail
@@ -17,48 +15,30 @@ from contextdesk.app.repositories.settings import SettingsRepo
 from contextdesk.app.services.desk import DeskCache
 from contextdesk.app.services.memory import DeskMemory
 from contextdesk.app.services.usage import Budget
-from contextdesk.app.services.values import customer_key
 from contextdesk.app.shared.errors import Held
 from contextdesk.app.shared.logging import logger
-from contextdesk.engine import call, shape
-from contextdesk.engine.client import LLMClient, RawAnswer
-from contextdesk.engine.limits import TokenGate, estimate_tokens
-from contextdesk.engine.prompt import Request, build_messages
-from contextdesk.engine.shape import PRICES
+from contextdesk.engine import read
+from contextdesk.engine.client import KEY_REFUSED, RATE_LIMITED, TIMED_OUT, LLMClient, RawAnswer, http_error
+from contextdesk.engine.limits import BudgetExceeded, TokenGate
+from contextdesk.engine.shape import NO_ORDER, SCHEMA_MISMATCH
 from contextdesk.profile import profile_hash
 from contextdesk.types import Extraction, Mail, Profile, Reading
 
 log = logger("reading")
 
-MAX_OUTPUT_TOKENS = 48000  # what call() allows for the orders of one mail; priced as the worst case before a call
 
-
-def worst_case(tokens: int) -> Decimal:
-    return (Decimal(tokens) * PRICES["input"] + Decimal(MAX_OUTPUT_TOKENS) * PRICES["output"]) / Decimal(1_000_000)
+REASONS: tuple[tuple[tuple[str, ...], str], ...] = (
+    ((http_error(401), KEY_REFUSED), "SubQ refused the API key."),
+    ((RATE_LIMITED, http_error(429)), "SubQ kept refusing the call as over its limits; run it again later."),
+    ((TIMED_OUT, http_error(408)), "Savant did not answer in time; run it again."),
+    ((SCHEMA_MISMATCH,), "Savant's answer did not fit the order's fields."),
+    ((NO_ORDER,), "Savant found no order to book in this mail."),
+)
 
 
 def readable(error: str) -> str:
-    """The reason an operator can act on, from the client's or the shaper's error."""
-    if "HTTP 401" in error or "AuthenticationError" in error:
-        return "SubQ refused the API key."
-    if "RateLimit" in error or "HTTP 429" in error:
-        return "SubQ kept refusing the call as over its limits; run it again later."
-    if "Timeout" in error:
-        return "Savant did not answer in time; run it again."
-    if error.startswith("answer does not match"):
-        return "Savant's answer did not fit the order's fields."
-    if error == "the answer holds no order":
-        return "Savant found no order to book in this mail."
-    return error[:300]
-
-
-@contextmanager
-def _gated(gate: TokenGate, tokens: int) -> Iterator[None]:
-    gate.acquire(tokens)
-    try:
-        yield
-    finally:
-        gate.release(tokens)
+    """The reason an operator can act on, from how the engine's error begins."""
+    return next((reason for starts, reason in REASONS if error.startswith(starts)), error[:300])
 
 
 class Reader:
@@ -94,7 +74,7 @@ class Reader:
             return "failed"
         previous = self._previous(order.mail_id) if order.rerun_note else []
         try:
-            reading = self.read_mail(stored.mail, self.blobs(stored), note=order.rerun_note if previous else None,
+            reading = self.read_mail(stored.mail, self.blobs(stored), note=order.rerun_note,
                                      previous=previous or None, order_id=order.id)
         except Held as exc:
             self.orders.set_status(order.id, "held", exc.message)
@@ -114,16 +94,16 @@ class Reader:
         profile = self.setup.profile()
         settings = self.settings.get()
         effort = effort or settings.effort
+        fmt = settings.history_format
         desk = self.memory.desk(profile, self.desk.base(profile), mail, settings.focus_rows)
-        request = build_messages(profile, desk, mail, history_format=settings.history_format, note=note,
-                                 previous=previous, blobs=blobs,
-                                 stable=self.desk.stable(profile, settings.history_format))
-        tokens = estimate_tokens(sum(request.block_chars.values())) + sum(len(b) // 3 for b in blobs.values())
         started = self.clock()
-        with self.budget.reserve(worst_case(tokens)), _gated(self.gate, tokens):
-            raw = self._call(profile, request, effort)
-        reading = shape(profile, desk, mail, raw, request, effort=effort)
-        self._ledger(order_id, reading, raw, tokens, started, effort)
+        try:
+            reading, raw, request = read(profile, desk, mail, self.client, effort=effort, blobs=blobs, note=note,
+                                         previous=previous, history_format=fmt, stable=self.desk.stable(profile, fmt),
+                                         gate=self.gate, budget=self.budget.guard())
+        except BudgetExceeded as exc:
+            raise Held(f"Held by the budget: {exc}.") from exc
+        self._ledger(order_id, reading, raw, request.est_tokens, started, effort)
         return reading
 
     def blobs(self, stored: StoredMail) -> dict[str, bytes]:
@@ -135,15 +115,6 @@ class Reader:
         """Savant's last reading of the mail, one values dict per order, for a run again with a note."""
         rows = self.orders.siblings(mail_id)
         return [r.extraction.values for r in rows if r.extraction is not None and not r.extraction.error]
-
-    def _call(self, profile: Profile, request: Request, effort: str) -> RawAnswer:
-        assert self.client is not None
-        try:
-            return call(profile, request, self.client, effort=effort, max_tokens=MAX_OUTPUT_TOKENS)
-        except Exception as exc:  # the client's own failures come back as an answer with an error
-            log.exception("model call failed")
-            return RawAnswer(None, None, None, {}, 0, 1, getattr(self.client, "model", "unknown"),
-                             error=f"{type(exc).__name__}: {exc}")
 
     def _ledger(self, order_id: int | None, reading: Reading, raw: RawAnswer, tokens: int, started: datetime,
                 effort: str) -> None:
@@ -178,7 +149,7 @@ class Reader:
         return "failed" if reading.error else "review"
 
     def _save(self, profile: Profile, order_id: int, extraction: Extraction, mail_summary: str) -> None:
-        key = customer_key(profile)
+        key = profile.customer_key
         self.orders.save_reading(
             order_id, status="failed" if extraction.error else "review",
             reason=readable(extraction.error) if extraction.error else None, extraction=extraction,
