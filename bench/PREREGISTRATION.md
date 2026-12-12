@@ -53,7 +53,7 @@ exists. Desk v1's test split stays unread.
   prints the history grouped by customer with each customer's newest orders first, and its heading says so,
   in every arm. Dev is run again on version 5, every arm. Rule, written before the version-5 results: the
   test uses version 5 if P's dev habit accuracy on it is at least 90.1%, else version 4. Applied 12 Dec,
-  21:40: on version 5 dev P 90.8% (orders ready 21 of 57, against 17), so the test uses version 5. The same
+  21:30: on version 5 dev P 90.8% (orders ready 21 of 57, against 17), so the test uses version 5. The same
   run's other arms, read before the test: `bm25` 91.3%, mail 26.7%; `keyed` was still running. The checks
   also changed before the test, not the request: a quote Savant read from a PDF the code cannot search is now
   an info note rather than a warning; no score reads flags.
