@@ -22,6 +22,13 @@ XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 MODEL_TYPES = ("application/pdf", "image/png", "image/jpeg", "image/webp", "application/msword", DOCX)
 TEXT_TYPES = ("text/plain", "text/csv", "text/tab-separated-values", "application/json", "text/xml", "application/xml", "text/markdown")
 MAX_INLINE_TEXT = 200_000
+BY_SUFFIX = {".pdf": "application/pdf", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+             ".webp": "image/webp", ".doc": "application/msword", ".docx": DOCX, ".xlsx": XLSX}
+TEXT_SUFFIXES = (".csv", ".txt", ".json", ".xml", ".md", ".tsv")
+
+
+def _lines(text: str) -> str:
+    return text.replace("\r\n", "\n").replace("\r", "\n")
 
 
 def xlsx_to_text(payload: bytes) -> str:
@@ -108,7 +115,7 @@ def _walk(message: Message, body: list[str], attachments: list[Attachment], blob
     disposition = (message.get_content_disposition() or "").lower()
     filename = message.get_filename()
     if disposition != "attachment" and not filename and ctype in ("text/plain", "text/html"):
-        text = _text_of(message)
+        text = _lines(_text_of(message))
         body.append(html_to_text(text) if ctype == "text/html" else text)
         return
     payload = message.get_payload(decode=True) or b""
@@ -116,21 +123,20 @@ def _walk(message: Message, body: list[str], attachments: list[Attachment], blob
         payload = str(payload).encode("utf-8")
     digest = hashlib.sha256(payload).hexdigest()
     name = safe_name(filename, f"attachment-{len(attachments) + 1}")
-    text = None
     lower = name.lower()
-    if ctype in TEXT_TYPES or lower.endswith((".csv", ".txt", ".json", ".xml", ".md", ".tsv")):
-        text = payload.decode("utf-8", errors="replace")[:MAX_INLINE_TEXT]
+    suffix = lower[lower.rfind("."):] if "." in lower else ""
+    if ctype not in (*TEXT_TYPES, "text/html", *MODEL_TYPES, XLSX) and suffix in BY_SUFFIX:
+        ctype = BY_SUFFIX[suffix]  # mail clients often send files as application/octet-stream
+    text = None
+    if ctype in TEXT_TYPES or suffix in TEXT_SUFFIXES:
+        text = _lines(payload.decode("utf-8", errors="replace"))[:MAX_INLINE_TEXT]
     elif ctype == "text/html":
-        text = html_to_text(payload.decode("utf-8", errors="replace"))[:MAX_INLINE_TEXT]
-    elif ctype == XLSX or lower.endswith(".xlsx"):
+        text = html_to_text(_lines(payload.decode("utf-8", errors="replace")))[:MAX_INLINE_TEXT]
+    elif ctype == XLSX:
         try:
             text = xlsx_to_text(payload)
         except Exception as exc:  # noqa: BLE001 - a broken workbook must not lose the mail
             text = f"(this workbook could not be read: {type(exc).__name__})"
-    elif lower.endswith(".pdf"):
-        ctype = "application/pdf"
-    elif lower.endswith(".docx"):
-        ctype = DOCX
     to_model = ctype in MODEL_TYPES
     if to_model:
         blobs[digest] = payload

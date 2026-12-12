@@ -1,0 +1,21 @@
+# A throwaway mail server (GreenMail) for the connector tests and for trying ContextDesk without real accounts.
+#
+#   docker compose -f compose.mailtest.yaml up -d
+#   uv run python scripts/send_test_mails.py --smtp localhost:3025 --to orders@desk.example mail1.eml mail2.eml
+#   uv run pytest tests/connectors          # the tests marked `mailserver` now run instead of skipping
+#   docker compose -f compose.mailtest.yaml down
+#
+# SMTP localhost:3025 and IMAP localhost:3143, plain text, bound to this machine only.
+# Mailboxes: orders@desk.example (login orders / secret), customer@acme.example (login customer / secret).
+# Every mail is in memory and gone when the container stops.
+services:
+  greenmail:
+    image: greenmail/standalone:2.1.17
+    environment:
+      GREENMAIL_OPTS: >-
+        -Dgreenmail.setup.test.all
+        -Dgreenmail.users=orders:secret@desk.example,customer:secret@acme.example
+        -Dgreenmail.hostname=0.0.0.0
+    ports:
+      - "127.0.0.1:3025:3025"
+      - "127.0.0.1:3143:3143"

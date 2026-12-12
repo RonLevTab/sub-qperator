@@ -1,0 +1,388 @@
+"""Each provider's webhook turns into the same Mail through parse_mime; each auth check holds and fails."""
+
+from __future__ import annotations
+
+import base64
+import json
+import time
+from datetime import UTC, datetime
+
+import pytest
+from connector_samples import (
+    CC,
+    DATE,
+    FROM,
+    HTML,
+    IN_REPLY_TO,
+    MESSAGE_ID,
+    PDF,
+    PDF_NAME,
+    PDF_SHA,
+    PLAIN,
+    REFERENCES,
+    SENDER,
+    SUBJECT,
+    TO,
+    as_framework,
+    canonical_raw,
+    cloudmailin_json,
+    cloudmailin_raw_fields,
+    mailgun_fields,
+    mailgun_signature,
+    multipart,
+    postmark_json,
+    sendgrid_fields,
+)
+
+from contextdesk.connectors import ConnectorConfigError, WebhookError, verify_webhook, webhook_to_mime, webhooks
+from contextdesk.mail import parse_mime
+from contextdesk.types import ConnectorDef
+
+
+def comparable(raw: bytes) -> tuple[dict, dict[str, bytes]]:
+    mail, blobs = parse_mime(raw, "test")
+    return mail.model_dump(exclude={"id", "connector"}), blobs
+
+
+def cases(*, html_only: bool = False) -> dict[str, tuple[str, dict]]:
+    raw = canonical_raw(html_only=html_only)
+    found: dict[str, tuple[str, dict]] = {
+        "raw": ("raw", {"body": raw, "content_type": "message/rfc822"}),
+        "raw-octet-stream": ("raw", {"body": raw, "content_type": "application/octet-stream"}),
+        "cloudmailin-json": (
+            "cloudmailin",
+            {"body": json.dumps(cloudmailin_json(html_only=html_only)).encode(), "content_type": "application/json"},
+        ),
+        "postmark-json": (
+            "postmark",
+            {"body": json.dumps(postmark_json(html_only=html_only)).encode(), "content_type": "application/json"},
+        ),
+        "postmark-raw-email": (
+            "postmark",
+            {"body": json.dumps(postmark_json(raw=raw)).encode(), "content_type": "application/json"},
+        ),
+    }
+    forms = {
+        "cloudmailin-raw": ("cloudmailin", cloudmailin_raw_fields(raw), []),
+        "mailgun-parsed": ("mailgun", *mailgun_fields(html_only=html_only)),
+        "mailgun-mime": ("mailgun", [("recipient", TO), ("sender", SENDER), ("body-mime", raw)], []),
+        "sendgrid-parsed": ("sendgrid", *sendgrid_fields(html_only=html_only)),
+        "sendgrid-raw": ("sendgrid", [("to", TO), ("from", FROM), ("subject", SUBJECT), ("email", raw)], []),
+    }
+    for name, (provider, fields, files) in forms.items():
+        body, content_type = multipart(fields, files)
+        found[f"{name}-body"] = (provider, {"body": body, "content_type": content_type})
+        form, uploads = as_framework(fields, files)  # as FastAPI hands it over, the body already read
+        found[f"{name}-framework"] = (
+            provider,
+            {"body": b"", "content_type": content_type, "form": form, "files": uploads},
+        )
+    return found
+
+
+REFERENCE, REFERENCE_BLOBS = comparable(canonical_raw())
+CASES = cases()
+HTML_REFERENCE, _ = comparable(canonical_raw(html_only=True))
+HTML_CASES = cases(html_only=True)
+
+
+def test_the_reference_mail_reads_as_written() -> None:
+    assert REFERENCE["sender"] == FROM
+    assert REFERENCE["to"] == [TO]
+    assert REFERENCE["cc"] == [CC]
+    assert REFERENCE["subject"] == SUBJECT
+    assert REFERENCE["message_id"] == MESSAGE_ID
+    assert REFERENCE["in_reply_to"] == IN_REPLY_TO
+    assert REFERENCE["references"] == REFERENCES.split()
+    assert REFERENCE["received_at"] == datetime(2026, 12, 8, 8, 15, tzinfo=UTC)
+    assert "24 Paletten (18.400 kg)" in REFERENCE["body"]
+    [attachment] = REFERENCE["attachments"]
+    assert (attachment["filename"], attachment["content_type"], attachment["sha256"]) == (
+        PDF_NAME,
+        "application/pdf",
+        PDF_SHA,
+    )
+    assert attachment["to_model"] is True
+    assert REFERENCE_BLOBS == {PDF_SHA: PDF}
+
+
+@pytest.mark.parametrize("case", sorted(CASES))
+def test_every_provider_gives_the_same_mail(case: str) -> None:
+    provider, kwargs = CASES[case]
+    mail, blobs = comparable(webhook_to_mime(provider, **kwargs))
+    assert mail == REFERENCE
+    assert blobs == {PDF_SHA: PDF}
+
+
+@pytest.mark.parametrize("case", sorted(c for c in HTML_CASES if "raw" not in c and "mime" not in c))
+def test_an_html_only_mail_reads_the_same_everywhere(case: str) -> None:
+    provider, kwargs = HTML_CASES[case]
+    mail, _ = comparable(webhook_to_mime(provider, **kwargs))
+    assert mail == HTML_REFERENCE
+    assert "bitte holen Sie am 10.12.2026 in Köln 24 Paletten" in mail["body"]
+    assert "<p>" not in mail["body"]
+
+
+def test_the_same_payload_gives_the_same_bytes() -> None:
+    body = json.dumps(cloudmailin_json()).encode()
+    first = webhook_to_mime("cloudmailin", body=body, content_type="application/json")
+    assert first == webhook_to_mime("cloudmailin", body=body, content_type="application/json")
+    assert (
+        parse_mime(first)[0].id
+        == parse_mime(webhook_to_mime("cloudmailin", body=body, content_type="application/json"))[0].id
+    )
+
+
+def test_a_colon_offset_keeps_its_time_zone() -> None:
+    payload = cloudmailin_json()
+    payload["headers"]["date"] = "Fri, 1 Aug 2014 16:45:32 -04:00"
+    raw = webhook_to_mime("cloudmailin", body=json.dumps(payload).encode(), content_type="application/json")
+    assert parse_mime(raw)[0].received_at == datetime(2014, 8, 1, 20, 45, 32, tzinfo=UTC)
+
+
+def test_an_iso_date_is_read() -> None:
+    payload = postmark_json()
+    payload["Date"] = "2026-12-08T09:15:00+01:00"
+    raw = webhook_to_mime("postmark", body=json.dumps(payload).encode(), content_type="application/json")
+    assert parse_mime(raw)[0].received_at == datetime(2026, 12, 8, 8, 15, tzinfo=UTC)
+
+
+def test_sendgrid_fields_are_decoded_with_their_own_charset() -> None:
+    fields, files = sendgrid_fields()
+    fields = [(n, v) for n, v in fields if n not in ("text", "charsets")]
+    fields += [
+        ("text", PLAIN.encode("iso-8859-1")),
+        ("charsets", json.dumps({"text": "iso-8859-1", "subject": "UTF-8"})),
+    ]
+    body, content_type = multipart(fields, files)
+    mail, _ = parse_mime(webhook_to_mime("sendgrid", body=body, content_type=content_type))
+    assert "in Köln 24 Paletten" in mail.body
+
+
+def test_a_line_break_in_a_header_cannot_add_a_header() -> None:
+    payload = postmark_json()
+    payload["Subject"] = "Auftrag 4711\r\nBcc: someone@else.example"
+    raw = webhook_to_mime("postmark", body=json.dumps(payload).encode(), content_type="application/json")
+    assert b"\r\nBcc:" not in raw
+    assert parse_mime(raw)[0].subject == "Auftrag 4711 Bcc: someone@else.example"
+
+
+def test_a_generic_type_is_named_by_the_file_extension() -> None:
+    payload = cloudmailin_json()
+    payload["attachments"][0]["content_type"] = "application/octet-stream"
+    mail, blobs = parse_mime(
+        webhook_to_mime("cloudmailin", body=json.dumps(payload).encode(), content_type="application/json")
+    )
+    assert mail.attachments[0].content_type == "application/pdf"
+    assert blobs == {PDF_SHA: PDF}
+
+
+def test_an_attachment_kept_by_the_service_is_named_not_lost() -> None:
+    payload = cloudmailin_json()
+    payload["attachments"] = [
+        {"file_name": "Lieferschein.pdf", "content_type": "application/pdf", "url": "https://store.example/x"}
+    ]
+    mail, _ = parse_mime(
+        webhook_to_mime("cloudmailin", body=json.dumps(payload).encode(), content_type="application/json")
+    )
+    [note] = mail.attachments
+    assert note.filename == "Lieferschein.pdf (not received).txt"
+    assert "Lieferschein.pdf" in (note.text or "")
+    assert "store.example" not in (note.text or "")
+
+
+def test_a_forwarded_message_attachment_stays_a_message() -> None:
+    payload = postmark_json()
+    payload["Attachments"].append(
+        {
+            "Name": "original.eml",
+            "Content": base64.b64encode(canonical_raw(subject="Original")).decode(),
+            "ContentType": "message/rfc822",
+            "ContentLength": 1,
+        }
+    )
+    mail, blobs = parse_mime(
+        webhook_to_mime("postmark", body=json.dumps(payload).encode(), content_type="application/json")
+    )
+    assert "Subject: Original" in mail.body
+    assert len(blobs) == 1  # the PDF; the forwarded mail's own PDF is the same bytes
+
+
+def test_cloudmailin_multipart_normalized_format() -> None:
+    fields = [
+        ("headers[From]", FROM),
+        ("headers[To]", TO),
+        ("headers[Subject]", SUBJECT),
+        ("headers[Date]", DATE),
+        ("headers[Message-ID]", MESSAGE_ID),
+        ("envelope[to]", TO),
+        ("envelope[from]", SENDER),
+        ("plain", PLAIN),
+        ("html", HTML),
+    ]
+    body, content_type = multipart(fields, [("attachments[0]", PDF_NAME, "application/pdf", PDF)])
+    mail, blobs = parse_mime(webhook_to_mime("cloudmailin", body=body, content_type=content_type))
+    assert (mail.subject, mail.sender, mail.message_id) == (SUBJECT, FROM, MESSAGE_ID)
+    assert mail.received_at == datetime(2026, 12, 8, 8, 15, tzinfo=UTC)
+    assert mail.attachments[0].filename == PDF_NAME
+    assert blobs == {PDF_SHA: PDF}
+
+
+def test_query_parameters_beside_a_raw_body_are_not_a_form() -> None:
+    raw = canonical_raw()
+    assert webhook_to_mime("raw", body=raw, content_type="message/rfc822", form={"token": "abc"}) == raw
+
+
+@pytest.mark.parametrize(
+    ("provider", "body", "content_type"),
+    [
+        ("cloudmailin", b"{not json", "application/json"),
+        ("postmark", b"[1, 2]", "application/json"),
+        ("raw", b"", "message/rfc822"),
+        ("raw", b'{"a": 1}', "application/json"),
+        ("mailgun", b'{"a": 1}', "application/json"),
+        ("sendgrid", b"", "multipart/form-data; boundary=x"),
+    ],
+)
+def test_a_payload_without_a_mail_is_refused(provider: str, body: bytes, content_type: str) -> None:
+    with pytest.raises(WebhookError):
+        webhook_to_mime(provider, body=body, content_type=content_type)
+
+
+def test_bad_base64_is_refused() -> None:
+    payload = postmark_json()
+    payload["Attachments"][0]["Content"] = "this is not base64!"
+    with pytest.raises(WebhookError, match="base64"):
+        webhook_to_mime("postmark", body=json.dumps(payload).encode(), content_type="application/json")
+
+
+def test_an_oversized_payload_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(webhooks, "MAX_MESSAGE_BYTES", 1000)
+    with pytest.raises(WebhookError, match="limit"):
+        webhook_to_mime("raw", body=canonical_raw(), content_type="message/rfc822")
+
+
+def test_an_unknown_provider_is_a_setup_error() -> None:
+    with pytest.raises(ConnectorConfigError, match="unknown webhook provider"):
+        webhook_to_mime("mandrill", body=b"x", content_type="text/plain")
+
+
+# --- authentication -------------------------------------------------------------------------------------
+
+
+def hook(provider: str, secret_env: dict[str, str], **settings: object) -> ConnectorDef:
+    return ConnectorDef(
+        kind="webhook", name=f"{provider}-in", settings={"provider": provider, **settings}, secret_env=secret_env
+    )
+
+
+def basic(credentials: str) -> str:
+    return "Basic " + base64.b64encode(credentials.encode()).decode()
+
+
+@pytest.fixture
+def secrets(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CD_TEST_HOOK_AUTH", "desk:s3cr3t pass")
+    monkeypatch.setenv("CD_TEST_HOOK_TOKEN", "tok-7f3a9c")
+    monkeypatch.setenv("CD_TEST_MAILGUN_KEY", "key-3ax6xnjp29jd6fds4gc373sgvjxteol0")
+
+
+@pytest.mark.usefixtures("secrets")
+@pytest.mark.parametrize("provider", ["cloudmailin", "postmark", "raw", "sendgrid"])
+def test_basic_auth_from_the_url(provider: str) -> None:
+    defn = hook(provider, {"auth": "CD_TEST_HOOK_AUTH"})
+    assert verify_webhook(provider, defn, headers={"Authorization": basic("desk:s3cr3t pass")}, body=b"", form=None)
+    assert not verify_webhook(provider, defn, headers={"Authorization": basic("desk:wrong")}, body=b"", form=None)
+    assert not verify_webhook(provider, defn, headers={}, body=b"", form=None)
+
+
+@pytest.mark.usefixtures("secrets")
+def test_cloudmailin_bearer_and_fixed_header() -> None:
+    defn = hook("cloudmailin", {"token": "CD_TEST_HOOK_TOKEN"})
+    assert verify_webhook("cloudmailin", defn, headers={"authorization": "Bearer tok-7f3a9c"}, body=b"", form=None)
+    assert verify_webhook("cloudmailin", defn, headers={"Authorization": "tok-7f3a9c"}, body=b"", form=None)
+    assert not verify_webhook("cloudmailin", defn, headers={"Authorization": "Bearer tok-7f3a9"}, body=b"", form=None)
+
+
+@pytest.mark.usefixtures("secrets")
+def test_sendgrid_token_in_the_query_or_a_header() -> None:
+    defn = hook("sendgrid", {"token": "CD_TEST_HOOK_TOKEN"})
+    assert verify_webhook("sendgrid", defn, headers={}, body=b"", form={"token": "tok-7f3a9c", "to": TO})
+    assert verify_webhook("sendgrid", defn, headers={"X-ContextDesk-Token": "tok-7f3a9c"}, body=b"", form=None)
+    assert not verify_webhook("sendgrid", defn, headers={}, body=b"", form={"token": "nope"})
+    custom = hook("sendgrid", {"token": "CD_TEST_HOOK_TOKEN"}, token_header="X-Inbound-Key", token_param="k")
+    assert verify_webhook("sendgrid", custom, headers={"x-inbound-key": "tok-7f3a9c"}, body=b"", form=None)
+    assert verify_webhook("sendgrid", custom, headers={}, body=b"", form={"k": "tok-7f3a9c"})
+    assert not verify_webhook("sendgrid", custom, headers={"X-ContextDesk-Token": "tok-7f3a9c"}, body=b"", form=None)
+
+
+@pytest.mark.usefixtures("secrets")
+def test_mailgun_signature() -> None:
+    defn = hook("mailgun", {"signing_key": "CD_TEST_MAILGUN_KEY"})
+    fields, files = mailgun_fields("key-3ax6xnjp29jd6fds4gc373sgvjxteol0")
+    form, _ = as_framework(fields, files)
+    assert verify_webhook("mailgun", defn, headers={}, body=b"", form=form)
+    assert not verify_webhook("mailgun", defn, headers={}, body=b"", form={**form, "token": form["token"] + "x"})
+    assert not verify_webhook("mailgun", defn, headers={}, body=b"", form={**form, "signature": "0" * 64})
+    assert not verify_webhook(
+        "mailgun", defn, headers={}, body=b"", form={k: v for k, v in form.items() if k != "signature"}
+    )
+
+
+@pytest.mark.usefixtures("secrets")
+def test_mailgun_signature_read_from_the_body() -> None:
+    defn = hook("mailgun", {"signing_key": "CD_TEST_MAILGUN_KEY"})
+    fields, files = mailgun_fields("key-3ax6xnjp29jd6fds4gc373sgvjxteol0")
+    body, content_type = multipart(fields, files)
+    assert verify_webhook("mailgun", defn, headers={"Content-Type": content_type}, body=body, form=None)
+    now = str(int(time.time()))
+    signed = {
+        "signature": {
+            "timestamp": now,
+            "token": "abc",
+            "signature": mailgun_signature("key-3ax6xnjp29jd6fds4gc373sgvjxteol0", now, "abc"),
+        }
+    }
+    assert verify_webhook(
+        "mailgun", defn, headers={"content-type": "application/json"}, body=json.dumps(signed).encode(), form=None
+    )
+
+
+@pytest.mark.usefixtures("secrets")
+def test_mailgun_refuses_an_old_signature() -> None:
+    key = "key-3ax6xnjp29jd6fds4gc373sgvjxteol0"
+    old = str(int(time.time()) - 3600)
+    form = {"timestamp": old, "token": "abc", "signature": mailgun_signature(key, old, "abc")}
+    assert not verify_webhook(
+        "mailgun", hook("mailgun", {"signing_key": "CD_TEST_MAILGUN_KEY"}), headers={}, body=b"", form=form
+    )
+    no_limit = hook("mailgun", {"signing_key": "CD_TEST_MAILGUN_KEY"}, max_age=0)
+    assert verify_webhook("mailgun", no_limit, headers={}, body=b"", form=form)
+    form["timestamp"] = "nan"
+    assert not verify_webhook(
+        "mailgun", hook("mailgun", {"signing_key": "CD_TEST_MAILGUN_KEY"}), headers={}, body=b"", form=form
+    )
+
+
+@pytest.mark.usefixtures("secrets")
+def test_a_webhook_for_another_provider_or_switched_off_is_refused() -> None:
+    defn = hook("postmark", {"auth": "CD_TEST_HOOK_AUTH"})
+    good = {"Authorization": basic("desk:s3cr3t pass")}
+    assert not verify_webhook("cloudmailin", defn, headers=good, body=b"", form=None)
+    off = defn.model_copy(update={"enabled": False})
+    assert not verify_webhook("postmark", off, headers=good, body=b"", form=None)
+
+
+def test_a_missing_secret_fails_closed(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("CD_TEST_UNSET_SECRET", raising=False)
+    with pytest.raises(ConnectorConfigError, match="CD_TEST_UNSET_SECRET"):
+        verify_webhook("postmark", hook("postmark", {"auth": "CD_TEST_UNSET_SECRET"}), headers={}, body=b"", form=None)
+    with pytest.raises(ConnectorConfigError, match="secret_env.auth"):
+        verify_webhook("postmark", hook("postmark", {}), headers={}, body=b"", form=None)
+    with pytest.raises(ConnectorConfigError, match="signing_key"):
+        verify_webhook("mailgun", hook("mailgun", {}), headers={}, body=b"", form=None)
+
+
+def test_only_a_webhook_connector_verifies() -> None:
+    with pytest.raises(ConnectorConfigError):
+        verify_webhook("raw", ConnectorDef(kind="imap", name="box"), headers={}, body=b"", form=None)
