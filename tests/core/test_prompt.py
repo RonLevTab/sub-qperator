@@ -64,12 +64,18 @@ def test_corrections_do_not_change_the_key(profile, desk, mail) -> None:
     assert build_messages(profile, desk, mail).cache_key == before
 
 
-def test_history_sorted_by_customer_then_date(profile, desk) -> None:
-    text = render_history(profile, list(reversed(desk.history)), "csv")
+def test_history_by_customer_newest_first(profile, desk) -> None:
+    rows = [*desk.history, history_row("O-099", date(2026, 11, 9), "ACME01")]
+    text = render_history(profile, rows, "csv")
     lines = text.splitlines()
     assert lines[0].startswith("order_no,order_date,customer_code,")
-    assert [line.split(",")[0] for line in lines[1:]] == ["O-100", "O-101", "O-050"]
-    assert "2026-11-02" in lines[1]
+    # O-101 and O-099 share a day: the higher order key comes first
+    assert [line.split(",")[0] for line in lines[1:]] == ["O-101", "O-099", "O-100", "O-050"]
+    assert "2026-11-09" in lines[1]
+
+
+def test_history_heading_says_grouped_newest_first(profile, desk) -> None:
+    assert "(3 orders), grouped by customer, newest first\n" in stable_block(profile, desk)
 
 
 @pytest.mark.parametrize("fmt", ["csv", "jsonl", "grouped"])
@@ -144,7 +150,7 @@ def test_given_stable_text_is_used(profile, desk, mail) -> None:
 
 
 def test_system_asks_for_several_orders() -> None:
-    assert PROMPT_VERSION == "4"
+    assert PROMPT_VERSION == "5"
     assert "several orders" in SYSTEM
     assert "answer them in the mail's order" in SYSTEM
 
@@ -177,3 +183,9 @@ def test_pointer_alone_makes_a_moving_block(profile, desk, mail) -> None:
     assert [m["role"] for m in req.messages] == ["system", "user", "user", "user"]
     assert req.messages[2]["content"].startswith("## Other past orders like this mail (1)")
     assert "O-100" in req.messages[2]["content"]
+
+
+def test_pointer_lists_a_customers_rows_newest_first(profile, desk, mail) -> None:
+    desk.pointer = list(desk.history)
+    moving = build_messages(profile, desk, mail).messages[2]["content"]
+    assert moving.index("O-101") < moving.index("O-100") < moving.index("O-050")
