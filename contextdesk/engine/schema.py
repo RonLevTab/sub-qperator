@@ -19,10 +19,10 @@ ANSWER_PROPERTIES = ("value", "source", "quote", "past_orders", "note")
 
 FORMS: dict[str, str] = {
     "text": "Text in the desk's own words.",
-    "reference": "A reference exactly as printed.",
+    "reference": "A reference made of this mail's own numbers, as printed or in the shape the desk writes this customer's references; never a past order's.",
     "code": "A code from the {table} table.",
     "enum": "One of the allowed values.",
-    "date": "An ISO 8601 date, YYYY-MM-DD.",
+    "date": "One day, as an ISO 8601 date YYYY-MM-DD; a day named in words counts from the mail's date, and a week or a span is no single day.",
     "time": "A 24-hour time, HH:MM.",
     "integer": "A whole number, digits only.",
     "weight": "Whole kilograms, digits only.",

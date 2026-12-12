@@ -124,7 +124,7 @@ def test_given_stable_text_is_used(profile, desk, mail) -> None:
 
 
 def test_system_asks_for_several_orders() -> None:
-    assert PROMPT_VERSION == "3"
+    assert PROMPT_VERSION == "4"
     assert "several orders" in SYSTEM
     assert "answer them in the mail's order" in SYSTEM
 

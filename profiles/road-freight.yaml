@@ -39,7 +39,7 @@ fields:
   # --- Order -------------------------------------------------------------------------------
   - {key: customer_code, label: Customer, type: code, table: customers, group: Order, required: true,
      role: customer, fill: {name: name, street: street, postcode: postcode, city: city, country: country},
-     hint: "The company that orders the transport, as its code. Usually the sender's company; a warehouse or a colleague may write on its behalf."}
+     hint: "The company the transport is for, as its code. Usually the sender's company; a warehouse, a carrier or a colleague may write on its behalf, and the history shows whose orders those are."}
   - {key: invoice_party_code, label: Invoice to, type: code, table: customers, group: Order, required: true,
      origin: habit, role: invoice_party, fill: {name: name, street: street, postcode: postcode, city: city, country: country},
      hint: "Who is invoiced. Usually the customer itself; some customers are invoiced to their group's head office."}
