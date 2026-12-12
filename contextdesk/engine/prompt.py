@@ -146,6 +146,12 @@ def moving_block(profile: Profile, desk: Desk) -> str:
         rows = [c.model_dump(mode="json") for c in desk.corrections]
         columns = ["order_no", "customer_code", "field", "model_value", "human_value", "at"]
         parts.append(f"## Operator corrections: what the desk changed in earlier readings\n{_csv(columns, rows)}")
+    if desk.focus:
+        parts.append(
+            f"## Past orders most like this mail ({len(desk.focus)})\n"
+            "Picked by the mail's words and sender to save a search; the history above stays the full record.\n"
+            f"{_csv(history_columns(profile), sorted_history(profile, desk.focus))}"
+        )
     return "\n\n".join(parts)
 
 

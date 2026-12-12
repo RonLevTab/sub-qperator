@@ -18,11 +18,12 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from bench.arms import Retriever, window
+from bench.arms import CANDIDATES, Retriever, window
 from bench.truth import TruthRecord
 from contextdesk.desk import load_desk
 from contextdesk.engine import call, shape
 from contextdesk.engine.client import SubQClient, load_env
+from contextdesk.engine.focus import focus_rows
 from contextdesk.engine.limits import BudgetExceeded, BudgetGuard, TokenGate, estimate_tokens
 from contextdesk.engine.prompt import PROMPT_VERSION, build_messages, stable_block
 from contextdesk.engine.shape import PRICES
@@ -38,10 +39,11 @@ SCOPES = {
     "window180": "only the orders of the last 180 days; older orders exist",
     "full": "every order the desk keyed",
     "full_dist": "every order the desk keyed",
+    "full_focus": "every order the desk keyed",
 }
 SELECTION = "a selection of the desk's orders chosen for this mail; other orders exist"
-ARMS = ("mail", "window60", "window180", "bm25", "keyed", "oracle", "full", "full_dist")
-SHARED_PREFIX = {"mail", "window60", "window180", "full", "full_dist"}
+ARMS = ("mail", "window60", "window180", "bm25", "keyed", "oracle", "full", "full_dist", "full_focus")
+SHARED_PREFIX = {"mail", "window60", "window180", "full", "full_dist", "full_focus"}
 
 
 def run_id(arm: str, split: str, fmt: str, effort: str, rep: int) -> str:
@@ -105,25 +107,29 @@ def main(argv: list[str] | None = None) -> None:
             "window180": window(desk, 180, end),
             "full": desk.history,
             "full_dist": desk.history,
+            "full_focus": desk.history,
         }[args.arm]
         shared_desk = replace(desk, history=history, history_scope=SCOPES[args.arm])
         stable = stable_block(profile, shared_desk, args.format)
         print(f"shared prefix: {len(history)} rows, {len(stable):,} chars, ~{estimate_tokens(len(stable)):,} tokens", flush=True)
-    retriever = Retriever(profile, desk) if args.arm in ("bm25", "keyed", "oracle") else None
+    retriever = Retriever(profile, desk) if args.arm in ("bm25", "keyed", "oracle", "full_focus") else None
     mail_run = ROOT / "runs" / run_id("mail", args.split, args.format, args.effort, args.rep)
 
     def desk_for(mail: Mail) -> Desk:
+        if args.arm == "full_focus":
+            assert shared_desk is not None and retriever is not None
+            return replace(shared_desk, focus=focus_rows(retriever, mail.text(), mail.sender_domain))
         if shared_desk is not None:
             return shared_desk
         assert retriever is not None
         text = mail.text()
         if args.arm == "bm25":
-            rows = retriever.bm25(text, mail.sender_domain)
+            rows = retriever.bm25(text, mail.sender_domain, CANDIDATES)
         elif args.arm == "keyed":
-            rows = retriever.keyed(*keys_from_run(mail_run, mail.id), text)
+            rows = retriever.keyed(*keys_from_run(mail_run, mail.id), text, CANDIDATES)
         else:
             truth = TruthRecord.model_validate_json((data / "truth" / args.split / f"{mail.id}.json").read_text(encoding="utf-8"))
-            rows = retriever.keyed(truth.customer_code, truth.lane[0], truth.lane[1], text)
+            rows = retriever.keyed(truth.customer_code, truth.lane[0], truth.lane[1], text, CANDIDATES)
         return fit(rows, mail)
 
     def fit(rows: list[dict[str, Any]], mail: Mail) -> Desk:

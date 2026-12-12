@@ -295,6 +295,7 @@ class Desk:
     recent: list[dict[str, Any]] = field(default_factory=list)
     corrections: list[Correction] = field(default_factory=list)
     history_scope: str = "every order the desk keyed"
+    focus: list[dict[str, Any]] = field(default_factory=list)
 
 
 # --- What Savant answers, and what code makes of it ---------------------------------------------
