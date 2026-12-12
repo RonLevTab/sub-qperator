@@ -6,6 +6,8 @@ import base64
 import json
 import time
 from datetime import UTC, datetime
+from email import policy
+from email.parser import BytesParser
 
 import pytest
 from connector_samples import (
@@ -265,6 +267,92 @@ def test_an_oversized_payload_is_refused(monkeypatch: pytest.MonkeyPatch) -> Non
 def test_an_unknown_provider_is_a_setup_error() -> None:
     with pytest.raises(ConnectorConfigError, match="unknown webhook provider"):
         webhook_to_mime("mandrill", body=b"x", content_type="text/plain")
+
+
+# --- beyond ASCII -----------------------------------------------------------------------------------------
+
+SENDER_LAST_FIRST = "Müller, Anna"
+NAMED_FROM = f"{SENDER_LAST_FIRST} <{SENDER}>"
+NAMED_TO = "Bäcker, Jörg <orders@desk.example>"
+NAMED_CC = "Ops Köln, Team <ops@acme.example>"
+GREEK_SUBJECT = "Παραγγελία 4711: Abholung in Köln, café"
+DELIVERY_NOTE = "Lieferschein Köln.pdf"
+
+
+def named_cases() -> dict[str, tuple[str, dict]]:
+    """Every provider path that writes the headers itself, as a service decodes them: the name's comma unquoted."""
+    cloud = cloudmailin_json()
+    cloud["headers"].update({"from": NAMED_FROM, "to": NAMED_TO, "cc": NAMED_CC, "subject": GREEK_SUBJECT})
+    cloud["attachments"][0]["file_name"] = DELIVERY_NOTE
+    mark = postmark_json()
+    mark.update({"FromName": SENDER_LAST_FIRST, "To": NAMED_TO, "Cc": NAMED_CC, "Subject": GREEK_SUBJECT})
+    mark["FromFull"]["Name"] = SENDER_LAST_FIRST
+    mark["Attachments"][0]["Name"] = DELIVERY_NOTE
+    found = {
+        "cloudmailin-json": ("cloudmailin", {"body": json.dumps(cloud).encode(), "content_type": "application/json"}),
+        "postmark-json": ("postmark", {"body": json.dumps(mark).encode(), "content_type": "application/json"}),
+    }
+    headers = [("headers[From]", NAMED_FROM), ("headers[To]", NAMED_TO), ("headers[Cc]", NAMED_CC)]
+    forms = {
+        "cloudmailin": (
+            [*headers, ("headers[Subject]", GREEK_SUBJECT), ("headers[Date]", DATE), ("plain", PLAIN)],
+            [("attachments[0]", DELIVERY_NOTE, "application/pdf", PDF)],
+        )
+    }
+    named = {
+        "from": NAMED_FROM,
+        "to": NAMED_TO,
+        "To": NAMED_TO,
+        "cc": NAMED_CC,
+        "Cc": NAMED_CC,
+        "subject": GREEK_SUBJECT,
+    }
+    for provider, (fields, files) in (("mailgun", mailgun_fields()), ("sendgrid", sendgrid_fields())):
+        forms[provider] = (
+            [(n, named.get(n, v)) for n, v in fields],
+            [(n, DELIVERY_NOTE, t, d) for n, _, t, d in files],
+        )
+    for provider, (fields, files) in forms.items():
+        body, content_type = multipart(fields, files)
+        found[f"{provider}-form-body"] = (provider, {"body": body, "content_type": content_type})
+        form, uploads = as_framework(fields, files)
+        found[f"{provider}-form-framework"] = (
+            provider,
+            {"body": b"", "content_type": content_type, "form": form, "files": uploads},
+        )
+    return found
+
+
+NAMED_CASES = named_cases()
+
+
+@pytest.mark.parametrize("case", sorted(NAMED_CASES))
+def test_names_a_subject_and_a_file_name_beyond_ascii_read_back(case: str) -> None:
+    provider, kwargs = NAMED_CASES[case]
+    raw = webhook_to_mime(provider, **kwargs)
+    assert raw.isascii()  # 7-bit: what is not ASCII travels as RFC 2047 encoded words
+    [sender] = BytesParser(policy=policy.default).parsebytes(raw)["From"].addresses
+    assert (sender.display_name, sender.addr_spec) == (SENDER_LAST_FIRST, SENDER)
+    mail, blobs = parse_mime(raw)
+    assert (mail.sender, mail.to, mail.cc, mail.subject) == (NAMED_FROM, [NAMED_TO], [NAMED_CC], GREEK_SUBJECT)
+    assert [a.filename for a in mail.attachments] == [DELIVERY_NOTE]
+    assert blobs == {PDF_SHA: PDF}
+
+
+def test_a_header_no_7bit_mail_can_hold_is_left_out_not_the_mail(caplog: pytest.LogCaptureFixture) -> None:
+    payload = cloudmailin_json()
+    payload["headers"].update(
+        {
+            "from": "müller@bücher.example",
+            "to": f"Anna <a@bücher.example>, {NAMED_TO}",
+            "message_id": "<ü@acme.example>",
+        }
+    )
+    mail, _ = parse_mime(
+        webhook_to_mime("cloudmailin", body=json.dumps(payload).encode(), content_type="application/json")
+    )
+    assert (mail.sender, mail.to, mail.message_id, mail.subject) == ("", [NAMED_TO], None, SUBJECT)
+    assert "dropped a From header" in caplog.text
 
 
 # --- authentication -------------------------------------------------------------------------------------

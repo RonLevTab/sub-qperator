@@ -11,7 +11,7 @@ from datetime import UTC, datetime
 from email import policy
 from email.message import EmailMessage
 from email.parser import BytesParser
-from email.utils import format_datetime, formataddr, getaddresses, parsedate_to_datetime
+from email.utils import format_datetime, formataddr, getaddresses, parseaddr, parsedate_to_datetime
 
 from contextdesk.connectors.base import MIME_POLICY, WebhookError, one_line
 from contextdesk.mail import safe_name
@@ -94,17 +94,60 @@ def _set_header(msg: EmailMessage, name: str, value: str | None) -> None:
         return
     candidates = [text]
     if name in _ADDRESS_HEADERS:
-        candidates.append(", ".join(formataddr(pair) for pair in getaddresses([text]) if pair[1]))
+        candidates.append(_formatted(text) if text.isascii() else _named(text))
     for candidate in candidates:
-        if not candidate:
-            continue
-        try:
-            msg[name] = candidate
-            msg.policy.fold(name, msg[name])
+        if candidate and _written(msg, name, candidate):
             return
-        except Exception:  # noqa: BLE001 - untrusted header text: any parser failure drops the header, not the mail
-            del msg[name]
     log.warning("webhook: dropped a %s header that cannot be read", name)
+
+
+def _written(msg: EmailMessage, name: str, value: str) -> bool:
+    """Whether the header is set as 7-bit text, non-ASCII only in names, where RFC 2047 allows it; else not set."""
+    try:
+        msg[name] = value
+        header = msg[name]
+        msg.policy.fold_binary(name, header)  # what as_bytes() writes; raises for text it cannot write
+        valid = all(address.addr_spec.isascii() for address in getattr(header, "addresses", ()))
+    except Exception:  # noqa: BLE001 - untrusted header text: any parser failure drops the header, not the mail
+        valid = False
+    if not valid:
+        del msg[name]
+    return valid
+
+
+def _formatted(text: str) -> str:
+    return ", ".join(formataddr(pair) for pair in getaddresses([text]) if pair[1])
+
+
+def _named(text: str) -> str:
+    """The mailboxes, a part with no address read as the start of the next one's name (``Müller, Anna <a@x>``)."""
+    mailboxes: list[str] = []
+    words: list[str] = []
+    for part in _split_commas(text):
+        name, addr = parseaddr(part)
+        if "@" not in addr:
+            words.append(part)
+            continue
+        if addr.isascii():  # a non-ASCII address fits no 7-bit header, so that mailbox is left out
+            mailboxes.append(formataddr((", ".join([*words, name] if name else words), addr)))
+        words = []
+    return ", ".join(mailboxes)
+
+
+def _split_commas(text: str) -> list[str]:
+    """The text cut at each comma outside quotes and angle brackets, every part stripped."""
+    parts: list[str] = []
+    start, quoted, angled = 0, False, False
+    for i, char in enumerate(text):
+        if char == '"' and text[i - 1 : i] != "\\":
+            quoted = not quoted
+        elif char in "<>" and not quoted:
+            angled = char == "<"
+        elif char == "," and not (quoted or angled):
+            parts.append(text[start:i])
+            start = i + 1
+    parts.append(text[start:])
+    return [part.strip() for part in parts if part.strip()]
 
 
 def _set_body(msg: EmailMessage, parts: Parts) -> None:
