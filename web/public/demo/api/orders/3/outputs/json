@@ -1,0 +1,269 @@
+{
+  "order_no": "CD-1001",
+  "profile": {
+    "name": "road-freight",
+    "version": 1
+  },
+  "created_at": "2026-12-12T20:18:41+00:00",
+  "values": {
+    "customer_code": "DEKMECHEWAA01",
+    "invoice_party_code": "DEKMECHEWAA01",
+    "customer_reference": "2026666397",
+    "office_code": "ANR",
+    "department_code": "XTR",
+    "load_indicator": "FTL",
+    "equipment_type": "13.6 TAUTLINER",
+    "load_site_code": "NLWAA010",
+    "load_date": "2026-12-03",
+    "load_time": "07:00",
+    "load_reference": "RLS-943022",
+    "unload_site_code": "DEBRM003",
+    "unload_date": "2026-12-04",
+    "unload_time": "08:00",
+    "unload_reference": null,
+    "goods_description": "POWDER",
+    "product_group": "CHEMICALS",
+    "package_type": "BAG",
+    "package_count": 800,
+    "gross_weight_kg": 17540,
+    "loading_meters": 13.6
+  },
+  "master": {
+    "customer_code": {
+      "name": "Dekmere Coatings BV",
+      "street": "Industrieweg 63",
+      "postcode": "5145 PZ",
+      "city": "Waalwijk",
+      "country": "NL"
+    },
+    "invoice_party_code": {
+      "name": "Dekmere Coatings BV",
+      "street": "Industrieweg 63",
+      "postcode": "5145 PZ",
+      "city": "Waalwijk",
+      "country": "NL"
+    },
+    "load_site_code": {
+      "name": "Dekmere Coatings Fabriek Waalwijk",
+      "street": "Industrieweg 63",
+      "postcode": "5145 PZ",
+      "city": "Waalwijk",
+      "country": "NL"
+    },
+    "unload_site_code": {
+      "name": "Lahnkamp Handels GmbH",
+      "street": "Hansestraße 114",
+      "postcode": "28197",
+      "city": "Bremen",
+      "country": "DE"
+    }
+  },
+  "provenance": {
+    "customer_code": {
+      "source": "directory",
+      "quote": "Dekmere Coatings BV",
+      "past_orders": []
+    },
+    "invoice_party_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418897",
+        "SF418660",
+        "SF416808",
+        "SF415690",
+        "SF413713",
+        "SF412301",
+        "SF411593",
+        "SF411175",
+        "SF410778",
+        "SF410705"
+      ]
+    },
+    "customer_reference": {
+      "source": "mail",
+      "quote": "2026666397",
+      "past_orders": []
+    },
+    "office_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418897",
+        "SF418660",
+        "SF416808",
+        "SF415690",
+        "SF413713",
+        "SF412301",
+        "SF411593",
+        "SF411175",
+        "SF410778",
+        "SF410705"
+      ]
+    },
+    "department_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418897",
+        "SF418660",
+        "SF416808",
+        "SF415690",
+        "SF413713",
+        "SF412301",
+        "SF411593",
+        "SF411175",
+        "SF410778",
+        "SF410705"
+      ]
+    },
+    "load_indicator": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418897",
+        "SF418660",
+        "SF416808",
+        "SF415690",
+        "SF413713",
+        "SF412301",
+        "SF411593",
+        "SF411175",
+        "SF410778",
+        "SF410705"
+      ]
+    },
+    "equipment_type": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418897",
+        "SF418660",
+        "SF416808",
+        "SF415690",
+        "SF413713",
+        "SF412301",
+        "SF411593",
+        "SF411175",
+        "SF410778",
+        "SF410705"
+      ]
+    },
+    "load_site_code": {
+      "source": "directory",
+      "quote": "Industrieweg 63, 5145 PZ Waalwijk",
+      "past_orders": []
+    },
+    "load_date": {
+      "source": "mail",
+      "quote": "Thu 3 Dec",
+      "past_orders": []
+    },
+    "load_time": {
+      "source": "mail",
+      "quote": "07:00",
+      "past_orders": []
+    },
+    "load_reference": {
+      "source": "mail",
+      "quote": "RLS-943022",
+      "past_orders": []
+    },
+    "unload_site_code": {
+      "source": "directory",
+      "quote": "Lahnkamp Handels GmbH, Hansestraße 114, 28197 Bremen",
+      "past_orders": []
+    },
+    "unload_date": {
+      "source": "mail",
+      "quote": "04.12.2026",
+      "past_orders": []
+    },
+    "unload_time": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418660",
+        "SF416808",
+        "SF415690",
+        "SF413713",
+        "SF412301",
+        "SF411175",
+        "SF410778",
+        "SF410705"
+      ]
+    },
+    "unload_reference": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418660",
+        "SF416808",
+        "SF415690",
+        "SF413713",
+        "SF412301",
+        "SF411175",
+        "SF410778",
+        "SF410705"
+      ]
+    },
+    "goods_description": {
+      "source": "mail",
+      "quote": "powder",
+      "past_orders": []
+    },
+    "product_group": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418897",
+        "SF418660",
+        "SF416808",
+        "SF415690",
+        "SF413713",
+        "SF412301",
+        "SF411593",
+        "SF411175",
+        "SF410778",
+        "SF410705"
+      ]
+    },
+    "package_type": {
+      "source": "mail",
+      "quote": "sacks",
+      "past_orders": []
+    },
+    "package_count": {
+      "source": "mail",
+      "quote": "800",
+      "past_orders": []
+    },
+    "gross_weight_kg": {
+      "source": "mail",
+      "quote": "17.540 kg",
+      "past_orders": []
+    },
+    "loading_meters": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418897",
+        "SF418660",
+        "SF416808",
+        "SF415690",
+        "SF413713",
+        "SF412301",
+        "SF411593",
+        "SF411175",
+        "SF410778",
+        "SF410705"
+      ]
+    }
+  },
+  "mail": {
+    "sender": "Pieter Aerts <pieter.aerts@dekmere.example>",
+    "subject": "Booking 2026666397",
+    "received_at": "2026-12-01T11:04:11+01:00",
+    "message_id": "<0ab33653cdaafba12d1b@dekmere.example>"
+  }
+}

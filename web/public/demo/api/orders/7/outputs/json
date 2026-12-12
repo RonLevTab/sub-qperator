@@ -1,0 +1,211 @@
+{
+  "order_no": "CD-DRAFT-7",
+  "profile": {
+    "name": "road-freight",
+    "version": 1
+  },
+  "created_at": "2026-12-12T20:18:41+00:00",
+  "values": {
+    "customer_code": "ADOZZCHEMIL01",
+    "invoice_party_code": "HARMACHEWAA01",
+    "customer_reference": null,
+    "office_code": "ANR",
+    "department_code": "IMP",
+    "load_indicator": "FTL",
+    "equipment_type": "13.6 TAUTLINER",
+    "load_site_code": "ITMIL026",
+    "load_date": "2026-12-07",
+    "load_time": "13:00",
+    "load_reference": null,
+    "unload_site_code": "BELHSL008",
+    "unload_date": null,
+    "unload_time": "08:00",
+    "unload_reference": null,
+    "goods_description": "POLYPROPYLENE PP-H 450",
+    "product_group": "CHEMICALS",
+    "package_type": "BAG",
+    "package_count": 960,
+    "gross_weight_kg": 23440,
+    "loading_meters": 13.6
+  },
+  "master": {
+    "customer_code": {
+      "name": "Adozzi Polimeri S.p.A.",
+      "street": "Via Europa 190",
+      "postcode": "20151",
+      "city": "Milano",
+      "country": "IT"
+    },
+    "invoice_party_code": {
+      "name": "Harmans Coatings BV",
+      "street": "Westkaai 100",
+      "postcode": "5145 PZ",
+      "city": "Waalwijk",
+      "country": "NL"
+    },
+    "load_site_code": {
+      "name": "Adozzi Polimeri",
+      "street": "Via Europa 190",
+      "postcode": "20151",
+      "city": "Milano",
+      "country": "IT"
+    },
+    "unload_site_code": {}
+  },
+  "provenance": {
+    "customer_code": {
+      "source": "directory",
+      "quote": "adozzi-polimeri.example",
+      "past_orders": []
+    },
+    "invoice_party_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419268",
+        "SF414752",
+        "SF411491",
+        "SF408732",
+        "SF408254"
+      ]
+    },
+    "customer_reference": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "office_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419268",
+        "SF414752",
+        "SF411491",
+        "SF408732",
+        "SF408254"
+      ]
+    },
+    "department_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF408732",
+        "SF408254",
+        "SF408015",
+        "SF419268"
+      ]
+    },
+    "load_indicator": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF408732",
+        "SF408254",
+        "SF408015",
+        "SF419268"
+      ]
+    },
+    "equipment_type": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF408732",
+        "SF408254",
+        "SF408015",
+        "SF419268"
+      ]
+    },
+    "load_site_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF408732",
+        "SF408254",
+        "SF408015",
+        "SF419268"
+      ]
+    },
+    "load_date": {
+      "source": "mail",
+      "quote": "lunedì 7 dicembre",
+      "past_orders": []
+    },
+    "load_time": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF408732",
+        "SF408254",
+        "SF408015",
+        "SF419268"
+      ]
+    },
+    "load_reference": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "unload_site_code": {
+      "source": "directory",
+      "quote": "Leiedonk Logistiek Centrum BV",
+      "past_orders": []
+    },
+    "unload_date": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "unload_time": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF408732"
+      ]
+    },
+    "unload_reference": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "goods_description": {
+      "source": "mail",
+      "quote": "POLYPROPYLENE PP-H 450",
+      "past_orders": []
+    },
+    "product_group": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF408732",
+        "SF408254",
+        "SF408015"
+      ]
+    },
+    "package_type": {
+      "source": "mail",
+      "quote": "sacchi",
+      "past_orders": []
+    },
+    "package_count": {
+      "source": "mail",
+      "quote": "960 sacchi",
+      "past_orders": []
+    },
+    "gross_weight_kg": {
+      "source": "mail",
+      "quote": "23.440 kg",
+      "past_orders": []
+    },
+    "loading_meters": {
+      "source": "mail",
+      "quote": "13,6 ldm",
+      "past_orders": []
+    }
+  },
+  "mail": {
+    "sender": "Matteo Ferrari <matteo.ferrari@adozzi-polimeri.example>",
+    "subject": "Nuova prenotazione",
+    "received_at": "2026-12-02T15:41:57+01:00",
+    "message_id": "<46c493e321ecde00230a@adozzi-polimeri.example>"
+  }
+}

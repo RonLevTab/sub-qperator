@@ -1,0 +1,225 @@
+{
+  "order_no": "CD-DRAFT-9",
+  "profile": {
+    "name": "road-freight",
+    "version": 1
+  },
+  "created_at": "2026-12-12T20:18:41+00:00",
+  "values": {
+    "customer_code": "LUANTCHEMIL01",
+    "invoice_party_code": "LUANTCHEMIL01",
+    "customer_reference": "ORD-21177",
+    "office_code": "ANR",
+    "department_code": "IMP",
+    "load_indicator": "FTL",
+    "equipment_type": "13.6 TAUTLINER",
+    "load_site_code": "ITMIL029",
+    "load_date": "2026-12-07",
+    "load_time": "13:00",
+    "load_reference": "ORD-21177",
+    "unload_site_code": "BECRL012",
+    "unload_date": null,
+    "unload_time": null,
+    "unload_reference": null,
+    "goods_description": "PVC COMPOUND K67",
+    "product_group": "CHEMICALS",
+    "package_type": "BIGBAG",
+    "package_count": 20,
+    "gross_weight_kg": 20000,
+    "loading_meters": 13.6
+  },
+  "master": {
+    "customer_code": {
+      "name": "Luanti Chimica S.p.A.",
+      "street": "Via dell'Industria 218",
+      "postcode": "20151",
+      "city": "Milano",
+      "country": "IT"
+    },
+    "invoice_party_code": {
+      "name": "Luanti Chimica S.p.A.",
+      "street": "Via dell'Industria 218",
+      "postcode": "20151",
+      "city": "Milano",
+      "country": "IT"
+    },
+    "load_site_code": {
+      "name": "Luanti Chimica Stabilimento 1",
+      "street": "Via dell'Industria 218",
+      "postcode": "20151",
+      "city": "Milano",
+      "country": "IT"
+    },
+    "unload_site_code": {
+      "name": "Brieière Distribution",
+      "street": "210 Quai des Usines",
+      "postcode": "6000",
+      "city": "Charleroi",
+      "country": "BE"
+    }
+  },
+  "provenance": {
+    "customer_code": {
+      "source": "directory",
+      "quote": "luanti-chimica.example",
+      "past_orders": []
+    },
+    "invoice_party_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418991",
+        "SF417558",
+        "SF417245"
+      ]
+    },
+    "customer_reference": {
+      "source": "mail",
+      "quote": "ORD-21177",
+      "past_orders": []
+    },
+    "office_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418991",
+        "SF417558",
+        "SF417245"
+      ]
+    },
+    "department_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF406655",
+        "SF404967"
+      ]
+    },
+    "load_indicator": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418991",
+        "SF417558",
+        "SF417245"
+      ]
+    },
+    "equipment_type": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418991",
+        "SF417558",
+        "SF417245"
+      ]
+    },
+    "load_site_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418991",
+        "SF417558",
+        "SF417245"
+      ]
+    },
+    "load_date": {
+      "source": "mail",
+      "quote": "2026-12-07",
+      "past_orders": []
+    },
+    "load_time": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418991",
+        "SF417558",
+        "SF417245"
+      ]
+    },
+    "load_reference": {
+      "source": "mail",
+      "quote": "ORD-21177",
+      "past_orders": []
+    },
+    "unload_site_code": {
+      "source": "directory",
+      "quote": "Brieière Distribution, 210 Quai des Usines, 6000 Charleroi",
+      "past_orders": []
+    },
+    "unload_date": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "unload_time": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "unload_reference": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "goods_description": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418991",
+        "SF417558",
+        "SF417245"
+      ]
+    },
+    "product_group": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418991",
+        "SF417558",
+        "SF417245"
+      ]
+    },
+    "package_type": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418991",
+        "SF417558",
+        "SF417245"
+      ]
+    },
+    "package_count": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF417558",
+        "SF417482",
+        "SF417326"
+      ]
+    },
+    "gross_weight_kg": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF417558",
+        "SF417482",
+        "SF417326"
+      ]
+    },
+    "loading_meters": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418991",
+        "SF417558",
+        "SF417245"
+      ]
+    }
+  },
+  "mail": {
+    "sender": "Silvia Russo <silvia.russo@luanti-chimica.example>",
+    "subject": "Carichi settimana 50",
+    "received_at": "2026-12-03T09:32:03+01:00",
+    "message_id": "<5d5d1f77e635315b4b6b@luanti-chimica.example>"
+  }
+}

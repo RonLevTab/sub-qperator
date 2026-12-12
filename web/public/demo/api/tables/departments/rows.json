@@ -1,0 +1,36 @@
+{
+ "name": "departments",
+ "columns": [
+  "code",
+  "name",
+  "description"
+ ],
+ "rows": [
+  {
+   "code": "EXP",
+   "name": "Export",
+   "description": "Loading in Belgium, unloading abroad."
+  },
+  {
+   "code": "IMP",
+   "name": "Import",
+   "description": "Loading abroad, unloading in Belgium."
+  },
+  {
+   "code": "DOM",
+   "name": "Domestic",
+   "description": "Loading and unloading in Belgium."
+  },
+  {
+   "code": "XTR",
+   "name": "Cross-trade",
+   "description": "Neither loading nor unloading in Belgium."
+  },
+  {
+   "code": "KA1",
+   "name": "Key accounts",
+   "description": "Every order of a key-account customer, whatever the direction."
+  }
+ ],
+ "total": 5
+}

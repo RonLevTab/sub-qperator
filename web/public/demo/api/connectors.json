@@ -1,0 +1,24 @@
+[
+ {
+  "kind": "folder",
+  "name": "inbox",
+  "enabled": true,
+  "settings": {
+   "path": "data\\inbox"
+  },
+  "secret_env": {},
+  "secrets_set": {},
+  "hook_path": null
+ },
+ {
+  "kind": "outbox",
+  "name": "outbox",
+  "enabled": true,
+  "settings": {
+   "path": "data\\outbox"
+  },
+  "secret_env": {},
+  "secrets_set": {},
+  "hook_path": null
+ }
+]

@@ -1,0 +1,19 @@
+{
+ "calls": 11,
+ "failed_calls": 0,
+ "replayed_calls": 11,
+ "triage_calls": 14,
+ "spent_list_price": 0.499346,
+ "live_spent_usd": 0.0,
+ "cached_share": 0.8987,
+ "mean_latency_s": 315.17,
+ "by_day": [
+  {
+   "day": "2026-12-12",
+   "calls": 11,
+   "cost_usd": 0.499346,
+   "prompt_tokens": 23043144,
+   "cached_tokens": 20707968
+  }
+ ]
+}

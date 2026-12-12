@@ -1,0 +1,183 @@
+{
+  "order_no": "CD-DRAFT-4",
+  "profile": {
+    "name": "road-freight",
+    "version": 1
+  },
+  "created_at": "2026-12-12T20:18:42+00:00",
+  "values": {
+    "customer_code": "EDERHCONHAM01",
+    "invoice_party_code": "EDERHCONHAM01",
+    "customer_reference": "PO-119709",
+    "office_code": "GNK",
+    "department_code": "KA1",
+    "load_indicator": "FTL",
+    "equipment_type": "13.6 TAUTLINER",
+    "load_site_code": null,
+    "load_date": "2026-12-02",
+    "load_time": "07:00",
+    "load_reference": "PO-119709",
+    "unload_site_code": "DEHAM011",
+    "unload_date": "2026-12-03",
+    "unload_time": "13:00",
+    "unload_reference": "LS728262",
+    "goods_description": "BUILDING MATERIALS",
+    "product_group": "CONSTRUCT",
+    "package_type": "PLT",
+    "package_count": 26,
+    "gross_weight_kg": 26000,
+    "loading_meters": 13.6
+  },
+  "master": {
+    "customer_code": {
+      "name": "Ederhagen Keramik GmbH",
+      "street": "Am Kanal 153",
+      "postcode": "20457",
+      "city": "Hamburg",
+      "country": "DE"
+    },
+    "invoice_party_code": {
+      "name": "Ederhagen Keramik GmbH",
+      "street": "Am Kanal 153",
+      "postcode": "20457",
+      "city": "Hamburg",
+      "country": "DE"
+    },
+    "load_site_code": {},
+    "unload_site_code": {
+      "name": "Steinfeld Großhandel",
+      "street": "Zum Güterbahnhof 44",
+      "postcode": "20457",
+      "city": "Hamburg",
+      "country": "DE"
+    }
+  },
+  "provenance": {
+    "customer_code": {
+      "source": "directory",
+      "quote": "ederhagen.example",
+      "past_orders": []
+    },
+    "invoice_party_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419451",
+        "SF419450"
+      ]
+    },
+    "customer_reference": {
+      "source": "mail",
+      "quote": "PO-119709",
+      "past_orders": []
+    },
+    "office_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419451",
+        "SF419450"
+      ]
+    },
+    "department_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419451",
+        "SF419450"
+      ]
+    },
+    "load_indicator": {
+      "source": "mail",
+      "quote": "FTL",
+      "past_orders": []
+    },
+    "equipment_type": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419450",
+        "SF419374"
+      ]
+    },
+    "load_site_code": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "load_date": {
+      "source": "mail",
+      "quote": "02.12.2026",
+      "past_orders": []
+    },
+    "load_time": {
+      "source": "mail",
+      "quote": "07:00 Uhr",
+      "past_orders": []
+    },
+    "load_reference": {
+      "source": "mail",
+      "quote": "PO-119709",
+      "past_orders": []
+    },
+    "unload_site_code": {
+      "source": "directory",
+      "quote": "Steinfeld Großhandel",
+      "past_orders": []
+    },
+    "unload_date": {
+      "source": "mail",
+      "quote": "03.12.2026",
+      "past_orders": []
+    },
+    "unload_time": {
+      "source": "mail",
+      "quote": "13 Uhr",
+      "past_orders": []
+    },
+    "unload_reference": {
+      "source": "mail",
+      "quote": "LS728262",
+      "past_orders": []
+    },
+    "goods_description": {
+      "source": "mail",
+      "quote": "Baustoffe",
+      "past_orders": []
+    },
+    "product_group": {
+      "source": "mail",
+      "quote": "Baustoffe",
+      "past_orders": []
+    },
+    "package_type": {
+      "source": "mail",
+      "quote": "Europaletten",
+      "past_orders": []
+    },
+    "package_count": {
+      "source": "mail",
+      "quote": "26",
+      "past_orders": []
+    },
+    "gross_weight_kg": {
+      "source": "mail",
+      "quote": "26 t",
+      "past_orders": []
+    },
+    "loading_meters": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419450",
+        "SF419374"
+      ]
+    }
+  },
+  "mail": {
+    "sender": "Katrin Klein <katrin.klein@ederhagen.example>",
+    "subject": "Re: LKW benötigt",
+    "received_at": "2026-12-01T11:50:42+01:00",
+    "message_id": "<215bf591110463154bfd@ederhagen.example>"
+  }
+}

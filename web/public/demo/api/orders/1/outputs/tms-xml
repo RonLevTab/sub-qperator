@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+  <Header>
+    <OrderNumber>CD-1002</OrderNumber>
+    <CreatedAt>2026-12-12T20:18:41+00:00</CreatedAt>
+    <CustomerReference>26-87277</CustomerReference>
+    <Office code="GNT"/>
+    <Department code="DOM"/>
+    <LoadIndicator>FTL</LoadIndicator>
+    <Equipment>13.6 TAUTLINER</Equipment>
+    <TransportMode>ROAD</TransportMode>
+  </Header>
+  <Customer code="ARDOOSTELYS01">
+    <Name>Ardoois Aciers SAS</Name>
+    <Address>
+      <Street>121 Rue de l&#39;Artisanat</Street>
+      <PostalCode>69120</PostalCode>
+      <City>Lyon</City>
+      <CountryCode>FR</CountryCode>
+    </Address>
+  </Customer>
+  <InvoiceParty code="ARDOOSTELYS01">
+    <Name>Ardoois Aciers SAS</Name>
+    <Address>
+      <Street>121 Rue de l&#39;Artisanat</Street>
+      <PostalCode>69120</PostalCode>
+      <City>Lyon</City>
+      <CountryCode>FR</CountryCode>
+    </Address>
+  </InvoiceParty>
+  <Stops>
+    <Stop sequence="1" type="PICKUP">
+      <Location code="BEKRT008">
+        <Name>Wesmere Bouwcenter BV</Name>
+        <Address>
+          <Street>Oostkaai 98</Street>
+          <PostalCode>8500</PostalCode>
+          <City>Kortrijk</City>
+          <CountryCode>BE</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-01</Date>
+      <Time>07:30</Time>
+      <Reference>PK29781952</Reference>
+    </Stop>
+    <Stop sequence="2" type="DELIVERY">
+      <Location code="BEANR016">
+        <Name>Demermere Retail DC BV</Name>
+        <Address>
+          <Street>Ambachtsweg 180</Street>
+          <PostalCode>2030</PostalCode>
+          <City>Antwerpen</City>
+          <CountryCode>BE</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-01</Date>
+      <Time>09:00</Time>
+      <Reference>80826179</Reference>
+    </Stop>
+  </Stops>
+  <Goods>
+    <Item line="1">
+      <Description>STEEL SHEETS 2MM</Description>
+      <ProductGroup>STEEL</ProductGroup>
+      <PackageType>PLT</PackageType>
+      <PackageCount>6</PackageCount>
+      <GrossWeight unit="KGM">12000</GrossWeight>
+      <LoadingMeters unit="MTR">13.6</LoadingMeters>
+    </Item>
+  </Goods>
+</TransportOrder>

@@ -1,0 +1,214 @@
+{
+  "order_no": "CD-DRAFT-11",
+  "profile": {
+    "name": "road-freight",
+    "version": 1
+  },
+  "created_at": "2026-12-12T20:18:41+00:00",
+  "values": {
+    "customer_code": "GORTRSTEWAW01",
+    "invoice_party_code": "GORTRSTEWAW01",
+    "customer_reference": null,
+    "office_code": "ANR",
+    "department_code": "EXP",
+    "load_indicator": "FTL",
+    "equipment_type": "COIL TRAILER",
+    "load_site_code": "BEANR012",
+    "load_date": null,
+    "load_time": "06:00",
+    "load_reference": "RLS-553549",
+    "unload_site_code": "PLWAW004",
+    "unload_date": "2026-12-07",
+    "unload_time": "06:00",
+    "unload_reference": null,
+    "goods_description": "COLD ROLLED COILS BIO",
+    "product_group": "STEEL",
+    "package_type": "COIL",
+    "package_count": 2,
+    "gross_weight_kg": 23050,
+    "loading_meters": 13.6
+  },
+  "master": {
+    "customer_code": {
+      "name": "Gortrans Steel Sp. z o.o.",
+      "street": "ul. Magazynowa 98",
+      "postcode": "02-285",
+      "city": "Warszawa",
+      "country": "PL"
+    },
+    "invoice_party_code": {
+      "name": "Gortrans Steel Sp. z o.o.",
+      "street": "ul. Magazynowa 98",
+      "postcode": "02-285",
+      "city": "Warszawa",
+      "country": "PL"
+    },
+    "load_site_code": {
+      "name": "Velkamp Logistics",
+      "street": "Fabrieksstraat 63",
+      "postcode": "2060",
+      "city": "Antwerpen",
+      "country": "BE"
+    },
+    "unload_site_code": {
+      "name": "Gortrans Steel",
+      "street": "ul. Magazynowa 98",
+      "postcode": "02-285",
+      "city": "Warszawa",
+      "country": "PL"
+    }
+  },
+  "provenance": {
+    "customer_code": {
+      "source": "directory",
+      "quote": "gortrans-steel.example",
+      "past_orders": []
+    },
+    "invoice_party_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419459",
+        "SF419458",
+        "SF419382"
+      ]
+    },
+    "customer_reference": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "office_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419459",
+        "SF419458",
+        "SF419382"
+      ]
+    },
+    "department_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419459",
+        "SF419458",
+        "SF419310"
+      ]
+    },
+    "load_indicator": {
+      "source": "mail",
+      "quote": "full truck load",
+      "past_orders": []
+    },
+    "equipment_type": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419459",
+        "SF419458",
+        "SF419310"
+      ]
+    },
+    "load_site_code": {
+      "source": "directory",
+      "quote": "Velkamp Logistics",
+      "past_orders": []
+    },
+    "load_date": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "load_time": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419459",
+        "SF419458",
+        "SF419309"
+      ]
+    },
+    "load_reference": {
+      "source": "mail",
+      "quote": "RLS-553549",
+      "past_orders": []
+    },
+    "unload_site_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419459",
+        "SF419458",
+        "SF419310"
+      ]
+    },
+    "unload_date": {
+      "source": "mail",
+      "quote": "Mon 7 Dec",
+      "past_orders": []
+    },
+    "unload_time": {
+      "source": "mail",
+      "quote": "6:00",
+      "past_orders": []
+    },
+    "unload_reference": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419459",
+        "SF419458",
+        "SF419310"
+      ]
+    },
+    "goods_description": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419459",
+        "SF419458",
+        "SF419310"
+      ]
+    },
+    "product_group": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419459",
+        "SF419458",
+        "SF419310"
+      ]
+    },
+    "package_type": {
+      "source": "mail",
+      "quote": "coils",
+      "past_orders": []
+    },
+    "package_count": {
+      "source": "mail",
+      "quote": "2 coils",
+      "past_orders": []
+    },
+    "gross_weight_kg": {
+      "source": "mail",
+      "quote": "23,050 kg",
+      "past_orders": []
+    },
+    "loading_meters": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419459",
+        "SF419458",
+        "SF419310"
+      ]
+    }
+  },
+  "mail": {
+    "sender": "Agnieszka Nowak <agnieszka.nowak@gortrans-steel.example>",
+    "subject": "New booking",
+    "received_at": "2026-12-03T11:07:27+01:00",
+    "message_id": "<3d9b15b0827db117503c@gortrans-steel.example>"
+  }
+}

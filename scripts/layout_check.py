@@ -14,6 +14,7 @@ from collections.abc import Callable, Iterator
 from pathlib import Path
 
 from playwright.sync_api import Page, sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeout
 
 WIDTHS = (900, 1024, 1280, 1440, 1920)
 THEMES = ("light", "dark")
@@ -153,8 +154,15 @@ class Site:
 
 def click_tab(label: str, ready: str) -> Callable[[Page], bool]:
     def act(page: Page) -> bool:
-        page.get_by_role("tab", name=label).first.click()
-        page.wait_for_selector(ready, timeout=10_000)
+        # a hash route can still be loading its order when the tab is first clicked, so click again until it shows
+        for attempt in range(3):
+            page.get_by_role("tab", name=label).first.click()
+            try:
+                page.wait_for_selector(ready, timeout=10_000)
+                return True
+            except PlaywrightTimeout:
+                if attempt == 2:
+                    raise
         return True
     return act
 
@@ -171,7 +179,8 @@ def open_new_order(page: Page) -> bool:
 def pages(site: Site) -> Iterator[tuple[str, str, Callable[[Page], bool] | None]]:
     """Each page: its name, its route (empty when the data has no such order) and what to open on it first."""
     details = [site.api(f"/orders/{o['id']}") for o in site.api("/orders")["items"]]
-    pdf = next((d["id"] for d in details if any(a["content_type"] == PDF for a in d["mail"]["attachments"])), None)
+    pdf = next((d["id"] for d in details
+                if any(a["content_type"] == PDF and a["size"] > 1000 for a in d["mail"]["attachments"])), None)
     several = next((d["id"] for d in details if d["order_count"] > 1), None)
     not_order = next((d["id"] for d in details if d["status"] == "not_order"), None)
     yield "orders", "/", None

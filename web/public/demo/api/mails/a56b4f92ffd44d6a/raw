@@ -1,0 +1,23 @@
+From: Agnieszka Nowak <agnieszka.nowak@gortrans-steel.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Thu, 03 Dec 2026 11:07:27 +0100
+Subject: New booking
+Message-ID: <3d9b15b0827db117503c@gortrans-steel.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Booking request
+
+Loading:           Velkamp Logistics, Fabrieksstraat 63, 2060 Antwerp
+Loading date:      next week
+Loading reference: RLS-553549
+Unloading place:   RLL
+Unloading date:    Mon 7 Dec
+Delivery time:     6:00
+Packing:           2 coils
+Gross weight:      23,050 kg
+Load type:         full truck load
+
+Thanks,
+Agnieszka Nowak

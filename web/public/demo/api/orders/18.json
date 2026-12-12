@@ -1,0 +1,1075 @@
+{
+ "id": 18,
+ "order_index": 1,
+ "order_count": 4,
+ "label": "",
+ "mail_summary": "",
+ "siblings": [
+  {
+   "id": 8,
+   "order_index": 0,
+   "status": "review",
+   "label": ""
+  },
+  {
+   "id": 18,
+   "order_index": 1,
+   "status": "review",
+   "label": ""
+  },
+  {
+   "id": 19,
+   "order_index": 2,
+   "status": "review",
+   "label": ""
+  },
+  {
+   "id": 20,
+   "order_index": 3,
+   "status": "review",
+   "label": ""
+  }
+ ],
+ "status": "review",
+ "status_reason": null,
+ "order_no": null,
+ "summary": "",
+ "customer_name": "Garière Polymères NV",
+ "error": null,
+ "mail": {
+  "id": "162223f9dacc4050",
+  "sender": "Hilde Jacobs <hilde.jacobs@neterode-opslag.example>",
+  "to": [
+   "Scheldt Forwarding <orders@scheldt-forwarding.example>"
+  ],
+  "cc": [],
+  "subject": "Ophalingen volgende week",
+  "received_at": "2026-12-03T09:21:33+01:00",
+  "text": "From: Hilde Jacobs <hilde.jacobs@neterode-opslag.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-03T09:21:33+01:00\nSubject: Ophalingen volgende week\n\nGoedemorgen,\n\nOnze ophalingen voor week 49 vinden jullie in bijlage.\nLaadadres: Leuven\n\nLaat ons weten als iets niet lukt.\n\nGroeten,\nHilde Jacobs\nSupply chain manager\nNeterode Opslag\nDistributieweg 163\n3000 Leuven\nT +32 16 607 74 74\nwww.neterode-opslag.example",
+  "attachments": [
+   {
+    "n": 0,
+    "filename": "laadplanning_49.pdf",
+    "content_type": "application/pdf",
+    "size": 4669,
+    "to_model": true
+   }
+  ]
+ },
+ "fields": [
+  {
+   "key": "customer_code",
+   "label": "Customer",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "either",
+   "hint": "The company the transport is for, as its code. Usually the sender's company; a warehouse, a carrier or a colleague may write on its behalf, and the history shows whose orders those are.",
+   "values": [],
+   "table": "customers",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "GARIECHECRL01",
+   "model_value": "GARIECHECRL01",
+   "source": "directory",
+   "quote": "Garière Polymères NV",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read laadplanning_49.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": {
+    "code": "GARIECHECRL01",
+    "name": "Garière Polymères NV",
+    "email_domain": "gariere-group.example",
+    "street": "170 Rue du Canal",
+    "postcode": "6041",
+    "city": "Charleroi",
+    "country": "BE"
+   },
+   "habit": [
+    {
+     "value": "GARIECHECRL01",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "invoice_party_code",
+   "label": "Invoice to",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "Who is invoiced. Usually the customer itself; some customers are invoiced to their group's head office.",
+   "values": [],
+   "table": "customers",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "GARIECHECRL01",
+   "model_value": "GARIECHECRL01",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF403692",
+    "SF403400",
+    "SF402647"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "GARIECHECRL01",
+    "name": "Garière Polymères NV",
+    "email_domain": "gariere-group.example",
+    "street": "170 Rue du Canal",
+    "postcode": "6041",
+    "city": "Charleroi",
+    "country": "BE"
+   },
+   "habit": [
+    {
+     "value": "GARIECHECRL01",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "customer_reference",
+   "label": "Customer reference",
+   "type": "reference",
+   "group": "Order",
+   "required": true,
+   "origin": "mail",
+   "hint": "The customer's own order or PO number for this transport, as the mail prints it.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": "4600002054",
+   "model_value": "4600002054",
+   "source": "mail",
+   "quote": "4600002054",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read laadplanning_49.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "4600777881",
+     "count": 1
+    },
+    {
+     "value": "4600819319",
+     "count": 1
+    },
+    {
+     "value": "4600563537",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "office_code",
+   "label": "Office",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "The branch that handles this customer.",
+   "values": [],
+   "table": "offices",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "GNT",
+   "model_value": "GNT",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF403692",
+    "SF403400",
+    "SF402647"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "GNT",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "department_code",
+   "label": "Department",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "The department that handles this movement.",
+   "values": [],
+   "table": "departments",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "DOM",
+   "model_value": "DOM",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF403692",
+    "SF403400",
+    "SF402647"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "IMP",
+     "count": 10
+    },
+    {
+     "value": "EXP",
+     "count": 8
+    },
+    {
+     "value": "DOM",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "load_indicator",
+   "label": "FTL / LTL",
+   "type": "enum",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "Full or part load.",
+   "values": [
+    "FTL",
+    "LTL"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "FTL",
+   "model_value": "FTL",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF403692",
+    "SF403400",
+    "SF402647"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "FTL",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "equipment_type",
+   "label": "Equipment",
+   "type": "enum",
+   "group": "Order",
+   "required": true,
+   "origin": "either",
+   "hint": "The truck or trailer type the desk books.",
+   "values": [
+    "13.6 TAUTLINER",
+    "13.6 MEGA",
+    "13.6 REEFER",
+    "45FT BOX",
+    "COIL TRAILER",
+    "WALKING FLOOR",
+    "BULK TIPPER",
+    "7.7 BOX"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "13.6 TAUTLINER",
+   "model_value": "13.6 TAUTLINER",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF403692",
+    "SF403400",
+    "SF402647"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "13.6 TAUTLINER",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "load_site_code",
+   "label": "Load site",
+   "type": "code",
+   "group": "Load",
+   "required": true,
+   "origin": "either",
+   "hint": "Where the truck loads, as its site code.",
+   "values": [],
+   "table": "sites",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "BELEU004",
+   "model_value": "BELEU004",
+   "source": "directory",
+   "quote": "Distributieweg 163",
+   "quote_span": [
+    367,
+    385
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "BELEU004",
+    "name": "Neterode Opslag",
+    "street": "Distributieweg 163",
+    "postcode": "3000",
+    "city": "Leuven",
+    "country": "BE",
+    "active": "Y"
+   },
+   "habit": [
+    {
+     "value": "BECRL016",
+     "count": 9
+    },
+    {
+     "value": "GBMAN005",
+     "count": 8
+    },
+    {
+     "value": "NLMST012",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "load_date",
+   "label": "Load date",
+   "type": "date",
+   "group": "Load",
+   "required": true,
+   "origin": "mail",
+   "hint": "The day of loading the mail gives.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "2026-12-07",
+   "model_value": "2026-12-07",
+   "source": "mail",
+   "quote": "07-12-2026",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read laadplanning_49.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "2026-11-17",
+     "count": 4
+    },
+    {
+     "value": "2026-11-27",
+     "count": 1
+    },
+    {
+     "value": "2026-11-24",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "load_time",
+   "label": "Load from",
+   "type": "time",
+   "group": "Load",
+   "required": false,
+   "origin": "either",
+   "hint": "The time loading can start.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "06:30",
+   "model_value": "06:30",
+   "source": "mail",
+   "quote": "06:30",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read laadplanning_49.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "09:00",
+     "count": 8
+    },
+    {
+     "value": "13:00",
+     "count": 8
+    },
+    {
+     "value": "10:00",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "load_reference",
+   "label": "Load reference",
+   "type": "reference",
+   "group": "Load",
+   "required": true,
+   "origin": "either",
+   "hint": "The reference the driver gives at loading.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": "RLS-312378",
+   "model_value": "RLS-312378",
+   "source": "mail",
+   "quote": "RLS-312378",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read laadplanning_49.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "4600777881",
+     "count": 1
+    },
+    {
+     "value": "4600819319",
+     "count": 1
+    },
+    {
+     "value": "4600563537",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "unload_site_code",
+   "label": "Unload site",
+   "type": "code",
+   "group": "Unload",
+   "required": true,
+   "origin": "either",
+   "hint": "Where the truck unloads, as its site code.",
+   "values": [],
+   "table": "sites",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "BELOM007",
+   "model_value": "BELOM007",
+   "source": "directory",
+   "quote": "Transportweg 99, 3920 Lommel",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read laadplanning_49.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": {
+    "code": "BELOM007",
+    "name": "Brenvliet Handelshuis",
+    "street": "Transportweg 99",
+    "postcode": "3920",
+    "city": "Lommel",
+    "country": "BE",
+    "active": "Y"
+   },
+   "habit": [
+    {
+     "value": "BECRL016",
+     "count": 9
+    },
+    {
+     "value": "FRLEH013",
+     "count": 4
+    },
+    {
+     "value": "BELEU004",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "unload_date",
+   "label": "Unload date",
+   "type": "date",
+   "group": "Unload",
+   "required": true,
+   "origin": "mail",
+   "hint": "The day of delivery the mail gives.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "The mail gives only the unload time ('Lossen vanaf'), not an unload date.",
+   "flags": [
+    {
+     "code": "required_empty",
+     "message": "A mandatory field is empty.",
+     "level": "warn"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "2026-11-19",
+     "count": 3
+    },
+    {
+     "value": "2026-10-26",
+     "count": 3
+    },
+    {
+     "value": "2026-11-02",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "unload_time",
+   "label": "Unload from",
+   "type": "time",
+   "group": "Unload",
+   "required": false,
+   "origin": "either",
+   "hint": "The time unloading can start.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "07:30",
+   "model_value": "07:30",
+   "source": "mail",
+   "quote": "07:30",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read laadplanning_49.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "08:00",
+     "count": 10
+    },
+    {
+     "value": "06:00",
+     "count": 5
+    },
+    {
+     "value": "07:00",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "unload_reference",
+   "label": "Unload reference",
+   "type": "reference",
+   "group": "Unload",
+   "required": false,
+   "origin": "either",
+   "hint": "The reference the driver gives at delivery.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": "DN3128973",
+   "model_value": "DN3128973",
+   "source": "mail",
+   "quote": "DN3128973",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read laadplanning_49.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "4600777881",
+     "count": 1
+    },
+    {
+     "value": "DN0646424",
+     "count": 1
+    },
+    {
+     "value": "DN9773952",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "goods_description",
+   "label": "Goods",
+   "type": "text",
+   "group": "Goods",
+   "required": true,
+   "origin": "either",
+   "hint": "The goods, in the desk's own words for them.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 100,
+   "value": "LIQUID CHEMICALS",
+   "model_value": "LIQUID CHEMICALS",
+   "source": "mail",
+   "quote": "vloeistoffen",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read laadplanning_49.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "CAUSTIC SODA 50% HQ",
+     "count": 14
+    },
+    {
+     "value": "TITANIUM DIOXIDE RUTILE",
+     "count": 5
+    },
+    {
+     "value": "EPOXY RESIN LIQUID",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "product_group",
+   "label": "Product group",
+   "type": "enum",
+   "group": "Goods",
+   "required": false,
+   "origin": "habit",
+   "hint": "The desk's product group for these goods.",
+   "values": [
+    "FOOD",
+    "CHEMICALS",
+    "PAPER/PACK",
+    "STEEL",
+    "CONSTRUCT",
+    "RETAIL",
+    "AGRI",
+    "AUTOMOTIVE"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "CHEMICALS",
+   "model_value": "CHEMICALS",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF403692",
+    "SF403400",
+    "SF402647"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "CHEMICALS",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "package_type",
+   "label": "Package",
+   "type": "enum",
+   "group": "Goods",
+   "required": false,
+   "origin": "either",
+   "hint": "How the goods are packed, as the desk's package code.",
+   "values": [
+    "PLT",
+    "LOAD",
+    "BAG",
+    "BIGBAG",
+    "IBC",
+    "DRUM",
+    "COIL",
+    "ROLL",
+    "CRATE",
+    "PCS"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "IBC",
+   "model_value": "IBC",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF403692",
+    "SF403400",
+    "SF402647"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "IBC",
+     "count": 14
+    },
+    {
+     "value": "PLT",
+     "count": 3
+    },
+    {
+     "value": "BAG",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "package_count",
+   "label": "Count",
+   "type": "integer",
+   "group": "Goods",
+   "required": false,
+   "origin": "either",
+   "hint": "How many packages.",
+   "values": [],
+   "table": null,
+   "min": 1.0,
+   "max": 999.0,
+   "max_length": null,
+   "value": 16,
+   "model_value": 16,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF403692",
+    "SF403400",
+    "SF402647"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "16",
+     "count": 10
+    },
+    {
+     "value": "12",
+     "count": 3
+    },
+    {
+     "value": "24",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "key": "gross_weight_kg",
+   "label": "Gross weight",
+   "type": "weight",
+   "group": "Goods",
+   "required": true,
+   "origin": "either",
+   "hint": "The gross weight of the load in kilograms.",
+   "values": [],
+   "table": null,
+   "min": 1.0,
+   "max": 40000.0,
+   "max_length": null,
+   "value": 24000,
+   "model_value": 24000,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF403692",
+    "SF403400",
+    "SF402647"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "24000",
+     "count": 14
+    },
+    {
+     "value": "18000",
+     "count": 2
+    },
+    {
+     "value": "23120",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "loading_meters",
+   "label": "Loading metres",
+   "type": "decimal",
+   "group": "Goods",
+   "required": false,
+   "origin": "habit",
+   "hint": "The trailer length the load takes.",
+   "values": [],
+   "table": null,
+   "min": 0.4,
+   "max": 13.6,
+   "max_length": null,
+   "value": 13.6,
+   "model_value": 13.6,
+   "source": "mail",
+   "quote": "13,6 ldm",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read laadplanning_49.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "13.6",
+     "count": 20
+    }
+   ]
+  }
+ ],
+ "evidence": {
+  "SF402647": {
+   "order_no": "SF402647",
+   "order_date": "2026-01-28",
+   "customer_code": "GARIECHECRL01",
+   "invoice_party_code": "GARIECHECRL01",
+   "customer_reference": "26-05049",
+   "office_code": "GNT",
+   "department_code": "DOM",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "BELEU004",
+   "load_date": "2026-01-28",
+   "load_time": "07:30",
+   "load_reference": "RLS-854397",
+   "unload_site_code": "BELOM007",
+   "unload_date": "2026-01-28",
+   "unload_time": "07:00",
+   "unload_reference": "DN5306547",
+   "goods_description": "CAUSTIC SODA 50%",
+   "product_group": "CHEMICALS",
+   "package_type": "IBC",
+   "package_count": 16,
+   "gross_weight_kg": 24270,
+   "loading_meters": 13.6
+  },
+  "SF403400": {
+   "order_no": "SF403400",
+   "order_date": "2026-02-11",
+   "customer_code": "GARIECHECRL01",
+   "invoice_party_code": "GARIECHECRL01",
+   "customer_reference": "26-68884",
+   "office_code": "GNT",
+   "department_code": "DOM",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "BELEU004",
+   "load_date": "2026-02-16",
+   "load_time": "07:30",
+   "load_reference": "RLS-562907",
+   "unload_site_code": "BELOM007",
+   "unload_date": "2026-02-16",
+   "unload_time": "10:00",
+   "unload_reference": "DN6279123",
+   "goods_description": "CAUSTIC SODA 50%",
+   "product_group": "CHEMICALS",
+   "package_type": "IBC",
+   "package_count": 16,
+   "gross_weight_kg": 24000,
+   "loading_meters": 13.6
+  },
+  "SF403692": {
+   "order_no": "SF403692",
+   "order_date": "2026-02-17",
+   "customer_code": "GARIECHECRL01",
+   "invoice_party_code": "GARIECHECRL01",
+   "customer_reference": "26-58654",
+   "office_code": "GNT",
+   "department_code": "DOM",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "BELEU004",
+   "load_date": "2026-02-19",
+   "load_time": "07:30",
+   "load_reference": "RLS-352215",
+   "unload_site_code": "BELOM007",
+   "unload_date": "2026-02-19",
+   "unload_time": "07:00",
+   "unload_reference": "DN8542779",
+   "goods_description": "CAUSTIC SODA 50%",
+   "product_group": "CHEMICALS",
+   "package_type": "IBC",
+   "package_count": 16,
+   "gross_weight_kg": 23300,
+   "loading_meters": 13.6
+  }
+ },
+ "usage": {
+  "prompt_tokens": 2095442,
+  "cached_tokens": 2068224,
+  "completion_tokens": 15940,
+  "reasoning_tokens": 12048,
+  "latency_ms": 302386,
+  "latency_s": 302.4,
+  "cost_usd": 0.031374,
+  "attempts": 1,
+  "model": "subq-savant-1.4",
+  "effort": "low",
+  "cache_key": "cd-d6c7ace792f75eee11441ec1839fa26b",
+  "replayed": true,
+  "shared_by": 4
+ },
+ "outputs": [
+  "json",
+  "csv",
+  "tms-xml",
+  "iftmin"
+ ],
+ "started_at": null,
+ "approved_at": null,
+ "rerun_note": null,
+ "triage": null,
+ "deliveries": []
+}

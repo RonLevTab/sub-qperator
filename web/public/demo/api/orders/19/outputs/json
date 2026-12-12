@@ -1,0 +1,214 @@
+{
+  "order_no": "CD-DRAFT-19",
+  "profile": {
+    "name": "road-freight",
+    "version": 1
+  },
+  "created_at": "2026-12-12T20:18:41+00:00",
+  "values": {
+    "customer_code": "BERBRAUTWAA01",
+    "invoice_party_code": "BERBRAUTWAA01",
+    "customer_reference": "B2026-4459",
+    "office_code": "ANR",
+    "department_code": "EXP",
+    "load_indicator": "FTL",
+    "equipment_type": "13.6 MEGA",
+    "load_site_code": "BELEU004",
+    "load_date": "2026-12-09",
+    "load_time": "08:00",
+    "load_reference": "1616940",
+    "unload_site_code": "NLWAA012",
+    "unload_date": null,
+    "unload_time": "06:00",
+    "unload_reference": "B2026-4459",
+    "goods_description": "CAR PARTS",
+    "product_group": "AUTOMOTIVE",
+    "package_type": "CRATE",
+    "package_count": 30,
+    "gross_weight_kg": 5500,
+    "loading_meters": 13.6
+  },
+  "master": {
+    "customer_code": {
+      "name": "Berbrug Components BV",
+      "street": "Distributieweg 200",
+      "postcode": "5145 PZ",
+      "city": "Waalwijk",
+      "country": "NL"
+    },
+    "invoice_party_code": {
+      "name": "Berbrug Components BV",
+      "street": "Distributieweg 200",
+      "postcode": "5145 PZ",
+      "city": "Waalwijk",
+      "country": "NL"
+    },
+    "load_site_code": {
+      "name": "Neterode Opslag",
+      "street": "Distributieweg 163",
+      "postcode": "3000",
+      "city": "Leuven",
+      "country": "BE"
+    },
+    "unload_site_code": {
+      "name": "Berbrug Components",
+      "street": "Distributieweg 200",
+      "postcode": "5145 PZ",
+      "city": "Waalwijk",
+      "country": "NL"
+    }
+  },
+  "provenance": {
+    "customer_code": {
+      "source": "directory",
+      "quote": "Berbrug Components BV",
+      "past_orders": []
+    },
+    "invoice_party_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF417445",
+        "SF418479",
+        "SF416084"
+      ]
+    },
+    "customer_reference": {
+      "source": "mail",
+      "quote": "B2026-4459",
+      "past_orders": []
+    },
+    "office_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF417445",
+        "SF418479",
+        "SF416084"
+      ]
+    },
+    "department_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF417445",
+        "SF418479",
+        "SF416084"
+      ]
+    },
+    "load_indicator": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF417445",
+        "SF418479",
+        "SF416084"
+      ]
+    },
+    "equipment_type": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF417445",
+        "SF418479",
+        "SF416084"
+      ]
+    },
+    "load_site_code": {
+      "source": "directory",
+      "quote": "Distributieweg 163",
+      "past_orders": []
+    },
+    "load_date": {
+      "source": "mail",
+      "quote": "09-12-2026",
+      "past_orders": []
+    },
+    "load_time": {
+      "source": "mail",
+      "quote": "08:00",
+      "past_orders": []
+    },
+    "load_reference": {
+      "source": "mail",
+      "quote": "1616940",
+      "past_orders": []
+    },
+    "unload_site_code": {
+      "source": "directory",
+      "quote": "Waalwijk",
+      "past_orders": []
+    },
+    "unload_date": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "unload_time": {
+      "source": "mail",
+      "quote": "06:00",
+      "past_orders": []
+    },
+    "unload_reference": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF417445",
+        "SF418479",
+        "SF416084"
+      ]
+    },
+    "goods_description": {
+      "source": "mail",
+      "quote": "auto-onderdelen",
+      "past_orders": []
+    },
+    "product_group": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF417445",
+        "SF418479",
+        "SF416084"
+      ]
+    },
+    "package_type": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF417445",
+        "SF418479",
+        "SF416084"
+      ]
+    },
+    "package_count": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF417445",
+        "SF418479",
+        "SF416084"
+      ]
+    },
+    "gross_weight_kg": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF417445",
+        "SF418479",
+        "SF416084"
+      ]
+    },
+    "loading_meters": {
+      "source": "mail",
+      "quote": "13,6 ldm",
+      "past_orders": []
+    }
+  },
+  "mail": {
+    "sender": "Hilde Jacobs <hilde.jacobs@neterode-opslag.example>",
+    "subject": "Ophalingen volgende week",
+    "received_at": "2026-12-03T09:21:33+01:00",
+    "message_id": "<e45a139b6476c918e09e@neterode-opslag.example>"
+  }
+}

@@ -1,0 +1,463 @@
+{
+ "headline": [
+  {
+   "label": "Fields the mail leaves out, filled right (whole desk + pointer)",
+   "value": "90%",
+   "note": "95% interval 85% to 95%"
+  },
+  {
+   "label": "Orders ready as they are",
+   "value": "50%",
+   "note": "20 of 40"
+  },
+  {
+   "label": "Tokens Savant reads per mail",
+   "value": "1.12M",
+   "note": "the whole desk, one request"
+  },
+  {
+   "label": "Best retrieval under 128k (same model)",
+   "value": "92%",
+   "note": "fields the mail leaves out"
+  }
+ ],
+ "charts": [
+  {
+   "id": "depth",
+   "kind": "line",
+   "title": "Accuracy on the fields the mail leaves out, by how much history Savant sees",
+   "y_format": "percent",
+   "x_scale": "log",
+   "series": [
+    {
+     "name": "Fields the mail leaves out, right",
+     "points": [
+      [
+       23790.1,
+       0.29904306220095694
+      ],
+      [
+       99945.6,
+       0.9210526315789473
+      ],
+      [
+       99945.825,
+       0.9234449760765551
+      ],
+      [
+       1124244.4,
+       0.9066985645933014
+      ],
+      [
+       1121396,
+       0.9019138755980861
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ready",
+   "kind": "bar",
+   "title": "Orders ready as they are",
+   "y_format": "percent",
+   "categories": [
+    "Mail only",
+    "Retrieval (BM25)",
+    "Retrieval (keyed)",
+    "Whole desk",
+    "Whole desk + pointer"
+   ],
+   "series": [
+    {
+     "name": "ready",
+     "values": [
+      0.0,
+      0.425,
+      0.45,
+      0.4,
+      0.5
+     ]
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "arms",
+   "title": "Every arm on the same mails",
+   "columns": [
+    "Arm",
+    "Tokens",
+    "Habit fields",
+    "Stated fields",
+    "Ready",
+    "Mandatory right",
+    "Wrong fills /100",
+    "p50",
+    "Cost / order"
+   ],
+   "rows": [
+    [
+     "Mail only",
+     23790,
+     "29.9%",
+     "95.8%",
+     "0.0%",
+     "0.0%",
+     "110.0",
+     "169s",
+     "$0.0052"
+    ],
+    [
+     "Retrieval (BM25)",
+     99946,
+     "92.1%",
+     "98.7%",
+     "42.5%",
+     "45.0%",
+     "85.0",
+     "86s",
+     "$0.0079"
+    ],
+    [
+     "Retrieval (keyed)",
+     99946,
+     "92.3%",
+     "99.0%",
+     "45.0%",
+     "45.0%",
+     "87.5",
+     "67s",
+     "$0.0129"
+    ],
+    [
+     "Whole desk",
+     1124244,
+     "90.7%",
+     "98.7%",
+     "40.0%",
+     "42.5%",
+     "97.5",
+     "217s",
+     "$0.0190"
+    ],
+    [
+     "Whole desk + pointer",
+     1121396,
+     "90.2%",
+     "96.8%",
+     "50.0%",
+     "50.0%",
+     "85.0",
+     "208s",
+     "$0.0286"
+    ]
+   ]
+  },
+  {
+   "id": "paired",
+   "title": "Whole desk + pointer against each arm, paired by mail",
+   "columns": [
+    "Against",
+    "Habit points",
+    "95% interval",
+    "Ready only it / only other",
+    "McNemar p"
+   ],
+   "rows": [
+    [
+     "keyed-dev-csv-low-r1-p1",
+     "-2.2",
+     "-6.9 to +1.0",
+     "2 / 0",
+     "0.500"
+    ]
+   ]
+  },
+  {
+   "id": "challenges",
+   "title": "Habit fields right, by what makes an order hard",
+   "columns": [
+    "Tag",
+    "Orders",
+    "Whole desk + pointer",
+    "Retrieval (keyed)",
+    "Retrieval (BM25)",
+    "Mail only"
+   ],
+   "rows": [
+    [
+     "ambiguous_site",
+     6,
+     "81%",
+     "97%",
+     "97%",
+     "31%"
+    ],
+    [
+     "date_is_week",
+     1,
+     "88%",
+     "100%",
+     "88%",
+     "62%"
+    ],
+    [
+     "drifted_habit",
+     11,
+     "89%",
+     "96%",
+     "97%",
+     "24%"
+    ],
+    [
+     "mail_overrides_habit",
+     5,
+     "75%",
+     "94%",
+     "94%",
+     "44%"
+    ],
+    [
+     "new_lane",
+     4,
+     "85%",
+     "85%",
+     "83%",
+     "28%"
+    ],
+    [
+     "old_lane",
+     14,
+     "94%",
+     "94%",
+     "92%",
+     "27%"
+    ],
+    [
+     "principal_unnamed",
+     4,
+     "91%",
+     "91%",
+     "93%",
+     "16%"
+    ],
+    [
+     "quoted_stale_order",
+     3,
+     "96%",
+     "100%",
+     "96%",
+     "43%"
+    ],
+    [
+     "reference_shape",
+     11,
+     "78%",
+     "88%",
+     "86%",
+     "33%"
+    ],
+    [
+     "relative_date",
+     8,
+     "81%",
+     "95%",
+     "92%",
+     "34%"
+    ],
+    [
+     "sender_not_customer",
+     13,
+     "93%",
+     "93%",
+     "94%",
+     "27%"
+    ]
+   ]
+  },
+  {
+   "id": "fields",
+   "title": "Whole desk + pointer, field by field (* mandatory)",
+   "columns": [
+    "Field",
+    "Right",
+    "Wrong",
+    "Empty",
+    "Spurious",
+    "Rate"
+   ],
+   "rows": [
+    [
+     "* customer_code",
+     39,
+     0,
+     1,
+     0,
+     "98%"
+    ],
+    [
+     "* customer_reference",
+     34,
+     0,
+     1,
+     1,
+     "97%"
+    ],
+    [
+     "* department_code",
+     37,
+     2,
+     1,
+     0,
+     "92%"
+    ],
+    [
+     "* equipment_type",
+     37,
+     2,
+     1,
+     0,
+     "92%"
+    ],
+    [
+     "* goods_description",
+     28,
+     11,
+     1,
+     0,
+     "70%"
+    ],
+    [
+     "* gross_weight_kg",
+     34,
+     5,
+     1,
+     0,
+     "85%"
+    ],
+    [
+     "* invoice_party_code",
+     39,
+     0,
+     1,
+     0,
+     "98%"
+    ],
+    [
+     "* load_date",
+     38,
+     0,
+     1,
+     0,
+     "97%"
+    ],
+    [
+     "* load_indicator",
+     39,
+     0,
+     1,
+     0,
+     "98%"
+    ],
+    [
+     "* load_reference",
+     30,
+     1,
+     1,
+     2,
+     "94%"
+    ],
+    [
+     "* load_site_code",
+     37,
+     2,
+     1,
+     0,
+     "92%"
+    ],
+    [
+     "* office_code",
+     39,
+     0,
+     1,
+     0,
+     "98%"
+    ],
+    [
+     "* unload_date",
+     15,
+     0,
+     1,
+     0,
+     "94%"
+    ],
+    [
+     "* unload_site_code",
+     35,
+     4,
+     1,
+     0,
+     "88%"
+    ],
+    [
+     "load_time",
+     32,
+     1,
+     1,
+     1,
+     "94%"
+    ],
+    [
+     "loading_meters",
+     39,
+     0,
+     1,
+     0,
+     "98%"
+    ],
+    [
+     "package_count",
+     38,
+     1,
+     1,
+     0,
+     "95%"
+    ],
+    [
+     "package_type",
+     38,
+     1,
+     1,
+     0,
+     "95%"
+    ],
+    [
+     "product_group",
+     39,
+     0,
+     1,
+     0,
+     "98%"
+    ],
+    [
+     "unload_reference",
+     20,
+     1,
+     0,
+     1,
+     "95%"
+    ],
+    [
+     "unload_time",
+     22,
+     1,
+     3,
+     7,
+     "85%"
+    ]
+   ]
+  }
+ ]
+}

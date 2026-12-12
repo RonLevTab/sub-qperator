@@ -1,0 +1,1063 @@
+{
+ "id": 11,
+ "order_index": 0,
+ "order_count": 1,
+ "label": "order 1",
+ "mail_summary": "One order requested. Several codes were resolved from the desk habit because the mail's 'RLL' unload place is not in the sites directory.",
+ "siblings": [
+  {
+   "id": 11,
+   "order_index": 0,
+   "status": "review",
+   "label": "order 1"
+  }
+ ],
+ "status": "review",
+ "status_reason": null,
+ "order_no": null,
+ "summary": "One order requested. Several codes were resolved from the desk habit because the mail's 'RLL' unload place is not in the sites directory.",
+ "customer_name": "Gortrans Steel Sp. z o.o.",
+ "error": null,
+ "mail": {
+  "id": "a56b4f92ffd44d6a",
+  "sender": "Agnieszka Nowak <agnieszka.nowak@gortrans-steel.example>",
+  "to": [
+   "Scheldt Forwarding <orders@scheldt-forwarding.example>"
+  ],
+  "cc": [],
+  "subject": "New booking",
+  "received_at": "2026-12-03T11:07:27+01:00",
+  "text": "From: Agnieszka Nowak <agnieszka.nowak@gortrans-steel.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-03T11:07:27+01:00\nSubject: New booking\n\nBooking request\n\nLoading:           Velkamp Logistics, Fabrieksstraat 63, 2060 Antwerp\nLoading date:      next week\nLoading reference: RLS-553549\nUnloading place:   RLL\nUnloading date:    Mon 7 Dec\nDelivery time:     6:00\nPacking:           2 coils\nGross weight:      23,050 kg\nLoad type:         full truck load\n\nThanks,\nAgnieszka Nowak",
+  "attachments": []
+ },
+ "fields": [
+  {
+   "key": "customer_code",
+   "label": "Customer",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "either",
+   "hint": "The company the transport is for, as its code. Usually the sender's company; a warehouse, a carrier or a colleague may write on its behalf, and the history shows whose orders those are.",
+   "values": [],
+   "table": "customers",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "GORTRSTEWAW01",
+   "model_value": "GORTRSTEWAW01",
+   "source": "directory",
+   "quote": "gortrans-steel.example",
+   "quote_span": [
+    39,
+    61
+   ],
+   "past_orders": [],
+   "note": "The sender is in the customers directory.",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "GORTRSTEWAW01",
+    "name": "Gortrans Steel Sp. z o.o.",
+    "email_domain": "gortrans-steel.example",
+    "street": "ul. Magazynowa 98",
+    "postcode": "02-285",
+    "city": "Warszawa",
+    "country": "PL"
+   },
+   "habit": [
+    {
+     "value": "GORTRSTEWAW01",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "invoice_party_code",
+   "label": "Invoice to",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "Who is invoiced. Usually the customer itself; some customers are invoiced to their group's head office.",
+   "values": [],
+   "table": "customers",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "GORTRSTEWAW01",
+   "model_value": "GORTRSTEWAW01",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419459",
+    "SF419458",
+    "SF419382"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "GORTRSTEWAW01",
+    "name": "Gortrans Steel Sp. z o.o.",
+    "email_domain": "gortrans-steel.example",
+    "street": "ul. Magazynowa 98",
+    "postcode": "02-285",
+    "city": "Warszawa",
+    "country": "PL"
+   },
+   "habit": [
+    {
+     "value": "GORTRSTEWAW01",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "customer_reference",
+   "label": "Customer reference",
+   "type": "reference",
+   "group": "Order",
+   "required": true,
+   "origin": "mail",
+   "hint": "The customer's own order or PO number for this transport, as the mail prints it.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "The mail gives no customer reference.",
+   "flags": [
+    {
+     "code": "required_empty",
+     "message": "A mandatory field is empty.",
+     "level": "warn"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "26-98550",
+     "count": 1
+    },
+    {
+     "value": "26-04422",
+     "count": 1
+    },
+    {
+     "value": "4600640183",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "office_code",
+   "label": "Office",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "The branch that handles this customer.",
+   "values": [],
+   "table": "offices",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "ANR",
+   "model_value": "ANR",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419459",
+    "SF419458",
+    "SF419382"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "ANR",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "department_code",
+   "label": "Department",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "The department that handles this movement.",
+   "values": [],
+   "table": "departments",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "EXP",
+   "model_value": "EXP",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419459",
+    "SF419458",
+    "SF419310"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "EXP",
+     "count": 10
+    },
+    {
+     "value": "IMP",
+     "count": 6
+    },
+    {
+     "value": "XTR",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "key": "load_indicator",
+   "label": "FTL / LTL",
+   "type": "enum",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "Full or part load.",
+   "values": [
+    "FTL",
+    "LTL"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "FTL",
+   "model_value": "FTL",
+   "source": "mail",
+   "quote": "full truck load",
+   "quote_span": [
+    473,
+    488
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "FTL",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "equipment_type",
+   "label": "Equipment",
+   "type": "enum",
+   "group": "Order",
+   "required": true,
+   "origin": "either",
+   "hint": "The truck or trailer type the desk books.",
+   "values": [
+    "13.6 TAUTLINER",
+    "13.6 MEGA",
+    "13.6 REEFER",
+    "45FT BOX",
+    "COIL TRAILER",
+    "WALKING FLOOR",
+    "BULK TIPPER",
+    "7.7 BOX"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "COIL TRAILER",
+   "model_value": "COIL TRAILER",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419459",
+    "SF419458",
+    "SF419310"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "COIL TRAILER",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "load_site_code",
+   "label": "Load site",
+   "type": "code",
+   "group": "Load",
+   "required": true,
+   "origin": "either",
+   "hint": "Where the truck loads, as its site code.",
+   "values": [],
+   "table": "sites",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "BEANR012",
+   "model_value": "BEANR012",
+   "source": "directory",
+   "quote": "Velkamp Logistics",
+   "quote_span": [
+    212,
+    229
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "BEANR012",
+    "name": "Velkamp Logistics",
+    "street": "Fabrieksstraat 63",
+    "postcode": "2060",
+    "city": "Antwerpen",
+    "country": "BE",
+    "active": "Y"
+   },
+   "habit": [
+    {
+     "value": "BEANR012",
+     "count": 10
+    },
+    {
+     "value": "PLWAW004",
+     "count": 7
+    },
+    {
+     "value": "PLWRO001",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "key": "load_date",
+   "label": "Load date",
+   "type": "date",
+   "group": "Load",
+   "required": true,
+   "origin": "mail",
+   "hint": "The day of loading the mail gives.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "The mail says 'next week', which is a span, not a single day.",
+   "flags": [
+    {
+     "code": "required_empty",
+     "message": "A mandatory field is empty.",
+     "level": "warn"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "2026-12-01",
+     "count": 2
+    },
+    {
+     "value": "2026-11-30",
+     "count": 2
+    },
+    {
+     "value": "2026-11-27",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "load_time",
+   "label": "Load from",
+   "type": "time",
+   "group": "Load",
+   "required": false,
+   "origin": "either",
+   "hint": "The time loading can start.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "06:00",
+   "model_value": "06:00",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419459",
+    "SF419458",
+    "SF419309"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "06:00",
+     "count": 7
+    },
+    {
+     "value": "13:00",
+     "count": 3
+    },
+    {
+     "value": "10:30",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "load_reference",
+   "label": "Load reference",
+   "type": "reference",
+   "group": "Load",
+   "required": true,
+   "origin": "either",
+   "hint": "The reference the driver gives at loading.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": "RLS-553549",
+   "model_value": "RLS-553549",
+   "source": "mail",
+   "quote": "RLS-553549",
+   "quote_span": [
+    311,
+    321
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "RLS-565622",
+     "count": 1
+    },
+    {
+     "value": "RLS-880130",
+     "count": 1
+    },
+    {
+     "value": "RLS-738502",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "unload_site_code",
+   "label": "Unload site",
+   "type": "code",
+   "group": "Unload",
+   "required": true,
+   "origin": "either",
+   "hint": "Where the truck unloads, as its site code.",
+   "values": [],
+   "table": "sites",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "PLWAW004",
+   "model_value": "PLWAW004",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419459",
+    "SF419458",
+    "SF419310"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "PLWAW004",
+    "name": "Gortrans Steel",
+    "street": "ul. Magazynowa 98",
+    "postcode": "02-285",
+    "city": "Warszawa",
+    "country": "PL",
+    "active": "Y"
+   },
+   "habit": [
+    {
+     "value": "PLWAW004",
+     "count": 7
+    },
+    {
+     "value": "PLWRO008",
+     "count": 3
+    },
+    {
+     "value": "BEGNT024",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "unload_date",
+   "label": "Unload date",
+   "type": "date",
+   "group": "Unload",
+   "required": true,
+   "origin": "mail",
+   "hint": "The day of delivery the mail gives.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "2026-12-07",
+   "model_value": "2026-12-07",
+   "source": "mail",
+   "quote": "Mon 7 Dec",
+   "quote_span": [
+    364,
+    373
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "2026-12-03",
+     "count": 2
+    },
+    {
+     "value": "2026-12-02",
+     "count": 2
+    },
+    {
+     "value": "2026-11-30",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "unload_time",
+   "label": "Unload from",
+   "type": "time",
+   "group": "Unload",
+   "required": false,
+   "origin": "either",
+   "hint": "The time unloading can start.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "06:00",
+   "model_value": "06:00",
+   "source": "mail",
+   "quote": "6:00",
+   "quote_span": [
+    393,
+    397
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "08:00",
+     "count": 5
+    },
+    {
+     "value": "09:00",
+     "count": 3
+    },
+    {
+     "value": "06:00",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "unload_reference",
+   "label": "Unload reference",
+   "type": "reference",
+   "group": "Unload",
+   "required": false,
+   "origin": "either",
+   "hint": "The reference the driver gives at delivery.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": null,
+   "model_value": null,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419459",
+    "SF419458",
+    "SF419310"
+   ],
+   "note": "",
+   "flags": [
+    {
+     "code": "empty_with_source",
+     "message": "Empty, though the source says history.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "DN1505237",
+     "count": 1
+    },
+    {
+     "value": "DN3534978",
+     "count": 1
+    },
+    {
+     "value": "DN8828341",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "goods_description",
+   "label": "Goods",
+   "type": "text",
+   "group": "Goods",
+   "required": true,
+   "origin": "either",
+   "hint": "The goods, in the desk's own words for them.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 100,
+   "value": "COLD ROLLED COILS BIO",
+   "model_value": "COLD ROLLED COILS BIO",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419459",
+    "SF419458",
+    "SF419310"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "COLD ROLLED COILS BIO",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "product_group",
+   "label": "Product group",
+   "type": "enum",
+   "group": "Goods",
+   "required": false,
+   "origin": "habit",
+   "hint": "The desk's product group for these goods.",
+   "values": [
+    "FOOD",
+    "CHEMICALS",
+    "PAPER/PACK",
+    "STEEL",
+    "CONSTRUCT",
+    "RETAIL",
+    "AGRI",
+    "AUTOMOTIVE"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "STEEL",
+   "model_value": "STEEL",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419459",
+    "SF419458",
+    "SF419310"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "STEEL",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "package_type",
+   "label": "Package",
+   "type": "enum",
+   "group": "Goods",
+   "required": false,
+   "origin": "either",
+   "hint": "How the goods are packed, as the desk's package code.",
+   "values": [
+    "PLT",
+    "LOAD",
+    "BAG",
+    "BIGBAG",
+    "IBC",
+    "DRUM",
+    "COIL",
+    "ROLL",
+    "CRATE",
+    "PCS"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "COIL",
+   "model_value": "COIL",
+   "source": "mail",
+   "quote": "coils",
+   "quote_span": [
+    419,
+    424
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "COIL",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "package_count",
+   "label": "Count",
+   "type": "integer",
+   "group": "Goods",
+   "required": false,
+   "origin": "either",
+   "hint": "How many packages.",
+   "values": [],
+   "table": null,
+   "min": 1.0,
+   "max": 999.0,
+   "max_length": null,
+   "value": 2,
+   "model_value": 2,
+   "source": "mail",
+   "quote": "2 coils",
+   "quote_span": [
+    417,
+    424
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "2",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "gross_weight_kg",
+   "label": "Gross weight",
+   "type": "weight",
+   "group": "Goods",
+   "required": true,
+   "origin": "either",
+   "hint": "The gross weight of the load in kilograms.",
+   "values": [],
+   "table": null,
+   "min": 1.0,
+   "max": 40000.0,
+   "max_length": null,
+   "value": 23050,
+   "model_value": 23050,
+   "source": "mail",
+   "quote": "23,050 kg",
+   "quote_span": [
+    444,
+    453
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "24000",
+     "count": 9
+    },
+    {
+     "value": "25140",
+     "count": 1
+    },
+    {
+     "value": "20200",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "loading_meters",
+   "label": "Loading metres",
+   "type": "decimal",
+   "group": "Goods",
+   "required": false,
+   "origin": "habit",
+   "hint": "The trailer length the load takes.",
+   "values": [],
+   "table": null,
+   "min": 0.4,
+   "max": 13.6,
+   "max_length": null,
+   "value": 13.6,
+   "model_value": 13.6,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419459",
+    "SF419458",
+    "SF419310"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "13.6",
+     "count": 20
+    }
+   ]
+  }
+ ],
+ "evidence": {
+  "SF419309": {
+   "order_no": "SF419309",
+   "order_date": "2026-11-26",
+   "customer_code": "GORTRSTEWAW01",
+   "invoice_party_code": "GORTRSTEWAW01",
+   "customer_reference": "26-55019",
+   "office_code": "ANR",
+   "department_code": "EXP",
+   "load_indicator": "FTL",
+   "equipment_type": "COIL TRAILER",
+   "load_site_code": "BEANR012",
+   "load_date": "2026-11-30",
+   "load_time": "06:00",
+   "load_reference": "RLS-029182",
+   "unload_site_code": "PLWAW004",
+   "unload_date": "2026-12-02",
+   "unload_time": null,
+   "unload_reference": null,
+   "goods_description": "COLD ROLLED COILS BIO",
+   "product_group": "STEEL",
+   "package_type": "COIL",
+   "package_count": 2,
+   "gross_weight_kg": 24000,
+   "loading_meters": 13.6
+  },
+  "SF419310": {
+   "order_no": "SF419310",
+   "order_date": "2026-11-26",
+   "customer_code": "GORTRSTEWAW01",
+   "invoice_party_code": "GORTRSTEWAW01",
+   "customer_reference": "26-56365",
+   "office_code": "ANR",
+   "department_code": "EXP",
+   "load_indicator": "FTL",
+   "equipment_type": "COIL TRAILER",
+   "load_site_code": "BEANR012",
+   "load_date": "2026-11-27",
+   "load_time": "06:30",
+   "load_reference": "RLS-738502",
+   "unload_site_code": "PLWAW004",
+   "unload_date": "2026-11-30",
+   "unload_time": null,
+   "unload_reference": null,
+   "goods_description": "COLD ROLLED COILS BIO",
+   "product_group": "STEEL",
+   "package_type": "COIL",
+   "package_count": 2,
+   "gross_weight_kg": 24000,
+   "loading_meters": 13.6
+  },
+  "SF419382": {
+   "order_no": "SF419382",
+   "order_date": "2026-11-27",
+   "customer_code": "GORTRSTEWAW01",
+   "invoice_party_code": "GORTRSTEWAW01",
+   "customer_reference": "4600640183",
+   "office_code": "ANR",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "COIL TRAILER",
+   "load_site_code": "PLWAW004",
+   "load_date": "2026-11-30",
+   "load_time": "10:30",
+   "load_reference": "RLS-880130",
+   "unload_site_code": "BEGNT024",
+   "unload_date": "2026-12-02",
+   "unload_time": "06:00",
+   "unload_reference": "DN1505237",
+   "goods_description": "COLD ROLLED COILS BIO",
+   "product_group": "STEEL",
+   "package_type": "COIL",
+   "package_count": 2,
+   "gross_weight_kg": 20200,
+   "loading_meters": 13.6
+  },
+  "SF419458": {
+   "order_no": "SF419458",
+   "order_date": "2026-11-30",
+   "customer_code": "GORTRSTEWAW01",
+   "invoice_party_code": "GORTRSTEWAW01",
+   "customer_reference": "26-04422",
+   "office_code": "ANR",
+   "department_code": "EXP",
+   "load_indicator": "FTL",
+   "equipment_type": "COIL TRAILER",
+   "load_site_code": "BEANR012",
+   "load_date": "2026-12-01",
+   "load_time": "06:00",
+   "load_reference": null,
+   "unload_site_code": "PLWAW004",
+   "unload_date": "2026-12-03",
+   "unload_time": "09:00",
+   "unload_reference": null,
+   "goods_description": "COLD ROLLED COILS BIO",
+   "product_group": "STEEL",
+   "package_type": "COIL",
+   "package_count": 2,
+   "gross_weight_kg": 24000,
+   "loading_meters": 13.6
+  },
+  "SF419459": {
+   "order_no": "SF419459",
+   "order_date": "2026-11-30",
+   "customer_code": "GORTRSTEWAW01",
+   "invoice_party_code": "GORTRSTEWAW01",
+   "customer_reference": "26-98550",
+   "office_code": "ANR",
+   "department_code": "EXP",
+   "load_indicator": "FTL",
+   "equipment_type": "COIL TRAILER",
+   "load_site_code": "BEANR012",
+   "load_date": "2026-12-01",
+   "load_time": "06:00",
+   "load_reference": "RLS-565622",
+   "unload_site_code": "PLWAW004",
+   "unload_date": "2026-12-03",
+   "unload_time": null,
+   "unload_reference": null,
+   "goods_description": "COLD ROLLED COILS BIO",
+   "product_group": "STEEL",
+   "package_type": "COIL",
+   "package_count": 2,
+   "gross_weight_kg": 25140,
+   "loading_meters": 13.6
+  }
+ },
+ "usage": {
+  "prompt_tokens": 2094321,
+  "cached_tokens": 2068096,
+  "completion_tokens": 7660,
+  "reasoning_tokens": 6447,
+  "latency_ms": 194781,
+  "latency_s": 194.8,
+  "cost_usd": 0.027133,
+  "attempts": 1,
+  "model": "subq-savant-1.4",
+  "effort": "low",
+  "cache_key": "cd-d6c7ace792f75eee11441ec1839fa26b",
+  "replayed": true,
+  "shared_by": 1
+ },
+ "outputs": [
+  "json",
+  "csv",
+  "tms-xml",
+  "iftmin"
+ ],
+ "started_at": "2026-12-12T20:18:41.027662Z",
+ "approved_at": null,
+ "rerun_note": null,
+ "triage": {
+  "decision": "order",
+  "category": "transport_order",
+  "confidence": 0.9987898866335551,
+  "order_probability": 0.9991527507518185,
+  "reason": "Asks the forwarder to transport goods: a new order, a booking or a transport order, also when the details are in an attachment.",
+  "model": "subq-snap-1.3",
+  "latency_ms": 1120
+ },
+ "deliveries": []
+}

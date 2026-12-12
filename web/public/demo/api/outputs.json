@@ -1,0 +1,37 @@
+[
+ {
+  "name": "json",
+  "kind": "json",
+  "template": null,
+  "filename": "{order_no}.json",
+  "enabled": true,
+  "options": {}
+ },
+ {
+  "name": "csv",
+  "kind": "csv",
+  "template": null,
+  "filename": "{order_no}.csv",
+  "enabled": true,
+  "options": {}
+ },
+ {
+  "name": "tms-xml",
+  "kind": "tms_xml",
+  "template": null,
+  "filename": "{order_no}.xml",
+  "enabled": true,
+  "options": {}
+ },
+ {
+  "name": "iftmin",
+  "kind": "iftmin",
+  "template": null,
+  "filename": "{order_no}.edi",
+  "enabled": true,
+  "options": {
+   "sender": "CONTEXTDESK",
+   "recipient": "TMS"
+  }
+ }
+]

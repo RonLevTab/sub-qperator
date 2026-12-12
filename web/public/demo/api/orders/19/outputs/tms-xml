@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+  <Header>
+    <OrderNumber>CD-DRAFT-19</OrderNumber>
+    <CreatedAt>2026-12-12T20:18:41+00:00</CreatedAt>
+    <CustomerReference>B2026-4459</CustomerReference>
+    <Office code="ANR"/>
+    <Department code="EXP"/>
+    <LoadIndicator>FTL</LoadIndicator>
+    <Equipment>13.6 MEGA</Equipment>
+    <TransportMode>ROAD</TransportMode>
+  </Header>
+  <Customer code="BERBRAUTWAA01">
+    <Name>Berbrug Components BV</Name>
+    <Address>
+      <Street>Distributieweg 200</Street>
+      <PostalCode>5145 PZ</PostalCode>
+      <City>Waalwijk</City>
+      <CountryCode>NL</CountryCode>
+    </Address>
+  </Customer>
+  <InvoiceParty code="BERBRAUTWAA01">
+    <Name>Berbrug Components BV</Name>
+    <Address>
+      <Street>Distributieweg 200</Street>
+      <PostalCode>5145 PZ</PostalCode>
+      <City>Waalwijk</City>
+      <CountryCode>NL</CountryCode>
+    </Address>
+  </InvoiceParty>
+  <Stops>
+    <Stop sequence="1" type="PICKUP">
+      <Location code="BELEU004">
+        <Name>Neterode Opslag</Name>
+        <Address>
+          <Street>Distributieweg 163</Street>
+          <PostalCode>3000</PostalCode>
+          <City>Leuven</City>
+          <CountryCode>BE</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-09</Date>
+      <Time>08:00</Time>
+      <Reference>1616940</Reference>
+    </Stop>
+    <Stop sequence="2" type="DELIVERY">
+      <Location code="NLWAA012">
+        <Name>Berbrug Components</Name>
+        <Address>
+          <Street>Distributieweg 200</Street>
+          <PostalCode>5145 PZ</PostalCode>
+          <City>Waalwijk</City>
+          <CountryCode>NL</CountryCode>
+        </Address>
+      </Location>
+      <Time>06:00</Time>
+      <Reference>B2026-4459</Reference>
+    </Stop>
+  </Stops>
+  <Goods>
+    <Item line="1">
+      <Description>CAR PARTS</Description>
+      <ProductGroup>AUTOMOTIVE</ProductGroup>
+      <PackageType>CRATE</PackageType>
+      <PackageCount>30</PackageCount>
+      <GrossWeight unit="KGM">5500</GrossWeight>
+      <LoadingMeters unit="MTR">13.6</LoadingMeters>
+    </Item>
+  </Goods>
+</TransportOrder>

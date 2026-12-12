@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+  <Header>
+    <OrderNumber>CD-DRAFT-16</OrderNumber>
+    <CreatedAt>2026-12-12T20:18:42+00:00</CreatedAt>
+    <CustomerReference>PO-029843</CustomerReference>
+    <Office code="ANR"/>
+    <Department code="KA1"/>
+    <LoadIndicator>FTL</LoadIndicator>
+    <Equipment>13.6 MEGA</Equipment>
+    <TransportMode>ROAD</TransportMode>
+  </Header>
+  <Customer code="VELBRAUTPUU01">
+    <Name>Velbrug Components BV</Name>
+    <Address>
+      <Street>Zuidkaai 103</Street>
+      <PostalCode>2870</PostalCode>
+      <City>Puurs</City>
+      <CountryCode>BE</CountryCode>
+    </Address>
+  </Customer>
+  <InvoiceParty code="VELBRAUTPUU01">
+    <Name>Velbrug Components BV</Name>
+    <Address>
+      <Street>Zuidkaai 103</Street>
+      <PostalCode>2870</PostalCode>
+      <City>Puurs</City>
+      <CountryCode>BE</CountryCode>
+    </Address>
+  </InvoiceParty>
+  <Stops>
+    <Stop sequence="1" type="PICKUP">
+      <Location code="BEGNK018">
+        <Name>Velbrug Components Site Genk</Name>
+        <Address>
+          <Street>Energieweg 209</Street>
+          <PostalCode>3600</PostalCode>
+          <City>Genk</City>
+          <CountryCode>BE</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-08</Date>
+      <Reference>FR9453726</Reference>
+    </Stop>
+    <Stop sequence="2" type="DELIVERY">
+      <Location code="BEANR018">
+        <Name>Schelvliet Handelshuis BV</Name>
+        <Address>
+          <Street>Transportweg 95</Street>
+          <PostalCode>2040</PostalCode>
+          <City>Antwerpen</City>
+          <CountryCode>BE</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-08</Date>
+      <Reference>DN4458185</Reference>
+    </Stop>
+  </Stops>
+  <Goods>
+    <Item line="1">
+      <Description>PASSENGER CAR TYRES</Description>
+      <ProductGroup>AUTOMOTIVE</ProductGroup>
+      <PackageType>PCS</PackageType>
+      <PackageCount>600</PackageCount>
+      <GrossWeight unit="KGM">5000</GrossWeight>
+      <LoadingMeters unit="MTR">13.6</LoadingMeters>
+    </Item>
+  </Goods>
+</TransportOrder>

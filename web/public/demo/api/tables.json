@@ -1,0 +1,95 @@
+[
+ {
+  "name": "orders",
+  "role": "history",
+  "file": "orders.csv",
+  "exists": true,
+  "rows": 19500,
+  "columns": [
+   "order_no",
+   "order_date",
+   "customer_code",
+   "invoice_party_code",
+   "customer_reference",
+   "office_code",
+   "department_code",
+   "load_indicator",
+   "equipment_type",
+   "load_site_code",
+   "load_date",
+   "load_time",
+   "load_reference",
+   "unload_site_code",
+   "unload_date",
+   "unload_time",
+   "unload_reference",
+   "goods_description",
+   "product_group",
+   "package_type",
+   "package_count",
+   "gross_weight_kg",
+   "loading_meters"
+  ],
+  "est_tokens": 2099038
+ },
+ {
+  "name": "customers",
+  "role": "directory",
+  "file": "customers.csv",
+  "exists": true,
+  "rows": 304,
+  "columns": [
+   "code",
+   "name",
+   "email_domain",
+   "street",
+   "postcode",
+   "city",
+   "country"
+  ],
+  "est_tokens": 16048
+ },
+ {
+  "name": "sites",
+  "role": "directory",
+  "file": "sites.csv",
+  "exists": true,
+  "rows": 1494,
+  "columns": [
+   "code",
+   "name",
+   "street",
+   "postcode",
+   "city",
+   "country",
+   "active"
+  ],
+  "est_tokens": 58738
+ },
+ {
+  "name": "offices",
+  "role": "directory",
+  "file": "offices.csv",
+  "exists": true,
+  "rows": 3,
+  "columns": [
+   "code",
+   "name",
+   "description"
+  ],
+  "est_tokens": 223
+ },
+ {
+  "name": "departments",
+  "role": "directory",
+  "file": "departments.csv",
+  "exists": true,
+  "rows": 5,
+  "columns": [
+   "code",
+   "name",
+   "description"
+  ],
+  "est_tokens": 175
+ }
+]

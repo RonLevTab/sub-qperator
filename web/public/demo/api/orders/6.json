@@ -1,0 +1,1042 @@
+{
+ "id": 6,
+ "order_index": 0,
+ "order_count": 1,
+ "label": "fields",
+ "mail_summary": "1 order",
+ "siblings": [
+  {
+   "id": 6,
+   "order_index": 0,
+   "status": "review",
+   "label": "fields"
+  }
+ ],
+ "status": "review",
+ "status_reason": null,
+ "order_no": null,
+ "summary": "1 order",
+ "customer_name": "Marery Foods SAS",
+ "error": null,
+ "mail": {
+  "id": "5c1ed17ed771551b",
+  "sender": "Wim Willems <wim.willems@scheldt-forwarding.example>",
+  "to": [
+   "Scheldt Forwarding <orders@scheldt-forwarding.example>"
+  ],
+  "cc": [],
+  "subject": "FW: Commande TR365212",
+  "received_at": "2026-12-02T07:51:08+01:00",
+  "text": "From: Wim Willems <wim.willems@scheldt-forwarding.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-02T07:51:08+01:00\nSubject: FW: Commande TR365212\n\nKlantorder hieronder, graag verwerken.\n\nWim\n\n---------- Doorgestuurd bericht ---------\nVan: Jean Martin <jean.martin@marery-foods.example>\nDatum: dinsdag 1 december 2026 23:33\nOnderwerp: Commande TR365212\nAan: Wim Willems <wim.willems@scheldt-forwarding.example>\n\nBonjour,\n\nChargement chez Marery Foods Site 1 (Lille) le 02/12/2026 à partir de 8h.\nMême adresse de livraison que la dernière fois le 03/12/2026.\nIl s'agit de 33 europalettes, denrées.\nLibération FR6169689 pour le chargement.\nNuméro de livraison DN6070420 chez le destinataire.\nNotre référence : TR365212\nN° de job J571441\nRéf. entrepôt K-0645/26\nNotre dossier : Q-2026-4472\n\nJean",
+  "attachments": []
+ },
+ "fields": [
+  {
+   "key": "customer_code",
+   "label": "Customer",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "either",
+   "hint": "The company the transport is for, as its code. Usually the sender's company; a warehouse, a carrier or a colleague may write on its behalf, and the history shows whose orders those are.",
+   "values": [],
+   "table": "customers",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "MARERFOOLIL01",
+   "model_value": "MARERFOOLIL01",
+   "source": "directory",
+   "quote": "marery-foods.example",
+   "quote_span": [
+    299,
+    319
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "MARERFOOLIL01",
+    "name": "Marery Foods SAS",
+    "email_domain": "marery-foods.example",
+    "street": "11 Rue de l'Industrie",
+    "postcode": "59000",
+    "city": "Lille",
+    "country": "FR"
+   },
+   "habit": [
+    {
+     "value": "MARERFOOLIL01",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "invoice_party_code",
+   "label": "Invoice to",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "Who is invoiced. Usually the customer itself; some customers are invoiced to their group's head office.",
+   "values": [],
+   "table": "customers",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "MARERFOOLIL01",
+   "model_value": "MARERFOOLIL01",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418918",
+    "SF417767",
+    "SF415378"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "MARERFOOLIL01",
+    "name": "Marery Foods SAS",
+    "email_domain": "marery-foods.example",
+    "street": "11 Rue de l'Industrie",
+    "postcode": "59000",
+    "city": "Lille",
+    "country": "FR"
+   },
+   "habit": [
+    {
+     "value": "MARERFOOLIL01",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "customer_reference",
+   "label": "Customer reference",
+   "type": "reference",
+   "group": "Order",
+   "required": true,
+   "origin": "mail",
+   "hint": "The customer's own order or PO number for this transport, as the mail prints it.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": "TR365212",
+   "model_value": "TR365212",
+   "source": "mail",
+   "quote": "TR365212",
+   "quote_span": [
+    172,
+    180
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "TR708778",
+     "count": 1
+    },
+    {
+     "value": "TR192199",
+     "count": 1
+    },
+    {
+     "value": "TR497656",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "office_code",
+   "label": "Office",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "The branch that handles this customer.",
+   "values": [],
+   "table": "offices",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "ANR",
+   "model_value": "ANR",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418918",
+    "SF417767",
+    "SF415378"
+   ],
+   "note": "",
+   "flags": [
+    {
+     "code": "orders_disagree",
+     "message": "None of the cited orders carries this value.",
+     "level": "warn"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "GNT",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "department_code",
+   "label": "Department",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "The department that handles this movement.",
+   "values": [],
+   "table": "departments",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "IMP",
+   "model_value": "IMP",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418918",
+    "SF417767",
+    "SF415378"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "IMP",
+     "count": 14
+    },
+    {
+     "value": "XTR",
+     "count": 3
+    },
+    {
+     "value": "DOM",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "key": "load_indicator",
+   "label": "FTL / LTL",
+   "type": "enum",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "Full or part load.",
+   "values": [
+    "FTL",
+    "LTL"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "FTL",
+   "model_value": "FTL",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418918",
+    "SF417767",
+    "SF415378"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "FTL",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "equipment_type",
+   "label": "Equipment",
+   "type": "enum",
+   "group": "Order",
+   "required": true,
+   "origin": "either",
+   "hint": "The truck or trailer type the desk books.",
+   "values": [
+    "13.6 TAUTLINER",
+    "13.6 MEGA",
+    "13.6 REEFER",
+    "45FT BOX",
+    "COIL TRAILER",
+    "WALKING FLOOR",
+    "BULK TIPPER",
+    "7.7 BOX"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "13.6 TAUTLINER",
+   "model_value": "13.6 TAUTLINER",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418918",
+    "SF417767",
+    "SF415378"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "13.6 TAUTLINER",
+     "count": 18
+    },
+    {
+     "value": "13.6 MEGA",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "load_site_code",
+   "label": "Load site",
+   "type": "code",
+   "group": "Load",
+   "required": true,
+   "origin": "either",
+   "hint": "Where the truck loads, as its site code.",
+   "values": [],
+   "table": "sites",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "FRLIL035",
+   "model_value": "FRLIL035",
+   "source": "directory",
+   "quote": "Marery Foods Site 1",
+   "quote_span": [
+    472,
+    491
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "FRLIL035",
+    "name": "Marery Foods Site 1",
+    "street": "11 Rue de l'Industrie",
+    "postcode": "59000",
+    "city": "Lille",
+    "country": "FR",
+    "active": "Y"
+   },
+   "habit": [
+    {
+     "value": "FRLIL035",
+     "count": 17
+    },
+    {
+     "value": "BEAAL001",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "key": "load_date",
+   "label": "Load date",
+   "type": "date",
+   "group": "Load",
+   "required": true,
+   "origin": "mail",
+   "hint": "The day of loading the mail gives.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "2026-12-02",
+   "model_value": "2026-12-02",
+   "source": "mail",
+   "quote": "02/12/2026",
+   "quote_span": [
+    503,
+    513
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "2026-11-03",
+     "count": 2
+    },
+    {
+     "value": "2026-10-19",
+     "count": 2
+    },
+    {
+     "value": "2026-09-21",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "load_time",
+   "label": "Load from",
+   "type": "time",
+   "group": "Load",
+   "required": false,
+   "origin": "either",
+   "hint": "The time loading can start.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "08:00",
+   "model_value": "08:00",
+   "source": "mail",
+   "quote": "8h",
+   "quote_span": [
+    526,
+    528
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "08:00",
+     "count": 14
+    },
+    {
+     "value": "07:30",
+     "count": 3
+    },
+    {
+     "value": "09:30",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "load_reference",
+   "label": "Load reference",
+   "type": "reference",
+   "group": "Load",
+   "required": true,
+   "origin": "either",
+   "hint": "The reference the driver gives at loading.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": "FR6169689",
+   "model_value": "FR6169689",
+   "source": "mail",
+   "quote": "FR6169689",
+   "quote_span": [
+    642,
+    651
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "FR8010901",
+     "count": 1
+    },
+    {
+     "value": "FR4464254",
+     "count": 1
+    },
+    {
+     "value": "FR9993247",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "unload_site_code",
+   "label": "Unload site",
+   "type": "code",
+   "group": "Unload",
+   "required": true,
+   "origin": "either",
+   "hint": "Where the truck unloads, as its site code.",
+   "values": [],
+   "table": "sites",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "BEZEE017",
+   "model_value": "BEZEE017",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418918",
+    "SF417767",
+    "SF417933",
+    "SF415378"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "BEZEE017",
+    "name": "Brenlaar Bouwcenter",
+    "street": "Zuidkaai 181",
+    "postcode": "8380",
+    "city": "Zeebrugge",
+    "country": "BE",
+    "active": "Y"
+   },
+   "habit": [
+    {
+     "value": "BEZEE017",
+     "count": 10
+    },
+    {
+     "value": "BEGNK013",
+     "count": 2
+    },
+    {
+     "value": "PLLCJ006",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "unload_date",
+   "label": "Unload date",
+   "type": "date",
+   "group": "Unload",
+   "required": true,
+   "origin": "mail",
+   "hint": "The day of delivery the mail gives.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "2026-12-03",
+   "model_value": "2026-12-03",
+   "source": "mail",
+   "quote": "03/12/2026",
+   "quote_span": [
+    580,
+    590
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "2026-10-20",
+     "count": 2
+    },
+    {
+     "value": "2026-10-09",
+     "count": 2
+    },
+    {
+     "value": "2026-09-22",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "unload_time",
+   "label": "Unload from",
+   "type": "time",
+   "group": "Unload",
+   "required": false,
+   "origin": "either",
+   "hint": "The time unloading can start.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "08:00",
+   "model_value": "08:00",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418918",
+    "SF417767",
+    "SF415378"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "08:00",
+     "count": 12
+    },
+    {
+     "value": "09:00",
+     "count": 2
+    },
+    {
+     "value": "06:00",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "unload_reference",
+   "label": "Unload reference",
+   "type": "reference",
+   "group": "Unload",
+   "required": false,
+   "origin": "either",
+   "hint": "The reference the driver gives at delivery.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": "DN6070420",
+   "model_value": "DN6070420",
+   "source": "mail",
+   "quote": "DN6070420",
+   "quote_span": [
+    692,
+    701
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "DN4341273",
+     "count": 1
+    },
+    {
+     "value": "DN3836754",
+     "count": 1
+    },
+    {
+     "value": "DN4058067",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "goods_description",
+   "label": "Goods",
+   "type": "text",
+   "group": "Goods",
+   "required": true,
+   "origin": "either",
+   "hint": "The goods, in the desk's own words for them.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 100,
+   "value": "DRY PET FOOD",
+   "model_value": "DRY PET FOOD",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418918",
+    "SF417767",
+    "SF415378"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "DRY PET FOOD",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "product_group",
+   "label": "Product group",
+   "type": "enum",
+   "group": "Goods",
+   "required": false,
+   "origin": "habit",
+   "hint": "The desk's product group for these goods.",
+   "values": [
+    "FOOD",
+    "CHEMICALS",
+    "PAPER/PACK",
+    "STEEL",
+    "CONSTRUCT",
+    "RETAIL",
+    "AGRI",
+    "AUTOMOTIVE"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "FOOD",
+   "model_value": "FOOD",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418918",
+    "SF417767",
+    "SF415378"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "FOOD",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "package_type",
+   "label": "Package",
+   "type": "enum",
+   "group": "Goods",
+   "required": false,
+   "origin": "either",
+   "hint": "How the goods are packed, as the desk's package code.",
+   "values": [
+    "PLT",
+    "LOAD",
+    "BAG",
+    "BIGBAG",
+    "IBC",
+    "DRUM",
+    "COIL",
+    "ROLL",
+    "CRATE",
+    "PCS"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "PLT",
+   "model_value": "PLT",
+   "source": "mail",
+   "quote": "europalettes",
+   "quote_span": [
+    608,
+    620
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "PLT",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "package_count",
+   "label": "Count",
+   "type": "integer",
+   "group": "Goods",
+   "required": false,
+   "origin": "either",
+   "hint": "How many packages.",
+   "values": [],
+   "table": null,
+   "min": 1.0,
+   "max": 999.0,
+   "max_length": null,
+   "value": 33,
+   "model_value": 33,
+   "source": "mail",
+   "quote": "33",
+   "quote_span": [
+    355,
+    357
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "33",
+     "count": 17
+    },
+    {
+     "value": "31",
+     "count": 1
+    },
+    {
+     "value": "25",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "gross_weight_kg",
+   "label": "Gross weight",
+   "type": "weight",
+   "group": "Goods",
+   "required": true,
+   "origin": "either",
+   "hint": "The gross weight of the load in kilograms.",
+   "values": [],
+   "table": null,
+   "min": 1.0,
+   "max": 40000.0,
+   "max_length": null,
+   "value": 22000,
+   "model_value": 22000,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418918",
+    "SF417767",
+    "SF415378"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "22000",
+     "count": 10
+    },
+    {
+     "value": "18000",
+     "count": 2
+    },
+    {
+     "value": "17040",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "loading_meters",
+   "label": "Loading metres",
+   "type": "decimal",
+   "group": "Goods",
+   "required": false,
+   "origin": "habit",
+   "hint": "The trailer length the load takes.",
+   "values": [],
+   "table": null,
+   "min": 0.4,
+   "max": 13.6,
+   "max_length": null,
+   "value": 13.6,
+   "model_value": 13.6,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418918",
+    "SF417767",
+    "SF415378"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "13.6",
+     "count": 20
+    }
+   ]
+  }
+ ],
+ "evidence": {
+  "SF415378": {
+   "order_no": "SF415378",
+   "order_date": "2026-09-18",
+   "customer_code": "MARERFOOLIL01",
+   "invoice_party_code": "MARERFOOLIL01",
+   "customer_reference": null,
+   "office_code": "GNT",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "FRLIL035",
+   "load_date": "2026-09-21",
+   "load_time": "08:00",
+   "load_reference": "FR2774774",
+   "unload_site_code": "BEZEE017",
+   "unload_date": "2026-09-22",
+   "unload_time": "08:00",
+   "unload_reference": "DN3001477",
+   "goods_description": "DRY PET FOOD",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 33,
+   "gross_weight_kg": 22000,
+   "loading_meters": 13.6
+  },
+  "SF417767": {
+   "order_no": "SF417767",
+   "order_date": "2026-10-30",
+   "customer_code": "MARERFOOLIL01",
+   "invoice_party_code": "MARERFOOLIL01",
+   "customer_reference": "TR636477",
+   "office_code": "GNT",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "FRLIL035",
+   "load_date": "2026-11-03",
+   "load_time": "08:00",
+   "load_reference": "FR9993247",
+   "unload_site_code": "BEZEE017",
+   "unload_date": "2026-11-04",
+   "unload_time": "08:00",
+   "unload_reference": "DN6397618",
+   "goods_description": "DRY PET FOOD",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 33,
+   "gross_weight_kg": 21180,
+   "loading_meters": 13.6
+  },
+  "SF417933": {
+   "order_no": "SF417933",
+   "order_date": "2026-11-03",
+   "customer_code": "MARERFOOLIL01",
+   "invoice_party_code": "MARERFOOLIL01",
+   "customer_reference": "TR497656",
+   "office_code": "GNT",
+   "department_code": "DOM",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "BEAAL001",
+   "load_date": "2026-11-03",
+   "load_time": "07:30",
+   "load_reference": "FR4464254",
+   "unload_site_code": "BEZEE017",
+   "unload_date": "2026-11-03",
+   "unload_time": "08:00",
+   "unload_reference": "DN4058067",
+   "goods_description": "DRY PET FOOD",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 31,
+   "gross_weight_kg": 22000,
+   "loading_meters": 13.6
+  },
+  "SF418918": {
+   "order_no": "SF418918",
+   "order_date": "2026-11-19",
+   "customer_code": "MARERFOOLIL01",
+   "invoice_party_code": "MARERFOOLIL01",
+   "customer_reference": "TR708778",
+   "office_code": "GNT",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "FRLIL035",
+   "load_date": "2026-12-03",
+   "load_time": "08:00",
+   "load_reference": null,
+   "unload_site_code": "BEZEE017",
+   "unload_date": "2026-12-04",
+   "unload_time": "08:00",
+   "unload_reference": "DN4341273",
+   "goods_description": "DRY PET FOOD",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 33,
+   "gross_weight_kg": 22000,
+   "loading_meters": 13.6
+  }
+ },
+ "usage": {
+  "prompt_tokens": 2093810,
+  "cached_tokens": 2068096,
+  "completion_tokens": 8562,
+  "reasoning_tokens": 7361,
+  "latency_ms": 146611,
+  "latency_s": 146.6,
+  "cost_usd": 0.027533,
+  "attempts": 1,
+  "model": "subq-savant-1.4",
+  "effort": "low",
+  "cache_key": "cd-d6c7ace792f75eee11441ec1839fa26b",
+  "replayed": true,
+  "shared_by": 1
+ },
+ "outputs": [
+  "json",
+  "csv",
+  "tms-xml",
+  "iftmin"
+ ],
+ "started_at": "2026-12-12T20:18:40.342882Z",
+ "approved_at": null,
+ "rerun_note": null,
+ "triage": {
+  "decision": "order",
+  "category": "transport_order",
+  "confidence": 0.9600273867448171,
+  "order_probability": 0.9679876260925084,
+  "reason": "Asks the forwarder to transport goods: a new order, a booking or a transport order, also when the details are in an attachment.",
+  "model": "subq-snap-1.3",
+  "latency_ms": 590
+ },
+ "deliveries": []
+}

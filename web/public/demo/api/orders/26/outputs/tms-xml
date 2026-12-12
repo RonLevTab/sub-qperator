@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+  <Header>
+    <OrderNumber>CD-DRAFT-26</OrderNumber>
+    <CreatedAt>2026-12-12T20:18:41+00:00</CreatedAt>
+    <CustomerReference>ORD-03185</CustomerReference>
+    <Office code="ANR"/>
+    <Department code="XTR"/>
+    <LoadIndicator>FTL</LoadIndicator>
+    <Equipment>13.6 TAUTLINER</Equipment>
+    <TransportMode>ROAD</TransportMode>
+  </Header>
+  <Customer code="LUANTCHEMIL01">
+    <Name>Luanti Chimica S.p.A.</Name>
+    <Address>
+      <Street>Via dell&#39;Industria 218</Street>
+      <PostalCode>20151</PostalCode>
+      <City>Milano</City>
+      <CountryCode>IT</CountryCode>
+    </Address>
+  </Customer>
+  <InvoiceParty code="LUANTCHEMIL01">
+    <Name>Luanti Chimica S.p.A.</Name>
+    <Address>
+      <Street>Via dell&#39;Industria 218</Street>
+      <PostalCode>20151</PostalCode>
+      <City>Milano</City>
+      <CountryCode>IT</CountryCode>
+    </Address>
+  </InvoiceParty>
+  <Stops>
+    <Stop sequence="1" type="PICKUP">
+      <Location code="ITMIL029">
+        <Name>Luanti Chimica Stabilimento 1</Name>
+        <Address>
+          <Street>Via dell&#39;Industria 218</Street>
+          <PostalCode>20151</PostalCode>
+          <City>Milano</City>
+          <CountryCode>IT</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-11</Date>
+      <Time>13:00</Time>
+      <Reference>ORD-03185</Reference>
+    </Stop>
+    <Stop sequence="2" type="DELIVERY">
+      <Location code="DELUD019">
+        <Name>Feldloh Logistikzentrum GmbH</Name>
+        <Address>
+          <Street>Logistikring 202</Street>
+          <PostalCode>67063</PostalCode>
+          <City>Ludwigshafen</City>
+          <CountryCode>DE</CountryCode>
+        </Address>
+      </Location>
+      <Time>06:00</Time>
+    </Stop>
+  </Stops>
+  <Goods>
+    <Item line="1">
+      <Description>PVC COMPOUND K67</Description>
+      <ProductGroup>CHEMICALS</ProductGroup>
+      <PackageType>BIGBAG</PackageType>
+      <PackageCount>20</PackageCount>
+      <GrossWeight unit="KGM">20000</GrossWeight>
+      <LoadingMeters unit="MTR">13.6</LoadingMeters>
+    </Item>
+  </Goods>
+</TransportOrder>

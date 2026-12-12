@@ -1,0 +1,9 @@
+{
+ "decision": "order",
+ "category": "transport_order",
+ "confidence": 0.998358815908432,
+ "order_probability": 0.998882395302644,
+ "reason": "Asks the forwarder to transport goods: a new order, a booking or a transport order, also when the details are in an attachment.",
+ "model": "subq-snap-1.3",
+ "latency_ms": 619
+}

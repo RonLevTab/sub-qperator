@@ -1,0 +1,219 @@
+{
+  "order_no": "CD-DRAFT-6",
+  "profile": {
+    "name": "road-freight",
+    "version": 1
+  },
+  "created_at": "2026-12-12T20:18:42+00:00",
+  "values": {
+    "customer_code": "MARERFOOLIL01",
+    "invoice_party_code": "MARERFOOLIL01",
+    "customer_reference": "TR365212",
+    "office_code": "ANR",
+    "department_code": "IMP",
+    "load_indicator": "FTL",
+    "equipment_type": "13.6 TAUTLINER",
+    "load_site_code": "FRLIL035",
+    "load_date": "2026-12-02",
+    "load_time": "08:00",
+    "load_reference": "FR6169689",
+    "unload_site_code": "BEZEE017",
+    "unload_date": "2026-12-03",
+    "unload_time": "08:00",
+    "unload_reference": "DN6070420",
+    "goods_description": "DRY PET FOOD",
+    "product_group": "FOOD",
+    "package_type": "PLT",
+    "package_count": 33,
+    "gross_weight_kg": 22000,
+    "loading_meters": 13.6
+  },
+  "master": {
+    "customer_code": {
+      "name": "Marery Foods SAS",
+      "street": "11 Rue de l'Industrie",
+      "postcode": "59000",
+      "city": "Lille",
+      "country": "FR"
+    },
+    "invoice_party_code": {
+      "name": "Marery Foods SAS",
+      "street": "11 Rue de l'Industrie",
+      "postcode": "59000",
+      "city": "Lille",
+      "country": "FR"
+    },
+    "load_site_code": {
+      "name": "Marery Foods Site 1",
+      "street": "11 Rue de l'Industrie",
+      "postcode": "59000",
+      "city": "Lille",
+      "country": "FR"
+    },
+    "unload_site_code": {
+      "name": "Brenlaar Bouwcenter",
+      "street": "Zuidkaai 181",
+      "postcode": "8380",
+      "city": "Zeebrugge",
+      "country": "BE"
+    }
+  },
+  "provenance": {
+    "customer_code": {
+      "source": "directory",
+      "quote": "marery-foods.example",
+      "past_orders": []
+    },
+    "invoice_party_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418918",
+        "SF417767",
+        "SF415378"
+      ]
+    },
+    "customer_reference": {
+      "source": "mail",
+      "quote": "TR365212",
+      "past_orders": []
+    },
+    "office_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418918",
+        "SF417767",
+        "SF415378"
+      ]
+    },
+    "department_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418918",
+        "SF417767",
+        "SF415378"
+      ]
+    },
+    "load_indicator": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418918",
+        "SF417767",
+        "SF415378"
+      ]
+    },
+    "equipment_type": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418918",
+        "SF417767",
+        "SF415378"
+      ]
+    },
+    "load_site_code": {
+      "source": "directory",
+      "quote": "Marery Foods Site 1",
+      "past_orders": []
+    },
+    "load_date": {
+      "source": "mail",
+      "quote": "02/12/2026",
+      "past_orders": []
+    },
+    "load_time": {
+      "source": "mail",
+      "quote": "8h",
+      "past_orders": []
+    },
+    "load_reference": {
+      "source": "mail",
+      "quote": "FR6169689",
+      "past_orders": []
+    },
+    "unload_site_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418918",
+        "SF417767",
+        "SF417933",
+        "SF415378"
+      ]
+    },
+    "unload_date": {
+      "source": "mail",
+      "quote": "03/12/2026",
+      "past_orders": []
+    },
+    "unload_time": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418918",
+        "SF417767",
+        "SF415378"
+      ]
+    },
+    "unload_reference": {
+      "source": "mail",
+      "quote": "DN6070420",
+      "past_orders": []
+    },
+    "goods_description": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418918",
+        "SF417767",
+        "SF415378"
+      ]
+    },
+    "product_group": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418918",
+        "SF417767",
+        "SF415378"
+      ]
+    },
+    "package_type": {
+      "source": "mail",
+      "quote": "europalettes",
+      "past_orders": []
+    },
+    "package_count": {
+      "source": "mail",
+      "quote": "33",
+      "past_orders": []
+    },
+    "gross_weight_kg": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418918",
+        "SF417767",
+        "SF415378"
+      ]
+    },
+    "loading_meters": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418918",
+        "SF417767",
+        "SF415378"
+      ]
+    }
+  },
+  "mail": {
+    "sender": "Wim Willems <wim.willems@scheldt-forwarding.example>",
+    "subject": "FW: Commande TR365212",
+    "received_at": "2026-12-02T07:51:08+01:00",
+    "message_id": "<7e63db6b4c5188412394@scheldt-forwarding.example>"
+  }
+}

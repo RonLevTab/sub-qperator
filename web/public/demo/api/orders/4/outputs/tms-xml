@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+  <Header>
+    <OrderNumber>CD-DRAFT-4</OrderNumber>
+    <CreatedAt>2026-12-12T20:18:42+00:00</CreatedAt>
+    <CustomerReference>PO-119709</CustomerReference>
+    <Office code="GNK"/>
+    <Department code="KA1"/>
+    <LoadIndicator>FTL</LoadIndicator>
+    <Equipment>13.6 TAUTLINER</Equipment>
+    <TransportMode>ROAD</TransportMode>
+  </Header>
+  <Customer code="EDERHCONHAM01">
+    <Name>Ederhagen Keramik GmbH</Name>
+    <Address>
+      <Street>Am Kanal 153</Street>
+      <PostalCode>20457</PostalCode>
+      <City>Hamburg</City>
+      <CountryCode>DE</CountryCode>
+    </Address>
+  </Customer>
+  <InvoiceParty code="EDERHCONHAM01">
+    <Name>Ederhagen Keramik GmbH</Name>
+    <Address>
+      <Street>Am Kanal 153</Street>
+      <PostalCode>20457</PostalCode>
+      <City>Hamburg</City>
+      <CountryCode>DE</CountryCode>
+    </Address>
+  </InvoiceParty>
+  <Stops>
+    <Stop sequence="1" type="PICKUP">
+      <Date>2026-12-02</Date>
+      <Time>07:00</Time>
+      <Reference>PO-119709</Reference>
+    </Stop>
+    <Stop sequence="2" type="DELIVERY">
+      <Location code="DEHAM011">
+        <Name>Steinfeld Großhandel</Name>
+        <Address>
+          <Street>Zum Güterbahnhof 44</Street>
+          <PostalCode>20457</PostalCode>
+          <City>Hamburg</City>
+          <CountryCode>DE</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-03</Date>
+      <Time>13:00</Time>
+      <Reference>LS728262</Reference>
+    </Stop>
+  </Stops>
+  <Goods>
+    <Item line="1">
+      <Description>BUILDING MATERIALS</Description>
+      <ProductGroup>CONSTRUCT</ProductGroup>
+      <PackageType>PLT</PackageType>
+      <PackageCount>26</PackageCount>
+      <GrossWeight unit="KGM">26000</GrossWeight>
+      <LoadingMeters unit="MTR">13.6</LoadingMeters>
+    </Item>
+  </Goods>
+</TransportOrder>

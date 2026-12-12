@@ -1,0 +1,199 @@
+{
+  "order_no": "CD-DRAFT-16",
+  "profile": {
+    "name": "road-freight",
+    "version": 1
+  },
+  "created_at": "2026-12-12T20:18:42+00:00",
+  "values": {
+    "customer_code": "VELBRAUTPUU01",
+    "invoice_party_code": "VELBRAUTPUU01",
+    "customer_reference": "PO-029843",
+    "office_code": "ANR",
+    "department_code": "KA1",
+    "load_indicator": "FTL",
+    "equipment_type": "13.6 MEGA",
+    "load_site_code": "BEGNK018",
+    "load_date": "2026-12-08",
+    "load_time": null,
+    "load_reference": "FR9453726",
+    "unload_site_code": "BEANR018",
+    "unload_date": "2026-12-08",
+    "unload_time": null,
+    "unload_reference": "DN4458185",
+    "goods_description": "PASSENGER CAR TYRES",
+    "product_group": "AUTOMOTIVE",
+    "package_type": "PCS",
+    "package_count": 600,
+    "gross_weight_kg": 5000,
+    "loading_meters": 13.6
+  },
+  "master": {
+    "customer_code": {
+      "name": "Velbrug Components BV",
+      "street": "Zuidkaai 103",
+      "postcode": "2870",
+      "city": "Puurs",
+      "country": "BE"
+    },
+    "invoice_party_code": {
+      "name": "Velbrug Components BV",
+      "street": "Zuidkaai 103",
+      "postcode": "2870",
+      "city": "Puurs",
+      "country": "BE"
+    },
+    "load_site_code": {
+      "name": "Velbrug Components Site Genk",
+      "street": "Energieweg 209",
+      "postcode": "3600",
+      "city": "Genk",
+      "country": "BE"
+    },
+    "unload_site_code": {
+      "name": "Schelvliet Handelshuis BV",
+      "street": "Transportweg 95",
+      "postcode": "2040",
+      "city": "Antwerpen",
+      "country": "BE"
+    }
+  },
+  "provenance": {
+    "customer_code": {
+      "source": "directory",
+      "quote": "dirk.verstraeten@velbrug.example",
+      "past_orders": []
+    },
+    "invoice_party_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419492",
+        "SF419491"
+      ]
+    },
+    "customer_reference": {
+      "source": "mail",
+      "quote": "PO-029843",
+      "past_orders": []
+    },
+    "office_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419492",
+        "SF419491"
+      ]
+    },
+    "department_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419492",
+        "SF419491"
+      ]
+    },
+    "load_indicator": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419492",
+        "SF419491"
+      ]
+    },
+    "equipment_type": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF413354",
+        "SF409777"
+      ]
+    },
+    "load_site_code": {
+      "source": "directory",
+      "quote": "Velbrug Components Site Genk, Energieweg 209, 3600 Genk",
+      "past_orders": []
+    },
+    "load_date": {
+      "source": "mail",
+      "quote": "08.12.2026",
+      "past_orders": []
+    },
+    "load_time": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "load_reference": {
+      "source": "mail",
+      "quote": "FR9453726",
+      "past_orders": []
+    },
+    "unload_site_code": {
+      "source": "directory",
+      "quote": "Transportweg 95, 2040 Antwerpen",
+      "past_orders": []
+    },
+    "unload_date": {
+      "source": "mail",
+      "quote": "08.12.2026",
+      "past_orders": []
+    },
+    "unload_time": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "unload_reference": {
+      "source": "mail",
+      "quote": "DN4458185",
+      "past_orders": []
+    },
+    "goods_description": {
+      "source": "mail",
+      "quote": "tyres",
+      "past_orders": []
+    },
+    "product_group": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF413354",
+        "SF409777"
+      ]
+    },
+    "package_type": {
+      "source": "mail",
+      "quote": "600 pieces",
+      "past_orders": []
+    },
+    "package_count": {
+      "source": "mail",
+      "quote": "600",
+      "past_orders": []
+    },
+    "gross_weight_kg": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF413354",
+        "SF409777",
+        "SF409541"
+      ]
+    },
+    "loading_meters": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF413354",
+        "SF409777"
+      ]
+    }
+  },
+  "mail": {
+    "sender": "Dirk Verstraeten <dirk.verstraeten@velbrug.example>",
+    "subject": "Transport plan week 49",
+    "received_at": "2026-12-01T10:03:42+01:00",
+    "message_id": "<459821f2412a5c96ae10@velbrug.example>"
+  }
+}

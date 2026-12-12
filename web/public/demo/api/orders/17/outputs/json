@@ -1,0 +1,216 @@
+{
+  "order_no": "CD-DRAFT-17",
+  "profile": {
+    "name": "road-freight",
+    "version": 1
+  },
+  "created_at": "2026-12-12T20:18:42+00:00",
+  "values": {
+    "customer_code": "DOMOICONRBX01",
+    "invoice_party_code": "DOMOICONRBX01",
+    "customer_reference": "99829720",
+    "office_code": "GNT",
+    "department_code": "XTR",
+    "load_indicator": "FTL",
+    "equipment_type": "13.6 TAUTLINER",
+    "load_site_code": "FRRBX012",
+    "load_date": "2026-12-07",
+    "load_time": "07:00",
+    "load_reference": "99829720",
+    "unload_site_code": "PLPOZ005",
+    "unload_date": "2026-12-09",
+    "unload_time": "08:30",
+    "unload_reference": null,
+    "goods_description": "PORCELAIN STONEWARE TILES HQ",
+    "product_group": "CONSTRUCT",
+    "package_type": "PLT",
+    "package_count": 24,
+    "gross_weight_kg": 26000,
+    "loading_meters": 13.6
+  },
+  "master": {
+    "customer_code": {
+      "name": "Domois Matériaux SAS",
+      "street": "154 Rue de la Gare",
+      "postcode": "59100",
+      "city": "Roubaix",
+      "country": "FR"
+    },
+    "invoice_party_code": {
+      "name": "Domois Matériaux SAS",
+      "street": "154 Rue de la Gare",
+      "postcode": "59100",
+      "city": "Roubaix",
+      "country": "FR"
+    },
+    "load_site_code": {
+      "name": "Domois Matériaux",
+      "street": "154 Rue de la Gare",
+      "postcode": "59100",
+      "city": "Roubaix",
+      "country": "FR"
+    },
+    "unload_site_code": {
+      "name": "Sobmax Hurtownia",
+      "street": "ul. Kolejowa 78",
+      "postcode": "62-080",
+      "city": "Poznań",
+      "country": "PL"
+    }
+  },
+  "provenance": {
+    "customer_code": {
+      "source": "directory",
+      "quote": "domois.example",
+      "past_orders": []
+    },
+    "invoice_party_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419211",
+        "SF418487",
+        "SF417455"
+      ]
+    },
+    "customer_reference": {
+      "source": "mail",
+      "quote": "99829720",
+      "past_orders": []
+    },
+    "office_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419211",
+        "SF418487",
+        "SF417455"
+      ]
+    },
+    "department_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF410156",
+        "SF417455",
+        "SF414954"
+      ]
+    },
+    "load_indicator": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419211",
+        "SF418487",
+        "SF417455"
+      ]
+    },
+    "equipment_type": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419211",
+        "SF418487",
+        "SF417455"
+      ]
+    },
+    "load_site_code": {
+      "source": "directory",
+      "quote": "Domois Matériaux (Roubaix)",
+      "past_orders": []
+    },
+    "load_date": {
+      "source": "mail",
+      "quote": "2026-12-07",
+      "past_orders": []
+    },
+    "load_time": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF417455",
+        "SF417215",
+        "SF416975"
+      ]
+    },
+    "load_reference": {
+      "source": "mail",
+      "quote": "99829720",
+      "past_orders": []
+    },
+    "unload_site_code": {
+      "source": "directory",
+      "quote": "Sobmax Hurtownia, ul. Kolejowa 78, 62-080 Poznań",
+      "past_orders": []
+    },
+    "unload_date": {
+      "source": "mail",
+      "quote": "2026-12-09",
+      "past_orders": []
+    },
+    "unload_time": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF410156"
+      ]
+    },
+    "unload_reference": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "goods_description": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419211",
+        "SF418487",
+        "SF417455"
+      ]
+    },
+    "product_group": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419211",
+        "SF418487",
+        "SF417455"
+      ]
+    },
+    "package_type": {
+      "source": "mail",
+      "quote": "europalettes",
+      "past_orders": []
+    },
+    "package_count": {
+      "source": "mail",
+      "quote": "24",
+      "past_orders": []
+    },
+    "gross_weight_kg": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF417455",
+        "SF416975",
+        "SF414860"
+      ]
+    },
+    "loading_meters": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419211",
+        "SF418487",
+        "SF417455"
+      ]
+    }
+  },
+  "mail": {
+    "sender": "Claire Lefèvre <claire.lefevre@domois.example>",
+    "subject": "Planning semaine 49",
+    "received_at": "2026-12-01T13:22:58+01:00",
+    "message_id": "<86d5f787474f5adff2e5@domois.example>"
+  }
+}

@@ -56,10 +56,10 @@ def _list_schema(raw: str) -> str:
 class ReplayClient:
     """An ``LLMClient`` that answers from recorded readings."""
 
-    model = "replay"
-
     def __init__(self, folder: Path) -> None:
         self.folder = folder
+        first = next(iter(sorted(folder.glob("*.json"))), None) if folder.is_dir() else None
+        self.model = ReplayRecord.model_validate_json(first.read_text(encoding="utf-8")).model if first else "replay"
 
     def count(self) -> int:
         return sum(1 for _ in self.folder.glob("*.json")) if self.folder.is_dir() else 0

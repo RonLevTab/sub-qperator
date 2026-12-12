@@ -1,0 +1,1090 @@
+{
+ "id": 16,
+ "order_index": 2,
+ "order_count": 3,
+ "label": "",
+ "mail_summary": "Filled 3 orders from the planning PDF.",
+ "siblings": [
+  {
+   "id": 2,
+   "order_index": 0,
+   "status": "review",
+   "label": ""
+  },
+  {
+   "id": 15,
+   "order_index": 1,
+   "status": "review",
+   "label": ""
+  },
+  {
+   "id": 16,
+   "order_index": 2,
+   "status": "review",
+   "label": ""
+  }
+ ],
+ "status": "review",
+ "status_reason": null,
+ "order_no": null,
+ "summary": "Filled 3 orders from the planning PDF.",
+ "customer_name": "Velbrug Components BV",
+ "error": null,
+ "mail": {
+  "id": "f4f21346e2c60c42",
+  "sender": "Dirk Verstraeten <dirk.verstraeten@velbrug.example>",
+  "to": [
+   "Scheldt Forwarding <orders@scheldt-forwarding.example>"
+  ],
+  "cc": [],
+  "subject": "Transport plan week 49",
+  "received_at": "2026-12-01T10:03:42+01:00",
+  "text": "From: Dirk Verstraeten <dirk.verstraeten@velbrug.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-01T10:03:42+01:00\nSubject: Transport plan week 49\n\nHi team,\n\nAttached the planning for next week, please confirm.\n\nThanks for planning.\n\nThanks,\nDirk Verstraeten\nCustomer Service\nVelbrug Components BV\nZuidkaai 103\n2870 Puurs\nTel. +32 3 300 63 35\nVAT BE 0229.761.700",
+  "attachments": [
+   {
+    "n": 0,
+    "filename": "planning_49.pdf",
+    "content_type": "application/pdf",
+    "size": 3795,
+    "to_model": true
+   }
+  ]
+ },
+ "fields": [
+  {
+   "key": "customer_code",
+   "label": "Customer",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "either",
+   "hint": "The company the transport is for, as its code. Usually the sender's company; a warehouse, a carrier or a colleague may write on its behalf, and the history shows whose orders those are.",
+   "values": [],
+   "table": "customers",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "VELBRAUTPUU01",
+   "model_value": "VELBRAUTPUU01",
+   "source": "directory",
+   "quote": "dirk.verstraeten@velbrug.example",
+   "quote_span": [
+    24,
+    56
+   ],
+   "past_orders": [],
+   "note": "Sender domain matches the customer directory.",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "VELBRAUTPUU01",
+    "name": "Velbrug Components BV",
+    "email_domain": "velbrug.example",
+    "street": "Zuidkaai 103",
+    "postcode": "2870",
+    "city": "Puurs",
+    "country": "BE"
+   },
+   "habit": [
+    {
+     "value": "VELBRAUTPUU01",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "invoice_party_code",
+   "label": "Invoice to",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "Who is invoiced. Usually the customer itself; some customers are invoiced to their group's head office.",
+   "values": [],
+   "table": "customers",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "VELBRAUTPUU01",
+   "model_value": "VELBRAUTPUU01",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419492",
+    "SF419491"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "VELBRAUTPUU01",
+    "name": "Velbrug Components BV",
+    "email_domain": "velbrug.example",
+    "street": "Zuidkaai 103",
+    "postcode": "2870",
+    "city": "Puurs",
+    "country": "BE"
+   },
+   "habit": [
+    {
+     "value": "VELBRAUTPUU01",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "customer_reference",
+   "label": "Customer reference",
+   "type": "reference",
+   "group": "Order",
+   "required": true,
+   "origin": "mail",
+   "hint": "The customer's own order or PO number for this transport, as the mail prints it.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": "PO-029843",
+   "model_value": "PO-029843",
+   "source": "mail",
+   "quote": "PO-029843",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "PO-232805",
+     "count": 1
+    },
+    {
+     "value": "PO-135870",
+     "count": 1
+    },
+    {
+     "value": "PO-013234",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "office_code",
+   "label": "Office",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "The branch that handles this customer.",
+   "values": [],
+   "table": "offices",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "ANR",
+   "model_value": "ANR",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419492",
+    "SF419491"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "ANR",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "department_code",
+   "label": "Department",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "The department that handles this movement.",
+   "values": [],
+   "table": "departments",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "KA1",
+   "model_value": "KA1",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419492",
+    "SF419491"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "KA1",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "load_indicator",
+   "label": "FTL / LTL",
+   "type": "enum",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "Full or part load.",
+   "values": [
+    "FTL",
+    "LTL"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "FTL",
+   "model_value": "FTL",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419492",
+    "SF419491"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "FTL",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "equipment_type",
+   "label": "Equipment",
+   "type": "enum",
+   "group": "Order",
+   "required": true,
+   "origin": "either",
+   "hint": "The truck or trailer type the desk books.",
+   "values": [
+    "13.6 TAUTLINER",
+    "13.6 MEGA",
+    "13.6 REEFER",
+    "45FT BOX",
+    "COIL TRAILER",
+    "WALKING FLOOR",
+    "BULK TIPPER",
+    "7.7 BOX"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "13.6 MEGA",
+   "model_value": "13.6 MEGA",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF413354",
+    "SF409777"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "13.6 MEGA",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "load_site_code",
+   "label": "Load site",
+   "type": "code",
+   "group": "Load",
+   "required": true,
+   "origin": "either",
+   "hint": "Where the truck loads, as its site code.",
+   "values": [],
+   "table": "sites",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "BEGNK018",
+   "model_value": "BEGNK018",
+   "source": "directory",
+   "quote": "Velbrug Components Site Genk, Energieweg 209, 3600 Genk",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": {
+    "code": "BEGNK018",
+    "name": "Velbrug Components Site Genk",
+    "street": "Energieweg 209",
+    "postcode": "3600",
+    "city": "Genk",
+    "country": "BE",
+    "active": "Y"
+   },
+   "habit": [
+    {
+     "value": "BEPUU009",
+     "count": 10
+    },
+    {
+     "value": "BEGNK018",
+     "count": 3
+    },
+    {
+     "value": "FRGNV008",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "load_date",
+   "label": "Load date",
+   "type": "date",
+   "group": "Load",
+   "required": true,
+   "origin": "mail",
+   "hint": "The day of loading the mail gives.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "2026-12-08",
+   "model_value": "2026-12-08",
+   "source": "mail",
+   "quote": "08.12.2026",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "2026-11-30",
+     "count": 2
+    },
+    {
+     "value": "2026-12-03",
+     "count": 2
+    },
+    {
+     "value": "2026-11-26",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "load_time",
+   "label": "Load from",
+   "type": "time",
+   "group": "Load",
+   "required": false,
+   "origin": "either",
+   "hint": "The time loading can start.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "Mail gives no loading time; VELBRAUT history on this lane has no consistent time.",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "13:00",
+     "count": 2
+    },
+    {
+     "value": "08:30",
+     "count": 2
+    },
+    {
+     "value": "08:00",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "load_reference",
+   "label": "Load reference",
+   "type": "reference",
+   "group": "Load",
+   "required": true,
+   "origin": "either",
+   "hint": "The reference the driver gives at loading.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": "FR9453726",
+   "model_value": "FR9453726",
+   "source": "mail",
+   "quote": "FR9453726",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "FR5691382",
+     "count": 1
+    },
+    {
+     "value": "FR4578703",
+     "count": 1
+    },
+    {
+     "value": "FR0895279",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "unload_site_code",
+   "label": "Unload site",
+   "type": "code",
+   "group": "Unload",
+   "required": true,
+   "origin": "either",
+   "hint": "Where the truck unloads, as its site code.",
+   "values": [],
+   "table": "sites",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "BEANR018",
+   "model_value": "BEANR018",
+   "source": "directory",
+   "quote": "Transportweg 95, 2040 Antwerpen",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": {
+    "code": "BEANR018",
+    "name": "Schelvliet Handelshuis BV",
+    "street": "Transportweg 95",
+    "postcode": "2040",
+    "city": "Antwerpen",
+    "country": "BE",
+    "active": "Y"
+   },
+   "habit": [
+    {
+     "value": "NLVEN005",
+     "count": 5
+    },
+    {
+     "value": "BEANR039",
+     "count": 4
+    },
+    {
+     "value": "BEGNT010",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "key": "unload_date",
+   "label": "Unload date",
+   "type": "date",
+   "group": "Unload",
+   "required": true,
+   "origin": "mail",
+   "hint": "The day of delivery the mail gives.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "2026-12-08",
+   "model_value": "2026-12-08",
+   "source": "mail",
+   "quote": "08.12.2026",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "2026-11-30",
+     "count": 3
+    },
+    {
+     "value": "2026-11-18",
+     "count": 3
+    },
+    {
+     "value": "2026-12-04",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "unload_time",
+   "label": "Unload from",
+   "type": "time",
+   "group": "Unload",
+   "required": false,
+   "origin": "either",
+   "hint": "The time unloading can start.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "Mail gives no unloading time; VELBRAUT history on this lane has no consistent time.",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "07:00",
+     "count": 3
+    },
+    {
+     "value": "06:00",
+     "count": 2
+    },
+    {
+     "value": "08:00",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "unload_reference",
+   "label": "Unload reference",
+   "type": "reference",
+   "group": "Unload",
+   "required": false,
+   "origin": "either",
+   "hint": "The reference the driver gives at delivery.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": "DN4458185",
+   "model_value": "DN4458185",
+   "source": "mail",
+   "quote": "DN4458185",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "PO-232805",
+     "count": 1
+    },
+    {
+     "value": "PO-135870",
+     "count": 1
+    },
+    {
+     "value": "PO-013234",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "goods_description",
+   "label": "Goods",
+   "type": "text",
+   "group": "Goods",
+   "required": true,
+   "origin": "either",
+   "hint": "The goods, in the desk's own words for them.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 100,
+   "value": "PASSENGER CAR TYRES",
+   "model_value": "PASSENGER CAR TYRES",
+   "source": "mail",
+   "quote": "tyres",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "PASSENGER CAR TYRES",
+     "count": 12
+    },
+    {
+     "value": "EXHAUST SYSTEMS",
+     "count": 5
+    },
+    {
+     "value": "CAR SEATS",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "key": "product_group",
+   "label": "Product group",
+   "type": "enum",
+   "group": "Goods",
+   "required": false,
+   "origin": "habit",
+   "hint": "The desk's product group for these goods.",
+   "values": [
+    "FOOD",
+    "CHEMICALS",
+    "PAPER/PACK",
+    "STEEL",
+    "CONSTRUCT",
+    "RETAIL",
+    "AGRI",
+    "AUTOMOTIVE"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "AUTOMOTIVE",
+   "model_value": "AUTOMOTIVE",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF413354",
+    "SF409777"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "AUTOMOTIVE",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "package_type",
+   "label": "Package",
+   "type": "enum",
+   "group": "Goods",
+   "required": false,
+   "origin": "either",
+   "hint": "How the goods are packed, as the desk's package code.",
+   "values": [
+    "PLT",
+    "LOAD",
+    "BAG",
+    "BIGBAG",
+    "IBC",
+    "DRUM",
+    "COIL",
+    "ROLL",
+    "CRATE",
+    "PCS"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "PCS",
+   "model_value": "PCS",
+   "source": "mail",
+   "quote": "600 pieces",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "PCS",
+     "count": 12
+    },
+    {
+     "value": "CRATE",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "key": "package_count",
+   "label": "Count",
+   "type": "integer",
+   "group": "Goods",
+   "required": false,
+   "origin": "either",
+   "hint": "How many packages.",
+   "values": [],
+   "table": null,
+   "min": 1.0,
+   "max": 999.0,
+   "max_length": null,
+   "value": 600,
+   "model_value": 600,
+   "source": "mail",
+   "quote": "600",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "600",
+     "count": 9
+    },
+    {
+     "value": "30",
+     "count": 4
+    },
+    {
+     "value": "36",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "key": "gross_weight_kg",
+   "label": "Gross weight",
+   "type": "weight",
+   "group": "Goods",
+   "required": true,
+   "origin": "either",
+   "hint": "The gross weight of the load in kilograms.",
+   "values": [],
+   "table": null,
+   "min": 1.0,
+   "max": 40000.0,
+   "max_length": null,
+   "value": 5000,
+   "model_value": 5000,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF413354",
+    "SF409777",
+    "SF409541"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "5000",
+     "count": 8
+    },
+    {
+     "value": "6000",
+     "count": 3
+    },
+    {
+     "value": "3970",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "loading_meters",
+   "label": "Loading metres",
+   "type": "decimal",
+   "group": "Goods",
+   "required": false,
+   "origin": "habit",
+   "hint": "The trailer length the load takes.",
+   "values": [],
+   "table": null,
+   "min": 0.4,
+   "max": 13.6,
+   "max_length": null,
+   "value": 13.6,
+   "model_value": 13.6,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF413354",
+    "SF409777"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "13.6",
+     "count": 20
+    }
+   ]
+  }
+ ],
+ "evidence": {
+  "SF409541": {
+   "order_no": "SF409541",
+   "order_date": "2026-06-01",
+   "customer_code": "VELBRAUTPUU01",
+   "invoice_party_code": "VELBRAUTPUU01",
+   "customer_reference": "ORD-37733",
+   "office_code": "ANR",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 MEGA",
+   "load_site_code": "BEGNK018",
+   "load_date": "2026-06-04",
+   "load_time": null,
+   "load_reference": "FR7683439",
+   "unload_site_code": "BEANR018",
+   "unload_date": "2026-06-04",
+   "unload_time": null,
+   "unload_reference": "DN7411602",
+   "goods_description": "PASSENGER CAR TYRES",
+   "product_group": "AUTOMOTIVE",
+   "package_type": "PCS",
+   "package_count": 600,
+   "gross_weight_kg": 5000,
+   "loading_meters": 13.6
+  },
+  "SF409777": {
+   "order_no": "SF409777",
+   "order_date": "2026-06-04",
+   "customer_code": "VELBRAUTPUU01",
+   "invoice_party_code": "VELBRAUTPUU01",
+   "customer_reference": "PO-314864",
+   "office_code": "ANR",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 MEGA",
+   "load_site_code": "BEGNK018",
+   "load_date": "2026-06-04",
+   "load_time": "08:30",
+   "load_reference": "FR9406327",
+   "unload_site_code": "PLWRO008",
+   "unload_date": "2026-06-08",
+   "unload_time": "08:00",
+   "unload_reference": "PO-314864",
+   "goods_description": "PASSENGER CAR TYRES",
+   "product_group": "AUTOMOTIVE",
+   "package_type": "PCS",
+   "package_count": 600,
+   "gross_weight_kg": 5000,
+   "loading_meters": 13.6
+  },
+  "SF413354": {
+   "order_no": "SF413354",
+   "order_date": "2026-08-06",
+   "customer_code": "VELBRAUTPUU01",
+   "invoice_party_code": "VELBRAUTPUU01",
+   "customer_reference": "ORD-65435",
+   "office_code": "ANR",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 MEGA",
+   "load_site_code": "BEGNK018",
+   "load_date": "2026-08-06",
+   "load_time": null,
+   "load_reference": "FR0090750",
+   "unload_site_code": "PLWRO008",
+   "unload_date": "2026-08-10",
+   "unload_time": "06:30",
+   "unload_reference": "ORD-65435",
+   "goods_description": "PASSENGER CAR TYRES",
+   "product_group": "AUTOMOTIVE",
+   "package_type": "PCS",
+   "package_count": 600,
+   "gross_weight_kg": 5090,
+   "loading_meters": 13.6
+  },
+  "SF419491": {
+   "order_no": "SF419491",
+   "order_date": "2026-11-30",
+   "customer_code": "VELBRAUTPUU01",
+   "invoice_party_code": "VELBRAUTPUU01",
+   "customer_reference": "PO-135870",
+   "office_code": "ANR",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 MEGA",
+   "load_site_code": "BEPUU009",
+   "load_date": "2026-12-03",
+   "load_time": null,
+   "load_reference": "FR4578703",
+   "unload_site_code": "NLVEN005",
+   "unload_date": "2026-12-04",
+   "unload_time": null,
+   "unload_reference": "PO-135870",
+   "goods_description": "PASSENGER CAR TYRES",
+   "product_group": "AUTOMOTIVE",
+   "package_type": "PCS",
+   "package_count": 450,
+   "gross_weight_kg": 3970,
+   "loading_meters": 13.6
+  },
+  "SF419492": {
+   "order_no": "SF419492",
+   "order_date": "2026-11-30",
+   "customer_code": "VELBRAUTPUU01",
+   "invoice_party_code": "VELBRAUTPUU01",
+   "customer_reference": "PO-232805",
+   "office_code": "ANR",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 MEGA",
+   "load_site_code": "BEPUU009",
+   "load_date": "2026-11-30",
+   "load_time": "07:00",
+   "load_reference": "FR5691382",
+   "unload_site_code": "BEANR039",
+   "unload_date": "2026-11-30",
+   "unload_time": null,
+   "unload_reference": "PO-232805",
+   "goods_description": "EXHAUST SYSTEMS",
+   "product_group": "AUTOMOTIVE",
+   "package_type": "CRATE",
+   "package_count": 30,
+   "gross_weight_kg": 6000,
+   "loading_meters": 13.6
+  }
+ },
+ "usage": {
+  "prompt_tokens": 2095474,
+  "cached_tokens": 2068096,
+  "completion_tokens": 11244,
+  "reasoning_tokens": 8881,
+  "latency_ms": 238812,
+  "latency_s": 238.8,
+  "cost_usd": 0.029041,
+  "attempts": 1,
+  "model": "subq-savant-1.4",
+  "effort": "low",
+  "cache_key": "cd-d6c7ace792f75eee11441ec1839fa26b",
+  "replayed": true,
+  "shared_by": 3
+ },
+ "outputs": [
+  "json",
+  "csv",
+  "tms-xml",
+  "iftmin"
+ ],
+ "started_at": null,
+ "approved_at": null,
+ "rerun_note": null,
+ "triage": null,
+ "deliveries": []
+}

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+  <Header>
+    <OrderNumber>CD-DRAFT-5</OrderNumber>
+    <CreatedAt>2026-12-12T20:18:42+00:00</CreatedAt>
+    <CustomerReference>PO-545460</CustomerReference>
+    <Office code="GNT"/>
+    <Department code="IMP"/>
+    <LoadIndicator>FTL</LoadIndicator>
+    <Equipment>13.6 TAUTLINER</Equipment>
+    <TransportMode>ROAD</TransportMode>
+  </Header>
+  <Customer code="DOMOICONRBX01">
+    <Name>Domois Matériaux SAS</Name>
+    <Address>
+      <Street>154 Rue de la Gare</Street>
+      <PostalCode>59100</PostalCode>
+      <City>Roubaix</City>
+      <CountryCode>FR</CountryCode>
+    </Address>
+  </Customer>
+  <InvoiceParty code="DOMOICONRBX01">
+    <Name>Domois Matériaux SAS</Name>
+    <Address>
+      <Street>154 Rue de la Gare</Street>
+      <PostalCode>59100</PostalCode>
+      <City>Roubaix</City>
+      <CountryCode>FR</CountryCode>
+    </Address>
+  </InvoiceParty>
+  <Stops>
+    <Stop sequence="1" type="PICKUP">
+      <Location code="FRRBX012">
+        <Name>Domois Matériaux</Name>
+        <Address>
+          <Street>154 Rue de la Gare</Street>
+          <PostalCode>59100</PostalCode>
+          <City>Roubaix</City>
+          <CountryCode>FR</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-02</Date>
+      <Time>07:00</Time>
+      <Reference>PO-545460</Reference>
+    </Stop>
+    <Stop sequence="2" type="DELIVERY">
+      <Location code="BEANR018">
+        <Name>Schelvliet Handelshuis BV</Name>
+        <Address>
+          <Street>Transportweg 95</Street>
+          <PostalCode>2040</PostalCode>
+          <City>Antwerpen</City>
+          <CountryCode>BE</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-03</Date>
+      <Time>08:00</Time>
+      <Reference>80757428</Reference>
+    </Stop>
+  </Stops>
+  <Goods>
+    <Item line="1">
+      <Description>PORCELAIN STONEWARE TILES HQ</Description>
+      <ProductGroup>CONSTRUCT</ProductGroup>
+      <PackageType>PLT</PackageType>
+      <PackageCount>23</PackageCount>
+      <GrossWeight unit="KGM">26000</GrossWeight>
+      <LoadingMeters unit="MTR">13.6</LoadingMeters>
+    </Item>
+  </Goods>
+</TransportOrder>

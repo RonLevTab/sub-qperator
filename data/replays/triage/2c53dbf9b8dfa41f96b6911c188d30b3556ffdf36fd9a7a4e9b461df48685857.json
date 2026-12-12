@@ -1,0 +1,9 @@
+{
+ "decision": "not_order",
+ "category": "invoice_or_payment",
+ "confidence": 0.9993572533130646,
+ "order_probability": 0.00006496341666206717,
+ "reason": "An invoice, credit note, payment reminder or remittance advice.",
+ "model": "subq-snap-1.3",
+ "latency_ms": 1094
+}

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+  <Header>
+    <OrderNumber>CD-DRAFT-7</OrderNumber>
+    <CreatedAt>2026-12-12T20:18:41+00:00</CreatedAt>
+    <Office code="ANR"/>
+    <Department code="IMP"/>
+    <LoadIndicator>FTL</LoadIndicator>
+    <Equipment>13.6 TAUTLINER</Equipment>
+    <TransportMode>ROAD</TransportMode>
+  </Header>
+  <Customer code="ADOZZCHEMIL01">
+    <Name>Adozzi Polimeri S.p.A.</Name>
+    <Address>
+      <Street>Via Europa 190</Street>
+      <PostalCode>20151</PostalCode>
+      <City>Milano</City>
+      <CountryCode>IT</CountryCode>
+    </Address>
+  </Customer>
+  <InvoiceParty code="HARMACHEWAA01">
+    <Name>Harmans Coatings BV</Name>
+    <Address>
+      <Street>Westkaai 100</Street>
+      <PostalCode>5145 PZ</PostalCode>
+      <City>Waalwijk</City>
+      <CountryCode>NL</CountryCode>
+    </Address>
+  </InvoiceParty>
+  <Stops>
+    <Stop sequence="1" type="PICKUP">
+      <Location code="ITMIL026">
+        <Name>Adozzi Polimeri</Name>
+        <Address>
+          <Street>Via Europa 190</Street>
+          <PostalCode>20151</PostalCode>
+          <City>Milano</City>
+          <CountryCode>IT</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-07</Date>
+      <Time>13:00</Time>
+    </Stop>
+    <Stop sequence="2" type="DELIVERY">
+      <Location code="BELHSL008"/>
+      <Time>08:00</Time>
+    </Stop>
+  </Stops>
+  <Goods>
+    <Item line="1">
+      <Description>POLYPROPYLENE PP-H 450</Description>
+      <ProductGroup>CHEMICALS</ProductGroup>
+      <PackageType>BAG</PackageType>
+      <PackageCount>960</PackageCount>
+      <GrossWeight unit="KGM">23440</GrossWeight>
+      <LoadingMeters unit="MTR">13.6</LoadingMeters>
+    </Item>
+  </Goods>
+</TransportOrder>

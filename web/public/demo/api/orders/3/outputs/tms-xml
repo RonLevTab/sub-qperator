@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+  <Header>
+    <OrderNumber>CD-1001</OrderNumber>
+    <CreatedAt>2026-12-12T20:18:41+00:00</CreatedAt>
+    <CustomerReference>2026666397</CustomerReference>
+    <Office code="ANR"/>
+    <Department code="XTR"/>
+    <LoadIndicator>FTL</LoadIndicator>
+    <Equipment>13.6 TAUTLINER</Equipment>
+    <TransportMode>ROAD</TransportMode>
+  </Header>
+  <Customer code="DEKMECHEWAA01">
+    <Name>Dekmere Coatings BV</Name>
+    <Address>
+      <Street>Industrieweg 63</Street>
+      <PostalCode>5145 PZ</PostalCode>
+      <City>Waalwijk</City>
+      <CountryCode>NL</CountryCode>
+    </Address>
+  </Customer>
+  <InvoiceParty code="DEKMECHEWAA01">
+    <Name>Dekmere Coatings BV</Name>
+    <Address>
+      <Street>Industrieweg 63</Street>
+      <PostalCode>5145 PZ</PostalCode>
+      <City>Waalwijk</City>
+      <CountryCode>NL</CountryCode>
+    </Address>
+  </InvoiceParty>
+  <Stops>
+    <Stop sequence="1" type="PICKUP">
+      <Location code="NLWAA010">
+        <Name>Dekmere Coatings Fabriek Waalwijk</Name>
+        <Address>
+          <Street>Industrieweg 63</Street>
+          <PostalCode>5145 PZ</PostalCode>
+          <City>Waalwijk</City>
+          <CountryCode>NL</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-03</Date>
+      <Time>07:00</Time>
+      <Reference>RLS-943022</Reference>
+    </Stop>
+    <Stop sequence="2" type="DELIVERY">
+      <Location code="DEBRM003">
+        <Name>Lahnkamp Handels GmbH</Name>
+        <Address>
+          <Street>Hansestraße 114</Street>
+          <PostalCode>28197</PostalCode>
+          <City>Bremen</City>
+          <CountryCode>DE</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-04</Date>
+      <Time>08:00</Time>
+    </Stop>
+  </Stops>
+  <Goods>
+    <Item line="1">
+      <Description>POWDER</Description>
+      <ProductGroup>CHEMICALS</ProductGroup>
+      <PackageType>BAG</PackageType>
+      <PackageCount>800</PackageCount>
+      <GrossWeight unit="KGM">17540</GrossWeight>
+      <LoadingMeters unit="MTR">13.6</LoadingMeters>
+    </Item>
+  </Goods>
+</TransportOrder>

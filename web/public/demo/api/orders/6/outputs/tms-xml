@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+  <Header>
+    <OrderNumber>CD-DRAFT-6</OrderNumber>
+    <CreatedAt>2026-12-12T20:18:42+00:00</CreatedAt>
+    <CustomerReference>TR365212</CustomerReference>
+    <Office code="ANR"/>
+    <Department code="IMP"/>
+    <LoadIndicator>FTL</LoadIndicator>
+    <Equipment>13.6 TAUTLINER</Equipment>
+    <TransportMode>ROAD</TransportMode>
+  </Header>
+  <Customer code="MARERFOOLIL01">
+    <Name>Marery Foods SAS</Name>
+    <Address>
+      <Street>11 Rue de l&#39;Industrie</Street>
+      <PostalCode>59000</PostalCode>
+      <City>Lille</City>
+      <CountryCode>FR</CountryCode>
+    </Address>
+  </Customer>
+  <InvoiceParty code="MARERFOOLIL01">
+    <Name>Marery Foods SAS</Name>
+    <Address>
+      <Street>11 Rue de l&#39;Industrie</Street>
+      <PostalCode>59000</PostalCode>
+      <City>Lille</City>
+      <CountryCode>FR</CountryCode>
+    </Address>
+  </InvoiceParty>
+  <Stops>
+    <Stop sequence="1" type="PICKUP">
+      <Location code="FRLIL035">
+        <Name>Marery Foods Site 1</Name>
+        <Address>
+          <Street>11 Rue de l&#39;Industrie</Street>
+          <PostalCode>59000</PostalCode>
+          <City>Lille</City>
+          <CountryCode>FR</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-02</Date>
+      <Time>08:00</Time>
+      <Reference>FR6169689</Reference>
+    </Stop>
+    <Stop sequence="2" type="DELIVERY">
+      <Location code="BEZEE017">
+        <Name>Brenlaar Bouwcenter</Name>
+        <Address>
+          <Street>Zuidkaai 181</Street>
+          <PostalCode>8380</PostalCode>
+          <City>Zeebrugge</City>
+          <CountryCode>BE</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-03</Date>
+      <Time>08:00</Time>
+      <Reference>DN6070420</Reference>
+    </Stop>
+  </Stops>
+  <Goods>
+    <Item line="1">
+      <Description>DRY PET FOOD</Description>
+      <ProductGroup>FOOD</ProductGroup>
+      <PackageType>PLT</PackageType>
+      <PackageCount>33</PackageCount>
+      <GrossWeight unit="KGM">22000</GrossWeight>
+      <LoadingMeters unit="MTR">13.6</LoadingMeters>
+    </Item>
+  </Goods>
+</TransportOrder>

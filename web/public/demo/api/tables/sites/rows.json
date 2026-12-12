@@ -1,0 +1,465 @@
+{
+ "name": "sites",
+ "columns": [
+  "code",
+  "name",
+  "street",
+  "postcode",
+  "city",
+  "country",
+  "active"
+ ],
+ "rows": [
+  {
+   "code": "BEAAL001",
+   "name": "Noormere Warehousing",
+   "street": "Zuidkaai 201",
+   "postcode": "9300",
+   "city": "Aalst",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEAAL002",
+   "name": "Duinberg Handelshuis",
+   "street": "Europalaan 20",
+   "postcode": "9300",
+   "city": "Aalst",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEAAL003",
+   "name": "Leiestede Handelshuis",
+   "street": "Transportweg 34",
+   "postcode": "9300",
+   "city": "Aalst",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEAAL004",
+   "name": "Noordael Handelshuis",
+   "street": "Europalaan 185",
+   "postcode": "9300",
+   "city": "Aalst",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEAAL005",
+   "name": "Merstede Paper",
+   "street": "Havenstraat 15",
+   "postcode": "9300",
+   "city": "Aalst",
+   "country": "BE",
+   "active": "N"
+  },
+  {
+   "code": "BEAAL006",
+   "name": "Brastede Staal",
+   "street": "Europalaan 160",
+   "postcode": "9300",
+   "city": "Aalst",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEAAL007",
+   "name": "Heirveld Paper Plant 1",
+   "street": "Handelsweg 234",
+   "postcode": "9300",
+   "city": "Aalst",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEAAL008",
+   "name": "Merstede Paper",
+   "street": "Havenstraat 15",
+   "postcode": "9300",
+   "city": "Aalst",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR001",
+   "name": "Noorveld Logistics",
+   "street": "Logistiekweg 132",
+   "postcode": "2040",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR002",
+   "name": "Merdonk Warehousing",
+   "street": "Kanaaldijk 184",
+   "postcode": "2040",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR003",
+   "name": "Bramans Logistics",
+   "street": "Westkaai 56",
+   "postcode": "2060",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR004",
+   "name": "Schelberg Warehousing",
+   "street": "Europalaan 205",
+   "postcode": "2060",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR005",
+   "name": "Dekkamp Logistics",
+   "street": "Molenweg 69",
+   "postcode": "2040",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR006",
+   "name": "Dekkamp Logistics",
+   "street": "Spoorweglaan 231",
+   "postcode": "2060",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR007",
+   "name": "Rupelhout Opslag DC Antwerpen",
+   "street": "Oostkaai 182",
+   "postcode": "2030",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR008",
+   "name": "Rupelhout Opslag",
+   "street": "Nijverheidsstraat 76",
+   "postcode": "2018",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR009",
+   "name": "Brenbaut Warehousing",
+   "street": "Oostkaai 45",
+   "postcode": "2040",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR010",
+   "name": "Zwallaar Opslag",
+   "street": "Handelsweg 70",
+   "postcode": "2030",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR011",
+   "name": "Brahout Logistics Terminal 9",
+   "street": "Nijverheidsstraat 83",
+   "postcode": "2060",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR012",
+   "name": "Velkamp Logistics",
+   "street": "Fabrieksstraat 63",
+   "postcode": "2060",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR013",
+   "name": "Rupelkamp Opslag Hal 7",
+   "street": "Kanaaldijk 212",
+   "postcode": "2040",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR014",
+   "name": "Rupelrode Handelshuis NV",
+   "street": "Logistiekweg 93",
+   "postcode": "2040",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR015",
+   "name": "Schelveld Logistiek Centrum NV",
+   "street": "Fabrieksstraat 90",
+   "postcode": "2018",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR016",
+   "name": "Demermere Retail DC BV",
+   "street": "Ambachtsweg 180",
+   "postcode": "2030",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR017",
+   "name": "Verdael Handelshuis",
+   "street": "Fabrieksstraat 184",
+   "postcode": "2000",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR018",
+   "name": "Schelvliet Handelshuis BV",
+   "street": "Transportweg 95",
+   "postcode": "2040",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR019",
+   "name": "Wesberg Distributie",
+   "street": "Noorderlaan 161",
+   "postcode": "2040",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR020",
+   "name": "Vermans Logistiek Centrum",
+   "street": "Dokweg 98",
+   "postcode": "2030",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR021",
+   "name": "Heirdonk Retail DC",
+   "street": "Havenstraat 208",
+   "postcode": "2000",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR022",
+   "name": "Velvliet Logistiek Centrum",
+   "street": "Handelsweg 200",
+   "postcode": "2060",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR023",
+   "name": "Oosberg Distributie NV",
+   "street": "Transportweg 88",
+   "postcode": "2040",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR024",
+   "name": "Walbrug Groothandel",
+   "street": "Fabrieksstraat 106",
+   "postcode": "2000",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR025",
+   "name": "Demerstede Handelshuis",
+   "street": "Zuidkaai 53",
+   "postcode": "2040",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR026",
+   "name": "Demerhout Groothandel",
+   "street": "Havenstraat 135",
+   "postcode": "2018",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR027",
+   "name": "Noorberg Groothandel",
+   "street": "Dokweg 194",
+   "postcode": "2030",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR028",
+   "name": "Rijdijk Groothandel NV",
+   "street": "Westkaai 107",
+   "postcode": "2030",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR029",
+   "name": "Merbaut Distributie NV",
+   "street": "Molenweg 228",
+   "postcode": "2000",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR030",
+   "name": "Holstede Bouwcenter",
+   "street": "Kanaaldijk 67",
+   "postcode": "2040",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR031",
+   "name": "Leiebroek Handelshuis",
+   "street": "Transportweg 37",
+   "postcode": "2018",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR032",
+   "name": "Dordijk Bouwcenter",
+   "street": "Handelsweg 125",
+   "postcode": "2000",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR033",
+   "name": "Dordijk Bouwcenter",
+   "street": "Spoorweglaan 157",
+   "postcode": "2018",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR034",
+   "name": "Netestede Logistiek Centrum NV",
+   "street": "Dokweg 53",
+   "postcode": "2018",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR035",
+   "name": "Brendijk Handelshuis",
+   "street": "Molenweg 12",
+   "postcode": "2000",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR036",
+   "name": "Kemwijk Groothandel",
+   "street": "Energieweg 99",
+   "postcode": "2000",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR037",
+   "name": "Linrode Handelshuis",
+   "street": "Havenstraat 50",
+   "postcode": "2000",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR038",
+   "name": "Dekbaut Handelshuis",
+   "street": "Oostkaai 173",
+   "postcode": "2030",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR039",
+   "name": "Rupelmans Retail DC",
+   "street": "Noorderlaan 119",
+   "postcode": "2018",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR040",
+   "name": "Wesvaart Distributie",
+   "street": "Kanaaldijk 201",
+   "postcode": "2060",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR041",
+   "name": "Netethove Handelshuis",
+   "street": "Nijverheidsstraat 220",
+   "postcode": "2030",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  },
+  {
+   "code": "BEANR042",
+   "name": "Dorberg Bouwcenter NV",
+   "street": "Noorderlaan 116",
+   "postcode": "2018",
+   "city": "Antwerpen",
+   "country": "BE",
+   "active": "Y"
+  }
+ ],
+ "total": 1494
+}

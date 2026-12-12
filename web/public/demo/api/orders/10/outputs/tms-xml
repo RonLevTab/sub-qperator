@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+  <Header>
+    <OrderNumber>CD-DRAFT-10</OrderNumber>
+    <CreatedAt>2026-12-12T20:18:41+00:00</CreatedAt>
+    <CustomerReference>PO-821517</CustomerReference>
+    <Office code="GNK"/>
+    <Department code="KA1"/>
+    <LoadIndicator>FTL</LoadIndicator>
+    <Equipment>13.6 TAUTLINER</Equipment>
+    <TransportMode>ROAD</TransportMode>
+  </Header>
+  <Customer code="WALVACONVEN01">
+    <Name>Walvaart Bouwmaterialen BV</Name>
+    <Address>
+      <Street>Molenweg 199</Street>
+      <PostalCode>5928 PH</PostalCode>
+      <City>Venlo</City>
+      <CountryCode>NL</CountryCode>
+    </Address>
+  </Customer>
+  <InvoiceParty code="WALVACONVEN01">
+    <Name>Walvaart Bouwmaterialen BV</Name>
+    <Address>
+      <Street>Molenweg 199</Street>
+      <PostalCode>5928 PH</PostalCode>
+      <City>Venlo</City>
+      <CountryCode>NL</CountryCode>
+    </Address>
+  </InvoiceParty>
+  <Stops>
+    <Stop sequence="1" type="PICKUP">
+      <Location code="NLVEN028">
+        <Name>Walvaart Bouwmaterialen Site Venlo</Name>
+        <Address>
+          <Street>Molenweg 199</Street>
+          <PostalCode>5928 PH</PostalCode>
+          <City>Venlo</City>
+          <CountryCode>NL</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-08</Date>
+      <Reference>RLS-594621</Reference>
+    </Stop>
+    <Stop sequence="2" type="DELIVERY">
+      <Date>2026-12-09</Date>
+      <Time>13:00</Time>
+      <Reference>BL608208</Reference>
+    </Stop>
+  </Stops>
+  <Goods>
+    <Item line="1">
+      <Description>PORCELAIN STONEWARE TILES</Description>
+      <ProductGroup>CONSTRUCT</ProductGroup>
+      <PackageType>PLT</PackageType>
+      <PackageCount>24</PackageCount>
+      <GrossWeight unit="KGM">26000</GrossWeight>
+      <LoadingMeters unit="MTR">13.6</LoadingMeters>
+    </Item>
+  </Goods>
+</TransportOrder>

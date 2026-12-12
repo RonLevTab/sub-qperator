@@ -1,0 +1,1098 @@
+{
+ "id": 7,
+ "order_index": 0,
+ "order_count": 1,
+ "label": "Adozzi Polimeri S.p.A.",
+ "mail_summary": "1 order filled; unload date, customer reference and references left empty because the mail does not give them.",
+ "siblings": [
+  {
+   "id": 7,
+   "order_index": 0,
+   "status": "review",
+   "label": "Adozzi Polimeri S.p.A."
+  }
+ ],
+ "status": "review",
+ "status_reason": null,
+ "order_no": null,
+ "summary": "1 order filled; unload date, customer reference and references left empty because the mail does not give them.",
+ "customer_name": "Adozzi Polimeri S.p.A.",
+ "error": null,
+ "mail": {
+  "id": "45947c8078222b8a",
+  "sender": "Matteo Ferrari <matteo.ferrari@adozzi-polimeri.example>",
+  "to": [
+   "Scheldt Forwarding <orders@scheldt-forwarding.example>"
+  ],
+  "cc": [],
+  "subject": "Nuova prenotazione",
+  "received_at": "2026-12-02T15:41:57+01:00",
+  "text": "From: Matteo Ferrari <matteo.ferrari@adozzi-polimeri.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-02T15:41:57+01:00\nSubject: Nuova prenotazione\n\nSalve,\n\nDesideriamo prenotare un camion per il carico sotto indicato.\n\nIndirizzo di consegna                                         | Merce                  | Colli      | Peso      | LDM\n---------------------------------------------------------------------------------------------------------------------\nLeiedonk Logistiek Centrum BV, Kanaalstraat 171, 3500 Hasselt | POLYPROPYLENE PP-H 450 | 960 sacchi | 23.440 kg | 13,6 ldm\n\nCarico presso il solito luogo lunedì 7 dicembre.\n\nSaluti,\nMatteo Ferrari\nUfficio spedizioni\nAdozzi Polimeri S.p.A.\nVia Europa 190\n20151 Milano\nItalia\nTel. +39 02 9600814",
+  "attachments": []
+ },
+ "fields": [
+  {
+   "key": "customer_code",
+   "label": "Customer",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "either",
+   "hint": "The company the transport is for, as its code. Usually the sender's company; a warehouse, a carrier or a colleague may write on its behalf, and the history shows whose orders those are.",
+   "values": [],
+   "table": "customers",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "ADOZZCHEMIL01",
+   "model_value": "ADOZZCHEMIL01",
+   "source": "directory",
+   "quote": "adozzi-polimeri.example",
+   "quote_span": [
+    37,
+    60
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "ADOZZCHEMIL01",
+    "name": "Adozzi Polimeri S.p.A.",
+    "email_domain": "adozzi-polimeri.example",
+    "street": "Via Europa 190",
+    "postcode": "20151",
+    "city": "Milano",
+    "country": "IT"
+   },
+   "habit": [
+    {
+     "value": "ADOZZCHEMIL01",
+     "count": 14
+    }
+   ]
+  },
+  {
+   "key": "invoice_party_code",
+   "label": "Invoice to",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "Who is invoiced. Usually the customer itself; some customers are invoiced to their group's head office.",
+   "values": [],
+   "table": "customers",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "HARMACHEWAA01",
+   "model_value": "HARMACHEWAA01",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419268",
+    "SF414752",
+    "SF411491",
+    "SF408732",
+    "SF408254"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "HARMACHEWAA01",
+    "name": "Harmans Coatings BV",
+    "email_domain": "harmans-coatings.example",
+    "street": "Westkaai 100",
+    "postcode": "5145 PZ",
+    "city": "Waalwijk",
+    "country": "NL"
+   },
+   "habit": [
+    {
+     "value": "HARMACHEWAA01",
+     "count": 14
+    }
+   ]
+  },
+  {
+   "key": "customer_reference",
+   "label": "Customer reference",
+   "type": "reference",
+   "group": "Order",
+   "required": true,
+   "origin": "mail",
+   "hint": "The customer's own order or PO number for this transport, as the mail prints it.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "No customer reference is printed in the mail.",
+   "flags": [
+    {
+     "code": "required_empty",
+     "message": "A mandatory field is empty.",
+     "level": "warn"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "DEL7306202",
+     "count": 1
+    },
+    {
+     "value": "DEL1554213",
+     "count": 1
+    },
+    {
+     "value": "DEL0461505",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "office_code",
+   "label": "Office",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "The branch that handles this customer.",
+   "values": [],
+   "table": "offices",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "ANR",
+   "model_value": "ANR",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419268",
+    "SF414752",
+    "SF411491",
+    "SF408732",
+    "SF408254"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "ANR",
+     "count": 14
+    }
+   ]
+  },
+  {
+   "key": "department_code",
+   "label": "Department",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "The department that handles this movement.",
+   "values": [],
+   "table": "departments",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "IMP",
+   "model_value": "IMP",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF408732",
+    "SF408254",
+    "SF408015",
+    "SF419268"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "IMP",
+     "count": 7
+    },
+    {
+     "value": "XTR",
+     "count": 5
+    },
+    {
+     "value": "DOM",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "load_indicator",
+   "label": "FTL / LTL",
+   "type": "enum",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "Full or part load.",
+   "values": [
+    "FTL",
+    "LTL"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "FTL",
+   "model_value": "FTL",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF408732",
+    "SF408254",
+    "SF408015",
+    "SF419268"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "FTL",
+     "count": 14
+    }
+   ]
+  },
+  {
+   "key": "equipment_type",
+   "label": "Equipment",
+   "type": "enum",
+   "group": "Order",
+   "required": true,
+   "origin": "either",
+   "hint": "The truck or trailer type the desk books.",
+   "values": [
+    "13.6 TAUTLINER",
+    "13.6 MEGA",
+    "13.6 REEFER",
+    "45FT BOX",
+    "COIL TRAILER",
+    "WALKING FLOOR",
+    "BULK TIPPER",
+    "7.7 BOX"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "13.6 TAUTLINER",
+   "model_value": "13.6 TAUTLINER",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF408732",
+    "SF408254",
+    "SF408015",
+    "SF419268"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "13.6 TAUTLINER",
+     "count": 14
+    }
+   ]
+  },
+  {
+   "key": "load_site_code",
+   "label": "Load site",
+   "type": "code",
+   "group": "Load",
+   "required": true,
+   "origin": "either",
+   "hint": "Where the truck loads, as its site code.",
+   "values": [],
+   "table": "sites",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "ITMIL026",
+   "model_value": "ITMIL026",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF408732",
+    "SF408254",
+    "SF408015",
+    "SF419268"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "ITMIL026",
+    "name": "Adozzi Polimeri",
+    "street": "Via Europa 190",
+    "postcode": "20151",
+    "city": "Milano",
+    "country": "IT",
+    "active": "Y"
+   },
+   "habit": [
+    {
+     "value": "ITMIL026",
+     "count": 10
+    },
+    {
+     "value": "ITNVR014",
+     "count": 2
+    },
+    {
+     "value": "BELGG002",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "load_date",
+   "label": "Load date",
+   "type": "date",
+   "group": "Load",
+   "required": true,
+   "origin": "mail",
+   "hint": "The day of loading the mail gives.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "2026-12-07",
+   "model_value": "2026-12-07",
+   "source": "mail",
+   "quote": "lunedì 7 dicembre",
+   "quote_span": [
+    643,
+    660
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "2026-11-27",
+     "count": 1
+    },
+    {
+     "value": "2026-09-10",
+     "count": 1
+    },
+    {
+     "value": "2026-07-07",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "load_time",
+   "label": "Load from",
+   "type": "time",
+   "group": "Load",
+   "required": false,
+   "origin": "either",
+   "hint": "The time loading can start.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "13:00",
+   "model_value": "13:00",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF408732",
+    "SF408254",
+    "SF408015",
+    "SF419268"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "13:00",
+     "count": 10
+    },
+    {
+     "value": "08:00",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "load_reference",
+   "label": "Load reference",
+   "type": "reference",
+   "group": "Load",
+   "required": true,
+   "origin": "either",
+   "hint": "The reference the driver gives at loading.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "No reference number is printed in the mail; past references are not reused.",
+   "flags": [
+    {
+     "code": "required_empty",
+     "message": "A mandatory field is empty.",
+     "level": "warn"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "REL962815",
+     "count": 1
+    },
+    {
+     "value": "DEL1554213",
+     "count": 1
+    },
+    {
+     "value": "REL093135",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "unload_site_code",
+   "label": "Unload site",
+   "type": "code",
+   "group": "Unload",
+   "required": true,
+   "origin": "either",
+   "hint": "Where the truck unloads, as its site code.",
+   "values": [],
+   "table": "sites",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "BELHSL008",
+   "model_value": "BELHSL008",
+   "source": "directory",
+   "quote": "Leiedonk Logistiek Centrum BV",
+   "quote_span": [
+    489,
+    518
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "unknown_code",
+     "message": "BELHSL008 is not a code in sites.",
+     "level": "warn"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "BEZEE013",
+     "count": 3
+    },
+    {
+     "value": "PLWAW002",
+     "count": 2
+    },
+    {
+     "value": "BELGG021",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "unload_date",
+   "label": "Unload date",
+   "type": "date",
+   "group": "Unload",
+   "required": true,
+   "origin": "mail",
+   "hint": "The day of delivery the mail gives.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "The mail gives only the loading day; no delivery day is stated.",
+   "flags": [
+    {
+     "code": "required_empty",
+     "message": "A mandatory field is empty.",
+     "level": "warn"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "2026-11-30",
+     "count": 1
+    },
+    {
+     "value": "2026-09-14",
+     "count": 1
+    },
+    {
+     "value": "2026-07-10",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "unload_time",
+   "label": "Unload from",
+   "type": "time",
+   "group": "Unload",
+   "required": false,
+   "origin": "either",
+   "hint": "The time unloading can start.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "08:00",
+   "model_value": "08:00",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF408732"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "10:00",
+     "count": 5
+    },
+    {
+     "value": "09:00",
+     "count": 1
+    },
+    {
+     "value": "08:00",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "unload_reference",
+   "label": "Unload reference",
+   "type": "reference",
+   "group": "Unload",
+   "required": false,
+   "origin": "either",
+   "hint": "The reference the driver gives at delivery.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "No reference number is printed in the mail.",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "80111854",
+     "count": 1
+    },
+    {
+     "value": "DEL8183390",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "goods_description",
+   "label": "Goods",
+   "type": "text",
+   "group": "Goods",
+   "required": true,
+   "origin": "either",
+   "hint": "The goods, in the desk's own words for them.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 100,
+   "value": "POLYPROPYLENE PP-H 450",
+   "model_value": "POLYPROPYLENE PP-H 450",
+   "source": "mail",
+   "quote": "POLYPROPYLENE PP-H 450",
+   "quote_span": [
+    553,
+    575
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "PVC COMPOUND K67",
+     "count": 9
+    },
+    {
+     "value": "POLYPROPYLENE PP-H 450",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "key": "product_group",
+   "label": "Product group",
+   "type": "enum",
+   "group": "Goods",
+   "required": false,
+   "origin": "habit",
+   "hint": "The desk's product group for these goods.",
+   "values": [
+    "FOOD",
+    "CHEMICALS",
+    "PAPER/PACK",
+    "STEEL",
+    "CONSTRUCT",
+    "RETAIL",
+    "AGRI",
+    "AUTOMOTIVE"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "CHEMICALS",
+   "model_value": "CHEMICALS",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF408732",
+    "SF408254",
+    "SF408015"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "CHEMICALS",
+     "count": 14
+    }
+   ]
+  },
+  {
+   "key": "package_type",
+   "label": "Package",
+   "type": "enum",
+   "group": "Goods",
+   "required": false,
+   "origin": "either",
+   "hint": "How the goods are packed, as the desk's package code.",
+   "values": [
+    "PLT",
+    "LOAD",
+    "BAG",
+    "BIGBAG",
+    "IBC",
+    "DRUM",
+    "COIL",
+    "ROLL",
+    "CRATE",
+    "PCS"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "BAG",
+   "model_value": "BAG",
+   "source": "mail",
+   "quote": "sacchi",
+   "quote_span": [
+    582,
+    588
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "BIGBAG",
+     "count": 7
+    },
+    {
+     "value": "PLT",
+     "count": 4
+    },
+    {
+     "value": "BAG",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "key": "package_count",
+   "label": "Count",
+   "type": "integer",
+   "group": "Goods",
+   "required": false,
+   "origin": "either",
+   "hint": "How many packages.",
+   "values": [],
+   "table": null,
+   "min": 1.0,
+   "max": 999.0,
+   "max_length": null,
+   "value": 960,
+   "model_value": 960,
+   "source": "mail",
+   "quote": "960 sacchi",
+   "quote_span": [
+    578,
+    588
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "20",
+     "count": 8
+    },
+    {
+     "value": "960",
+     "count": 2
+    },
+    {
+     "value": "24",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "gross_weight_kg",
+   "label": "Gross weight",
+   "type": "weight",
+   "group": "Goods",
+   "required": true,
+   "origin": "either",
+   "hint": "The gross weight of the load in kilograms.",
+   "values": [],
+   "table": null,
+   "min": 1.0,
+   "max": 40000.0,
+   "max_length": null,
+   "value": 23440,
+   "model_value": 23440,
+   "source": "mail",
+   "quote": "23.440 kg",
+   "quote_span": [
+    591,
+    600
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "20000",
+     "count": 5
+    },
+    {
+     "value": "19000",
+     "count": 1
+    },
+    {
+     "value": "20150",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "loading_meters",
+   "label": "Loading metres",
+   "type": "decimal",
+   "group": "Goods",
+   "required": false,
+   "origin": "habit",
+   "hint": "The trailer length the load takes.",
+   "values": [],
+   "table": null,
+   "min": 0.4,
+   "max": 13.6,
+   "max_length": null,
+   "value": 13.6,
+   "model_value": 13.6,
+   "source": "mail",
+   "quote": "13,6 ldm",
+   "quote_span": [
+    603,
+    611
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "13.6",
+     "count": 14
+    }
+   ]
+  }
+ ],
+ "evidence": {
+  "SF408015": {
+   "order_no": "SF408015",
+   "order_date": "2026-05-06",
+   "customer_code": "ADOZZCHEMIL01",
+   "invoice_party_code": "HARMACHEWAA01",
+   "customer_reference": "DEL0845332",
+   "office_code": "ANR",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITMIL026",
+   "load_date": "2026-05-25",
+   "load_time": "13:00",
+   "load_reference": "REL347688",
+   "unload_site_code": "BEZEE013",
+   "unload_date": "2026-05-28",
+   "unload_time": "10:00",
+   "unload_reference": null,
+   "goods_description": "POLYPROPYLENE PP-H 450",
+   "product_group": "CHEMICALS",
+   "package_type": "BAG",
+   "package_count": 960,
+   "gross_weight_kg": 24400,
+   "loading_meters": 13.6
+  },
+  "SF408254": {
+   "order_no": "SF408254",
+   "order_date": "2026-05-11",
+   "customer_code": "ADOZZCHEMIL01",
+   "invoice_party_code": "HARMACHEWAA01",
+   "customer_reference": "DEL0461505",
+   "office_code": "ANR",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITMIL026",
+   "load_date": "2026-05-13",
+   "load_time": "13:00",
+   "load_reference": "REL093135",
+   "unload_site_code": "BEMEC013",
+   "unload_date": "2026-05-18",
+   "unload_time": null,
+   "unload_reference": null,
+   "goods_description": "POLYPROPYLENE PP-H 450",
+   "product_group": "CHEMICALS",
+   "package_type": "BAG",
+   "package_count": 960,
+   "gross_weight_kg": 24350,
+   "loading_meters": 13.6
+  },
+  "SF408732": {
+   "order_no": "SF408732",
+   "order_date": "2026-05-19",
+   "customer_code": "ADOZZCHEMIL01",
+   "invoice_party_code": "HARMACHEWAA01",
+   "customer_reference": "DEL1554213",
+   "office_code": "ANR",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITMIL026",
+   "load_date": "2026-05-29",
+   "load_time": "13:00",
+   "load_reference": "DEL1554213",
+   "unload_site_code": "BEHSL008",
+   "unload_date": "2026-06-01",
+   "unload_time": "08:00",
+   "unload_reference": null,
+   "goods_description": "POLYPROPYLENE PP-H 450",
+   "product_group": "CHEMICALS",
+   "package_type": "BAG",
+   "package_count": 720,
+   "gross_weight_kg": 17690,
+   "loading_meters": 13.6
+  },
+  "SF411491": {
+   "order_no": "SF411491",
+   "order_date": "2026-07-06",
+   "customer_code": "ADOZZCHEMIL01",
+   "invoice_party_code": "HARMACHEWAA01",
+   "customer_reference": null,
+   "office_code": "ANR",
+   "department_code": "XTR",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITNVR014",
+   "load_date": "2026-07-07",
+   "load_time": null,
+   "load_reference": "REL962815",
+   "unload_site_code": "ESVLC007",
+   "unload_date": "2026-07-10",
+   "unload_time": null,
+   "unload_reference": null,
+   "goods_description": "PVC COMPOUND K67",
+   "product_group": "CHEMICALS",
+   "package_type": "BIGBAG",
+   "package_count": 20,
+   "gross_weight_kg": 20150,
+   "loading_meters": 13.6
+  },
+  "SF414752": {
+   "order_no": "SF414752",
+   "order_date": "2026-09-09",
+   "customer_code": "ADOZZCHEMIL01",
+   "invoice_party_code": "HARMACHEWAA01",
+   "customer_reference": null,
+   "office_code": "ANR",
+   "department_code": "XTR",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITMIL026",
+   "load_date": "2026-09-10",
+   "load_time": "13:00",
+   "load_reference": null,
+   "unload_site_code": "PLWAW002",
+   "unload_date": "2026-09-14",
+   "unload_time": null,
+   "unload_reference": null,
+   "goods_description": "PVC COMPOUND K67",
+   "product_group": "CHEMICALS",
+   "package_type": "PLT",
+   "package_count": 20,
+   "gross_weight_kg": 19000,
+   "loading_meters": 13.6
+  },
+  "SF419268": {
+   "order_no": "SF419268",
+   "order_date": "2026-11-26",
+   "customer_code": "ADOZZCHEMIL01",
+   "invoice_party_code": "HARMACHEWAA01",
+   "customer_reference": "DEL7306202",
+   "office_code": "ANR",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITMIL026",
+   "load_date": "2026-11-27",
+   "load_time": "13:00",
+   "load_reference": null,
+   "unload_site_code": "BEZEE013",
+   "unload_date": "2026-11-30",
+   "unload_time": "10:00",
+   "unload_reference": null,
+   "goods_description": "PVC COMPOUND K67",
+   "product_group": "CHEMICALS",
+   "package_type": "BIGBAG",
+   "package_count": 20,
+   "gross_weight_kg": 20000,
+   "loading_meters": 13.6
+  }
+ },
+ "usage": {
+  "prompt_tokens": 2095529,
+  "cached_tokens": 2068096,
+  "completion_tokens": 7547,
+  "reasoning_tokens": 6288,
+  "latency_ms": 193584,
+  "latency_s": 193.6,
+  "cost_usd": 0.027198,
+  "attempts": 1,
+  "model": "subq-savant-1.4",
+  "effort": "low",
+  "cache_key": "cd-d6c7ace792f75eee11441ec1839fa26b",
+  "replayed": true,
+  "shared_by": 1
+ },
+ "outputs": [
+  "json",
+  "csv",
+  "tms-xml",
+  "iftmin"
+ ],
+ "started_at": "2026-12-12T20:18:40.470759Z",
+ "approved_at": null,
+ "rerun_note": null,
+ "triage": {
+  "decision": "order",
+  "category": "transport_order",
+  "confidence": 0.998358815908432,
+  "order_probability": 0.998882395302644,
+  "reason": "Asks the forwarder to transport goods: a new order, a booking or a transport order, also when the details are in an attachment.",
+  "model": "subq-snap-1.3",
+  "latency_ms": 619
+ },
+ "deliveries": []
+}

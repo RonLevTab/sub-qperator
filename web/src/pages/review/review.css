@@ -228,13 +228,25 @@
 
 /* The order card: the loads of the mail, what Savant read, the form, the decision. */
 
+/* Many loads: the tabs shrink to share the strip, as Chrome's do, and scroll only past their narrowest. */
 .loads {
   overflow-x: auto;
   scrollbar-width: thin;
 }
 
 .loads .ctabs {
-  min-width: max-content;
+  flex: 1 1 auto;
+}
+
+.loads .ctab {
+  flex: 0 1 auto;
+  min-width: 52px;
+  padding: 0 10px;
+}
+
+.loads .ctab__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .rhead {

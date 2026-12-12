@@ -1,0 +1,1002 @@
+{
+ "id": 4,
+ "order_index": 0,
+ "order_count": 1,
+ "label": "",
+ "mail_summary": "",
+ "siblings": [
+  {
+   "id": 4,
+   "order_index": 0,
+   "status": "review",
+   "label": ""
+  }
+ ],
+ "status": "review",
+ "status_reason": null,
+ "order_no": null,
+ "summary": "",
+ "customer_name": "Ederhagen Keramik GmbH",
+ "error": null,
+ "mail": {
+  "id": "7e2593d4f1767187",
+  "sender": "Katrin Klein <katrin.klein@ederhagen.example>",
+  "to": [
+   "Scheldt Forwarding <orders@scheldt-forwarding.example>"
+  ],
+  "cc": [],
+  "subject": "Re: LKW benötigt",
+  "received_at": "2026-12-01T11:50:42+01:00",
+  "text": "From: Katrin Klein <katrin.klein@ederhagen.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-01T11:50:42+01:00\nSubject: Re: LKW benötigt\n\nNoch eine Ladung für euch:\n\nBuchungsanfrage\n\nBeladeort:      MEL\nLadedatum:      02.12.2026\nBeladung ab:    07:00 Uhr\nEntladestelle:  Steinfeld Großhandel, Zum Güterbahnhof 44, 20457 Hamburg\nEntladedatum:   03.12.2026\nAnlieferung ab: 13 Uhr\nLieferschein:   LS728262\nProdukt:        Baustoffe\nPackstücke:     26 Europaletten\nGewicht:        26 t\nFTL/LTL:        FTL\nBestellnummer:  PO-119709\n\nGruß\nKatrin Klein\n\nAm Montag, 30. November 2026 17:36 schrieb Katrin Klein <katrin.klein@ederhagen.example>:\n> Hallo,\n>\n> Beladung bei Duisburg am 01.12.2026. Lieferung an Lille.\n> Es handelt sich um 5.890 kg.\n> Bitte unsere Bestellnummer PO-984411 angeben.\n> Besten Dank für die Unterstützung.\n>\n> Katrin",
+  "attachments": []
+ },
+ "fields": [
+  {
+   "key": "customer_code",
+   "label": "Customer",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "either",
+   "hint": "The company the transport is for, as its code. Usually the sender's company; a warehouse, a carrier or a colleague may write on its behalf, and the history shows whose orders those are.",
+   "values": [],
+   "table": "customers",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "EDERHCONHAM01",
+   "model_value": "EDERHCONHAM01",
+   "source": "directory",
+   "quote": "ederhagen.example",
+   "quote_span": [
+    33,
+    50
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "EDERHCONHAM01",
+    "name": "Ederhagen Keramik GmbH",
+    "email_domain": "ederhagen.example",
+    "street": "Am Kanal 153",
+    "postcode": "20457",
+    "city": "Hamburg",
+    "country": "DE"
+   },
+   "habit": [
+    {
+     "value": "EDERHCONHAM01",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "invoice_party_code",
+   "label": "Invoice to",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "Who is invoiced. Usually the customer itself; some customers are invoiced to their group's head office.",
+   "values": [],
+   "table": "customers",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "EDERHCONHAM01",
+   "model_value": "EDERHCONHAM01",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419451",
+    "SF419450"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "EDERHCONHAM01",
+    "name": "Ederhagen Keramik GmbH",
+    "email_domain": "ederhagen.example",
+    "street": "Am Kanal 153",
+    "postcode": "20457",
+    "city": "Hamburg",
+    "country": "DE"
+   },
+   "habit": [
+    {
+     "value": "EDERHCONHAM01",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "customer_reference",
+   "label": "Customer reference",
+   "type": "reference",
+   "group": "Order",
+   "required": true,
+   "origin": "mail",
+   "hint": "The customer's own order or PO number for this transport, as the mail prints it.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": "PO-119709",
+   "model_value": "PO-119709",
+   "source": "mail",
+   "quote": "PO-119709",
+   "quote_span": [
+    551,
+    560
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "PO-984411",
+     "count": 1
+    },
+    {
+     "value": "PO-917833",
+     "count": 1
+    },
+    {
+     "value": "PO-956590",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "office_code",
+   "label": "Office",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "The branch that handles this customer.",
+   "values": [],
+   "table": "offices",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "GNK",
+   "model_value": "GNK",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419451",
+    "SF419450"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "GNK",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "department_code",
+   "label": "Department",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "The department that handles this movement.",
+   "values": [],
+   "table": "departments",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "KA1",
+   "model_value": "KA1",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419451",
+    "SF419450"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "KA1",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "load_indicator",
+   "label": "FTL / LTL",
+   "type": "enum",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "Full or part load.",
+   "values": [
+    "FTL",
+    "LTL"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "FTL",
+   "model_value": "FTL",
+   "source": "mail",
+   "quote": "FTL",
+   "quote_span": [
+    515,
+    518
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "FTL",
+     "count": 18
+    },
+    {
+     "value": "LTL",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "equipment_type",
+   "label": "Equipment",
+   "type": "enum",
+   "group": "Order",
+   "required": true,
+   "origin": "either",
+   "hint": "The truck or trailer type the desk books.",
+   "values": [
+    "13.6 TAUTLINER",
+    "13.6 MEGA",
+    "13.6 REEFER",
+    "45FT BOX",
+    "COIL TRAILER",
+    "WALKING FLOOR",
+    "BULK TIPPER",
+    "7.7 BOX"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "13.6 TAUTLINER",
+   "model_value": "13.6 TAUTLINER",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419450",
+    "SF419374"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "13.6 TAUTLINER",
+     "count": 16
+    },
+    {
+     "value": "13.6 MEGA",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "key": "load_site_code",
+   "label": "Load site",
+   "type": "code",
+   "group": "Load",
+   "required": true,
+   "origin": "either",
+   "hint": "Where the truck loads, as its site code.",
+   "values": [],
+   "table": "sites",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "The mail's loading place 'MEL' is not a site code or site name in the sites directory, and the history does not settle a single load site for this customer and goods.",
+   "flags": [
+    {
+     "code": "required_empty",
+     "message": "A mandatory field is empty.",
+     "level": "warn"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "DEHAM027",
+     "count": 7
+    },
+    {
+     "value": "DEDUI032",
+     "count": 5
+    },
+    {
+     "value": "DEKRE012",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "key": "load_date",
+   "label": "Load date",
+   "type": "date",
+   "group": "Load",
+   "required": true,
+   "origin": "mail",
+   "hint": "The day of loading the mail gives.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "2026-12-02",
+   "model_value": "2026-12-02",
+   "source": "mail",
+   "quote": "02.12.2026",
+   "quote_span": [
+    251,
+    261
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "2026-11-27",
+     "count": 6
+    },
+    {
+     "value": "2026-12-01",
+     "count": 4
+    },
+    {
+     "value": "2026-11-30",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "key": "load_time",
+   "label": "Load from",
+   "type": "time",
+   "group": "Load",
+   "required": false,
+   "origin": "either",
+   "hint": "The time loading can start.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "07:00",
+   "model_value": "07:00",
+   "source": "mail",
+   "quote": "07:00 Uhr",
+   "quote_span": [
+    278,
+    287
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "13:00",
+     "count": 6
+    },
+    {
+     "value": "07:30",
+     "count": 4
+    },
+    {
+     "value": "12:00",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "load_reference",
+   "label": "Load reference",
+   "type": "reference",
+   "group": "Load",
+   "required": true,
+   "origin": "either",
+   "hint": "The reference the driver gives at loading.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": "PO-119709",
+   "model_value": "PO-119709",
+   "source": "mail",
+   "quote": "PO-119709",
+   "quote_span": [
+    551,
+    560
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "PO-984411",
+     "count": 1
+    },
+    {
+     "value": "PO-917833",
+     "count": 1
+    },
+    {
+     "value": "PK93530265",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "unload_site_code",
+   "label": "Unload site",
+   "type": "code",
+   "group": "Unload",
+   "required": true,
+   "origin": "either",
+   "hint": "Where the truck unloads, as its site code.",
+   "values": [],
+   "table": "sites",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "DEHAM011",
+   "model_value": "DEHAM011",
+   "source": "directory",
+   "quote": "Steinfeld Großhandel",
+   "quote_span": [
+    304,
+    324
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "DEHAM011",
+    "name": "Steinfeld Großhandel",
+    "street": "Zum Güterbahnhof 44",
+    "postcode": "20457",
+    "city": "Hamburg",
+    "country": "DE",
+    "active": "Y"
+   },
+   "habit": [
+    {
+     "value": "BEKAL007",
+     "count": 4
+    },
+    {
+     "value": "FRLIL014",
+     "count": 3
+    },
+    {
+     "value": "DEFRA001",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "unload_date",
+   "label": "Unload date",
+   "type": "date",
+   "group": "Unload",
+   "required": true,
+   "origin": "mail",
+   "hint": "The day of delivery the mail gives.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "2026-12-03",
+   "model_value": "2026-12-03",
+   "source": "mail",
+   "quote": "03.12.2026",
+   "quote_span": [
+    377,
+    387
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "2026-11-30",
+     "count": 6
+    },
+    {
+     "value": "2026-12-02",
+     "count": 4
+    },
+    {
+     "value": "2026-12-03",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "key": "unload_time",
+   "label": "Unload from",
+   "type": "time",
+   "group": "Unload",
+   "required": false,
+   "origin": "either",
+   "hint": "The time unloading can start.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "13:00",
+   "model_value": "13:00",
+   "source": "mail",
+   "quote": "13 Uhr",
+   "quote_span": [
+    404,
+    410
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "08:00",
+     "count": 7
+    },
+    {
+     "value": "09:00",
+     "count": 3
+    },
+    {
+     "value": "07:00",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "unload_reference",
+   "label": "Unload reference",
+   "type": "reference",
+   "group": "Unload",
+   "required": false,
+   "origin": "either",
+   "hint": "The reference the driver gives at delivery.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": "LS728262",
+   "model_value": "LS728262",
+   "source": "mail",
+   "quote": "LS728262",
+   "quote_span": [
+    427,
+    435
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "LS135024",
+     "count": 1
+    },
+    {
+     "value": "LS715859",
+     "count": 1
+    },
+    {
+     "value": "LS577046",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "goods_description",
+   "label": "Goods",
+   "type": "text",
+   "group": "Goods",
+   "required": true,
+   "origin": "either",
+   "hint": "The goods, in the desk's own words for them.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 100,
+   "value": "BUILDING MATERIALS",
+   "model_value": "BUILDING MATERIALS",
+   "source": "mail",
+   "quote": "Baustoffe",
+   "quote_span": [
+    452,
+    461
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "CEMENT CEM II IN BAGS",
+     "count": 8
+    },
+    {
+     "value": "PORCELAIN STONEWARE TILES",
+     "count": 6
+    },
+    {
+     "value": "MINERAL WOOL PANELS",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "key": "product_group",
+   "label": "Product group",
+   "type": "enum",
+   "group": "Goods",
+   "required": false,
+   "origin": "habit",
+   "hint": "The desk's product group for these goods.",
+   "values": [
+    "FOOD",
+    "CHEMICALS",
+    "PAPER/PACK",
+    "STEEL",
+    "CONSTRUCT",
+    "RETAIL",
+    "AGRI",
+    "AUTOMOTIVE"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "CONSTRUCT",
+   "model_value": "CONSTRUCT",
+   "source": "mail",
+   "quote": "Baustoffe",
+   "quote_span": [
+    452,
+    461
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "CONSTRUCT",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "package_type",
+   "label": "Package",
+   "type": "enum",
+   "group": "Goods",
+   "required": false,
+   "origin": "either",
+   "hint": "How the goods are packed, as the desk's package code.",
+   "values": [
+    "PLT",
+    "LOAD",
+    "BAG",
+    "BIGBAG",
+    "IBC",
+    "DRUM",
+    "COIL",
+    "ROLL",
+    "CRATE",
+    "PCS"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "PLT",
+   "model_value": "PLT",
+   "source": "mail",
+   "quote": "Europaletten",
+   "quote_span": [
+    481,
+    493
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "PLT",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "package_count",
+   "label": "Count",
+   "type": "integer",
+   "group": "Goods",
+   "required": false,
+   "origin": "either",
+   "hint": "How many packages.",
+   "values": [],
+   "table": null,
+   "min": 1.0,
+   "max": 999.0,
+   "max_length": null,
+   "value": 26,
+   "model_value": 26,
+   "source": "mail",
+   "quote": "26",
+   "quote_span": [
+    119,
+    121
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "26",
+     "count": 7
+    },
+    {
+     "value": "24",
+     "count": 5
+    },
+    {
+     "value": "30",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "key": "gross_weight_kg",
+   "label": "Gross weight",
+   "type": "weight",
+   "group": "Goods",
+   "required": true,
+   "origin": "either",
+   "hint": "The gross weight of the load in kilograms.",
+   "values": [],
+   "table": null,
+   "min": 1.0,
+   "max": 40000.0,
+   "max_length": null,
+   "value": 26000,
+   "model_value": 26000,
+   "source": "mail",
+   "quote": "26 t",
+   "quote_span": [
+    510,
+    514
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "26000",
+     "count": 7
+    },
+    {
+     "value": "6000",
+     "count": 3
+    },
+    {
+     "value": "23000",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "loading_meters",
+   "label": "Loading metres",
+   "type": "decimal",
+   "group": "Goods",
+   "required": false,
+   "origin": "habit",
+   "hint": "The trailer length the load takes.",
+   "values": [],
+   "table": null,
+   "min": 0.4,
+   "max": 13.6,
+   "max_length": null,
+   "value": 13.6,
+   "model_value": 13.6,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419450",
+    "SF419374"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "13.6",
+     "count": 20
+    }
+   ]
+  }
+ ],
+ "evidence": {
+  "SF419374": {
+   "order_no": "SF419374",
+   "order_date": "2026-11-27",
+   "customer_code": "EDERHCONHAM01",
+   "invoice_party_code": "EDERHCONHAM01",
+   "customer_reference": "PO-956590",
+   "office_code": "GNK",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "BEBRU003",
+   "load_date": "2026-11-27",
+   "load_time": null,
+   "load_reference": "PK93530265",
+   "unload_site_code": "DEFRA001",
+   "unload_date": "2026-11-30",
+   "unload_time": null,
+   "unload_reference": null,
+   "goods_description": "CEMENT CEM II IN BAGS",
+   "product_group": "CONSTRUCT",
+   "package_type": "PLT",
+   "package_count": 26,
+   "gross_weight_kg": 26000,
+   "loading_meters": 13.6
+  },
+  "SF419450": {
+   "order_no": "SF419450",
+   "order_date": "2026-11-30",
+   "customer_code": "EDERHCONHAM01",
+   "invoice_party_code": "EDERHCONHAM01",
+   "customer_reference": "PO-917833",
+   "office_code": "GNK",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "DEKRE012",
+   "load_date": "2026-12-04",
+   "load_time": null,
+   "load_reference": "PO-917833",
+   "unload_site_code": "BEKAL007",
+   "unload_date": "2026-12-07",
+   "unload_time": "08:00",
+   "unload_reference": null,
+   "goods_description": "PORCELAIN STONEWARE TILES",
+   "product_group": "CONSTRUCT",
+   "package_type": "PLT",
+   "package_count": 24,
+   "gross_weight_kg": 21870,
+   "loading_meters": 13.6
+  },
+  "SF419451": {
+   "order_no": "SF419451",
+   "order_date": "2026-11-30",
+   "customer_code": "EDERHCONHAM01",
+   "invoice_party_code": "EDERHCONHAM01",
+   "customer_reference": "PO-984411",
+   "office_code": "GNK",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 MEGA",
+   "load_site_code": "DEDUI032",
+   "load_date": "2026-12-01",
+   "load_time": "07:30",
+   "load_reference": "PO-984411",
+   "unload_site_code": "FRLIL014",
+   "unload_date": "2026-12-02",
+   "unload_time": "07:00",
+   "unload_reference": "LS135024",
+   "goods_description": "MINERAL WOOL PANELS",
+   "product_group": "CONSTRUCT",
+   "package_type": "PLT",
+   "package_count": 30,
+   "gross_weight_kg": 5890,
+   "loading_meters": 13.6
+  }
+ },
+ "usage": {
+  "prompt_tokens": 2094478,
+  "cached_tokens": 2068096,
+  "completion_tokens": 10707,
+  "reasoning_tokens": 9612,
+  "latency_ms": 143704,
+  "latency_s": 143.7,
+  "cost_usd": 0.028673,
+  "attempts": 1,
+  "model": "subq-savant-1.4",
+  "effort": "low",
+  "cache_key": "cd-d6c7ace792f75eee11441ec1839fa26b",
+  "replayed": true,
+  "shared_by": 1
+ },
+ "outputs": [
+  "json",
+  "csv",
+  "tms-xml",
+  "iftmin"
+ ],
+ "started_at": "2026-12-12T20:18:40.029654Z",
+ "approved_at": null,
+ "rerun_note": null,
+ "triage": {
+  "decision": "order",
+  "category": "transport_order",
+  "confidence": 0.9970915416876475,
+  "order_probability": 0.997901139606256,
+  "reason": "Asks the forwarder to transport goods: a new order, a booking or a transport order, also when the details are in an attachment.",
+  "model": "subq-snap-1.3",
+  "latency_ms": 620
+ },
+ "deliveries": []
+}

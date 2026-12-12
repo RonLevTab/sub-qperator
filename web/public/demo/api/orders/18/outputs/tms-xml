@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+  <Header>
+    <OrderNumber>CD-DRAFT-18</OrderNumber>
+    <CreatedAt>2026-12-12T20:18:41+00:00</CreatedAt>
+    <CustomerReference>4600002054</CustomerReference>
+    <Office code="GNT"/>
+    <Department code="DOM"/>
+    <LoadIndicator>FTL</LoadIndicator>
+    <Equipment>13.6 TAUTLINER</Equipment>
+    <TransportMode>ROAD</TransportMode>
+  </Header>
+  <Customer code="GARIECHECRL01">
+    <Name>Garière Polymères NV</Name>
+    <Address>
+      <Street>170 Rue du Canal</Street>
+      <PostalCode>6041</PostalCode>
+      <City>Charleroi</City>
+      <CountryCode>BE</CountryCode>
+    </Address>
+  </Customer>
+  <InvoiceParty code="GARIECHECRL01">
+    <Name>Garière Polymères NV</Name>
+    <Address>
+      <Street>170 Rue du Canal</Street>
+      <PostalCode>6041</PostalCode>
+      <City>Charleroi</City>
+      <CountryCode>BE</CountryCode>
+    </Address>
+  </InvoiceParty>
+  <Stops>
+    <Stop sequence="1" type="PICKUP">
+      <Location code="BELEU004">
+        <Name>Neterode Opslag</Name>
+        <Address>
+          <Street>Distributieweg 163</Street>
+          <PostalCode>3000</PostalCode>
+          <City>Leuven</City>
+          <CountryCode>BE</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-07</Date>
+      <Time>06:30</Time>
+      <Reference>RLS-312378</Reference>
+    </Stop>
+    <Stop sequence="2" type="DELIVERY">
+      <Location code="BELOM007">
+        <Name>Brenvliet Handelshuis</Name>
+        <Address>
+          <Street>Transportweg 99</Street>
+          <PostalCode>3920</PostalCode>
+          <City>Lommel</City>
+          <CountryCode>BE</CountryCode>
+        </Address>
+      </Location>
+      <Time>07:30</Time>
+      <Reference>DN3128973</Reference>
+    </Stop>
+  </Stops>
+  <Goods>
+    <Item line="1">
+      <Description>LIQUID CHEMICALS</Description>
+      <ProductGroup>CHEMICALS</ProductGroup>
+      <PackageType>IBC</PackageType>
+      <PackageCount>16</PackageCount>
+      <GrossWeight unit="KGM">24000</GrossWeight>
+      <LoadingMeters unit="MTR">13.6</LoadingMeters>
+    </Item>
+  </Goods>
+</TransportOrder>

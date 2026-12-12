@@ -1,0 +1,210 @@
+{
+  "order_no": "CD-DRAFT-10",
+  "profile": {
+    "name": "road-freight",
+    "version": 1
+  },
+  "created_at": "2026-12-12T20:18:41+00:00",
+  "values": {
+    "customer_code": "WALVACONVEN01",
+    "invoice_party_code": "WALVACONVEN01",
+    "customer_reference": "PO-821517",
+    "office_code": "GNK",
+    "department_code": "KA1",
+    "load_indicator": "FTL",
+    "equipment_type": "13.6 TAUTLINER",
+    "load_site_code": "NLVEN028",
+    "load_date": "2026-12-08",
+    "load_time": null,
+    "load_reference": "RLS-594621",
+    "unload_site_code": null,
+    "unload_date": "2026-12-09",
+    "unload_time": "13:00",
+    "unload_reference": "BL608208",
+    "goods_description": "PORCELAIN STONEWARE TILES",
+    "product_group": "CONSTRUCT",
+    "package_type": "PLT",
+    "package_count": 24,
+    "gross_weight_kg": 26000,
+    "loading_meters": 13.6
+  },
+  "master": {
+    "customer_code": {
+      "name": "Walvaart Bouwmaterialen BV",
+      "street": "Molenweg 199",
+      "postcode": "5928 PH",
+      "city": "Venlo",
+      "country": "NL"
+    },
+    "invoice_party_code": {
+      "name": "Walvaart Bouwmaterialen BV",
+      "street": "Molenweg 199",
+      "postcode": "5928 PH",
+      "city": "Venlo",
+      "country": "NL"
+    },
+    "load_site_code": {
+      "name": "Walvaart Bouwmaterialen Site Venlo",
+      "street": "Molenweg 199",
+      "postcode": "5928 PH",
+      "city": "Venlo",
+      "country": "NL"
+    },
+    "unload_site_code": {}
+  },
+  "provenance": {
+    "customer_code": {
+      "source": "directory",
+      "quote": "walvaart-bouwmaterialen.example",
+      "past_orders": []
+    },
+    "invoice_party_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419420",
+        "SF419022",
+        "SF418284"
+      ]
+    },
+    "customer_reference": {
+      "source": "mail",
+      "quote": "PO-821517",
+      "past_orders": []
+    },
+    "office_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419420",
+        "SF419022",
+        "SF418284"
+      ]
+    },
+    "department_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419420",
+        "SF419022",
+        "SF418284"
+      ]
+    },
+    "load_indicator": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419420",
+        "SF419022",
+        "SF418284"
+      ]
+    },
+    "equipment_type": {
+      "source": "mail",
+      "quote": "tautliner",
+      "past_orders": []
+    },
+    "load_site_code": {
+      "source": "directory",
+      "quote": "Molenweg 199, 5928 PH Venlo",
+      "past_orders": []
+    },
+    "load_date": {
+      "source": "mail",
+      "quote": "08-12-26",
+      "past_orders": []
+    },
+    "load_time": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "load_reference": {
+      "source": "mail",
+      "quote": "RLS-594621",
+      "past_orders": []
+    },
+    "unload_site_code": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "unload_date": {
+      "source": "mail",
+      "quote": "09-12-2026",
+      "past_orders": []
+    },
+    "unload_time": {
+      "source": "mail",
+      "quote": "13u00",
+      "past_orders": []
+    },
+    "unload_reference": {
+      "source": "mail",
+      "quote": "BL608208",
+      "past_orders": []
+    },
+    "goods_description": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416306",
+        "SF409695",
+        "SF409547",
+        "SF417577"
+      ]
+    },
+    "product_group": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416306",
+        "SF409695",
+        "SF409547",
+        "SF417577"
+      ]
+    },
+    "package_type": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416306",
+        "SF409695",
+        "SF409547"
+      ]
+    },
+    "package_count": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416306",
+        "SF409695",
+        "SF409547"
+      ]
+    },
+    "gross_weight_kg": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416306",
+        "SF409695",
+        "SF409547"
+      ]
+    },
+    "loading_meters": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416306",
+        "SF409695",
+        "SF409547"
+      ]
+    }
+  },
+  "mail": {
+    "sender": "Peter Peeters <peter.peeters@walvaart-bouwmaterialen.example>",
+    "subject": "Re: Prijsaanvraag Venlo - Brussel",
+    "received_at": "2026-12-03T10:02:55+01:00",
+    "message_id": "<56ef7c76ba8e3dc00fe2@walvaart-bouwmaterialen.example>"
+  }
+}

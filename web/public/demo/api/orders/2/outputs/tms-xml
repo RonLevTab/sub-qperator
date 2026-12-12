@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+  <Header>
+    <OrderNumber>CD-DRAFT-2</OrderNumber>
+    <CreatedAt>2026-12-12T20:18:42+00:00</CreatedAt>
+    <CustomerReference>PO-037752</CustomerReference>
+    <Office code="ANR"/>
+    <Department code="KA1"/>
+    <LoadIndicator>FTL</LoadIndicator>
+    <Equipment>13.6 MEGA</Equipment>
+    <TransportMode>ROAD</TransportMode>
+  </Header>
+  <Customer code="VELBRAUTPUU01">
+    <Name>Velbrug Components BV</Name>
+    <Address>
+      <Street>Zuidkaai 103</Street>
+      <PostalCode>2870</PostalCode>
+      <City>Puurs</City>
+      <CountryCode>BE</CountryCode>
+    </Address>
+  </Customer>
+  <InvoiceParty code="VELBRAUTPUU01">
+    <Name>Velbrug Components BV</Name>
+    <Address>
+      <Street>Zuidkaai 103</Street>
+      <PostalCode>2870</PostalCode>
+      <City>Puurs</City>
+      <CountryCode>BE</CountryCode>
+    </Address>
+  </InvoiceParty>
+  <Stops>
+    <Stop sequence="1" type="PICKUP">
+      <Location code="BEGNT010">
+        <Name>Lomveld Opslag</Name>
+        <Address>
+          <Street>Distributieweg 157</Street>
+          <PostalCode>9000</PostalCode>
+          <City>Gent</City>
+          <CountryCode>BE</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-03</Date>
+      <Reference>FR9523390</Reference>
+    </Stop>
+    <Stop sequence="2" type="DELIVERY">
+      <Location code="BEHSL007">
+        <Name>Bradonk Handelshuis</Name>
+        <Address>
+          <Street>Westkaai 95</Street>
+          <PostalCode>3500</PostalCode>
+          <City>Hasselt</City>
+          <CountryCode>BE</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-03</Date>
+    </Stop>
+  </Stops>
+  <Goods>
+    <Item line="1">
+      <Description>PASSENGER CAR TYRES</Description>
+      <ProductGroup>AUTOMOTIVE</ProductGroup>
+      <PackageType>PCS</PackageType>
+      <PackageCount>600</PackageCount>
+      <GrossWeight unit="KGM">5000</GrossWeight>
+      <LoadingMeters unit="MTR">13.6</LoadingMeters>
+    </Item>
+  </Goods>
+</TransportOrder>

@@ -1,0 +1,465 @@
+{
+ "name": "customers",
+ "columns": [
+  "code",
+  "name",
+  "email_domain",
+  "street",
+  "postcode",
+  "city",
+  "country"
+ ],
+ "rows": [
+  {
+   "code": "ADANICHENVR01",
+   "name": "Adani Polimeri S.p.A.",
+   "email_domain": "adani-polimeri.example",
+   "street": "Via del Lavoro 203",
+   "postcode": "28100",
+   "city": "Novara",
+   "country": "IT"
+  },
+  {
+   "code": "ADELLSTESAS01",
+   "name": "Adello Siderurgica S.p.A.",
+   "email_domain": "adello.example",
+   "street": "Viale delle Industrie 204",
+   "postcode": "41049",
+   "city": "Sassuolo",
+   "country": "IT"
+  },
+  {
+   "code": "ADOZZCHEMIL01",
+   "name": "Adozzi Polimeri S.p.A.",
+   "email_domain": "adozzi-polimeri.example",
+   "street": "Via Europa 190",
+   "postcode": "20151",
+   "city": "Milano",
+   "country": "IT"
+  },
+  {
+   "code": "ALCOZCHEZAZ01",
+   "name": "Alcoz Química S.L.",
+   "email_domain": "alcoz.example",
+   "street": "Calle del Comercio 57",
+   "postcode": "50197",
+   "city": "Zaragoza",
+   "country": "ES"
+  },
+  {
+   "code": "ALTKASTEHAJ01",
+   "name": "Altkamp Stahl GmbH",
+   "email_domain": "altkamp.example",
+   "street": "Zum Güterbahnhof 55",
+   "postcode": "30179",
+   "city": "Hannover",
+   "country": "DE"
+  },
+  {
+   "code": "ARAILSTEZAZ01",
+   "name": "Arailla Aceros S.L.",
+   "email_domain": "arailla-aceros.example",
+   "street": "Calle Logística 22",
+   "postcode": "50197",
+   "city": "Zaragoza",
+   "country": "ES"
+  },
+  {
+   "code": "ARAOSFOOBCN01",
+   "name": "Araosa Foods S.L.",
+   "email_domain": "araosa-foods.example",
+   "street": "Calle Logística 219",
+   "postcode": "08040",
+   "city": "Barcelona",
+   "country": "ES"
+  },
+  {
+   "code": "ARDOACONLYS01",
+   "name": "Ardoange Matériaux SAS",
+   "email_domain": "ardoange-materiaux.example",
+   "street": "170 Rue de l'Artisanat",
+   "postcode": "69120",
+   "city": "Lyon",
+   "country": "FR"
+  },
+  {
+   "code": "ARDOICHELGG01",
+   "name": "Ardoière Polymères NV",
+   "email_domain": "ardoiere-polymeres.example",
+   "street": "192 Rue des Entrepôts",
+   "postcode": "4000",
+   "city": "Liège",
+   "country": "BE"
+  },
+  {
+   "code": "ARDONSTELIL01",
+   "name": "Ardonay Métal SAS",
+   "email_domain": "ardonay.example",
+   "street": "134 Rue du Canal",
+   "postcode": "59000",
+   "city": "Lille",
+   "country": "FR"
+  },
+  {
+   "code": "ARDOORETCRL01",
+   "name": "Ardooux Commerce NV",
+   "email_domain": "ardooux.example",
+   "street": "9 Allée des Transporteurs",
+   "postcode": "6041",
+   "city": "Charleroi",
+   "country": "BE"
+  },
+  {
+   "code": "ARDOOSTELYS01",
+   "name": "Ardoois Aciers SAS",
+   "email_domain": "ardoois-aciers.example",
+   "street": "121 Rue de l'Artisanat",
+   "postcode": "69120",
+   "city": "Lyon",
+   "country": "FR"
+  },
+  {
+   "code": "ARDOVPAPDKK01",
+   "name": "Ardoville Papeterie SAS",
+   "email_domain": "ardoville.example",
+   "street": "123 Rue du Canal",
+   "postcode": "59640",
+   "city": "Dunkerque",
+   "country": "FR"
+  },
+  {
+   "code": "ASHBRFOOFXT01",
+   "name": "Ashbridge Food Group Ltd",
+   "email_domain": "ashbridge-food-group.example",
+   "street": "181 Enterprise Way",
+   "postcode": "IP11 3SY",
+   "city": "Felixstowe",
+   "country": "GB"
+  },
+  {
+   "code": "ASHFIAUTMAN01",
+   "name": "Ashfield Automotive Ltd",
+   "email_domain": "ashfield-automotive.example",
+   "street": "60 Distribution Park",
+   "postcode": "M17 1DP",
+   "city": "Manchester",
+   "country": "GB"
+  },
+  {
+   "code": "BEAUOAUTSXB01",
+   "name": "Beauois Automobile SAS",
+   "email_domain": "beauois.example",
+   "street": "88 Allée des Transporteurs",
+   "postcode": "67100",
+   "city": "Strasbourg",
+   "country": "FR"
+  },
+  {
+   "code": "BELCOAUTSXB01",
+   "name": "Belcourt Automobile SAS",
+   "email_domain": "belcourt.example",
+   "street": "117 Avenue de la Logistique",
+   "postcode": "67100",
+   "city": "Strasbourg",
+   "country": "FR"
+  },
+  {
+   "code": "BELIGRETETZ01",
+   "name": "Belignac Commerce SAS",
+   "email_domain": "belignac-commerce.example",
+   "street": "109 Chemin de Halage",
+   "postcode": "57050",
+   "city": "Metz",
+   "country": "FR"
+  },
+  {
+   "code": "BELMOSTECRL01",
+   "name": "Belmont Aciers NV",
+   "email_domain": "belmont.example",
+   "street": "204 Rue des Entrepôts",
+   "postcode": "6000",
+   "city": "Charleroi",
+   "country": "BE"
+  },
+  {
+   "code": "BELOIFOOLGG01",
+   "name": "Belois Alimentaire NV",
+   "email_domain": "belois-alimentaire.example",
+   "street": "224 Rue des Usines",
+   "postcode": "4040",
+   "city": "Liège",
+   "country": "BE"
+  },
+  {
+   "code": "BELRIRETLIL01",
+   "name": "Belrive Home SAS",
+   "email_domain": "belrive-group.example",
+   "street": "65 Boulevard de l'Europe",
+   "postcode": "59000",
+   "city": "Lille",
+   "country": "FR"
+  },
+  {
+   "code": "BELRIRETVAL01",
+   "name": "Belrive Distribution SAS",
+   "email_domain": "belrive-group.example",
+   "street": "33 Rue du Commerce",
+   "postcode": "59300",
+   "city": "Valenciennes",
+   "country": "FR"
+  },
+  {
+   "code": "BELVISTELEH01",
+   "name": "Belville Métal SAS",
+   "email_domain": "belville-metal.example",
+   "street": "109 Rue de l'Industrie",
+   "postcode": "76600",
+   "city": "Le Havre",
+   "country": "FR"
+  },
+  {
+   "code": "BERARFOOMAD01",
+   "name": "Berar Foods S.L.",
+   "email_domain": "berar-foods.example",
+   "street": "Avenida del Puerto 43",
+   "postcode": "28021",
+   "city": "Madrid",
+   "country": "ES"
+  },
+  {
+   "code": "BERARPAPBGY01",
+   "name": "Berari Imballaggi S.p.A.",
+   "email_domain": "berari-imballaggi.example",
+   "street": "Via dei Trasporti 87",
+   "postcode": "24126",
+   "city": "Bergamo",
+   "country": "IT"
+  },
+  {
+   "code": "BERBARETANR01",
+   "name": "Berbaut Distributie NV",
+   "email_domain": "berbaut-distributie.example",
+   "street": "Noorderlaan 200",
+   "postcode": "2000",
+   "city": "Antwerpen",
+   "country": "BE"
+  },
+  {
+   "code": "BERBRAUTWAA01",
+   "name": "Berbrug Components BV",
+   "email_domain": "berbrug.example",
+   "street": "Distributieweg 200",
+   "postcode": "5145 PZ",
+   "city": "Waalwijk",
+   "country": "NL"
+  },
+  {
+   "code": "BERERPAPVRN01",
+   "name": "Bererio Carta S.p.A.",
+   "email_domain": "bererio-carta.example",
+   "street": "Via della Logistica 18",
+   "postcode": "37135",
+   "city": "Verona",
+   "country": "IT"
+  },
+  {
+   "code": "BERHOCONBRU01",
+   "name": "Berhoeve Bouwmaterialen NV",
+   "email_domain": "berhoeve-bouwmaterialen.example",
+   "street": "Noorderlaan 54",
+   "postcode": "1070",
+   "city": "Brussel",
+   "country": "BE"
+  },
+  {
+   "code": "BERINFOOMIL01",
+   "name": "Berini Alimentari S.p.A.",
+   "email_domain": "berini.example",
+   "street": "Viale delle Industrie 190",
+   "postcode": "20138",
+   "city": "Milano",
+   "country": "IT"
+  },
+  {
+   "code": "BERKAFOOBRU01",
+   "name": "Berkamp Foods NV",
+   "email_domain": "berkamp.example",
+   "street": "Dokweg 125",
+   "postcode": "1000",
+   "city": "Brussel",
+   "country": "BE"
+  },
+  {
+   "code": "BERLAAGRKAL01",
+   "name": "Berlaar Agri NV",
+   "email_domain": "berlaar-agri.example",
+   "street": "Dokweg 201",
+   "postcode": "9120",
+   "city": "Kallo",
+   "country": "BE"
+  },
+  {
+   "code": "BERMEAGRANR01",
+   "name": "Bermere Agri NV",
+   "email_domain": "bermere.example",
+   "street": "Handelsweg 43",
+   "postcode": "2040",
+   "city": "Antwerpen",
+   "country": "BE"
+  },
+  {
+   "code": "BERONFOOSAS01",
+   "name": "Berone Alimentari S.p.A.",
+   "email_domain": "berone-alimentari.example",
+   "street": "Via della Logistica 220",
+   "postcode": "41049",
+   "city": "Sassuolo",
+   "country": "IT"
+  },
+  {
+   "code": "BEROZAUTPDV01",
+   "name": "Berozzi Automotive S.p.A.",
+   "email_domain": "berozzi.example",
+   "street": "Via dell'Artigianato 157",
+   "postcode": "35127",
+   "city": "Padova",
+   "country": "IT"
+  },
+  {
+   "code": "BIALMPAPWRO01",
+   "name": "Bialmax Papier Sp. z o.o.",
+   "email_domain": "bialmax.example",
+   "street": "ul. Logistyczna 93",
+   "postcode": "54-614",
+   "city": "Wrocław",
+   "country": "PL"
+  },
+  {
+   "code": "BORANCONVCE01",
+   "name": "Borani Laterizi S.p.A.",
+   "email_domain": "borani-laterizi.example",
+   "street": "Via Stazione 132",
+   "postcode": "30175",
+   "city": "Venezia",
+   "country": "IT"
+  },
+  {
+   "code": "BORARFOONVR01",
+   "name": "Boraro Food S.p.A.",
+   "email_domain": "boraro-food.example",
+   "street": "Via del Commercio 77",
+   "postcode": "28100",
+   "city": "Novara",
+   "country": "IT"
+  },
+  {
+   "code": "BORINFOOPDV01",
+   "name": "Borini Food S.p.A.",
+   "email_domain": "borini-food.example",
+   "street": "Viale delle Industrie 141",
+   "postcode": "35127",
+   "city": "Padova",
+   "country": "IT"
+  },
+  {
+   "code": "BORUCRETMIL01",
+   "name": "Borucci Commerciale S.p.A.",
+   "email_domain": "borucci-commerciale.example",
+   "street": "Via dei Trasporti 154",
+   "postcode": "20151",
+   "city": "Milano",
+   "country": "IT"
+  },
+  {
+   "code": "BRABRFOOVEN01",
+   "name": "Brabroek Voeding BV",
+   "email_domain": "brabroek-voeding.example",
+   "street": "Kanaaldijk 120",
+   "postcode": "5928 PH",
+   "city": "Venlo",
+   "country": "NL"
+  },
+  {
+   "code": "BRADACHEMEC01",
+   "name": "Bradael Polymers NV",
+   "email_domain": "bradael.example",
+   "street": "Kanaalstraat 183",
+   "postcode": "2800",
+   "city": "Mechelen",
+   "country": "BE"
+  },
+  {
+   "code": "BRAKAFOORTM01",
+   "name": "Brakamp Foods BV",
+   "email_domain": "brakamp.example",
+   "street": "Handelsweg 64",
+   "postcode": "3089 KM",
+   "city": "Rotterdam",
+   "country": "NL"
+  },
+  {
+   "code": "BRASTSTEAAL01",
+   "name": "Brastede Staal BV",
+   "email_domain": "brastede-staal.example",
+   "street": "Europalaan 160",
+   "postcode": "9300",
+   "city": "Aalst",
+   "country": "BE"
+  },
+  {
+   "code": "BRATHFOOWAA01",
+   "name": "Brathove Voeding BV",
+   "email_domain": "brathove-voeding.example",
+   "street": "Zuidkaai 216",
+   "postcode": "5145 PZ",
+   "city": "Waalwijk",
+   "country": "NL"
+  },
+  {
+   "code": "BRAVESTELEU01",
+   "name": "Braveld Steel NV",
+   "email_domain": "braveld.example",
+   "street": "Fabrieksstraat 96",
+   "postcode": "3000",
+   "city": "Leuven",
+   "country": "BE"
+  },
+  {
+   "code": "BRENBAGRKAL01",
+   "name": "Brenbroek Veevoeders BV",
+   "email_domain": "brenbroek.example",
+   "street": "Handelsweg 3",
+   "postcode": "9120",
+   "city": "Kallo",
+   "country": "BE"
+  },
+  {
+   "code": "BRENNAGRAAH01",
+   "name": "Brennfurt Futtermittel GmbH",
+   "email_domain": "brennfurt-futtermittel.example",
+   "street": "Hafenstraße 151",
+   "postcode": "52068",
+   "city": "Aachen",
+   "country": "DE"
+  },
+  {
+   "code": "BRENNCONSTR01",
+   "name": "Brennwald Baustoffe GmbH",
+   "email_domain": "brennwald-baustoffe.example",
+   "street": "Zum Güterbahnhof 146",
+   "postcode": "70327",
+   "city": "Stuttgart",
+   "country": "DE"
+  },
+  {
+   "code": "BRENVCONROO01",
+   "name": "Brenveld Bouwmaterialen BV",
+   "email_domain": "brenveld.example",
+   "street": "Dokweg 44",
+   "postcode": "4704 RK",
+   "city": "Roosendaal",
+   "country": "NL"
+  }
+ ],
+ "total": 304
+}

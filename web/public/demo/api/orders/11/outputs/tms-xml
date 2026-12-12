@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+  <Header>
+    <OrderNumber>CD-DRAFT-11</OrderNumber>
+    <CreatedAt>2026-12-12T20:18:41+00:00</CreatedAt>
+    <Office code="ANR"/>
+    <Department code="EXP"/>
+    <LoadIndicator>FTL</LoadIndicator>
+    <Equipment>COIL TRAILER</Equipment>
+    <TransportMode>ROAD</TransportMode>
+  </Header>
+  <Customer code="GORTRSTEWAW01">
+    <Name>Gortrans Steel Sp. z o.o.</Name>
+    <Address>
+      <Street>ul. Magazynowa 98</Street>
+      <PostalCode>02-285</PostalCode>
+      <City>Warszawa</City>
+      <CountryCode>PL</CountryCode>
+    </Address>
+  </Customer>
+  <InvoiceParty code="GORTRSTEWAW01">
+    <Name>Gortrans Steel Sp. z o.o.</Name>
+    <Address>
+      <Street>ul. Magazynowa 98</Street>
+      <PostalCode>02-285</PostalCode>
+      <City>Warszawa</City>
+      <CountryCode>PL</CountryCode>
+    </Address>
+  </InvoiceParty>
+  <Stops>
+    <Stop sequence="1" type="PICKUP">
+      <Location code="BEANR012">
+        <Name>Velkamp Logistics</Name>
+        <Address>
+          <Street>Fabrieksstraat 63</Street>
+          <PostalCode>2060</PostalCode>
+          <City>Antwerpen</City>
+          <CountryCode>BE</CountryCode>
+        </Address>
+      </Location>
+      <Time>06:00</Time>
+      <Reference>RLS-553549</Reference>
+    </Stop>
+    <Stop sequence="2" type="DELIVERY">
+      <Location code="PLWAW004">
+        <Name>Gortrans Steel</Name>
+        <Address>
+          <Street>ul. Magazynowa 98</Street>
+          <PostalCode>02-285</PostalCode>
+          <City>Warszawa</City>
+          <CountryCode>PL</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-07</Date>
+      <Time>06:00</Time>
+    </Stop>
+  </Stops>
+  <Goods>
+    <Item line="1">
+      <Description>COLD ROLLED COILS BIO</Description>
+      <ProductGroup>STEEL</ProductGroup>
+      <PackageType>COIL</PackageType>
+      <PackageCount>2</PackageCount>
+      <GrossWeight unit="KGM">23050</GrossWeight>
+      <LoadingMeters unit="MTR">13.6</LoadingMeters>
+    </Item>
+  </Goods>
+</TransportOrder>
