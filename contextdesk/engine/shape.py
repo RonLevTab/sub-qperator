@@ -27,6 +27,7 @@ from contextdesk.types import (
     Flag,
     Mail,
     Profile,
+    Reading,
     RequestMeta,
     Usage,
 )
@@ -153,7 +154,7 @@ def _carries(field: FieldDef, row: dict[str, Any], value: Any, order: dict[str, 
     return _same(field, past, value)
 
 
-def shape(profile: Profile, desk: Desk, mail: Mail, raw: RawAnswer, request: Request, *, effort: str) -> Extraction:
+def shape(profile: Profile, desk: Desk, mail: Mail, raw: RawAnswer, request: Request, *, effort: str) -> Reading:
     usage = Usage(
         prompt_tokens=raw.usage.get("prompt_tokens", 0),
         cached_tokens=raw.usage.get("cached_tokens", 0),
@@ -173,44 +174,35 @@ def shape(profile: Profile, desk: Desk, mail: Mail, raw: RawAnswer, request: Req
         block_chars=request.block_chars,
         history_rows=request.history_rows,
     )
-    empty = Extraction(values={}, evidence={}, request=meta, usage=usage, raw=raw.content, reasoning=raw.reasoning)
+    reading = Reading(request=meta, usage=usage, raw=raw.content, reasoning=raw.reasoning)
     if raw.error or not raw.content:
-        empty.error = raw.error or f"no answer (finish_reason {raw.finish_reason})"
-        return empty
+        reading.error = raw.error or f"no answer (finish_reason {raw.finish_reason})"
+        return reading
     try:
         answer = answer_model(profile).model_validate_json(raw.content)
     except ValidationError as exc:
-        empty.error = f"answer does not match the schema: {str(exc)[:500]}"
-        return empty
+        reading.error = f"answer does not match the schema: {str(exc)[:500]}"
+        return reading
+    reading.summary = answer.summary
+    if not answer.orders:
+        reading.error = "the answer holds no order"
+        return reading
+    context = {
+        "mail_text": mail.text(),
+        "mail_date": mail.received_at.date(),
+        "codes": directory_keys(profile, desk),
+        "orders": _history_index(profile, desk),
+        "own_ref_key": next((f.key for f in profile.fields if f.role == "customer_reference"), None),
+    }
+    reading.orders = [_shape_order(profile, order, **context) for order in answer.orders]
+    return reading
 
-    mail_text = mail.text()
-    mail_date = mail.received_at.date()
-    codes = directory_keys(profile, desk)
-    orders = _history_index(profile, desk)
+
+def _shape_order(profile: Profile, answer: Any, **context: Any) -> Extraction:
+    stated = {f.key: getattr(answer, f.key).value for f in profile.fields}
     values: dict[str, Any] = {}
     evidence: dict[str, Evidence] = {}
-    stated = {f.key: getattr(answer, f.key).value for f in profile.fields}
-    own_ref_key = next((f.key for f in profile.fields if f.role == "customer_reference"), None)
     for f in profile.fields:
-        value, ev = shape_field(
-            f,
-            getattr(answer, f.key),
-            mail_text=mail_text,
-            mail_date=mail_date,
-            codes=codes,
-            orders=orders,
-            order=stated,
-            own_ref_key=own_ref_key,
-        )
-        values[f.key] = value
-        evidence[f.key] = ev
+        values[f.key], evidence[f.key] = shape_field(f, getattr(answer, f.key), order=stated, **context)
     typed = profile.order_model().model_validate(values)
-    return Extraction(
-        values=typed.model_dump(mode="json"),
-        evidence=evidence,
-        summary=getattr(answer, "summary", ""),
-        request=meta,
-        usage=usage,
-        raw=raw.content,
-        reasoning=raw.reasoning,
-    )
+    return Extraction(values=typed.model_dump(mode="json"), evidence=evidence, summary=answer.label)

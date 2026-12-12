@@ -1,16 +1,25 @@
 from __future__ import annotations
 
+import json
 from datetime import date, time
 from decimal import Decimal
 
-from _support import field_answer, raw_answer, raw_json
+from _support import LABEL, SUMMARY, field_answer, order_dict, raw_answer, raw_json, raw_orders
 
+from contextdesk.engine import extract
 from contextdesk.engine.prompt import build_messages
 from contextdesk.engine.shape import cost_usd, shape
 
 
-def _shape(profile, desk, mail, raw):
+def _read(profile, desk, mail, raw):
     return shape(profile, desk, mail, raw, build_messages(profile, desk, mail), effort="low")
+
+
+def _shape(profile, desk, mail, raw):
+    # the one order of a one-order answer
+    reading = _read(profile, desk, mail, raw)
+    assert reading.error is None and len(reading.orders) == 1
+    return reading.orders[0]
 
 
 def _codes(extraction, key: str) -> list[str]:
@@ -26,7 +35,6 @@ def test_typed_values(profile, desk, mail) -> None:
         package_count=field_answer("33", "mail", "33 coils"),
         loading_meters=field_answer("13.6", "history", past_orders=["O-100"]),
     ))
-    assert ex.error is None
     assert ex.values["load_date"] == "2026-12-08"
     assert ex.values["load_time"] == "08:00"
     assert ex.values["gross_weight_kg"] == 24000
@@ -37,7 +45,7 @@ def test_typed_values(profile, desk, mail) -> None:
     assert typed.loading_meters == Decimal("13.6")
     assert _codes(ex, "load_date") == []
     assert _codes(ex, "gross_weight_kg") == []
-    assert ex.summary == "Steel coils Genk to Milan."
+    assert ex.summary == LABEL
 
 
 def test_quote_span_points_into_the_mail(profile, desk, mail) -> None:
@@ -161,27 +169,54 @@ def test_value_with_source_empty(profile, desk, mail) -> None:
 
 
 def test_unparsable_answer_gives_error(profile, desk, mail) -> None:
-    ex = _shape(profile, desk, mail, raw_answer('{"customer_code": "ACME01"}'))
-    assert ex.values == {} and ex.evidence == {}
-    assert ex.error.startswith("answer does not match the schema")
-    assert ex.raw == '{"customer_code": "ACME01"}'
+    reading = _read(profile, desk, mail, raw_answer('{"customer_code": "ACME01"}'))
+    assert reading.orders == []
+    assert reading.error.startswith("answer does not match the schema")
+    assert reading.raw == '{"customer_code": "ACME01"}'
+
+
+def test_old_single_order_shape_is_a_schema_error(profile, desk, mail) -> None:
+    flat = order_dict(profile)
+    flat["summary"] = flat.pop("label")
+    reading = _read(profile, desk, mail, raw_answer(json.dumps(flat)))
+    assert reading.orders == []
+    assert reading.error.startswith("answer does not match the schema")
 
 
 def test_not_json_gives_error(profile, desk, mail) -> None:
-    ex = _shape(profile, desk, mail, raw_answer("Sure! Here is the order"))
-    assert ex.values == {}
-    assert ex.error is not None
+    reading = _read(profile, desk, mail, raw_answer("Sure! Here is the order"))
+    assert reading.orders == []
+    assert reading.error is not None
 
 
 def test_raw_error_passes_through(profile, desk, mail) -> None:
-    ex = _shape(profile, desk, mail, raw_answer(None, error="HTTP 400: bad request"))
-    assert ex.error == "HTTP 400: bad request"
-    assert ex.values == {}
+    reading = _read(profile, desk, mail, raw_answer(None, error="HTTP 400: bad request"))
+    assert reading.error == "HTTP 400: bad request"
+    assert reading.orders == []
 
 
 def test_no_content_without_error(profile, desk, mail) -> None:
-    ex = _shape(profile, desk, mail, raw_answer(None))
-    assert ex.error == "no answer (finish_reason stop)"
+    reading = _read(profile, desk, mail, raw_answer(None))
+    assert reading.error == "no answer (finish_reason stop)"
+
+
+def test_no_orders_gives_error(profile, desk, mail) -> None:
+    raw = raw_answer(json.dumps({"summary": "A newsletter.", "orders": []}))
+    reading = _read(profile, desk, mail, raw)
+    assert reading.orders == []
+    assert reading.summary == "A newsletter."
+    assert reading.error == "the answer holds no order"
+    [ex] = reading.extractions()
+    assert ex.values == {} and ex.summary == "A newsletter." and ex.error == reading.error
+
+
+def test_error_reading_gives_one_empty_extraction(profile, desk, mail) -> None:
+    reading = _read(profile, desk, mail, raw_answer("not json"))
+    [ex] = reading.extractions()
+    assert ex.values == {} and ex.evidence == {}
+    assert ex.error == reading.error
+    assert ex.raw == "not json"
+    assert ex.request == reading.request
 
 
 def test_impossible_date_is_flagged_not_raised(profile, desk, mail) -> None:
@@ -202,9 +237,69 @@ def test_cost_caps_cached_at_prompt() -> None:
 def test_usage_and_meta_recorded(profile, desk, mail) -> None:
     raw = raw_answer(raw_json(profile).content, usage={"prompt_tokens": 2_000_000, "cached_tokens": 2_000_000,
                                                         "completion_tokens": 0, "reasoning_tokens": 5})
-    ex = _shape(profile, desk, mail, raw)
+    ex = _read(profile, desk, mail, raw)
     assert ex.usage.cost_usd == Decimal("0.02")
     assert ex.usage.reasoning_tokens == 5
     assert ex.request.effort == "low"
     assert ex.request.history_rows == 3
     assert ex.request.cache_key.startswith("cd-")
+
+
+def _two_loads(profile):
+    return raw_orders(
+        profile,
+        order_dict(profile, "Genk to Milan, 08.12",
+                   load_date=field_answer("2026-12-08", "mail", "08.12.2026"),
+                   gross_weight_kg=field_answer("24000", "mail", "24.000 kg")),
+        order_dict(profile, "Genk to Milan, 10.12",
+                   load_date=field_answer("2026-12-10", "history", past_orders=["O-100"]),
+                   gross_weight_kg=field_answer("heavy", "mail", "steel coils")),
+    )
+
+
+def test_two_orders_shaped_in_order_with_their_own_flags(profile, desk, mail) -> None:
+    reading = _read(profile, desk, mail, _two_loads(profile))
+    assert reading.error is None
+    assert reading.summary == SUMMARY
+    first, second = reading.orders
+    assert [first.summary, second.summary] == ["Genk to Milan, 08.12", "Genk to Milan, 10.12"]
+    assert first.values["load_date"] == "2026-12-08"
+    assert first.values["gross_weight_kg"] == 24000
+    assert _codes(first, "load_date") == [] and _codes(first, "gross_weight_kg") == []
+    assert second.values["load_date"] is None
+    assert "mail_only_from_history" in _codes(second, "load_date")
+    assert second.values["gross_weight_kg"] is None
+    assert "bad_format" in _codes(second, "gross_weight_kg")
+
+
+def test_extractions_carry_the_call_and_their_place(profile, desk, mail) -> None:
+    raw = _two_loads(profile)
+    raw.usage = {"prompt_tokens": 1000, "completion_tokens": 10}
+    reading = _read(profile, desk, mail, raw)
+    exs = reading.extractions()
+    assert [(e.order_index, e.order_count) for e in exs] == [(0, 2), (1, 2)]
+    assert [e.summary for e in exs] == ["Genk to Milan, 08.12", "Genk to Milan, 10.12"]
+    for e in exs:
+        assert e.request == reading.request and e.usage == reading.usage
+        assert e.usage.prompt_tokens == 1000
+        assert e.raw == reading.raw and e.error is None
+    assert reading.orders[1].order_index == 0  # the reading's own orders are left as they are
+
+
+class _FakeClient:
+    def __init__(self, raw) -> None:
+        self.raw, self.calls = raw, []
+
+    def complete(self, messages, **kw):
+        self.calls.append(kw)
+        return self.raw
+
+
+def test_extract_returns_reading_raw_and_request(profile, desk, mail) -> None:
+    client = _FakeClient(_two_loads(profile))
+    reading, raw, request = extract(profile, desk, mail, client)
+    assert len(reading.orders) == 2 and raw is client.raw
+    assert reading.request.cache_key == request.cache_key
+    [kw] = client.calls
+    assert kw["max_tokens"] == 48000
+    assert kw["response_format"]["json_schema"]["name"] == "orders"

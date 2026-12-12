@@ -57,21 +57,37 @@ def field_schema(field: FieldDef) -> dict[str, Any]:
     }
 
 
-def answer_schema(profile: Profile) -> dict[str, Any]:
+def order_schema(profile: Profile) -> dict[str, Any]:
     properties = {f.key: field_schema(f) for f in profile.fields}
-    properties["summary"] = {"type": "string", "description": "One sentence: what this order is."}
+    properties["label"] = {"type": "string", "description": "A few words that tell this load apart: route and day."}
     return {
         "type": "object",
         "additionalProperties": False,
-        "required": [*profile.keys, "summary"],
+        "required": [*profile.keys, "label"],
         "properties": properties,
+    }
+
+
+def answer_schema(profile: Profile) -> dict[str, Any]:
+    return {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["summary", "orders"],
+        "properties": {
+            "summary": {"type": "string", "description": "One sentence: what the mail asks for."},
+            "orders": {
+                "type": "array",
+                "description": "One order per load the mail asks for, in the mail's order.",
+                "items": order_schema(profile),
+            },
+        },
     }
 
 
 def response_format(profile: Profile) -> dict[str, Any]:
     return {
         "type": "json_schema",
-        "json_schema": {"name": "order", "strict": True, "schema": answer_schema(profile)},
+        "json_schema": {"name": "orders", "strict": True, "schema": answer_schema(profile)},
     }
 
 
@@ -84,8 +100,11 @@ def answer_model(profile: Profile) -> type[BaseModel]:
     model = _MODELS.get(signature)
     if model is None:
         fields: dict[str, Any] = {key: (FieldAnswer, ...) for key in profile.keys}
-        fields["summary"] = (str, ...)
-        model = create_model("Answer", __config__=ConfigDict(extra="forbid"), **fields)  # type: ignore[call-overload]
+        fields["label"] = (str, ...)
+        order = create_model("OrderAnswer", __config__=ConfigDict(extra="forbid"), **fields)  # type: ignore[call-overload]
+        model = create_model(
+            "Answer", __config__=ConfigDict(extra="forbid"), summary=(str, ...), orders=(list[order], ...)  # type: ignore[valid-type]
+        )
         _MODELS[signature] = model
     return model
 

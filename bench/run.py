@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from bench.arms import CANDIDATES, Retriever, window
-from bench.truth import TruthRecord
+from bench.truth import load_truth
 from contextdesk.desk import load_desk
 from contextdesk.engine import call, shape
 from contextdesk.engine.client import SubQClient, load_env
@@ -60,12 +60,36 @@ def load_mails(data: Path, split: str, limit: int | None, ids: list[str] | None)
     return out[:limit] if limit else out
 
 
-def keys_from_run(folder: Path, mail_id: str) -> tuple[str | None, str | None, str | None]:
+Keys = tuple[str | None, str | None, str | None]
+
+
+def orders_of(record: dict[str, Any]) -> list[dict[str, Any]]:
+    """The orders a stored run record holds, in either record shape."""
+    if "reading" in record:
+        return record["reading"]["orders"]
+    return [record["extraction"]] if record["extraction"].get("values") else []
+
+
+def keys_from_run(folder: Path, mail_id: str) -> list[Keys]:
     path = folder / f"{mail_id}.json"
     if not path.exists():
         raise FileNotFoundError(f"keyed needs the mail arm's answer: {path}")
-    values = json.loads(path.read_text(encoding="utf-8"))["extraction"]["values"]
-    return values.get("customer_code"), values.get("load_site_code"), values.get("unload_site_code")
+    orders = orders_of(json.loads(path.read_text(encoding="utf-8")))
+    return [(o["values"].get("customer_code"), o["values"].get("load_site_code"), o["values"].get("unload_site_code"))
+            for o in orders] or [(None, None, None)]
+
+
+def keyed_rows(retriever: Retriever, keys: list[Keys], text: str) -> list[dict[str, Any]]:
+    """Each order's keyed rows in turn, so every load of a mail gets its share of the window."""
+    ranked = [retriever.keyed(*k, text, CANDIDATES) for k in dict.fromkeys(keys)]
+    rows: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for i in range(max(len(r) for r in ranked)):
+        for r in ranked:
+            if i < len(r) and (no := str(r[i].get("order_no"))) not in seen:
+                seen.add(no)
+                rows.append(r[i])
+    return rows
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -126,10 +150,10 @@ def main(argv: list[str] | None = None) -> None:
         if args.arm == "bm25":
             rows = retriever.bm25(text, mail.sender_domain, CANDIDATES)
         elif args.arm == "keyed":
-            rows = retriever.keyed(*keys_from_run(mail_run, mail.id), text, CANDIDATES)
+            rows = keyed_rows(retriever, keys_from_run(mail_run, mail.id), text)
         else:
-            truth = TruthRecord.model_validate_json((data / "truth" / args.split / f"{mail.id}.json").read_text(encoding="utf-8"))
-            rows = retriever.keyed(truth.customer_code, truth.lane[0], truth.lane[1], text, CANDIDATES)
+            truths = load_truth(data / "truth" / args.split / f"{mail.id}.json")
+            rows = keyed_rows(retriever, [(t.customer_code, t.lane[0], t.lane[1]) for t in truths], text)
         return fit(rows, mail)
 
     def fit(rows: list[dict[str, Any]], mail: Mail) -> Desk:
@@ -167,7 +191,7 @@ def main(argv: list[str] | None = None) -> None:
             raw = call(profile, request, client, effort=args.effort)
         finally:
             gate.release(tokens)
-        extraction = shape(profile, view, mail, raw, request, effort=args.effort)
+        reading = shape(profile, view, mail, raw, request, effort=args.effort)
         record = {
             "mail_id": mail.id,
             "run_id": rid,
@@ -180,11 +204,11 @@ def main(argv: list[str] | None = None) -> None:
             "est_tokens": tokens,
             "started_at": started,
             "finished_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
-            "extraction": extraction.model_dump(mode="json"),
+            "reading": reading.model_dump(mode="json"),
         }
-        usage = extraction.usage.model_dump(mode="json") if extraction.usage else {}
-        budget.record({"run_id": rid, "mail_id": mail.id, **usage, "error": extraction.error})
-        if extraction.error is None:
+        usage = reading.usage.model_dump(mode="json") if reading.usage else {}
+        budget.record({"run_id": rid, "mail_id": mail.id, **usage, "error": reading.error})
+        if reading.error is None:
             (out / f"{mail.id}.json").write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
         else:
             (out / f"{mail.id}.error.json").write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -217,8 +241,9 @@ def main(argv: list[str] | None = None) -> None:
 
 
 def _progress(record: dict[str, Any], done: int, total: int, started: float) -> None:
-    usage = record["extraction"].get("usage") or {}
-    err = record["extraction"].get("error")
+    body = record.get("reading") or record["extraction"]
+    usage = body.get("usage") or {}
+    err = body.get("error")
     print(
         f"[{done}/{total}] {record['mail_id']} prompt={usage.get('prompt_tokens')} cached={usage.get('cached_tokens')} "
         f"out={usage.get('completion_tokens')} {usage.get('latency_ms', 0) / 1000:.0f}s "

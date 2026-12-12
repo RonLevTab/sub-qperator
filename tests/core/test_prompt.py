@@ -6,7 +6,7 @@ from datetime import UTC, date, datetime
 import pytest
 from _support import history_row, make_mail
 
-from contextdesk.engine.prompt import SYSTEM, build_messages, render_history, stable_block
+from contextdesk.engine.prompt import PROMPT_VERSION, SYSTEM, build_messages, render_history, stable_block
 from contextdesk.types import Attachment, Correction, Desk
 
 
@@ -107,15 +107,53 @@ def test_attachments_become_file_parts_after_text(profile, desk) -> None:
 
 
 def test_note_and_previous_follow_the_mail(profile, desk, mail) -> None:
-    req = build_messages(profile, desk, mail, note="The PO is wrong", previous={"customer_reference": "123"})
+    previous = [{"customer_reference": "123"}, {"customer_reference": "456"}]
+    req = build_messages(profile, desk, mail, note="The PO is wrong", previous=previous)
     tail = req.messages[-1]["content"]
     mail_at = tail.index("MAIL>>>")
     previous_at = tail.index("## Your previous reading of this mail")
     note_at = tail.index("## The operator's note on that reading\nThe PO is wrong")
     assert mail_at < previous_at < note_at
-    assert tail.rstrip().endswith("Fill the order for this mail.")
+    assert '[{"customer_reference": "123"}, {"customer_reference": "456"}]' in tail
+    assert tail.rstrip().endswith("Fill the orders this mail asks for.")
 
 
 def test_given_stable_text_is_used(profile, desk, mail) -> None:
     req = build_messages(profile, desk, mail, stable="PRE-BUILT")
     assert req.messages[1]["content"] == "PRE-BUILT"
+
+
+def test_system_asks_for_several_orders() -> None:
+    assert PROMPT_VERSION == "2"
+    assert "several orders" in SYSTEM
+    assert "answer them in the mail's order" in SYSTEM
+
+
+def test_history_heading_names_the_scope(profile, desk) -> None:
+    desk.history_scope = "this customer's orders"
+    assert "## History: orders, this customer's orders (3 orders)" in stable_block(profile, desk)
+
+
+def test_focus_after_corrections_before_mail_outside_the_cache(profile, desk, mail) -> None:
+    plain = build_messages(profile, desk, mail)
+    desk.corrections = [
+        Correction(order_no="O-101", field="office_code", model_value="MIL", human_value="GNK",
+                   at=datetime(2026, 11, 10, tzinfo=UTC))
+    ]
+    desk.focus = [desk.history[1], desk.history[0]]
+    req = build_messages(profile, desk, mail)
+    moving = req.messages[2]["content"]
+    heading = "## Past orders most like this mail (2)"
+    assert moving.index("## Operator corrections") < moving.index(heading)
+    assert heading not in req.messages[1]["content"]
+    assert "<<<MAIL" in req.messages[3]["content"]
+    assert req.messages[1]["content"] == plain.messages[1]["content"]
+    assert req.cache_key == plain.cache_key
+
+
+def test_focus_alone_makes_a_moving_block(profile, desk, mail) -> None:
+    desk.focus = [desk.history[0]]
+    req = build_messages(profile, desk, mail)
+    assert [m["role"] for m in req.messages] == ["system", "user", "user", "user"]
+    assert req.messages[2]["content"].startswith("## Past orders most like this mail (1)")
+    assert "O-100" in req.messages[2]["content"]

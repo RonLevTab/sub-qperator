@@ -4,7 +4,7 @@ from typing import Any
 
 import jsonschema
 import pytest
-from _support import answer_dict, field_answer
+from _support import answer_dict, field_answer, order_dict
 from pydantic import ValidationError
 
 from contextdesk.engine.schema import (
@@ -12,6 +12,7 @@ from contextdesk.engine.schema import (
     answer_model,
     answer_schema,
     documented_subset_problems,
+    order_schema,
     response_format,
 )
 
@@ -45,11 +46,19 @@ def test_schema_inside_documented_subset(profile) -> None:
     assert _walk(schema) == []
 
 
-def test_schema_has_every_field_and_summary(profile) -> None:
+def test_schema_is_summary_and_a_list_of_orders(profile) -> None:
     schema = answer_schema(profile)
-    assert schema["required"] == [*profile.keys, "summary"]
+    assert schema["required"] == ["summary", "orders"]
+    assert schema["properties"]["orders"]["type"] == "array"
+    assert schema["properties"]["orders"]["items"] == order_schema(profile)
+
+
+def test_order_schema_has_every_field_and_label(profile) -> None:
+    order = order_schema(profile)
+    assert order["required"] == [*profile.keys, "label"]
+    assert order["properties"]["label"]["type"] == "string"
     for key in profile.keys:
-        assert schema["properties"][key]["required"] == list(ANSWER_PROPERTIES)
+        assert order["properties"][key]["required"] == list(ANSWER_PROPERTIES)
 
 
 def test_documented_subset_problems_catches_violations() -> None:
@@ -61,7 +70,7 @@ def test_documented_subset_problems_catches_violations() -> None:
 
 
 def test_enum_value_lists_allowed_values_plus_empty(profile) -> None:
-    schema = answer_schema(profile)
+    schema = order_schema(profile)
     assert schema["properties"]["load_indicator"]["properties"]["value"]["enum"] == ["FTL", "LTL", ""]
     assert "enum" not in schema["properties"]["load_date"]["properties"]["value"]
     assert schema["properties"]["load_date"]["properties"]["source"]["enum"] == ["mail", "history", "directory", "empty"]
@@ -71,6 +80,7 @@ def test_response_format_is_strict(profile) -> None:
     fmt = response_format(profile)
     assert fmt["type"] == "json_schema"
     assert fmt["json_schema"]["strict"] is True
+    assert fmt["json_schema"]["name"] == "orders"
     assert fmt["json_schema"]["schema"] == answer_schema(profile)
 
 
@@ -82,22 +92,51 @@ def _sample(profile) -> dict[str, Any]:
     )
 
 
+def _two_orders(profile) -> dict[str, Any]:
+    return answer_dict(
+        profile,
+        order_dict(profile, "Load 1", load_date=field_answer("2026-12-08", "mail", "08.12.2026")),
+        order_dict(profile, "Load 2", load_date=field_answer("2026-12-10", "mail", "10.12.2026")),
+    )
+
+
 def test_valid_answer_passes_both(profile) -> None:
     sample = _sample(profile)
     jsonschema.Draft202012Validator(answer_schema(profile)).validate(sample)
     answer_model(profile).model_validate(sample)
 
 
+def test_two_order_answer_passes_both(profile) -> None:
+    sample = _two_orders(profile)
+    assert documented_subset_problems(answer_schema(profile)) == []
+    jsonschema.Draft202012Validator(answer_schema(profile)).validate(sample)
+    parsed = answer_model(profile).model_validate(sample)
+    assert [o.label for o in parsed.orders] == ["Load 1", "Load 2"]
+    assert parsed.orders[1].load_date.value == "2026-12-10"
+
+
+def test_empty_orders_list_is_valid_on_the_wire(profile) -> None:
+    sample = answer_dict(profile, summary="Not an order.")
+    sample["orders"] = []
+    jsonschema.Draft202012Validator(answer_schema(profile)).validate(sample)
+    assert answer_model(profile).model_validate(sample).orders == []
+
+
 @pytest.mark.parametrize(
     "spoil",
     [
-        lambda a: a.pop("load_date"),
+        lambda a: a["orders"][0].pop("load_date"),
+        lambda a: a["orders"][0].pop("label"),
         lambda a: a.pop("summary"),
+        lambda a: a.pop("orders"),
         lambda a: a.update(colour="red"),
-        lambda a: a["load_date"].update(confidence=0.9),
-        lambda a: a["load_date"].pop("quote"),
+        lambda a: a["orders"][0].update(colour="red"),
+        lambda a: a["orders"][0]["load_date"].update(confidence=0.9),
+        lambda a: a["orders"][0]["load_date"].pop("quote"),
+        lambda a: a.update(orders=a["orders"][0]),
     ],
-    ids=["missing-field", "missing-summary", "extra-key", "extra-inner-key", "missing-inner-key"],
+    ids=["missing-field", "missing-label", "missing-summary", "missing-orders", "extra-key",
+         "extra-order-key", "extra-inner-key", "missing-inner-key", "orders-not-a-list"],
 )
 def test_broken_answer_fails_both(profile, spoil) -> None:
     sample = _sample(profile)
@@ -110,6 +149,6 @@ def test_broken_answer_fails_both(profile, spoil) -> None:
 
 def test_enum_outside_list_fails_jsonschema(profile) -> None:
     sample = _sample(profile)
-    sample["load_indicator"]["value"] = "PARTIAL"
+    sample["orders"][0]["load_indicator"]["value"] = "PARTIAL"
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.Draft202012Validator(answer_schema(profile)).validate(sample)

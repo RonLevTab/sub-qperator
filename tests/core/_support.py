@@ -80,11 +80,20 @@ def field_answer(value: str = "", source: str = "empty", quote: str = "", past_o
     return {"value": value, "source": source, "quote": quote, "past_orders": past_orders or [], "note": note}
 
 
-def answer_dict(profile: Profile, **fields: dict[str, Any]) -> dict[str, Any]:
+SUMMARY = "Steel coils Genk to Milan."
+LABEL = "Genk to Milan, 08.12.2026"
+
+
+def order_dict(profile: Profile, label: str = LABEL, **fields: dict[str, Any]) -> dict[str, Any]:
     out: dict[str, Any] = {k: field_answer() for k in profile.keys}
     out.update(fields)
-    out["summary"] = "Steel coils Genk to Milan."
+    out["label"] = label
     return out
+
+
+def answer_dict(profile: Profile, *orders: dict[str, Any], summary: str = SUMMARY, **fields: dict[str, Any]) -> dict[str, Any]:
+    """The wire answer; with no orders given, one order built from ``fields``."""
+    return {"summary": summary, "orders": list(orders) if orders else [order_dict(profile, **fields)]}
 
 
 def raw_answer(content: str | None, *, usage: dict[str, int] | None = None, error: str | None = None) -> RawAnswer:
@@ -96,3 +105,7 @@ def raw_answer(content: str | None, *, usage: dict[str, int] | None = None, erro
 
 def raw_json(profile: Profile, **fields: dict[str, Any]) -> RawAnswer:
     return raw_answer(json.dumps(answer_dict(profile, **fields)))
+
+
+def raw_orders(profile: Profile, *orders: dict[str, Any], summary: str = SUMMARY) -> RawAnswer:
+    return raw_answer(json.dumps(answer_dict(profile, *orders, summary=summary)))

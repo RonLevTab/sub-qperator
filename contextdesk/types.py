@@ -351,11 +351,13 @@ class RequestMeta(Strict):
 
 
 class Extraction(Strict):
-    """One reading of one mail. ``values`` is the JSON form of ``profile.order_model()``."""
+    """One order of one reading. ``values`` is the JSON form of ``profile.order_model()``."""
 
     values: dict[str, Any]
     evidence: dict[str, Evidence]
     summary: str = ""
+    order_index: int = 0
+    order_count: int = 1
     request: RequestMeta | None = None
     usage: Usage | None = None
     raw: str | None = None
@@ -368,3 +370,23 @@ class Extraction(Strict):
     @property
     def flag_count(self) -> int:
         return sum(1 for e in self.evidence.values() for f in e.flags if f.level == "warn")
+
+
+class Reading(Strict):
+    """One reading of one mail: the orders it asks for, in the mail's order, and what the call cost."""
+
+    orders: list[Extraction] = Field(default_factory=list)
+    summary: str = ""
+    request: RequestMeta | None = None
+    usage: Usage | None = None
+    raw: str | None = None
+    reasoning: str | None = None
+    error: str | None = None
+
+    def extractions(self) -> list[Extraction]:
+        """Each order on its own, carrying the call's request, usage and error."""
+        call = {"request": self.request, "usage": self.usage, "raw": self.raw, "reasoning": self.reasoning, "error": self.error}
+        if not self.orders:
+            return [Extraction(values={}, evidence={}, summary=self.summary, **call)]
+        n = len(self.orders)
+        return [o.model_copy(update={**call, "order_index": i, "order_count": n}) for i, o in enumerate(self.orders)]

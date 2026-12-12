@@ -7,6 +7,7 @@ as dates, integers and decimals, never as text prefixes.
 
 from __future__ import annotations
 
+import json
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Literal
@@ -59,7 +60,15 @@ class TruthRecord(Strict):
     fields: dict[str, FieldTruth]
     challenges: list[str] = Field(default_factory=list)
     challenge_detail: dict[str, Any] = Field(default_factory=dict)
+    order_index: int = 0
+    order_count: int = 1
+
+
+def load_truth(path: Path) -> list[TruthRecord]:
+    """One mail's orders: a file holds one record (desk v1) or a list of them (desk v2)."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return [TruthRecord.model_validate(d) for d in (data if isinstance(data, list) else [data])]
 
 
 def load_truths(folder: Path) -> list[TruthRecord]:
-    return [TruthRecord.model_validate_json(p.read_text(encoding="utf-8")) for p in sorted(folder.glob("*.json"))]
+    return [t for p in sorted(folder.glob("*.json")) for t in load_truth(p)]
