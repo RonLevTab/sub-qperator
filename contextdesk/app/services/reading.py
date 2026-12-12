@@ -1,4 +1,4 @@
-"""Read a mail against the whole desk: build the request, stay inside the limits, call Savant, keep the answer."""
+"""Read a mail against the whole desk: build the request, stay inside the limits, call Savant, keep its orders."""
 
 from __future__ import annotations
 
@@ -26,11 +26,11 @@ from contextdesk.engine.limits import TokenGate, estimate_tokens
 from contextdesk.engine.prompt import Request, build_messages
 from contextdesk.engine.shape import PRICES
 from contextdesk.profile import profile_hash
-from contextdesk.types import Extraction, Mail, Profile
+from contextdesk.types import Extraction, Mail, Profile, Reading
 
 log = logger("reading")
 
-MAX_OUTPUT_TOKENS = 32000  # what call() allows; priced as the worst case before a call
+MAX_OUTPUT_TOKENS = 48000  # what call() allows for the orders of one mail; priced as the worst case before a call
 
 
 def worst_case(tokens: int) -> Decimal:
@@ -47,6 +47,8 @@ def readable(error: str) -> str:
         return "Savant did not answer in time; run it again."
     if error.startswith("answer does not match"):
         return "Savant's answer did not fit the order's fields."
+    if error == "the answer holds no order":
+        return "Savant found no order to book in this mail."
     return error[:300]
 
 
@@ -62,7 +64,7 @@ def _gated(gate: TokenGate, tokens: int) -> Iterator[None]:
 class Reader:
     def __init__(self, *, orders: OrderRepo, mails: MailRepo, runs: RunRepo, mail_files: MailFiles,
                  setup: SetupFiles, desk: DeskCache, memory: DeskMemory, settings: SettingsRepo, budget: Budget,
-                 gate: TokenGate, client: LLMClient | None,
+                 gate: TokenGate, client: LLMClient | None, tx: Callable[[], Any],
                  clock: Callable[[], datetime] = lambda: datetime.now(UTC)) -> None:
         self.orders = orders
         self.mails = mails
@@ -75,6 +77,7 @@ class Reader:
         self.budget = budget
         self.gate = gate
         self.client = client
+        self.tx = tx
         self.clock = clock
 
     def claim(self) -> OrderRecord | None:
@@ -84,20 +87,15 @@ class Reader:
         return self.orders.requeue_all("running", "The app restarted while this mail was being read.")
 
     def read(self, order: OrderRecord) -> OrderStatus:
-        """Read a claimed order and keep the outcome: review, failed, or held by the budget."""
+        """Read a claimed order's mail and keep its orders: review, failed, or held by the budget."""
         stored = self.mails.get(order.mail_id)
         if stored is None:
             self.orders.set_status(order.id, "failed", "The order's mail is missing.")
             return "failed"
-        again = order.rerun_note is not None and order.extraction is not None and order.extraction.error is None
+        previous = self._previous(order.mail_id) if order.rerun_note else []
         try:
-            extraction = self.read_mail(
-                stored.mail,
-                self.blobs(stored),
-                note=order.rerun_note if again else None,
-                previous=order.extraction.values if again and order.extraction else None,
-                order_id=order.id,
-            )
+            reading = self.read_mail(stored.mail, self.blobs(stored), note=order.rerun_note if previous else None,
+                                     previous=previous or None, order_id=order.id)
         except Held as exc:
             self.orders.set_status(order.id, "held", exc.message)
             return "held"
@@ -105,18 +103,18 @@ class Reader:
             log.exception("reading order %s failed", order.id)
             self.orders.set_status(order.id, "failed", f"The reading failed: {type(exc).__name__}: {exc}"[:300])
             return "failed"
-        return self._keep(order, extraction, again)
+        return self._keep(order, reading)
 
     def read_mail(self, mail: Mail, blobs: dict[str, bytes], *, note: str | None = None,
-                  previous: dict[str, Any] | None = None, order_id: int | None = None,
-                  effort: str | None = None) -> Extraction:
+                  previous: list[dict[str, Any]] | None = None, order_id: int | None = None,
+                  effort: str | None = None) -> Reading:
         """One reading, recorded in the usage ledger. Raises ``Held`` when the budget refuses it."""
         if self.client is None:
             raise Held("No model is set up: give a SubQ API key, or import recorded answers.")
         profile = self.setup.profile()
         settings = self.settings.get()
         effort = effort or settings.effort
-        desk = self.memory.desk(profile, self.desk.base(profile))
+        desk = self.memory.desk(profile, self.desk.base(profile), mail, settings.focus_rows)
         request = build_messages(profile, desk, mail, history_format=settings.history_format, note=note,
                                  previous=previous, blobs=blobs,
                                  stable=self.desk.stable(profile, settings.history_format))
@@ -124,14 +122,19 @@ class Reader:
         started = self.clock()
         with self.budget.reserve(worst_case(tokens)), _gated(self.gate, tokens):
             raw = self._call(profile, request, effort)
-        extraction = shape(profile, desk, mail, raw, request, effort=effort)
-        self._ledger(order_id, extraction, raw, tokens, started, effort)
-        return extraction
+        reading = shape(profile, desk, mail, raw, request, effort=effort)
+        self._ledger(order_id, reading, raw, tokens, started, effort)
+        return reading
 
     def blobs(self, stored: StoredMail) -> dict[str, bytes]:
         """The bytes of the attachments Savant reads itself (PDF, Word, images)."""
         parts = {a.sha256: self.mail_files.part(stored.id, a.sha256) for a in stored.mail.attachments if a.to_model}
         return {digest: data for digest, data in parts.items() if data is not None}
+
+    def _previous(self, mail_id: str) -> list[dict[str, Any]]:
+        """Savant's last reading of the mail, one values dict per order, for a run again with a note."""
+        rows = self.orders.siblings(mail_id)
+        return [r.extraction.values for r in rows if r.extraction is not None and not r.extraction.error]
 
     def _call(self, profile: Profile, request: Request, effort: str) -> RawAnswer:
         assert self.client is not None
@@ -142,9 +145,9 @@ class Reader:
             return RawAnswer(None, None, None, {}, 0, 1, getattr(self.client, "model", "unknown"),
                              error=f"{type(exc).__name__}: {exc}")
 
-    def _ledger(self, order_id: int | None, extraction: Extraction, raw: RawAnswer, tokens: int, started: datetime,
+    def _ledger(self, order_id: int | None, reading: Reading, raw: RawAnswer, tokens: int, started: datetime,
                 effort: str) -> None:
-        usage, meta = extraction.usage, extraction.request
+        usage, meta = reading.usage, reading.request
         replayed = bool(raw.extra.get("replayed"))
         assert usage is not None and meta is not None
         self.runs.add(RunRecord(
@@ -152,24 +155,34 @@ class Reader:
             prompt_version=meta.prompt_version, est_tokens=tokens, prompt_tokens=usage.prompt_tokens,
             cached_tokens=usage.cached_tokens, completion_tokens=usage.completion_tokens,
             reasoning_tokens=usage.reasoning_tokens, cost_usd=float(usage.cost_usd), latency_ms=usage.latency_ms,
-            attempts=usage.attempts, finish_reason=usage.finish_reason, ok=extraction.error is None,
-            error=extraction.error, replayed=replayed, started_at=started,
+            attempts=usage.attempts, finish_reason=usage.finish_reason, ok=reading.error is None,
+            error=reading.error, replayed=replayed, started_at=started,
         ))
         if not replayed:
-            self.budget.record({"order_id": order_id, **usage.model_dump(mode="json"), "error": extraction.error})
+            self.budget.record({"order_id": order_id, **usage.model_dump(mode="json"), "error": reading.error})
 
-    def _keep(self, order: OrderRecord, extraction: Extraction, again: bool) -> OrderStatus:
-        if extraction.error and again:
-            reason = f"The new reading failed ({readable(extraction.error)}); the previous reading stays."
+    def _keep(self, order: OrderRecord, reading: Reading) -> OrderStatus:
+        """The mail's orders onto its rows by index: rows added or removed to fit, an approved row never touched."""
+        if reading.error and order.extraction is not None and not order.extraction.error:
+            reason = f"The new reading failed ({readable(reading.error)}); the previous reading stays."
             self.orders.set_status(order.id, "review", reason)
             return "review"
         profile = self.setup.profile()
+        extractions = reading.extractions()
+        with self.tx():
+            rows = {r.order_index: r.id for r in self.orders.siblings(order.mail_id)}
+            for extraction in extractions:
+                row = rows.get(extraction.order_index) or self.orders.add(order.mail_id, extraction.order_index)
+                self._save(profile, row, extraction, reading.summary)
+            self.orders.remove_unapproved(order.mail_id, len(extractions))
+        return "failed" if reading.error else "review"
+
+    def _save(self, profile: Profile, order_id: int, extraction: Extraction, mail_summary: str) -> None:
         key = customer_key(profile)
-        status: OrderStatus = "failed" if extraction.error else "review"
         self.orders.save_reading(
-            order.id, status=status, reason=readable(extraction.error) if extraction.error else None,
-            extraction=extraction, profile_hash=profile_hash(profile),
+            order_id, status="failed" if extraction.error else "review",
+            reason=readable(extraction.error) if extraction.error else None, extraction=extraction,
+            mail_summary=mail_summary, profile_hash=profile_hash(profile),
             customer_code=extraction.values.get(key) if key else None, flag_count=extraction.flag_count,
             habit_count=sum(e.source == "history" for e in extraction.evidence.values()),
         )
-        return status

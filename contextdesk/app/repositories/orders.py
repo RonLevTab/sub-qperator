@@ -1,4 +1,4 @@
-"""Orders: one per mail, moving received, queued, running, then review, approved, failed, held or not_order."""
+"""Orders: one row per order a mail asks for, by index; ingest makes the first, a reading adds the rest."""
 
 from __future__ import annotations
 
@@ -18,13 +18,14 @@ _SEARCH = r"""(:like IS NULL OR m.sender LIKE :like ESCAPE '\' OR m.subject LIKE
     OR o.customer_code IN (SELECT value FROM json_each(:codes)))"""
 
 _SUMMARIES = f"""
-SELECT o.id, o.mail_id, o.status, o.status_reason, o.customer_code, o.order_no, o.flag_count, o.habit_count,
-       o.started_at, o.triage, o.draft, o.approved,
+SELECT o.id, o.mail_id, o.order_index, o.order_count, o.status, o.status_reason, o.customer_code, o.order_no,
+       o.flag_count, o.habit_count, o.started_at, o.triage, o.draft, o.approved,
+       json_extract(o.extraction, '$.summary') AS label,
        json_extract(o.extraction, '$.values') AS extracted, json_extract(o.extraction, '$.usage') AS usage,
        m.sender, m.subject, m.received_at
 FROM orders AS o JOIN mails AS m ON m.id = o.mail_id
 WHERE (:status IS NULL OR o.status = :status) AND {_SEARCH}
-ORDER BY m.received_at DESC, o.id DESC
+ORDER BY m.received_at DESC, o.mail_id, o.order_index
 LIMIT :limit OFFSET :offset
 """
 
@@ -35,15 +36,18 @@ WHERE {_SEARCH} GROUP BY o.status
 
 
 class OrderRepo(Protocol):
-    def add(self, mail_id: str) -> int: ...
+    def add(self, mail_id: str, order_index: int = 0) -> int: ...
     def get(self, order_id: int) -> OrderRecord | None: ...
     def for_mail(self, mail_id: str) -> OrderRecord | None: ...
+    def siblings(self, mail_id: str) -> list[OrderRecord]: ...
     def next_received(self, exclude: Collection[int] = ()) -> int | None: ...
     def claim(self) -> OrderRecord | None: ...
     def set_status(self, order_id: int, status: OrderStatus, reason: str | None = None) -> None: ...
     def save_triage(self, order_id: int, triage: Triage | None, status: OrderStatus) -> None: ...
     def save_reading(self, order_id: int, *, status: OrderStatus, reason: str | None, extraction: Extraction,
-                     profile_hash: str, customer_code: str | None, flag_count: int, habit_count: int) -> None: ...
+                     mail_summary: str, profile_hash: str, customer_code: str | None, flag_count: int,
+                     habit_count: int) -> None: ...
+    def remove_unapproved(self, mail_id: str, from_index: int) -> int: ...
     def save_draft(self, order_id: int, draft: dict[str, Any]) -> None: ...
     def approve(self, order_id: int, *, order_no: str, values: dict[str, Any], customer_code: str | None,
                 at: datetime) -> bool: ...
@@ -59,12 +63,13 @@ class SqliteOrders:
     def __init__(self, db: Database) -> None:
         self.db = db
 
-    def add(self, mail_id: str) -> int:
+    def add(self, mail_id: str, order_index: int = 0) -> int:
         now = stamp()
         with self.db.tx() as c:
             cursor = c.execute(
-                "INSERT INTO orders (mail_id, status, created_at, updated_at) VALUES (?, 'received', ?, ?)",
-                (mail_id, now, now),
+                "INSERT INTO orders (mail_id, order_index, status, created_at, updated_at) "
+                "VALUES (?, ?, 'received', ?, ?)",
+                (mail_id, order_index, now, now),
             )
             return int(cursor.lastrowid or 0)
 
@@ -74,9 +79,16 @@ class SqliteOrders:
         return _record(row) if row else None
 
     def for_mail(self, mail_id: str) -> OrderRecord | None:
+        """The mail's first order."""
         with self.db.read() as c:
-            row = c.execute("SELECT * FROM orders WHERE mail_id = ? ORDER BY id LIMIT 1", (mail_id,)).fetchone()
+            row = c.execute("SELECT * FROM orders WHERE mail_id = ? ORDER BY order_index LIMIT 1", (mail_id,)).fetchone()
         return _record(row) if row else None
+
+    def siblings(self, mail_id: str) -> list[OrderRecord]:
+        """Every order of the mail, by index."""
+        with self.db.read() as c:
+            rows = c.execute("SELECT * FROM orders WHERE mail_id = ? ORDER BY order_index", (mail_id,)).fetchall()
+        return [_record(r) for r in rows]
 
     def next_received(self, exclude: Collection[int] = ()) -> int | None:
         with self.db.read() as c:
@@ -118,15 +130,27 @@ class SqliteOrders:
             )
 
     def save_reading(self, order_id: int, *, status: OrderStatus, reason: str | None, extraction: Extraction,
-                     profile_hash: str, customer_code: str | None, flag_count: int, habit_count: int) -> None:
+                     mail_summary: str, profile_hash: str, customer_code: str | None, flag_count: int,
+                     habit_count: int) -> None:
+        """A new reading of the order, replacing the last one and any draft; an approved order is left as it is."""
         now = stamp()
         with self.db.tx() as c:
             c.execute(
-                "UPDATE orders SET status = ?, status_reason = ?, extraction = ?, profile_hash = ?, customer_code = ?, "
-                "flag_count = ?, habit_count = ?, finished_at = ?, updated_at = ? WHERE id = ?",
-                (status, reason, extraction.model_dump_json(), profile_hash, customer_code, flag_count, habit_count,
-                 now, now, order_id),
+                "UPDATE orders SET status = ?, status_reason = ?, extraction = ?, draft = NULL, order_count = ?, "
+                "mail_summary = ?, profile_hash = ?, customer_code = ?, flag_count = ?, habit_count = ?, "
+                "finished_at = ?, updated_at = ? WHERE id = ? AND status != 'approved'",
+                (status, reason, extraction.model_dump_json(), extraction.order_count, mail_summary, profile_hash,
+                 customer_code, flag_count, habit_count, now, now, order_id),
             )
+
+    def remove_unapproved(self, mail_id: str, from_index: int) -> int:
+        """Drop the mail's orders from this index on that were never approved."""
+        with self.db.tx() as c:
+            cursor = c.execute(
+                "DELETE FROM orders WHERE mail_id = ? AND order_index >= ? AND status != 'approved'",
+                (mail_id, from_index),
+            )
+            return cursor.rowcount
 
     def save_draft(self, order_id: int, draft: dict[str, Any]) -> None:
         with self.db.tx() as c:

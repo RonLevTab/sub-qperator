@@ -183,6 +183,7 @@ def test_health_and_usage(api: TestClient, services: Services):
     api.post(f"/api/orders/{order_id}/approve", json={"values": {"gross_weight_kg": 23500}})
     blocks = api.get("/api/health").json()["desk"]["blocks"]
     assert blocks["recent"] > 0 and blocks["corrections"] > 0 and blocks["mail"] > empty_mail
+    assert blocks["focus"] > blocks["recent"]  # the sender's own orders and the best matches, up to 250 rows
     usage = api.get("/api/usage").json()
     assert (usage["calls"], usage["triage_calls"], usage["replayed_calls"]) == (1, 1, 0)
     assert usage["cached_share"] == round(58_000 / 61_000, 4)

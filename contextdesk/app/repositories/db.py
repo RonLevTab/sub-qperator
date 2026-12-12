@@ -12,7 +12,17 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
+
+# what turns a database of the version before into this version, run before SCHEMA
+MIGRATIONS: dict[int, list[str]] = {
+    2: [
+        "ALTER TABLE orders ADD COLUMN order_index INTEGER NOT NULL DEFAULT 0",
+        "ALTER TABLE orders ADD COLUMN order_count INTEGER NOT NULL DEFAULT 1",
+        "ALTER TABLE orders ADD COLUMN mail_summary TEXT",
+        "DROP INDEX IF EXISTS orders_mail",
+    ],
+}
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
@@ -38,6 +48,9 @@ CREATE INDEX IF NOT EXISTS mails_received ON mails (received_at);
 CREATE TABLE IF NOT EXISTS orders (
     id INTEGER PRIMARY KEY,
     mail_id TEXT NOT NULL REFERENCES mails (id) ON DELETE CASCADE,
+    order_index INTEGER NOT NULL DEFAULT 0,
+    order_count INTEGER NOT NULL DEFAULT 1,
+    mail_summary TEXT,
     status TEXT NOT NULL CHECK (status IN
         ('received', 'queued', 'running', 'review', 'approved', 'failed', 'held', 'not_order')),
     status_reason TEXT,
@@ -60,7 +73,7 @@ CREATE TABLE IF NOT EXISTS orders (
     updated_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS orders_status ON orders (status, queued_at, id);
-CREATE INDEX IF NOT EXISTS orders_mail ON orders (mail_id);
+CREATE UNIQUE INDEX IF NOT EXISTS orders_mail_index ON orders (mail_id, order_index);
 
 CREATE TABLE IF NOT EXISTS runs (
     id INTEGER PRIMARY KEY,
@@ -122,6 +135,11 @@ CREATE INDEX IF NOT EXISTS deliveries_order ON deliveries (order_id);
 """
 
 
+SET_VERSION = (
+    "INSERT INTO meta (key, value) VALUES ('schema_version', ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value"
+)
+
+
 def stamp(moment: datetime | None = None) -> str:
     """A moment as UTC ISO text, so that text order is time order."""
     return (moment or datetime.now(UTC)).astimezone(UTC).isoformat()
@@ -129,6 +147,14 @@ def stamp(moment: datetime | None = None) -> str:
 
 def loads(text: str | None) -> Any:
     return json.loads(text) if text else None
+
+
+def _version(conn: sqlite3.Connection) -> int:
+    """The stored schema version; a new database is at the current one and needs no migration."""
+    if not conn.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'meta'").fetchone():
+        return SCHEMA_VERSION
+    row = conn.execute("SELECT value FROM meta WHERE key = 'schema_version'").fetchone()
+    return int(row["value"]) if row else SCHEMA_VERSION
 
 
 class Database:
@@ -151,12 +177,14 @@ class Database:
         try:
             if not self._memory:
                 conn.execute("PRAGMA journal_mode = WAL")
+            conn.execute("BEGIN IMMEDIATE")  # each step and its version stamp land together, or neither does
+            for version in range(_version(conn) + 1, SCHEMA_VERSION + 1):
+                for statement in MIGRATIONS.get(version, []):
+                    conn.execute(statement)
+                conn.execute(SET_VERSION, (str(version),))
+            conn.execute("COMMIT")
             conn.executescript(SCHEMA)
-            conn.execute(
-                "INSERT INTO meta (key, value) VALUES ('schema_version', ?) "
-                "ON CONFLICT (key) DO UPDATE SET value = excluded.value",
-                (str(SCHEMA_VERSION),),
-            )
+            conn.execute(SET_VERSION, (str(SCHEMA_VERSION),))
         finally:
             conn.close()
 

@@ -50,6 +50,7 @@ class PromptBlocks(BaseModel):
     history: int
     recent: int
     corrections: int
+    focus: int
     mail: int
 
 
@@ -111,6 +112,9 @@ class MailCreated(BaseModel):
 
 class OrderListItem(BaseModel):
     id: int
+    order_index: int
+    order_count: int
+    label: str | None
     status: OrderStatus
     status_reason: str | None
     received_at: datetime
@@ -210,8 +214,22 @@ class DeliveryOut(BaseModel):
     paths: list[str]
 
 
+class Sibling(BaseModel):
+    """One order of the same mail, for moving between them."""
+
+    id: int
+    order_index: int
+    status: OrderStatus
+    label: str | None
+
+
 class OrderDetail(BaseModel):
     id: int
+    order_index: int
+    order_count: int
+    label: str | None
+    mail_summary: str | None
+    siblings: list[Sibling]
     status: OrderStatus
     status_reason: str | None
     order_no: str | None

@@ -27,6 +27,15 @@ Acme Steel NV"""
 
 PASTED = f"From: Jan Peeters <jan.peeters@acme.example>\nSubject: Transport order PO 4500012345\n\n{ORDER_BODY}"
 
+PLAN = """From: Jan Peeters <jan.peeters@acme.example>
+Subject: Plan week 50, PO 4500012345
+
+Hello desk, please book these trucks for PO 4500012345, each 24.000 kg steel coils, 12 coils.
+Load 1: our Genk plant on 08.12.2026 from 08:00, to the Milan hub on 10.12.2026.
+Load 2: our Genk plant on 09.12.2026 from 08:00, to the Milan hub on 11.12.2026.
+Load 3: our Genk plant on 10.12.2026 from 08:00, to the Milan hub on 14.12.2026.
+"""
+
 USAGE = {"prompt_tokens": 61_000, "cached_tokens": 58_000, "completion_tokens": 900, "reasoning_tokens": 400}
 
 
@@ -51,8 +60,9 @@ def said(value: str = "", source: str = "empty", quote: str = "", past: list[str
     return {"value": value, "source": source, "quote": quote, "past_orders": past or [], "note": note}
 
 
-def answer(profile: Profile, **overrides: dict[str, Any]) -> dict[str, Any]:
-    """Savant's answer to ``ORDER_BODY``: every field of the road-freight profile, one of them flagged."""
+def order(profile: Profile, load: int = 1, **overrides: dict[str, Any]) -> dict[str, Any]:
+    """One order of Savant's answer, every field filled and one flagged: load 1 is ``ORDER_BODY``'s, 2 and 3 the plan's."""
+    load_day, unload_day = {1: ("08", "10"), 2: ("09", "11"), 3: ("10", "14")}[load]
     fields = {
         "customer_code": said("ACME01", "directory", "acme.example"),
         "invoice_party_code": said("ACME01", "history", past=["ON-1025", "ON-1022"]),
@@ -62,11 +72,11 @@ def answer(profile: Profile, **overrides: dict[str, Any]) -> dict[str, Any]:
         "load_indicator": said("FTL", "history", past=["ON-1025"]),
         "equipment_type": said("COIL TRAILER", "history", note="the usual trailer"),
         "load_site_code": said("S001", "directory", "Genk plant"),
-        "load_date": said("2026-12-08", "mail", "08.12.2026"),
+        "load_date": said(f"2026-12-{load_day}", "mail", f"{load_day}.12.2026"),
         "load_time": said("08:00", "mail", "08:00"),
         "load_reference": said("4500012345", "history", past=["ON-1025"]),
         "unload_site_code": said("S004", "directory", "Milan hub"),
-        "unload_date": said("2026-12-10", "mail", "10.12.2026"),
+        "unload_date": said(f"2026-12-{unload_day}", "mail", f"{unload_day}.12.2026"),
         "unload_time": said(note="the mail gives no time"),
         "unload_reference": said(),
         "goods_description": said("STEEL COILS", "history", past=["ON-1025"]),
@@ -77,7 +87,17 @@ def answer(profile: Profile, **overrides: dict[str, Any]) -> dict[str, Any]:
         "loading_meters": said("13.6", "history", past=["ON-1025"]),
     }
     assert set(fields) == set(profile.keys)
-    return {**fields, **overrides, "summary": "Steel coils from Acme's Genk plant to the Milan hub."}
+    return {**fields, **overrides, "label": f"Load {load}: Genk to Milan, {load_day} Dec"}
+
+
+def answer(profile: Profile, *orders: dict[str, Any]) -> dict[str, Any]:
+    """Savant's whole answer: the mail's sentence and its orders (the first load by default)."""
+    return {"summary": "Steel coils from Acme's Genk plant to the Milan hub.", "orders": list(orders) or [order(profile)]}
+
+
+def loads(profile: Profile, n: int) -> str:
+    """An answer of the plan's first ``n`` loads, as the client returns it."""
+    return json.dumps(answer(profile, *(order(profile, k) for k in range(1, n + 1))))
 
 
 @dataclass
@@ -104,8 +124,8 @@ class FakeClient:
         return RawAnswer(self.content, "thought it through", "stop", dict(USAGE), 1234, 1, self.model)
 
 
-def fake_client(profile: Profile, **overrides: dict[str, Any]) -> FakeClient:
-    return FakeClient(content=json.dumps(answer(profile, **overrides)))
+def fake_client(profile: Profile) -> FakeClient:
+    return FakeClient(content=loads(profile, 1))
 
 
 @dataclass
@@ -127,17 +147,20 @@ class FakeClassifier:
                       reason="Asks the forwarder to transport goods.", model=self.model, latency_ms=800)
 
 
-def bench_run(folder: Path, profile: Profile) -> tuple[Path, Path]:
-    """A benchmark run folder holding one answered mail, and the mails folder it was run on (one unanswered)."""
+def bench_run(folder: Path, profile: Profile, *, old: bool = False) -> tuple[Path, Path]:
+    """A benchmark run (one answered mail) and its mails folder; ``old`` writes the one-order engine's record."""
     mails, run = folder / "mails", folder / "runs" / "full-dev-csv-low-r1-p1"
     mails.mkdir()
     run.mkdir(parents=True)
     (mails / "dev-001.eml").write_bytes(eml())
     (mails / "dev-002.eml").write_bytes(eml(subject="Unanswered", message_id="<other@acme.example>"))
-    extraction = {"raw": json.dumps(answer(profile)), "reasoning": "read the desk",
-                  "usage": {**USAGE, "latency_ms": 41_000, "attempts": 1, "finish_reason": "stop", "cost_usd": 0.0071},
-                  "request": {"model": "subq-savant-1.4"}, "error": None}
-    (run / "dev-001.json").write_text(json.dumps({"mail_id": "dev-001", "extraction": extraction}), encoding="utf-8")
+    raw = answer(profile)
+    if old:  # one order's fields and the sentence, at the top of the answer
+        raw = {**{k: v for k, v in raw["orders"][0].items() if k != "label"}, "summary": raw["summary"]}
+    body = {"raw": json.dumps(raw), "reasoning": "read the desk", "request": {"model": "subq-savant-1.4"}, "error": None,
+            "usage": {**USAGE, "latency_ms": 41_000, "attempts": 1, "finish_reason": "stop", "cost_usd": 0.0071}}
+    record = {"mail_id": "dev-001", "extraction" if old else "reading": body}
+    (run / "dev-001.json").write_text(json.dumps(record), encoding="utf-8")
     return run, mails
 
 

@@ -24,6 +24,7 @@ from contextdesk.app.schemas import (
     OrderList,
     OrderListItem,
     PreviewOut,
+    Sibling,
     UsageOut,
 )
 from contextdesk.app.services.delivery import Delivery, template_of
@@ -97,13 +98,21 @@ class Queue:
         cited = sorted({o for f in fields for o in f.past_orders})
         rows = {no: row for no in cited if (row := base.orders.get(no) or recent.get(no))}
         customer = next((f.value for f in fields if f.key == customer_key(profile)), None)
-        run = self.runs.latest(order_id)
+        run = self.runs.latest(order.mail_id)
+        label = extraction.summary if extraction else None
         return OrderDetail(
             id=order.id,
+            order_index=order.order_index,
+            order_count=order.order_count,
+            label=label,
+            mail_summary=order.mail_summary,
+            siblings=[Sibling(id=r.id, order_index=r.order_index, status=r.status,
+                              label=r.extraction.summary if r.extraction else None)
+                      for r in self.orders.siblings(order.mail_id)],
             status=order.status,
             status_reason=order.status_reason,
             order_no=order.order_no,
-            summary=extraction.summary if extraction else "",
+            summary=order.mail_summary or label or "",
             customer_name=_customer_names(profile, base).get(str(customer)) if customer else None,
             error=extraction.error if extraction else None,
             mail=_mail(stored),
@@ -214,7 +223,8 @@ def _item(profile: Profile, names: dict[str, str], row: OrderSummary) -> OrderLi
     values = first_set(row.draft, row.approved, row.extracted)
     usage = row.usage
     return OrderListItem(
-        id=row.id, status=row.status, status_reason=row.status_reason, received_at=row.received_at,
+        id=row.id, order_index=row.order_index, order_count=row.order_count, label=row.label,
+        status=row.status, status_reason=row.status_reason, received_at=row.received_at,
         sender=row.sender, subject=row.subject, customer_code=row.customer_code,
         customer_name=names.get(row.customer_code or ""), order_no=row.order_no, flags=row.flag_count,
         habit_fields=row.habit_count, filled=sum(values.get(k) not in (None, "") for k in profile.keys),

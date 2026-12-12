@@ -28,7 +28,7 @@ NOTES: dict[str, str] = {
 
 # the titled parts of the desk's messages, by the heading the prompt gives each
 SECTIONS = {"## Fields": "fields", "## Directory": "directories", "## History": "history",
-            "## Orders approved": "recent", "## Operator corrections": "corrections"}
+            "## Orders approved": "recent", "## Operator corrections": "corrections", "## Past orders": "focus"}
 EMPTY_MAIL = Mail(id="sample", sender="", body="", received_at=datetime(2026, 1, 1, tzinfo=UTC))
 
 
@@ -58,11 +58,12 @@ class HealthService:
         """The size of one request part by part, on the newest mail (an empty one before the first)."""
         profile = self.setup.profile()
         base = self.desk.base(profile)
-        desk = self.memory.desk(profile, base)
-        fmt = self.settings.get().history_format
+        settings = self.settings.get()
         newest = self.mails.newest()
-        request = build_messages(profile, desk, newest.mail if newest else EMPTY_MAIL, history_format=fmt,
-                                 stable=self.desk.stable(profile, fmt))
+        mail = newest.mail if newest else EMPTY_MAIL
+        desk = self.memory.desk(profile, base, mail, settings.focus_rows)
+        fmt = settings.history_format
+        request = build_messages(profile, desk, mail, history_format=fmt, stable=self.desk.stable(profile, fmt))
         chars = request.block_chars
         blocks = {"instructions": chars["system"], **_sections(request), "mail": chars["mail"]}
         return DeskStats(rows=len(desk.history) + len(desk.recent), recent=len(desk.recent),

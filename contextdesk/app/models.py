@@ -8,6 +8,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
+from contextdesk.engine.focus import FOCUS_ROWS
 from contextdesk.engine.triage import Triage
 from contextdesk.types import Extraction, Mail, Usage
 
@@ -23,6 +24,7 @@ class AppSettings(BaseModel):
     reply_on_approve: bool = False
     poll_seconds: int = Field(default=30, ge=5, le=3600)
     triage_enabled: bool = True
+    focus_rows: int = Field(default=FOCUS_ROWS, ge=0, le=2000, description="Past orders most like the mail; 0 = off.")
 
 
 class StoredMail(BaseModel):
@@ -38,6 +40,9 @@ class StoredMail(BaseModel):
 class OrderRecord(BaseModel):
     id: int
     mail_id: str
+    order_index: int = 0
+    order_count: int = 1
+    mail_summary: str | None = None
     status: OrderStatus
     status_reason: str | None = None
     attempts: int = 0
@@ -64,6 +69,9 @@ class OrderSummary(BaseModel):
 
     id: int
     mail_id: str
+    order_index: int = 0
+    order_count: int = 1
+    label: str | None = None
     status: OrderStatus
     status_reason: str | None = None
     sender: str

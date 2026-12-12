@@ -21,8 +21,17 @@ def test_import_writes_one_record_per_answered_mail(tmp_path: Path, profile: Pro
     report = import_replays(run, mails, tmp_path / "replays")
     assert (report.written, report.missing, report.skipped) == (1, 1, 0)
     mail, _ = parse_mime((mails / "dev-001.eml").read_bytes())
-    record = json.loads((tmp_path / "replays" / f"{key_of(mail_block(mail))}.json").read_text(encoding="utf-8"))
+    record = json.loads((tmp_path / "replays" / f"{key_of(mail.text())}.json").read_text(encoding="utf-8"))
     assert (record["mail_id"], record["run_id"], record["latency_ms"]) == ("dev-001", run.name, 41_000)
+
+
+def test_an_older_run_is_imported_in_the_list_schema(tmp_path: Path, profile: Profile):
+    run, mails = bench_run(tmp_path, profile, old=True)
+    assert import_replays(run, mails, tmp_path / "replays").written == 1
+    record = json.loads(next((tmp_path / "replays").glob("*.json")).read_text(encoding="utf-8"))
+    content = json.loads(record["content"])
+    assert content["summary"] and content["orders"][0]["label"] == content["summary"]
+    assert content["orders"][0]["customer_code"]["value"] == "ACME01"
 
 
 def test_the_replay_client_returns_the_recorded_answer(tmp_path: Path, profile: Profile):
@@ -30,10 +39,10 @@ def test_the_replay_client_returns_the_recorded_answer(tmp_path: Path, profile: 
     import_replays(run, mails, tmp_path / "replays")
     client = ReplayClient(tmp_path / "replays")
     mail, _ = parse_mime((mails / "dev-001.eml").read_bytes())
-    for block in (mail_block(mail), mail_block(mail, note="Check the weight.", previous={"x": 1})):
+    for block in (mail_block(mail), mail_block(mail, note="Check the weight.", previous=[{"x": 1}])):
         raw = client.complete([{"role": "user", "content": block}], response_format=None, effort="low",
                               max_tokens=100, cache_key=None)
-        assert json.loads(raw.content or "")["customer_code"]["value"] == "ACME01"
+        assert json.loads(raw.content or "")["orders"][0]["customer_code"]["value"] == "ACME01"
         assert raw.extra["replayed"] and raw.usage["prompt_tokens"] == USAGE["prompt_tokens"]
     missing = client.complete([{"role": "user", "content": "## The mail\n<<<MAIL\nother\nMAIL>>>"}],
                               response_format=None, effort="low", max_tokens=100, cache_key=None)

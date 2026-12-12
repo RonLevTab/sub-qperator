@@ -76,8 +76,10 @@ class Review:
                           deliveries=deliveries)
 
     def rerun(self, order_id: int, note: str) -> OrderState:
-        """Read the mail again; the note and the previous reading go to Savant with it."""
-        self._order(order_id, RERUNNABLE, "run again")
+        """Read the whole mail again; the note and the previous reading of its orders go to Savant with it."""
+        order = self._order(order_id, RERUNNABLE, "run again")
+        if any(r.status in ("queued", "running") for r in self.orders.siblings(order.mail_id)):
+            raise Conflict("This mail is already being read again.")
         self.orders.rerun(order_id, note.strip() or None)
         self.wake()
         return OrderState(id=order_id, status="queued")

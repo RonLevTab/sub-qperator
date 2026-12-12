@@ -33,7 +33,7 @@ def test_export_static_writes_every_page_and_the_order_files(api: TestClient, se
                  "/api/templates/tms-order.xml.j2", "/api/settings", "/api/usage", "/api/results"):
         assert (out / index[page]).exists(), page
     detail = json.loads((out / index[f"/api/orders/{order_id}"]).read_text(encoding="utf-8"))
-    assert detail["order_no"] == "CD-1001"
+    assert detail["order_no"] == "CD-1001" and detail["siblings"][0]["id"] == order_id
     assert "CD-1001" in (out / index[f"/api/orders/{order_id}/outputs/json"]).read_text(encoding="utf-8")
     assert "Wrote" in capsys.readouterr().out
 

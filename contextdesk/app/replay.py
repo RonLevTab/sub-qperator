@@ -1,4 +1,4 @@
-"""Recorded answers, keyed by the sha256 of the mail block, so the app runs with no API key."""
+"""Recorded answers, keyed by the sha256 of the mail's text, so the app runs with no API key."""
 
 from __future__ import annotations
 
@@ -11,13 +11,11 @@ from typing import Any
 from pydantic import BaseModel
 
 from contextdesk.engine.client import RawAnswer
-from contextdesk.engine.prompt import mail_block
 from contextdesk.engine.triage import Classifier, Triage, state_of
 from contextdesk.mail import parse_mime
 from contextdesk.types import Mail
 
-MAIL_END = "\nMAIL>>>"
-ASK = "Fill the order for this mail."
+MAIL_START, MAIL_END = "<<<MAIL\n", "\nMAIL>>>"
 
 
 class ReplayRecord(BaseModel):
@@ -37,17 +35,22 @@ def key_of(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def _last_text(messages: list[dict[str, Any]]) -> str:
+def _mail_text(messages: list[dict[str, Any]]) -> str:
+    """The mail's text inside the last message's markers; a note or a previous reading after it does not count."""
     content = messages[-1]["content"]
-    if isinstance(content, str):
-        return content
-    return next((part["text"] for part in content if part.get("type") == "text"), "")
+    text = content if isinstance(content, str) else next((p["text"] for p in content if p.get("type") == "text"), "")
+    start = text.find(MAIL_START) + len(MAIL_START)
+    end = text.find(MAIL_END, start)
+    return text[start:end] if start >= len(MAIL_START) and end >= 0 else text
 
 
-def _plain_block(text: str) -> str:
-    """The mail block without a previous reading or an operator's note."""
-    end = text.find(MAIL_END)
-    return text[: end + len(MAIL_END)] + "\n\n" + ASK if end >= 0 else text
+def _list_schema(raw: str) -> str:
+    """An answer of the older one-order schema as the list of orders the engine reads now."""
+    answer = json.loads(raw)
+    if "orders" in answer:
+        return raw
+    summary = answer.pop("summary", "")
+    return json.dumps({"summary": summary, "orders": [{**answer, "label": summary}]}, ensure_ascii=False)
 
 
 class ReplayClient:
@@ -63,8 +66,7 @@ class ReplayClient:
 
     def complete(self, messages: list[dict[str, Any]], *, response_format: dict[str, Any] | None, effort: str,
                  max_tokens: int, cache_key: str | None, metadata: dict[str, str] | None = None) -> RawAnswer:
-        text = _last_text(messages)
-        record = self._find(key_of(text)) or self._find(key_of(_plain_block(text)))
+        record = self._find(key_of(_mail_text(messages)))
         if record is None:
             return RawAnswer(None, None, None, {}, 0, 1, self.model, error="No recorded reading for this mail.",
                              extra={"replayed": True})
@@ -104,7 +106,7 @@ class ImportReport:
 
 
 def import_replays(run: Path, mails: Path, out: Path, classifier: Classifier | None = None) -> ImportReport:
-    """Turn a benchmark run's stored answers into replay records, one per ``.eml`` of ``mails``."""
+    """Turn a benchmark run's stored answers (``reading``, or the older ``extraction``) into replay records."""
     report = ImportReport()
     out.mkdir(parents=True, exist_ok=True)
     for eml in sorted(mails.glob("*.eml")):
@@ -116,19 +118,24 @@ def import_replays(run: Path, mails: Path, out: Path, classifier: Classifier | N
         if not answer.exists():
             report.missing += 1
             continue
-        extraction = json.loads(answer.read_text(encoding="utf-8")).get("extraction", {})
-        usage = extraction.get("usage") or {}
-        if extraction.get("error") or not extraction.get("raw"):
+        stored = json.loads(answer.read_text(encoding="utf-8"))
+        body = stored.get("reading") or stored.get("extraction") or {}
+        usage = body.get("usage") or {}
+        try:
+            content = _list_schema(body["raw"]) if body.get("raw") and not body.get("error") else None
+        except ValueError:
+            content = None
+        if content is None:
             report.skipped += 1
             continue
-        key = key_of(mail_block(mail))
+        key = key_of(mail.text())
         record = ReplayRecord(
-            key=key, mail_id=eml.stem, run_id=run.name, content=extraction["raw"],
-            reasoning=extraction.get("reasoning"), finish_reason=usage.get("finish_reason"),
+            key=key, mail_id=eml.stem, run_id=run.name, content=content,
+            reasoning=body.get("reasoning"), finish_reason=usage.get("finish_reason"),
             usage={k: int(usage.get(k) or 0) for k in ("prompt_tokens", "cached_tokens", "completion_tokens",
                                                        "reasoning_tokens")},
             latency_ms=int(usage.get("latency_ms") or 0), attempts=int(usage.get("attempts") or 1),
-            model=(extraction.get("request") or {}).get("model") or "subq-savant",
+            model=(body.get("request") or {}).get("model") or "subq-savant",
         )
         _save(out / f"{key}.json", record.model_dump_json(indent=1))
         report.written += 1

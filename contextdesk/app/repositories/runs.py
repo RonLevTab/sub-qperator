@@ -12,7 +12,7 @@ _COLUMNS = tuple(RunRecord.model_fields)
 
 class RunRepo(Protocol):
     def add(self, run: RunRecord) -> None: ...
-    def latest(self, order_id: int, purpose: Purpose = "read") -> RunRecord | None: ...
+    def latest(self, mail_id: str, purpose: Purpose = "read") -> RunRecord | None: ...
     def all(self) -> list[RunRecord]: ...
 
 
@@ -28,10 +28,13 @@ class SqliteRuns:
                 tuple(values[k] for k in _COLUMNS),
             )
 
-    def latest(self, order_id: int, purpose: Purpose = "read") -> RunRecord | None:
+    def latest(self, mail_id: str, purpose: Purpose = "read") -> RunRecord | None:
+        """The newest call for any order of the mail: one reading serves all of them."""
         with self.db.read() as c:
             row = c.execute(
-                "SELECT * FROM runs WHERE order_id = ? AND purpose = ? ORDER BY id DESC LIMIT 1", (order_id, purpose)
+                "SELECT r.* FROM runs AS r JOIN orders AS o ON o.id = r.order_id WHERE o.mail_id = ? AND r.purpose = ? "
+                "ORDER BY r.id DESC LIMIT 1",
+                (mail_id, purpose),
             ).fetchone()
         return RunRecord.model_validate(dict(row)) if row else None
 

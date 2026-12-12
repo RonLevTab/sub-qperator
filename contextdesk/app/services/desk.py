@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from contextdesk.desk import load_desk
+from contextdesk.engine.focus import Retriever
 from contextdesk.engine.prompt import HistoryFormat, stable_block
 from contextdesk.fieldtypes import canonical
 from contextdesk.profile import profile_hash
@@ -21,6 +22,7 @@ class BaseDesk:
     desk: Desk
     orders: dict[str, dict[str, Any]]
     by_customer: dict[str, list[dict[str, Any]]]
+    retriever: Retriever
 
 
 def recency(table: TableDef, row: dict[str, Any]) -> tuple[str, str]:
@@ -72,8 +74,9 @@ class DeskCache:
 def _indexed(version: str, profile: Profile, desk: Desk) -> BaseDesk:
     table = profile.history
     if table is None:
-        return BaseDesk(version, desk, {}, {})
+        return BaseDesk(version, desk, {}, {}, Retriever(profile, desk))
     by_customer: dict[str, list[dict[str, Any]]] = {}
     for row in sorted(desk.history, key=lambda r: recency(table, r), reverse=True):
         by_customer.setdefault(str(row.get(table.customer or "") or ""), []).append(row)
-    return BaseDesk(version, desk, {str(r.get(table.key)): r for r in desk.history}, by_customer)
+    orders = {str(r.get(table.key)): r for r in desk.history}
+    return BaseDesk(version, desk, orders, by_customer, Retriever(profile, desk))

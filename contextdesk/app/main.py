@@ -85,7 +85,7 @@ def build_services(config: Config, client: LLMClient | None = None, classifier: 
     ingest = Ingest(mails=mails, orders=orders, files=mail_files, setup=setup_files, tx=db.tx, wake=nudge.set)
     triage = Triager(orders=orders, mails=mails, runs=runs, settings=settings, classifier=classifier)
     reader = Reader(orders=orders, mails=mails, runs=runs, mail_files=mail_files, setup=setup_files, desk=desk,
-                    memory=memory, settings=settings, budget=budget, gate=TokenGate(), client=client)
+                    memory=memory, settings=settings, budget=budget, gate=TokenGate(), client=client, tx=db.tx)
     queue = Queue(orders=orders, mails=mails, runs=runs, deliveries=deliveries, mail_files=mail_files,
                   setup=setup_files, desk=desk, memory=memory, delivery=delivery)
     services = Services(

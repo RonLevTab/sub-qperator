@@ -9,21 +9,23 @@ from contextdesk.app.models import DeskRow
 from contextdesk.app.repositories.memory import MemoryRepo
 from contextdesk.app.services.desk import BaseDesk
 from contextdesk.app.services.values import as_json, typed
+from contextdesk.engine.focus import focus_rows
 from contextdesk.fieldtypes import canonical
-from contextdesk.types import Correction, Desk, Profile
+from contextdesk.types import Correction, Desk, Mail, Profile
 
 
 class DeskMemory:
     def __init__(self, repo: MemoryRepo) -> None:
         self.repo = repo
 
-    def desk(self, profile: Profile, base: BaseDesk) -> Desk:
-        """The desk one request reads: the base tables, then what was approved and corrected since."""
+    def desk(self, profile: Profile, base: BaseDesk, mail: Mail | None = None, focus: int = 0) -> Desk:
+        """The desk one request reads: the base tables, what was approved and corrected since, the mail's focus rows."""
         return Desk(
             history=base.desk.history,
             directories=base.desk.directories,
             recent=self.recent(profile, base),
             corrections=self.repo.corrections(),
+            focus=focus_rows(base.retriever, mail.text(), mail.sender_domain, focus) if mail and focus > 0 else [],
         )
 
     def recent(self, profile: Profile, base: BaseDesk) -> list[dict[str, Any]]:

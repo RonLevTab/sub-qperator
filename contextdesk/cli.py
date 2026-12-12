@@ -17,7 +17,7 @@ from contextdesk.app.shared.errors import Held
 from contextdesk.engine.client import load_env
 from contextdesk.engine.triage import SnapClassifier
 from contextdesk.fieldtypes import canonical
-from contextdesk.types import Extraction, Profile
+from contextdesk.types import Profile, Reading
 
 
 def serve(args: argparse.Namespace) -> None:
@@ -30,25 +30,27 @@ def extract(args: argparse.Namespace) -> None:
     services = build_services(Config.from_env(args.data))
     mail, blobs = read_file(args.file.read_bytes(), args.file.name)
     try:
-        extraction = services.reader.read_mail(mail, blobs, effort=args.effort)
+        reading = services.reader.read_mail(mail, blobs, effort=args.effort)
     except Held as exc:
         sys.exit(exc.message)
-    show(services.setup.profile().profile, extraction)
+    show(services.setup.profile().profile, reading)
 
 
-def show(profile: Profile, extraction: Extraction) -> None:
-    if extraction.error:
-        print(f"error: {extraction.error}")
-    print(extraction.summary)
-    for field in profile.fields:
-        evidence = extraction.evidence.get(field.key)
-        value = canonical(extraction.values.get(field.key)) or "-"
-        source = evidence.source if evidence else "empty"
-        basis = (f'"{evidence.quote}"' if evidence.quote else " ".join(evidence.past_orders[:3])) if evidence else ""
-        print(f"{field.key:<20} {value:<24} {source:<9} {basis}")
-        for flag in evidence.flags if evidence else []:
-            print(f"{'':<20} {flag.level}: {flag.code}: {flag.message}")
-    usage = extraction.usage
+def show(profile: Profile, reading: Reading) -> None:
+    if reading.error:
+        print(f"error: {reading.error}")
+    print(reading.summary)
+    for n, order in enumerate(reading.orders, 1):
+        print(f"\n[{n}/{len(reading.orders)}] {order.summary}")
+        for field in profile.fields:
+            evidence = order.evidence.get(field.key)
+            value = canonical(order.values.get(field.key)) or "-"
+            source = evidence.source if evidence else "empty"
+            basis = (f'"{evidence.quote}"' if evidence.quote else " ".join(evidence.past_orders[:3])) if evidence else ""
+            print(f"{field.key:<20} {value:<24} {source:<9} {basis}")
+            for flag in evidence.flags if evidence else []:
+                print(f"{'':<20} {flag.level}: {flag.code}: {flag.message}")
+    usage = reading.usage
     if usage is not None:
         cached = usage.cached_tokens / usage.prompt_tokens if usage.prompt_tokens else 0
         print(f"\n{usage.prompt_tokens:,} prompt tokens ({cached:.0%} cached), {usage.completion_tokens:,} out "
