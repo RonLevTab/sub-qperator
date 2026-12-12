@@ -27,17 +27,19 @@ def call(profile: Profile, request: Request, client: LLMClient, *, effort: str =
 
 
 def answered(raw: RawAnswer) -> bool:
-    """False only for a clean answer whose list of orders is empty; errors are shaped, not asked again."""
-    if raw.error or not raw.content:
+    """False for an answer worth asking again: cut off, not JSON, or no orders. Transport errors were retried by the client."""
+    if raw.error:
         return True
+    if raw.finish_reason == "length" or not raw.content:
+        return False
     try:
         return bool(json.loads(raw.content).get("orders"))
     except (ValueError, AttributeError):
-        return True
+        return False
 
 
 def call_answered(profile: Profile, request: Request, client: LLMClient, *, effort: str = "low", attempts: int = 2) -> RawAnswer:
-    """A mail that reaches Savant asks for at least one order, so an empty list is asked again."""
+    """A mail that reaches Savant asks for at least one order, so a cut-off, unreadable or empty answer is asked again."""
     raw = call(profile, request, client, effort=effort)
     for _ in range(attempts - 1):
         if answered(raw):
