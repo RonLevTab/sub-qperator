@@ -12,7 +12,7 @@ from collections.abc import Callable
 from contextlib import nullcontext
 from typing import Any
 
-from contextdesk.engine.client import LLMClient, RawAnswer
+from contextdesk.engine.client import RUNAWAY, LLMClient, RawAnswer
 from contextdesk.engine.limits import MAX_OUTPUT_TOKENS, BudgetGuard, TokenGate, worst_case_usd
 from contextdesk.engine.prompt import HistoryFormat, Request, build_messages
 from contextdesk.engine.schema import response_format
@@ -20,6 +20,7 @@ from contextdesk.engine.shape import shape
 from contextdesk.types import Desk, Mail, Profile, Reading
 
 log = logging.getLogger(__name__)
+CUT_OFF = frozenset({"length", RUNAWAY})  # an answer the output cap or the runaway guard cut off
 
 
 def ask(request: Request, client: LLMClient, fmt: dict[str, Any], effort: str) -> RawAnswer:
@@ -39,7 +40,7 @@ def worth_asking_again(raw: RawAnswer) -> bool:
     Not an error: the client already retried it."""
     if raw.error:
         return False
-    if raw.finish_reason == "length" or not raw.content:
+    if raw.finish_reason in CUT_OFF or not raw.content:
         return True
     try:
         answer = json.loads(raw.content)
@@ -103,4 +104,4 @@ def read(
     return shape(profile, desk, mail, raw, request, effort=effort), raw, request
 
 
-__all__ = ["ask", "ask_until", "build_messages", "call_answered", "read", "shape", "worth_asking_again"]
+__all__ = ["CUT_OFF", "ask", "ask_until", "build_messages", "call_answered", "read", "shape", "worth_asking_again"]

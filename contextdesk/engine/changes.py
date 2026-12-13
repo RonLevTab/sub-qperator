@@ -14,7 +14,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from contextdesk.engine import ask_until
+from contextdesk.engine import CUT_OFF, ask_until
 from contextdesk.engine.client import LLMClient, RawAnswer
 from contextdesk.engine.limits import BudgetGuard, TokenGate, estimate_tokens, worst_case_usd
 from contextdesk.engine.prompt import HistoryFormat, Request, joined, stable_parts
@@ -259,7 +259,7 @@ def _unreadable(raw: RawAnswer) -> bool:
     if raw.error:
         return False
     try:
-        return raw.finish_reason == "length" or not isinstance(json.loads(raw.content or ""), dict)
+        return raw.finish_reason in CUT_OFF or not isinstance(json.loads(raw.content or ""), dict)
     except ValueError:
         return True
 

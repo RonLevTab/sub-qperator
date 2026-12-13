@@ -3,6 +3,9 @@
 SubQ is OpenAI-compatible, so this is the official ``openai`` SDK pointed at ``api.subq.ai``.
 A 429 carries no Retry-After header, so it is retried with exponential backoff and jitter; a 400
 is a request we must fix, so it is not retried.
+
+Streamed, a call that goes quiet for ``idle_s`` is a stall and is tried again, and an answer that turns into
+blank space is cut off as a runaway instead of running on to the output cap.
 """
 
 from __future__ import annotations
@@ -14,6 +17,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
 
+import httpx
 import openai
 
 DEFAULT_BASE_URL = "https://api.subq.ai/v1"
@@ -23,6 +27,8 @@ DEFAULT_MODEL = "subq-savant-1.4"
 RATE_LIMITED = openai.RateLimitError.__name__
 TIMED_OUT = openai.APITimeoutError.__name__
 KEY_REFUSED = openai.AuthenticationError.__name__
+RUNAWAY = "runaway"  # the finish_reason of an answer cut off when it turned into blank space
+RUNAWAY_CHARS = 2000
 
 
 def http_error(status: int) -> str:
@@ -99,9 +105,14 @@ class SubQClient:
         model: str | None = None,
         timeout_s: float = 1200,
         max_attempts: int = 8,
+        stream: bool | None = None,
+        idle_s: float = 300,
     ) -> None:
         self.model = model or os.environ.get("SUBQ_MODEL", DEFAULT_MODEL)
         self.max_attempts = max_attempts
+        self.stream = os.environ.get("SUBQ_STREAM", "0") == "1" if stream is None else stream
+        self.idle_s = idle_s
+        self.timeout_s = timeout_s
         self._client = openai.OpenAI(
             api_key=api_key or os.environ["SUBQ_API_KEY"],
             base_url=subq_url(base_url),
@@ -134,6 +145,8 @@ class SubQClient:
         rate_limited = False
         for attempt in range(1, self.max_attempts + 1):
             try:
+                if self.stream:
+                    return self._streamed(kwargs, started, attempt)
                 response = self._client.chat.completions.create(**kwargs)
             except openai.RateLimitError as exc:
                 last_error = f"{RATE_LIMITED}: {str(exc)[:300]}"
@@ -164,6 +177,44 @@ class SubQClient:
                 time.sleep(backoff(attempt, rate_limited=rate_limited))
         return RawAnswer(latency_ms=_ms(started), attempts=self.max_attempts, model=self.model,
                          error=last_error or "failed")
+
+
+    def _streamed(self, kwargs: dict[str, Any], started: float, attempt: int) -> RawAnswer:
+        """One streamed call: the read timeout is the longest quiet gap allowed between chunks."""
+        timeout = httpx.Timeout(self.timeout_s, connect=30.0, read=self.idle_s)
+        stream = self._client.chat.completions.create(**kwargs, stream=True, stream_options={"include_usage": True},
+                                                      timeout=timeout)
+        content: list[str] = []
+        reasoning: list[str] = []
+        finish: str | None = None
+        usage: dict[str, int] = {}
+        model = self.model
+        blank = 0  # blank characters at the end of the answer so far
+        try:
+            for chunk in stream:
+                model = getattr(chunk, "model", None) or model
+                if getattr(chunk, "usage", None):
+                    usage = _usage(chunk)
+                if not chunk.choices:
+                    continue
+                choice = chunk.choices[0]
+                delta = choice.delta
+                extra = getattr(delta, "model_extra", None) or {}
+                if isinstance(extra, dict) and extra.get("reasoning"):
+                    reasoning.append(str(extra["reasoning"]))
+                if delta.content:
+                    content.append(delta.content)
+                    text = delta.content
+                    blank = blank + len(text) if not text.strip() else len(text) - len(text.rstrip())
+                    if blank > RUNAWAY_CHARS:
+                        finish = RUNAWAY
+                        break
+                if choice.finish_reason:
+                    finish = choice.finish_reason
+        finally:
+            stream.close()
+        return RawAnswer(content="".join(content) or None, reasoning="".join(reasoning) or None, finish_reason=finish,
+                         usage=usage, latency_ms=_ms(started), attempts=attempt, model=model)
 
 
 def _ms(started: float) -> int:
