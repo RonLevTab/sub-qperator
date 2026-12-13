@@ -57,6 +57,24 @@ Scored against the 119 habit changes the generator planted in desk v2.
 | 128k pieces, customers kept whole | 154 | 81 of 119 | 77% | 100% | 79% | 1 | 1.30 |
 | keyword search, filled to 128k | 7 | 7 of 119 | 78% | 100% | 57% | 0 | 0.10 |
 
+## The code checks, tested with planted defects (v2-full_focus-test-csv-low-r1-p6)
+
+One defect at a time in a real answer, then the app's own checks again; no model call. Caught: 10051 of 10082 (99.7%). A plausible habit of the same customer is a wrong value no code can tell from the right one: the person at review catches it.
+
+| Defect | Planted | Caught | Check |
+|---|---|---|---|
+| a quote the mail does not hold | 809 | 809 | quote_not_found |
+| a value changed, its quote kept | 349 | 340 | quote_disagrees |
+| a code no directory holds | 760 | 760 | unknown_code |
+| a code from another directory | 760 | 760 | unknown_code |
+| a habit with no past order cited | 1302 | 1296 | no_evidence |
+| a past order that does not exist | 1302 | 1298 | unknown_order |
+| a value none of its cited orders carries | 940 | 935 | orders_disagree |
+| a date taken from the history | 187 | 184 | mail_only_from_history |
+| a value with no source | 2428 | 2426 | no_source |
+| text that is not of the field's type | 1245 | 1243 | bad_format, not_allowed |
+| a plausible habit of the same customer | 424 | 0 | none: the reviewer |
+
 ## Snap as a second opinion on v2-full_focus-test-csv-low-r1-p6
 
 SubQ Snap picks each order's load site, unload site and goods name from the customer's own candidates, with the mail and that customer's past orders as its state. A flag is a pick that differs from Savant's at the confidence shown.

@@ -1,0 +1,93 @@
+{
+ "run": "v2-full_focus-test-csv-low-r1-p6",
+ "orders": 129,
+ "defects": {
+  "a quote the mail does not hold": {
+   "planted": 809,
+   "caught": 809,
+   "flagged": 809,
+   "expected": [
+    "quote_not_found"
+   ]
+  },
+  "a value changed, its quote kept": {
+   "planted": 349,
+   "caught": 340,
+   "flagged": 340,
+   "expected": [
+    "quote_disagrees"
+   ]
+  },
+  "a code no directory holds": {
+   "planted": 760,
+   "caught": 760,
+   "flagged": 760,
+   "expected": [
+    "unknown_code"
+   ]
+  },
+  "a code from another directory": {
+   "planted": 760,
+   "caught": 760,
+   "flagged": 760,
+   "expected": [
+    "unknown_code"
+   ]
+  },
+  "a habit with no past order cited": {
+   "planted": 1302,
+   "caught": 1296,
+   "flagged": 1296,
+   "expected": [
+    "no_evidence"
+   ]
+  },
+  "a past order that does not exist": {
+   "planted": 1302,
+   "caught": 1298,
+   "flagged": 1298,
+   "expected": [
+    "unknown_order"
+   ]
+  },
+  "a value none of its cited orders carries": {
+   "planted": 940,
+   "caught": 935,
+   "flagged": 935,
+   "expected": [
+    "orders_disagree"
+   ]
+  },
+  "a date taken from the history": {
+   "planted": 187,
+   "caught": 184,
+   "flagged": 184,
+   "expected": [
+    "mail_only_from_history"
+   ]
+  },
+  "a value with no source": {
+   "planted": 2428,
+   "caught": 2426,
+   "flagged": 2426,
+   "expected": [
+    "no_source"
+   ]
+  },
+  "text that is not of the field's type": {
+   "planted": 1245,
+   "caught": 1243,
+   "flagged": 1243,
+   "expected": [
+    "bad_format",
+    "not_allowed"
+   ]
+  },
+  "a plausible habit of the same customer": {
+   "planted": 424,
+   "caught": 0,
+   "flagged": 0,
+   "expected": []
+  }
+ }
+}

@@ -103,6 +103,23 @@ def snap_section() -> list[str]:
     return lines
 
 
+def planted_section() -> list[str]:
+    lines: list[str] = []
+    for path in sorted((ROOT / "results").glob("planted-*.json")):
+        d = json.loads(path.read_text(encoding="utf-8"))
+        catchable = [t for t in d["defects"].values() if t["expected"]]
+        caught, planted = sum(t["caught"] for t in catchable), sum(t["planted"] for t in catchable)
+        lines += [f"## The code checks, tested with planted defects ({d['run']})", "",
+                  (f"One defect at a time in a real answer, then the app's own checks again; no model call. Caught: "
+                  f"{caught} of {planted} ({caught / planted:.1%}). A plausible habit of the same customer is a wrong "
+                  "value no code can tell from the right one: the person at review catches it."), "",
+                  "| Defect | Planted | Caught | Check |", "|---|---|---|---|"]
+        lines += [f"| {name} | {t['planted']} | {t['caught']} | {', '.join(t['expected']) or 'none: the reviewer'} |"
+                  for name, t in d["defects"].items()]
+        lines.append("")
+    return lines
+
+
 def main() -> None:
     rows = runs()
     out = ["# Every iteration, measured", "",
@@ -115,7 +132,7 @@ def main() -> None:
         part = [r for r in rows if r["desk"] == desk and r["split"] == split]
         if part:
             out += ["", f"## Order entry, {desk}, {split} ({part[0]['mails']} mails)", "", *order_table(part)]
-    out += ["", *changes_section(), *snap_section()]
+    out += ["", *changes_section(), *planted_section(), *snap_section()]
     (ROOT / "docs" / "iterations.md").write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
     print(f"docs/iterations.md: {len(rows)} runs")
 
