@@ -28,13 +28,27 @@ ARMS = [
 ]
 
 
-def load(desk: str, split: str, rep: int, fmt: str, effort: str) -> dict[str, dict[str, Any]]:
+def load(desk: str, split: str, rep: int, fmt: str, effort: str, version: str) -> dict[str, dict[str, Any]]:
+    """Every arm's scored run of one prompt version, so a comparison never mixes versions."""
     found = {}
     for arm, _ in ARMS:
-        candidates = sorted((ROOT / "results" / "runs").glob(f"{desk_prefix(desk)}{arm}-{split}-{fmt}-{effort}-r{rep}-p*.json"))
-        if candidates:
-            found[arm] = json.loads(candidates[-1].read_text(encoding="utf-8"))
+        path = ROOT / "results" / "runs" / f"{desk_prefix(desk)}{arm}-{split}-{fmt}-{effort}-r{rep}-p{version}.json"
+        if path.exists():
+            found[arm] = json.loads(path.read_text(encoding="utf-8"))
     return found
+
+
+def later(desk: str, split: str, rep: int, fmt: str, effort: str, version: str, arm: str) -> tuple[str, dict[str, Any]] | None:
+    """The arm's run of the newest prompt version after `version`, shown apart as post-hoc."""
+    newer = []
+    for path in (ROOT / "results" / "runs").glob(f"{desk_prefix(desk)}{arm}-{split}-{fmt}-{effort}-r{rep}-p*.json"):
+        v = path.stem.rsplit("-p", 1)[1]
+        if v.isdigit() and int(v) > int(version):
+            newer.append((int(v), path))
+    if not newer:
+        return None
+    v, path = max(newer)
+    return str(v), json.loads(path.read_text(encoding="utf-8"))
 
 
 def _x(v: float, lo: float, hi: float, width: float, log: bool) -> float:
@@ -131,18 +145,19 @@ def changes_table(data: dict[str, Any]) -> dict[str, Any]:
                         "Cost at list price"], "rows": rows}
 
 
-def summary(runs: dict[str, dict[str, Any]], tokens: dict[str, float], method: str) -> dict[str, Any]:
+def summary(runs: dict[str, dict[str, Any]], tokens: dict[str, float], method: str,
+            post_hoc: tuple[str, dict[str, Any]] | None = None) -> dict[str, Any]:
     names = dict(ARMS)
     present = [arm for arm, _ in ARMS if arm in runs]
     line = [{"name": "Fields the mail leaves out, right", "points": [[tokens[a], runs[a]["habit_accuracy"]["value"]] for a in present if tokens.get(a)]}]
-    overview_rows = []
-    for arm in present:
-        s = runs[arm]
-        overview_rows.append([
-            names[arm], round(tokens.get(arm, 0)), f"{s['habit_accuracy']['value']:.1%}", f"{s['stated_accuracy']['value']:.1%}",
-            f"{s['ready']['rate']:.1%}", f"{s['pushable']['rate']:.1%}", f"{s['wrong_fills_per_100']:.1f}",
-            f"{s.get('latency_s', {}).get('p50', 0):.0f}s", f"${s.get('cost_usd_per_order', 0):.4f}",
-        ])
+    def arm_row(label: str, s: dict[str, Any]) -> list[Any]:
+        return [label, round(s.get("mean_prompt_tokens", 0)), f"{s['habit_accuracy']['value']:.1%}", f"{s['stated_accuracy']['value']:.1%}",
+                f"{s['ready']['rate']:.1%}", f"{s['pushable']['rate']:.1%}", f"{s['wrong_fills_per_100']:.1f}",
+                f"{s.get('latency_s', {}).get('p50', 0):.0f}s", f"${s.get('cost_usd_per_order', 0):.4f}"]
+
+    overview_rows = [arm_row(names[arm], runs[arm]) for arm in present]
+    if post_hoc:
+        overview_rows.append(arm_row(f"{names.get(method, method)}, version {post_hoc[0]} (post-hoc)", post_hoc[1]))
     headline, field_rows, tag_rows, paired_rows = [], [], [], []
     if method in runs:
         f = runs[method]
@@ -194,12 +209,13 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--rep", type=int, default=1)
     parser.add_argument("--format", default="csv")
     parser.add_argument("--effort", default="low")
+    parser.add_argument("--version", default="5", help="the prompt version compared; a later one of the method is shown apart")
     args = parser.parse_args(argv)
-    runs = load(args.desk, args.split, args.rep, args.format, args.effort)
+    runs = load(args.desk, args.split, args.rep, args.format, args.effort, args.version)
     if not runs:
         raise SystemExit("no scored runs: run bench.score first")
     tokens = {arm: s.get("mean_prompt_tokens", 0) for arm, s in runs.items()}
-    out = summary(runs, tokens, args.method)
+    out = summary(runs, tokens, args.method, later(args.desk, args.split, args.rep, args.format, args.effort, args.version, args.method))
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results" / "summary.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     charts = ROOT / "docs" / "bench"
