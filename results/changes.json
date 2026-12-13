@@ -1,0 +1,134 @@
+{
+ "planted": 119,
+ "arms": [
+  {
+   "arm": "whole",
+   "requests": 7,
+   "planted": 119,
+   "reported": 23,
+   "matched": 23,
+   "recall": 0.19327731092436976,
+   "precision": 1.0,
+   "new_value_right": 1.0,
+   "day_within_14": 0.8695652173913043,
+   "per_kind": {
+    "goods_rename": {
+     "planted": 26,
+     "found": 19
+    },
+    "equipment_switch": {
+     "planted": 18,
+     "found": 0
+    },
+    "weight_change": {
+     "planted": 28,
+     "found": 0
+    },
+    "site_migration": {
+     "planted": 20,
+     "found": 2
+    },
+    "reference_format": {
+     "planted": 20,
+     "found": 2
+    },
+    "department_change": {
+     "planted": 7,
+     "found": 0
+    }
+   },
+   "errors": 0,
+   "prompt_tokens": 16117873,
+   "cached_tokens": 12087808,
+   "output_tokens": 152401,
+   "cost_usd": 0.600084,
+   "latency_s": 9152.098
+  },
+  {
+   "arm": "chunks",
+   "requests": 154,
+   "planted": 119,
+   "reported": 105,
+   "matched": 81,
+   "recall": 0.680672268907563,
+   "precision": 0.7714285714285715,
+   "new_value_right": 1.0,
+   "day_within_14": 0.7901234567901234,
+   "per_kind": {
+    "goods_rename": {
+     "planted": 26,
+     "found": 25
+    },
+    "equipment_switch": {
+     "planted": 18,
+     "found": 12
+    },
+    "weight_change": {
+     "planted": 28,
+     "found": 7
+    },
+    "site_migration": {
+     "planted": 20,
+     "found": 16
+    },
+    "reference_format": {
+     "planted": 20,
+     "found": 16
+    },
+    "department_change": {
+     "planted": 7,
+     "found": 5
+    }
+   },
+   "errors": 1,
+   "prompt_tokens": 14413168,
+   "cached_tokens": 11328384,
+   "output_tokens": 1764339,
+   "cost_usd": 1.303929,
+   "latency_s": 20394.438
+  },
+  {
+   "arm": "bm25",
+   "requests": 7,
+   "planted": 119,
+   "reported": 9,
+   "matched": 7,
+   "recall": 0.058823529411764705,
+   "precision": 0.7777777777777778,
+   "new_value_right": 1.0,
+   "day_within_14": 0.5714285714285714,
+   "per_kind": {
+    "goods_rename": {
+     "planted": 26,
+     "found": 3
+    },
+    "equipment_switch": {
+     "planted": 18,
+     "found": 2
+    },
+    "weight_change": {
+     "planted": 28,
+     "found": 0
+    },
+    "site_migration": {
+     "planted": 20,
+     "found": 2
+    },
+    "reference_format": {
+     "planted": 20,
+     "found": 0
+    },
+    "department_change": {
+     "planted": 7,
+     "found": 0
+    }
+   },
+   "errors": 0,
+   "prompt_tokens": 738451,
+   "cached_tokens": 209408,
+   "output_tokens": 84540,
+   "cost_usd": 0.097268,
+   "latency_s": 594.305
+  }
+ ]
+}
