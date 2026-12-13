@@ -75,15 +75,19 @@ def chunks(profile: Profile, desk: Desk) -> list[list[dict[str, Any]]]:
                 used = 0
             pieces[-1].append(row)
             used += line
-    return [q for p in pieces if p for q in _fitting(profile, desk, p)]
+    longest = max(profile.watch or profile.keys, key=lambda k: len(question(profile, k)))
+    return [q for p in pieces if p for q in _fitting(profile, desk, p, longest, customer)]
 
 
-def _fitting(profile: Profile, desk: Desk, rows: list[dict[str, Any]]) -> list[list[dict[str, Any]]]:
-    """The piece, halved until each half's request fits, whatever the rows hold."""
-    if len(rows) < 2 or build_request(profile, replace(desk, history=rows), profile.keys[0]).est_tokens <= RETRIEVAL_TOKENS:
+def _fitting(profile: Profile, desk: Desk, rows: list[dict[str, Any]], key: str,
+             customer: str | None) -> list[list[dict[str, Any]]]:
+    """The piece when its request fits; else split at the customer boundary nearest its middle, a customer's own
+    rows only when it alone is too big."""
+    if len(rows) < 2 or build_request(profile, replace(desk, history=rows), key).est_tokens <= RETRIEVAL_TOKENS:
         return [rows]
-    half = len(rows) // 2
-    return _fitting(profile, desk, rows[:half]) + _fitting(profile, desk, rows[half:])
+    bounds = [i for i in range(1, len(rows)) if rows[i].get(customer) != rows[i - 1].get(customer)]
+    cut = min(bounds, key=lambda i: abs(i - len(rows) // 2)) if bounds else len(rows) // 2
+    return _fitting(profile, desk, rows[:cut], key, customer) + _fitting(profile, desk, rows[cut:], key, customer)
 
 
 def tasks(arm: str, profile: Profile, desk: Desk) -> list[Task]:
