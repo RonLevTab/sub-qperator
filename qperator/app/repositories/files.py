@@ -42,6 +42,7 @@ class SetupFiles:
         self.tables = data / "tables"
         self.templates = data / "templates"
         self.outputs = data / "outputs"
+        self.mailbox = data / "mailbox" / "mailbox.jsonl"  # mail the desk was sent before the app, imported
         self.builtin = builtin
         self._profile: tuple[tuple[int, int], Profile] | None = None
 

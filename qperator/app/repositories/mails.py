@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import sqlite3
-from typing import Protocol
+from datetime import datetime
+from typing import Any, Protocol
 
 from qperator.app.models import StoredMail
 from qperator.app.repositories.db import Database, stamp
@@ -15,6 +16,17 @@ class MailRepo(Protocol):
     def get(self, mail_id: str) -> StoredMail | None: ...
     def find(self, sha256: str, message_id: str | None) -> StoredMail | None: ...
     def newest(self) -> StoredMail | None: ...
+    def before(self, at: datetime, exclude: str, max_chars: int) -> list[dict[str, Any]]: ...
+
+
+def as_entry(mail: Mail) -> dict[str, Any]:
+    """A stored mail as the mailbox shows it: when, from whom, the subject and its text with the attachments."""
+    text = mail.body.strip()
+    for a in mail.attachments:
+        if a.text:
+            text += f"\n\n=== Attachment: {a.filename} ===\n{a.text.strip()}"
+    return {"date": mail.received_at.isoformat(timespec="minutes"), "from": mail.sender, "subject": mail.subject,
+            "text": text}
 
 
 class SqliteMails:
@@ -50,6 +62,20 @@ class SqliteMails:
         with self.db.read() as c:
             row = c.execute("SELECT * FROM mails ORDER BY received_at DESC, created_at DESC LIMIT 1").fetchone()
         return _stored(row) if row else None
+
+    def before(self, at: datetime, exclude: str, max_chars: int) -> list[dict[str, Any]]:
+        """The mails received before ``at``, newest kept within ``max_chars``, oldest first."""
+        kept: list[dict[str, Any]] = []
+        used = 0
+        with self.db.read() as c:
+            for row in c.execute("SELECT mail_json FROM mails WHERE received_at < ? AND id != ? "
+                                 "ORDER BY received_at DESC", (stamp(at), exclude)):
+                entry = as_entry(Mail.model_validate_json(row["mail_json"]))
+                used += len(entry["text"]) + len(entry["subject"]) + 80
+                if used > max_chars:
+                    break
+                kept.append(entry)
+        return kept[::-1]
 
 
 def _stored(row: sqlite3.Row) -> StoredMail:

@@ -43,18 +43,18 @@ async function show() {
   return host;
 }
 
-it("offers the three reading methods and a pick enables Save", async () => {
+it("offers the four reading methods and a pick enables Save", async () => {
   const host = await show();
   const radios = [...host.querySelectorAll<HTMLInputElement>('input[name="Reading"]')];
-  expect(radios.map((r) => r.value)).toEqual(["pointer", "keyed_pointer", "keyed"]);
+  expect(radios.map((r) => r.value)).toEqual(["pointer", "keyed_pointer", "keyed", "keyed_mailbox"]);
   expect(radios.find((r) => r.checked)?.value).toBe("pointer");
   const save = [...host.querySelectorAll("button")].find((b) => b.textContent === "Save")!;
   expect(save.disabled).toBe(true);
 
   await act(async () => {
-    radios[2].click();
+    radios[3].click();
     await tick();
   });
-  expect(host.querySelector<HTMLInputElement>('input[name="Reading"][value="keyed"]')!.checked).toBe(true);
+  expect(host.querySelector<HTMLInputElement>('input[name="Reading"][value="keyed_mailbox"]')!.checked).toBe(true);
   expect(save.disabled).toBe(false);
 });

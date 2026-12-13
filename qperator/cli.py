@@ -1,5 +1,5 @@
-"""The command line, on the same services as the app: serve, extract, estimate, sync-tables, import-replays,
-export-static, demo-check."""
+"""The command line, on the same services as the app: serve, extract, estimate, sync-tables, import-mailbox,
+import-replays, export-static, demo-check."""
 
 from __future__ import annotations
 
@@ -70,6 +70,30 @@ def estimate(args: argparse.Namespace) -> None:
     print(", ".join(f"{part} ~{tokens:,}" for part, tokens in stats.blocks.model_dump().items()))
 
 
+def import_mailbox(args: argparse.Namespace) -> None:
+    """The desk's earlier mail, from a JSONL file (date, from, subject, text) or a folder of .eml files."""
+    import json
+
+    from qperator.app.repositories.mails import as_entry
+    from qperator.files import write_atomic
+
+    services = build_services(Config.from_env(args.data))
+    source: Path = args.source
+    if source.is_dir():
+        entries = [as_entry(read_file(p.read_bytes(), p.name)[0]) for p in sorted(source.glob("*.eml"))]
+    else:
+        entries = [json.loads(line) for line in source.read_text(encoding="utf-8").splitlines() if line.strip()]
+    missing = [i for i, e in enumerate(entries, 1) if not all(str(e.get(k, "")).strip() for k in ("date", "from", "text"))]
+    if missing:
+        sys.exit(f"Mails {missing[:5]} lack a date, a sender or a text.")
+    entries.sort(key=lambda e: str(e["date"]))
+    target = services.setup.files.mailbox
+    target.parent.mkdir(parents=True, exist_ok=True)
+    write_atomic(target, "".join(json.dumps(e, ensure_ascii=False) + "\n" for e in entries).encode("utf-8"))
+    chars = sum(len(str(e.get("text", ""))) for e in entries)
+    print(f"{len(entries)} mails imported into {target} (~{chars // 4:,} tokens of text).")
+
+
 def sync_tables(args: argparse.Namespace) -> None:
     services = build_services(Config.from_env(args.data))
     names = args.table or services.tables.synced()
@@ -126,6 +150,9 @@ def parser() -> argparse.ArgumentParser:
     cmd = sub.add_parser("sync-tables", help="copy the tables that have a database source from the desk's database")
     cmd.add_argument("--table", action="append", help="one table by name (repeat for more); default every synced one")
     cmd.add_argument("--data", type=Path)
+    cmd = sub.add_parser("import-mailbox", help="the desk's earlier mail, read with the keyed_mailbox method")
+    cmd.add_argument("source", type=Path, help="a JSONL file (date, from, subject, text) or a folder of .eml files")
+    cmd.add_argument("--data", type=Path)
     cmd = sub.add_parser("import-replays", help="recorded readings from a benchmark run")
     cmd.add_argument("--run", type=Path, required=True)
     cmd.add_argument("--mails", type=Path, required=True)
@@ -152,7 +179,8 @@ def check(args: argparse.Namespace) -> None:
 
 
 COMMANDS: dict[str, Callable[[argparse.Namespace], None]] = {
-    "serve": serve, "extract": extract, "estimate": estimate, "sync-tables": sync_tables, "import-replays": replays,
+    "serve": serve, "extract": extract, "estimate": estimate, "sync-tables": sync_tables, "import-mailbox": import_mailbox,
+    "import-replays": replays,
     "import-changes": change_replays, "export-static": export, "demo-check": check,
 }
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import replace
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from qperator.app.models import OrderRecord, OrderStatus, RunRecord, StoredMail
@@ -18,6 +18,7 @@ from qperator.app.services.memory import DeskMemory
 from qperator.app.services.usage import Budget
 from qperator.app.shared.errors import Held
 from qperator.app.shared.logging import logger
+from qperator.desk import load_mailbox
 from qperator.engine import read
 from qperator.engine.client import KEY_REFUSED, RATE_LIMITED, TIMED_OUT, LLMClient, RawAnswer, http_error
 from qperator.engine.limits import BudgetExceeded, TokenGate
@@ -28,6 +29,7 @@ from qperator.profile import profile_hash
 from qperator.types import Desk, Extraction, Mail, Profile, Reading
 
 MAIL_ONLY = "no past orders"
+MAILBOX_CHARS = 6_000_000  # about 1.7M tokens of mail, newest kept
 
 log = logger("reading")
 
@@ -39,6 +41,18 @@ REASONS: tuple[tuple[tuple[str, ...], str], ...] = (
     ((SCHEMA_MISMATCH,), "Savant's answer did not fit the order's fields."),
     ((NO_ORDER,), "Savant found no order to book in this mail."),
 )
+
+
+def _moment(text: Any, zone: Any) -> datetime:
+    """A mailbox date as a moment: one with no offset in the mail's own zone, a day alone at its end (it cannot be
+    known to come before a mail that day), one that cannot be read the oldest."""
+    try:
+        moment = datetime.fromisoformat(str(text))
+    except ValueError:
+        return datetime.min.replace(tzinfo=UTC)
+    if len(str(text)) == 10:
+        moment += timedelta(days=1, microseconds=-1)
+    return moment if moment.tzinfo else moment.replace(tzinfo=zone or UTC)
 
 
 def readable(error: str) -> str:
@@ -114,7 +128,26 @@ class Reader:
                 stable = self.desk.stable(profile, fmt)
             else:
                 desk, stable = fit_history(profile, desk, rows, mail, history_format=fmt), None
+                if settings.method == "keyed_mailbox":
+                    desk = replace(desk, mailbox=self.mailbox(mail))
         return self._ask(profile, desk, mail, blobs, effort, fmt, order_id, stable=stable, note=note, previous=previous)
+
+    def mailbox(self, mail: Mail) -> list[dict[str, Any]]:
+        """What the desk was sent before this mail: the imported mailbox and the stored mails, newest kept, once each."""
+        stored = self.mails.before(mail.received_at, mail.id, MAILBOX_CHARS)
+        room = MAILBOX_CHARS - sum(len(m["text"]) + len(m["subject"]) + 80 for m in stored)
+        zone = mail.received_at.tzinfo
+        seen = {(m["from"], m["subject"], _moment(m["date"], zone)) for m in stored}
+        imported, used = [], 0
+        for m in sorted(load_mailbox(self.setup.mailbox), key=lambda m: _moment(m.get("date"), zone), reverse=True):
+            moment = _moment(m.get("date"), zone)
+            if moment >= mail.received_at or (m.get("from"), m.get("subject"), moment) in seen:
+                continue
+            used += len(str(m.get("text", ""))) + len(str(m.get("subject", ""))) + 80
+            if used > room:
+                break
+            imported.append(m)
+        return sorted([*imported, *stored], key=lambda m: _moment(m.get("date"), zone))
 
     @staticmethod
     def _mail_only(desk: Desk) -> Desk:
