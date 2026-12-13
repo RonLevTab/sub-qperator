@@ -18,21 +18,21 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from bench.arms import CANDIDATES, keyed, window
+from bench.arms import CANDIDATES, window
 from bench.names import run_id
 from bench.truth import load_truth
 from qperator.desk import load_desk
 from qperator.engine import read
 from qperator.engine.client import LLMClient, SubQClient, load_env
 from qperator.engine.limits import BudgetExceeded, BudgetGuard, TokenGate, cost_usd, estimate_tokens
-from qperator.engine.pointer import POINTER_ROWS, Retriever, with_pointer
+from qperator.engine.pointer import POINTER_ROWS, WINDOW_TOKENS, Retriever, fit_history, with_pointer
 from qperator.engine.prompt import build_messages, stable_block
 from qperator.mail import parse_mime
 from qperator.profile import load_profile
 from qperator.types import Desk, Mail, Profile
 
 ROOT = Path(__file__).resolve().parents[1]
-RETRIEVAL_TOKENS = 120_000  # a 128k model's window, less room for the answer
+RETRIEVAL_TOKENS = WINDOW_TOKENS
 SCOPES = {
     "mail": "no past orders",
     "window60": "only the orders of the last 60 days; older orders exist",
@@ -42,7 +42,6 @@ SCOPES = {
     "full_focus": "every order the desk keyed",
     "full_keyed": "every order the desk keyed",
 }
-SELECTION = "a selection of the desk's orders chosen for this mail; other orders exist"
 ARMS = ("mail", "window60", "window180", "bm25", "keyed", "oracle", "full", "full_dist", "full_focus", "full_keyed")
 SHARED_PREFIX = {"mail", "window60", "window180", "full", "full_dist", "full_focus", "full_keyed"}
 WINDOW_DAYS = {"window60": 60, "window180": 180}
@@ -92,15 +91,7 @@ def keys_from_run(folder: Path, mail_id: str) -> list[Keys]:
 
 def keyed_rows(retriever: Retriever, keys: list[Keys], text: str) -> list[dict[str, Any]]:
     """Each order's keyed rows in turn, so every load of a mail gets its share of the window."""
-    ranked = [keyed(retriever, *k, text, CANDIDATES) for k in dict.fromkeys(keys)]
-    rows: list[dict[str, Any]] = []
-    seen: set[str] = set()
-    for i in range(max(len(r) for r in ranked)):
-        for r in ranked:
-            if i < len(r) and (no := str(r[i].get("order_no"))) not in seen:
-                seen.add(no)
-                rows.append(r[i])
-    return rows
+    return retriever.keyed_rows(keys, text, CANDIDATES)
 
 
 @dataclass
@@ -186,13 +177,7 @@ def keyed_from_mail_run(run: Run, mail: Mail) -> list[dict[str, Any]]:
 
 def fit(run: Run, rows: list[dict[str, Any]], mail: Mail) -> Desk:
     """Keep the best-ranked rows that fit a 128k model with everything else in the request."""
-    n = len(rows)
-    while True:
-        view = replace(run.desk, history=rows[:n], history_scope=SELECTION)
-        tokens = build_messages(run.profile, view, mail, history_format=run.args.format).est_tokens
-        if tokens <= RETRIEVAL_TOKENS or n == 0:
-            return view
-        n = max(0, min(n - 1, int(n * RETRIEVAL_TOKENS / tokens * 0.99)))
+    return fit_history(run.profile, run.desk, rows, mail, history_format=run.args.format, limit=RETRIEVAL_TOKENS)
 
 
 def dry_run(run: Run, todo: Mails) -> None:

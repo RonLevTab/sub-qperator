@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from dataclasses import replace
 from datetime import UTC, datetime
 from typing import Any
 
@@ -20,9 +21,13 @@ from qperator.app.shared.logging import logger
 from qperator.engine import read
 from qperator.engine.client import KEY_REFUSED, RATE_LIMITED, TIMED_OUT, LLMClient, RawAnswer, http_error
 from qperator.engine.limits import BudgetExceeded, TokenGate
+from qperator.engine.pointer import POINTER_ROWS, fit_history, order_keys
+from qperator.engine.prompt import stable_block
 from qperator.engine.shape import NO_ORDER, SCHEMA_MISMATCH
 from qperator.profile import profile_hash
-from qperator.types import Extraction, Mail, Profile, Reading
+from qperator.types import Desk, Extraction, Mail, Profile, Reading
+
+MAIL_ONLY = "no past orders"
 
 log = logger("reading")
 
@@ -95,12 +100,35 @@ class Reader:
         settings = self.settings.get()
         effort = effort or settings.effort
         fmt = settings.history_format
-        desk = self.memory.desk(profile, self.desk.base(profile), mail, settings.focus_rows)
+        base = self.desk.base(profile)
+        if settings.method == "pointer":
+            desk, stable = self.memory.desk(profile, base, mail, settings.focus_rows), self.desk.stable(profile, fmt)
+        else:
+            first = self._ask(profile, self._mail_only(base.desk), mail, blobs, effort, fmt, order_id,
+                              stable=stable_block(profile, self._mail_only(base.desk), fmt))
+            rows = base.retriever.keyed_rows(order_keys(profile, [o.values for o in first.orders]), mail.text())
+            desk = self.memory.desk(profile, base)
+            if settings.method == "keyed_pointer":
+                desk = replace(desk, pointer=rows[: settings.focus_rows or POINTER_ROWS],
+                               sender_records=base.retriever.sender_records(mail.sender_domain))
+                stable = self.desk.stable(profile, fmt)
+            else:
+                desk, stable = fit_history(profile, desk, rows, mail, history_format=fmt), None
+        return self._ask(profile, desk, mail, blobs, effort, fmt, order_id, stable=stable, note=note, previous=previous)
+
+    @staticmethod
+    def _mail_only(desk: Desk) -> Desk:
+        """The directories without a past order: the first reading, which finds the customer and lane to key on."""
+        return Desk(history=[], directories=desk.directories, history_scope=MAIL_ONLY)
+
+    def _ask(self, profile: Profile, desk: Desk, mail: Mail, blobs: dict[str, bytes], effort: str, fmt: Any,
+             order_id: int | None, *, stable: str | None, note: str | None = None,
+             previous: list[dict[str, Any]] | None = None) -> Reading:
         started = self.clock()
         try:
             reading, raw, request = read(profile, desk, mail, self.client, effort=effort, blobs=blobs, note=note,
-                                         previous=previous, history_format=fmt, stable=self.desk.stable(profile, fmt),
-                                         gate=self.gate, budget=self.budget.guard())
+                                         previous=previous, history_format=fmt, stable=stable, gate=self.gate,
+                                         budget=self.budget.guard())
         except BudgetExceeded as exc:
             raise Held(f"Held by the budget: {exc}.") from exc
         self._ledger(order_id, reading, raw, request.est_tokens, started, effort)

@@ -58,6 +58,17 @@ export function ModelSection() {
           onChange={(v) => set("effort", v)}
         />
         <Choice
+          label="Reading"
+          value={s.method}
+          options={[
+            ["pointer", "Whole desk + pointer"],
+            ["keyed_pointer", "Whole desk + keyed pointer"],
+            ["keyed", "Keyed search, 128k"],
+          ]}
+          hint="Keyed: a first reading of the mail alone finds the customer and lane, then that lane's orders lead the request."
+          onChange={(v) => set("method", v)}
+        />
+        <Choice
           label="History format"
           value={s.history_format}
           options={[

@@ -115,7 +115,7 @@ def test_templates_are_checked_and_outputs_saved(api: TestClient):
 def test_settings_round_trip(api: TestClient):
     settings = api.get("/api/settings").json()
     assert settings == {"effort": "low", "history_format": "csv", "budget_cap_usd": 5.0, "reply_on_approve": False,
-                        "poll_seconds": 30, "triage_enabled": True, "focus_rows": 250}
+                        "poll_seconds": 30, "triage_enabled": True, "focus_rows": 250, "method": "pointer"}
     changed = {**settings, "effort": "high", "history_format": "grouped"}
     assert api.put("/api/settings", json=changed).json() == changed
     assert api.get("/api/settings").json() == changed

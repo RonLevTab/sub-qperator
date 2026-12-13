@@ -15,6 +15,7 @@ from qperator.types import Extraction, Mail, Usage
 OrderStatus = Literal["received", "queued", "running", "review", "approved", "failed", "held", "not_order"]
 STATUSES: tuple[OrderStatus, ...] = ("received", "queued", "running", "review", "approved", "failed", "held", "not_order")
 Purpose = Literal["triage", "read"]
+ReadingMethod = Literal["pointer", "keyed_pointer", "keyed"]
 
 
 class AppSettings(BaseModel):
@@ -25,6 +26,10 @@ class AppSettings(BaseModel):
     poll_seconds: int = Field(default=30, ge=5, le=3600)
     triage_enabled: bool = True
     focus_rows: int = Field(default=POINTER_ROWS, ge=0, le=2000, description="Past orders most like the mail; 0 = off.")
+    method: ReadingMethod = Field(default="pointer", description=(
+        "pointer: the whole desk and the past orders most like the mail. keyed_pointer: a first reading of the mail "
+        "alone finds the customer and lane, then the whole desk with that lane's orders as the pointer. keyed: the "
+        "same first reading, then only the lane's orders that fit a 128k window."))
 
 
 class StoredMail(BaseModel):

@@ -591,6 +591,13 @@ export interface components {
              * @default 250
              */
             focus_rows: number;
+            /**
+             * Method
+             * @description pointer: the whole desk and the past orders most like the mail. keyed_pointer: a first reading of the mail alone finds the customer and lane, then the whole desk with that lane's orders as the pointer. keyed: the same first reading, then only the lane's orders that fit a 128k window.
+             * @default pointer
+             * @enum {string}
+             */
+            method: "pointer" | "keyed_pointer" | "keyed";
         };
         /** ApproveOut */
         ApproveOut: {
