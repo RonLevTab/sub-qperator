@@ -165,6 +165,36 @@ exists. Desk v1's test split stays unread.
   booking portals, roadworks, safety rules), 40% about the notices' own sites and customers, then dressed with the
   signature, footer and quoted mail desk v2n's routine mail had. Same two arms, same budgets, on the 30 test mails
   that carry notice fields; primary and guard as before. Both tests are reported.
+- Pre-registered, 14 Dec, 00:52, before any call on desk v2r, code at commit c37d1bb (runs from a frozen
+  worktree at that commit): **the notices test.** It replaces the plan of the 22:48 note. Ron's design call of 13 Dec:
+  reading the whole mailbox for every order is wasteful. Instead Savant reads the desk's whole mailbox once and
+  writes down its notices (each with the orders it covers, the field, the value it replaces, the new value, its
+  days, its state, its mail and words); code keeps the notices that pass their checks (mail found, words in that
+  mail, codes in their directory, value allowed, days readable) and are in force (not postponed or withdrawn, not
+  ended before the mail); each order is then a 128k read with the customer's keyed past orders (the habit) plus
+  those notices (prompt version 10, `qperator/engine/rulebook.py`). Ron named them notices, 14 Dec.
+  - **Data:** desk v2r (3,804 mails: 3,738 written, the 14 notices and 52 look-alikes kept; 4,117,501 characters;
+    `bench/realmail.py`, the routine mail written by
+    Savant with a legal footer and a quoted earlier mail added by code, no second signature), the 30 test mails
+    that carry notice fields (89 fields), their truth unchanged from desk v2n.
+  - **Notice builds (one each), scored against the 14 notices in `latent/notices.json`:** whole read at low effort
+    (the mailbox and the directories, one request); whole read at high effort; whole read with every past order
+    too (exploratory); chunked (the mailbox cut into parts of 330,000 characters, each read alone, then one merge
+    request with the directories narrowed to the 300 sites the parts' notices name best). A notice is right when a
+    checked notice in force has its field, a code and its value and starts on its day (a postponed one: when no
+    checked notice in force stands for it); false notices are checked notices in force that match none.
+  - **Arms (per order, 2 workers each, same layout: 150 sites, about 70 keyed past orders):** `keyed_nomail`
+    (no mail, the floor), `keyed_search` (the mails a word search finds, about 107k tokens of mail),
+    `keyed_rules_chunked` (the chunked build's notices in force), `keyed_rules_whole` (the whole read's notices in
+    force, low effort). All keyed on the version-8 mail reading (`v2-mail-test-csv-low-r1-p8`).
+  - **Primary:** notice-field accuracy, `keyed_rules_whole` minus `keyed_rules_chunked` and minus `keyed_search`,
+    paired bootstrap on the 30 mails. **Guard:** habit accuracy may not drop by more than 1 point against
+    `keyed_search`.
+  - **Reported whatever the outcome:** every arm's notice fields (changed and kept), habit accuracy and orders
+    ready; every build's notices right and found, false notices and cost; a tie is reported as a tie.
+  - **Order of runs:** the whole read (low) beside the chunked build; then the four arms in parallel, with the
+    high-effort build beside them; then the build with past orders, alone. If time remains before 08:30, a
+    second run (r2) of the three main arms.
 
 ## Hypotheses (desk v2 test)
 
