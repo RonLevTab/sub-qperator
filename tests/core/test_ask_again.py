@@ -7,7 +7,7 @@ from decimal import Decimal
 import pytest
 from _support import answer_dict, order_dict, raw_answer, raw_json, raw_orders
 
-from contextdesk.engine import call_answered, read, worth_asking_again
+from contextdesk.engine import ask_until, call_answered, read, worth_asking_again
 from contextdesk.engine.client import RawAnswer
 from contextdesk.engine.limits import MAX_OUTPUT_TOKENS, BudgetExceeded, BudgetGuard, TokenGate, worst_case_usd
 from contextdesk.engine.prompt import Request
@@ -60,7 +60,31 @@ def test_worth_asking_again_when_the_orders_disagree_with_the_loads(profile):
     assert not worth_asking_again(_loads(profile, 1))
     assert not worth_asking_again(raw_orders(profile, order_dict(profile, "A"), order_dict(profile, "B")))
     assert not worth_asking_again(_loads(profile, None))
-    assert not worth_asking_again(_loads(profile, 0))
+    assert not worth_asking_again(_loads(profile, 3, orders=3))
+
+
+def test_a_count_of_zero_loads_is_asked_again(profile):
+    # a mail that reaches Savant asks for at least one order, so 0 against one order disagrees
+    assert worth_asking_again(_loads(profile, 0))
+    assert worth_asking_again(_loads(profile, 0, orders=2))
+    assert not worth_asking_again(_loads(profile, None, orders=2))
+
+
+def test_zero_loads_leads_to_one_more_call_and_adds_its_usage(profile):
+    second = _loads(profile, 1, usage={"prompt_tokens": 100, "completion_tokens": 7})
+    client = FakeClient(_loads(profile, 0, usage={"prompt_tokens": 90, "completion_tokens": 3}), second,
+                        raw_json(profile))
+    raw = call_answered(profile, REQUEST, client)
+    assert client.calls == 2
+    assert raw.content == second.content and raw.attempts == 2
+    assert raw.usage == {"prompt_tokens": 190, "completion_tokens": 10}
+
+
+def test_zero_loads_twice_is_kept_with_no_third_call(profile):
+    second = _loads(profile, 0)
+    client = FakeClient(_loads(profile, 0), second, raw_json(profile))
+    raw = ask_until(REQUEST, client, {}, "low", worth_asking_again)
+    assert client.calls == 2 and raw.content == second.content
 
 
 def test_a_load_count_mismatch_is_asked_once_and_the_later_answer_kept(profile):
