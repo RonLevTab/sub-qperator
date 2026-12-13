@@ -9,6 +9,7 @@ from appkit import PASTED, FakeClient, eml, text_of
 from fastapi.testclient import TestClient
 
 from contextdesk.app.container import Services
+from contextdesk.app.schemas import UsageOut
 from contextdesk.app.services import health as health_module
 from contextdesk.app.services.reading import readable
 from contextdesk.engine.client import KEY_REFUSED, RATE_LIMITED, TIMED_OUT, http_error
@@ -262,3 +263,17 @@ def test_output_preview_renders_for_one_order(api: TestClient, services: Service
 ])
 def test_an_engine_error_reads_as_its_reason(error: str, reason: str):
     assert readable(error) == reason
+
+
+def test_the_usage_says_how_many_past_orders_the_request_read(api: TestClient, services: Services):
+    order_id = paste(api)
+    services.worker.drain()
+    usage = api.get(f"/api/orders/{order_id}").json()["usage"]
+    assert usage["history_rows"] == api.get("/api/health").json()["desk"]["rows"] == 30
+
+
+def test_usage_without_history_rows_defaults_to_none_read():
+    usage = UsageOut(prompt_tokens=1, cached_tokens=0, completion_tokens=1, reasoning_tokens=0, latency_ms=1,
+                     latency_s=0.0, cost_usd=0.0, attempts=1, model=None, effort=None, cache_key=None, replayed=False,
+                     shared_by=1)
+    assert usage.history_rows == 0

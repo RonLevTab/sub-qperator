@@ -77,7 +77,8 @@ def changes_section() -> list[str]:
              "| Savant reads | Requests | Found | Precision | New value right | Day within 14 days | Errors | $ at list price |",
              "|---|---|---|---|---|---|---|---|"]
     names = {"whole": "the whole desk, one request per field", "chunks": "128k pieces, customers kept whole",
-             "bm25": "keyword search, filled to 128k"}
+             "bm25": "keyword search, filled to 128k",
+             "rows": "the whole desk, every 4th customer per request, one row each"}
     for a in d["arms"]:
         lines.append(f"| {names.get(a['arm'], a['arm'])} | {a['requests']} | {a['matched']} of {a['planted']} | "
                      f"{a['precision']:.0%} | {a['new_value_right']:.0%} | {a['day_within_14']:.0%} | {a['errors']} | "
