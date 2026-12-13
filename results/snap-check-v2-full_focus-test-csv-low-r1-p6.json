@@ -1,0 +1,72 @@
+{
+ "run": "v2-full_focus-test-csv-low-r1-p6",
+ "model": "subq-snap-1.3",
+ "fields": {
+  "load_site_code": {
+   "orders": 144,
+   "savant_right": 141,
+   "snap_right": 130,
+   "savant_wrong": 3,
+   "snap_fixes": 0,
+   "no_question": 3,
+   "flags": {
+    "0.0": {
+     "caught": 1,
+     "false_flags": 11
+    },
+    "0.5": {
+     "caught": 1,
+     "false_flags": 2
+    },
+    "0.8": {
+     "caught": 0,
+     "false_flags": 1
+    }
+   }
+  },
+  "unload_site_code": {
+   "orders": 144,
+   "savant_right": 134,
+   "snap_right": 120,
+   "savant_wrong": 10,
+   "snap_fixes": 1,
+   "no_question": 2,
+   "flags": {
+    "0.0": {
+     "caught": 4,
+     "false_flags": 15
+    },
+    "0.5": {
+     "caught": 2,
+     "false_flags": 1
+    },
+    "0.8": {
+     "caught": 2,
+     "false_flags": 0
+    }
+   }
+  },
+  "goods_description": {
+   "orders": 144,
+   "savant_right": 138,
+   "snap_right": 126,
+   "savant_wrong": 6,
+   "snap_fixes": 1,
+   "no_question": 43,
+   "flags": {
+    "0.0": {
+     "caught": 2,
+     "false_flags": 18
+    },
+    "0.5": {
+     "caught": 1,
+     "false_flags": 4
+    },
+    "0.8": {
+     "caught": 0,
+     "false_flags": 4
+    }
+   }
+  }
+ }
+}
