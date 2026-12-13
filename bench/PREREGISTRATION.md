@@ -143,6 +143,12 @@ exists. Desk v1's test split stays unread.
   truth, more routine mail); keyed_search holds 385,000 characters of searched mail (dev-007 took 106k tokens at
   330,000), keyed_mailbox all of it (dev-007: 1,517,988 tokens in one request). Both: 80 test mails, effort low,
   keyed on the version-8 mail reading (v2-mail-test-csv-low-r1-p8).
+- Operational, 13 Dec, 20:53: keyed_mailbox ran two 1.5M-token requests at once and took 24 minutes for its first
+  answer (test-001, kept) and over 30 for its second; it was restarted one request at a time, unchanged otherwise.
+- Correction, 13 Dec, 20:57: the 20:00 note counts 15 notices; the mailbox holds 14 mails that matter (13 notices
+  and the postponement), as `data/desk-v2n/manifest.json` says. Nothing else changes.
+- Operational, 13 Dec, 21:23: the machine ran low on memory and both arms were stopped at 21:11 (keyed_search 38 of
+  80 mails, keyed_mailbox 6); both resumed unchanged, keeping the saved answers.
 
 ## Hypotheses (desk v2 test)
 
