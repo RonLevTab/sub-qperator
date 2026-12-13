@@ -1,4 +1,4 @@
-"""The command line, on the same services as the app: serve, extract, estimate, import-replays, export-static."""
+"""The command line, on the same services as the app: serve, extract, estimate, import-replays, export-static, demo-check."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from contextdesk.app.services.ingest import read_file
 from contextdesk.app.shared import logging
 from contextdesk.app.shared.config import ROOT, Config
 from contextdesk.app.shared.errors import Held
+from contextdesk.demo_check import demo_check
 from contextdesk.engine.client import load_env
 from contextdesk.engine.triage import SnapClassifier
 from contextdesk.fieldtypes import canonical
@@ -114,12 +115,21 @@ def parser() -> argparse.ArgumentParser:
     cmd.add_argument("--out", type=Path, default=Path("web/public/demo"))
     cmd.add_argument("--data", type=Path)
     cmd.add_argument("--process", action="store_true", help="first take every queued order through the worker")
+    cmd = sub.add_parser("demo-check", help="replay the demo's recorded answers with no key: DEMO OK")
+    cmd.add_argument("--replays", type=Path)
+    cmd.add_argument("--mails", type=Path)
     return p
+
+
+def check(args: argparse.Namespace) -> None:
+    config = Config.from_env()
+    if not demo_check(ROOT, args.replays or config.replays, args.mails or ROOT / "data" / "demo" / "mails"):
+        sys.exit(1)
 
 
 COMMANDS: dict[str, Callable[[argparse.Namespace], None]] = {
     "serve": serve, "extract": extract, "estimate": estimate, "import-replays": replays,
-    "import-changes": change_replays, "export-static": export,
+    "import-changes": change_replays, "export-static": export, "demo-check": check,
 }
 
 

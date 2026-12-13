@@ -30,6 +30,8 @@ class ReplayRecord(BaseModel):
     latency_ms: int = 0
     attempts: int = 1
     model: str
+    cache_key: str | None = None  # the recorded request's: the same key today means the same desk and prompt
+    prompt_version: str | None = None
 
 
 def key_of(text: str) -> str:
@@ -73,6 +75,10 @@ class ReplayClient:
         return RawAnswer(content=record.content, reasoning=record.reasoning, finish_reason=record.finish_reason,
                          usage=record.usage, latency_ms=record.latency_ms, attempts=record.attempts,
                          model=record.model, extra={"replayed": True, "run_id": record.run_id})
+
+    def record_for(self, text: str) -> ReplayRecord | None:
+        """The recording for a mail's text, or a question's."""
+        return self._find(key_of(text))
 
     def _find(self, key: str) -> ReplayRecord | None:
         path = self.folder / f"{key}.json"
@@ -137,6 +143,8 @@ def import_replays(run: Path, mails: Path, out: Path, classifier: Classifier | N
                                                        "reasoning_tokens")},
             latency_ms=int(usage.get("latency_ms") or 0), attempts=int(usage.get("attempts") or 1),
             model=(body.get("request") or {}).get("model") or "subq-savant",
+            cache_key=(body.get("request") or {}).get("cache_key"),
+            prompt_version=(body.get("request") or {}).get("prompt_version"),
         )
         _save(out / f"{key}.json", record.model_dump_json(indent=1))
         report.written += 1
@@ -159,6 +167,8 @@ def import_change_replays(run: Path, profile: Profile, out: Path) -> int:
                                                        "reasoning_tokens")},
             latency_ms=int(usage.get("latency_ms") or 0), attempts=int(usage.get("attempts") or 1),
             model=(body.get("request") or {}).get("model") or "subq-savant",
+            cache_key=(body.get("request") or {}).get("cache_key"),
+            prompt_version=(body.get("request") or {}).get("prompt_version"),
         )
         _save(out / f"{key}.json", record.model_dump_json(indent=1))
         written += 1
