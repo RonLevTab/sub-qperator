@@ -256,7 +256,7 @@ def _usage(order: OrderRecord, replayed: bool) -> UsageOut | None:
         reasoning_tokens=u.reasoning_tokens, latency_ms=u.latency_ms, latency_s=round(u.latency_ms / 1000, 1),
         cost_usd=float(u.cost_usd), attempts=u.attempts, model=meta.model if meta else None,
         effort=meta.effort if meta else None, cache_key=meta.cache_key if meta else None, replayed=replayed,
-        shared_by=order.order_count,
+        shared_by=order.order_count, history_rows=meta.history_rows if meta else 0,
     )
 
 

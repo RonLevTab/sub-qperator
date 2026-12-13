@@ -211,6 +211,7 @@ class UsageOut(BaseModel):
     cache_key: str | None
     replayed: bool
     shared_by: int = Field(description="The orders this one read of the mail served; the totals are the call's.")
+    history_rows: int = Field(default=0, description="The past orders the request carried.")
 
 
 class DeliveryOut(BaseModel):

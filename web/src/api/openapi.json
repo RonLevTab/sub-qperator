@@ -5138,6 +5138,12 @@
             "type": "integer",
             "title": "Shared By",
             "description": "The orders this one read of the mail served; the totals are the call's."
+          },
+          "history_rows": {
+            "type": "integer",
+            "title": "History Rows",
+            "description": "The past orders the request carried.",
+            "default": 0
           }
         },
         "type": "object",

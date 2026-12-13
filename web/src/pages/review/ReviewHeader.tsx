@@ -25,7 +25,8 @@ export function ReviewHeader({ order }: { order: OrderDetail }) {
 function ReadingFact({ usage: u }: { usage: Usage }) {
   return (
     <p className="rhead__fact">
-      Savant read <strong>{formatInt(u.prompt_tokens)}</strong> tokens ({share(u.cached_tokens / u.prompt_tokens)} cached) in{" "}
+      One Savant request read {u.history_rows > 0 ? <><strong>{formatInt(u.history_rows)}</strong> past orders, </> : null}
+      <strong>{formatInt(u.prompt_tokens)}</strong> tokens ({share(u.cached_tokens / u.prompt_tokens)} cached) in{" "}
       {seconds(u.latency_ms / 1000)}, {usd(u.cost_usd)}
       <span
         className="wmeter"

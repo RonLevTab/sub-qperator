@@ -1548,6 +1548,12 @@ export interface components {
              * @description The orders this one read of the mail served; the totals are the call's.
              */
             shared_by: number;
+            /**
+             * History Rows
+             * @description The past orders the request carried.
+             * @default 0
+             */
+            history_rows: number;
         };
         /** UsageSummary */
         UsageSummary: {
