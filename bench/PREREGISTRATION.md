@@ -85,6 +85,11 @@ exists. Desk v1's test split stays unread.
   planted changes with the whole desk and 81 with 128k pieces. The groups arm keeps the whole history in
   context and asks each field about one of four runs of customers (about 4,900 orders each): 28 requests.
 
+- Exploratory, 13 Dec, 12:03, before its first call: the groups arm was stopped before any answer, because a
+  contiguous run of customers needs only its own quarter of the history (chunking in disguise). The rows arm
+  replaces it: every 4th customer, so the rows each question needs are spread over the whole history, and one
+  row per customer, its values over time written before its changes: 28 requests over the same cached desk.
+
 ## Hypotheses (desk v2 test)
 
 - **H1 (primary).** Habit-field accuracy is higher for P than for `keyed`: the 95% interval of the paired

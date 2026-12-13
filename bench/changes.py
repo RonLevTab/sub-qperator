@@ -3,7 +3,7 @@
     uv run python -m bench.changes --arm whole     # one request per field over the whole history
     uv run python -m bench.changes --arm chunks    # the same question over 128k pieces, customers kept whole
     uv run python -m bench.changes --arm bm25      # the rows that best match the question, filled to 128k
-    uv run python -m bench.changes --arm groups    # the whole history each time, the question about a quarter of the customers
+    uv run python -m bench.changes --arm rows      # the whole history each time; every 4th customer, one row each
     uv run python -m bench.changes --score
 """
 
@@ -34,7 +34,7 @@ from contextdesk.types import Change, ChangeReport, Desk, Profile
 KINDS = {"goods_rename": {"goods_description"}, "equipment_switch": {"equipment_type"},
          "weight_change": {"gross_weight_kg"}, "site_migration": {"load_site_code", "unload_site_code"},
          "reference_format": {"customer_reference"}, "department_change": {"department_code"}}
-ARMS = ("whole", "chunks", "bm25", "groups")
+ARMS = ("whole", "chunks", "bm25", "rows")
 NEAR_DAYS = 14
 GROUPS = 4
 
@@ -93,26 +93,17 @@ def _fitting(profile: Profile, desk: Desk, rows: list[dict[str, Any]], key: str,
 
 
 def groups(profile: Profile, desk: Desk, n: int = GROUPS) -> list[list[str]]:
-    """The customers in the history's order, in n runs of about as many orders each."""
+    """Every n-th customer in the history's order, so each question's customers are spread over the whole history."""
     customer = profile.history.customer if profile.history else None
-    counts: dict[str, int] = {}
-    for row in sorted_history(profile, desk.history):
-        code = str(row.get(customer))
-        counts[code] = counts.get(code, 0) + 1
-    share, out, used = sum(counts.values()) / n, [[]], 0
-    for code, count in counts.items():
-        if out[-1] and used + count / 2 > share * len(out) and len(out) < n:
-            out.append([])
-        out[-1].append(code)
-        used += count
-    return out
+    codes = list(dict.fromkeys(str(row.get(customer)) for row in sorted_history(profile, desk.history)))
+    return [codes[i::n] for i in range(n)]
 
 
 def tasks(arm: str, profile: Profile, desk: Desk) -> list[Task]:
     if arm == "whole":
         return [(key, key, desk, None) for key in profile.watch]
-    if arm == "groups":
-        return [(f"{key}-g{i}", key, desk, g) for key in profile.watch for i, g in enumerate(groups(profile, desk))]
+    if arm == "rows":
+        return [(f"{key}-r{i}", key, desk, g) for key in profile.watch for i, g in enumerate(groups(profile, desk))]
     if arm == "chunks":
         pieces = chunks(profile, desk)
         return [(f"{key}-{i:02d}", key, replace(desk, history=piece), None)
@@ -135,7 +126,8 @@ def run(arm: str, data: Path, workers: int, max_tokens: int, cap: str) -> None:
 
     def one(task: Task) -> str:
         name, key, view, customers = task
-        report, _, _ = find_changes(profile, view, key, client, gate=gate, budget=budget, customers=customers)
+        report, _, _ = find_changes(profile, view, key, client, gate=gate, budget=budget, customers=customers,
+                                    rows=arm == "rows")
         record = {"arm": arm, "field": key, "name": name, "rows": len(view.history), "customers": customers,
                   "report": report.model_dump(mode="json")}
         (out / f"{name}.json").write_text(json.dumps(record, indent=1), encoding="utf-8")
@@ -143,7 +135,7 @@ def run(arm: str, data: Path, workers: int, max_tokens: int, cap: str) -> None:
         return (f"{name}: {len(report.changes)} changes, prompt={u.prompt_tokens if u else 0} "
                 f"{(u.latency_ms if u else 0) / 1000:.0f}s {report.error or 'ok'} (elapsed {time.monotonic() - started:.0f}s)")
 
-    first, rest = (todo[:1], todo[1:]) if arm in ("whole", "groups") else ([], todo)  # the first whole read warms the cache
+    first, rest = (todo[:1], todo[1:]) if arm in ("whole", "rows") else ([], todo)  # the first whole read warms the cache
     for task in first:
         print(one(task), flush=True)
     with ThreadPoolExecutor(max_workers=workers) as pool:
