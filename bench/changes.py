@@ -3,6 +3,7 @@
     uv run python -m bench.changes --arm whole     # one request per field over the whole history
     uv run python -m bench.changes --arm chunks    # the same question over 128k pieces, customers kept whole
     uv run python -m bench.changes --arm bm25      # the rows that best match the question, filled to 128k
+    uv run python -m bench.changes --arm groups    # the whole history each time, the question about a quarter of the customers
     uv run python -m bench.changes --score
 """
 
@@ -33,10 +34,11 @@ from contextdesk.types import Change, ChangeReport, Desk, Profile
 KINDS = {"goods_rename": {"goods_description"}, "equipment_switch": {"equipment_type"},
          "weight_change": {"gross_weight_kg"}, "site_migration": {"load_site_code", "unload_site_code"},
          "reference_format": {"customer_reference"}, "department_change": {"department_code"}}
-ARMS = ("whole", "chunks", "bm25")
+ARMS = ("whole", "chunks", "bm25", "groups")
 NEAR_DAYS = 14
+GROUPS = 4
 
-Task = tuple[str, str, Desk]  # record name, field, the history it is asked over
+Task = tuple[str, str, Desk, list[str] | None]  # record name, field, the history it is asked over, the customers asked about
 
 
 def folder(arm: str) -> Path:
@@ -90,14 +92,33 @@ def _fitting(profile: Profile, desk: Desk, rows: list[dict[str, Any]], key: str,
     return _fitting(profile, desk, rows[:cut], key, customer) + _fitting(profile, desk, rows[cut:], key, customer)
 
 
+def groups(profile: Profile, desk: Desk, n: int = GROUPS) -> list[list[str]]:
+    """The customers in the history's order, in n runs of about as many orders each."""
+    customer = profile.history.customer if profile.history else None
+    counts: dict[str, int] = {}
+    for row in sorted_history(profile, desk.history):
+        code = str(row.get(customer))
+        counts[code] = counts.get(code, 0) + 1
+    share, out, used = sum(counts.values()) / n, [[]], 0
+    for code, count in counts.items():
+        if out[-1] and used + count / 2 > share * len(out) and len(out) < n:
+            out.append([])
+        out[-1].append(code)
+        used += count
+    return out
+
+
 def tasks(arm: str, profile: Profile, desk: Desk) -> list[Task]:
     if arm == "whole":
-        return [(key, key, desk) for key in profile.watch]
+        return [(key, key, desk, None) for key in profile.watch]
+    if arm == "groups":
+        return [(f"{key}-g{i}", key, desk, g) for key in profile.watch for i, g in enumerate(groups(profile, desk))]
     if arm == "chunks":
         pieces = chunks(profile, desk)
-        return [(f"{key}-{i:02d}", key, replace(desk, history=piece)) for key in profile.watch for i, piece in enumerate(pieces)]
+        return [(f"{key}-{i:02d}", key, replace(desk, history=piece), None)
+                for key in profile.watch for i, piece in enumerate(pieces)]
     retriever = Retriever(profile, desk)
-    return [(key, key, fit(profile, desk, [retriever.rows[i] for i in retriever.index.top(words(question(profile, key)), CANDIDATES)], key))
+    return [(key, key, fit(profile, desk, [retriever.rows[i] for i in retriever.index.top(words(question(profile, key)), CANDIDATES)], key), None)
             for key in profile.watch]
 
 
@@ -113,15 +134,16 @@ def run(arm: str, data: Path, workers: int, max_tokens: int, cap: str) -> None:
     client, started = SubQClient(), time.monotonic()
 
     def one(task: Task) -> str:
-        name, key, view = task
-        report, _, _ = find_changes(profile, view, key, client, gate=gate, budget=budget)
-        record = {"arm": arm, "field": key, "name": name, "rows": len(view.history), "report": report.model_dump(mode="json")}
+        name, key, view, customers = task
+        report, _, _ = find_changes(profile, view, key, client, gate=gate, budget=budget, customers=customers)
+        record = {"arm": arm, "field": key, "name": name, "rows": len(view.history), "customers": customers,
+                  "report": report.model_dump(mode="json")}
         (out / f"{name}.json").write_text(json.dumps(record, indent=1), encoding="utf-8")
         u = report.usage
         return (f"{name}: {len(report.changes)} changes, prompt={u.prompt_tokens if u else 0} "
                 f"{(u.latency_ms if u else 0) / 1000:.0f}s {report.error or 'ok'} (elapsed {time.monotonic() - started:.0f}s)")
 
-    first, rest = (todo[:1], todo[1:]) if arm == "whole" else ([], todo)  # the first whole read warms the cache
+    first, rest = (todo[:1], todo[1:]) if arm in ("whole", "groups") else ([], todo)  # the first whole read warms the cache
     for task in first:
         print(one(task), flush=True)
     with ThreadPoolExecutor(max_workers=workers) as pool:

@@ -50,9 +50,12 @@ class _Answer(Strict):
     changes: list[_Found]
 
 
-def question(profile: Profile, key: str) -> str:
+def question(profile: Profile, key: str, customers: list[str] | None = None) -> str:
     f = profile.field(key)
-    return f"Find every change in how the desk keys {f.label} ({key}) in the history above. {f.hint}".strip()
+    text = f"Find every change in how the desk keys {f.label} ({key}) in the history above. {f.hint}".strip()
+    if customers:
+        text += f" Look only at these customers, one by one: {', '.join(customers)}."
+    return text
 
 
 def history_block(profile: Profile, desk: Desk, fmt: HistoryFormat = "csv") -> str:
@@ -93,9 +96,13 @@ def change_schema(profile: Profile, codes: dict[str, list[str]]) -> dict[str, An
 
 
 def build_request(profile: Profile, desk: Desk, key: str, *, history_format: HistoryFormat = "csv",
-                  block: str | None = None) -> Request:
+                  block: str | None = None, customers: list[str] | None = None) -> Request:
+    """The whole history, then the question; given customers, the question and the schema name only them."""
     text = block if block is not None else history_block(profile, desk, history_format)
-    ask_text = question(profile, key)
+    ask_text = question(profile, key, customers)
+    codes = listed_codes(profile, desk)
+    if customers and profile.customers:
+        codes[profile.customers.name] = sorted(customers)
     digest = hashlib.sha256((VERSION + SYSTEM + text).encode("utf-8")).hexdigest()[:32]
     chars = {"system": len(SYSTEM), "stable": len(text), "question": len(ask_text)}
     return Request(
@@ -107,7 +114,7 @@ def build_request(profile: Profile, desk: Desk, key: str, *, history_format: His
         block_chars=chars,
         history_rows=len(desk.history),
         est_tokens=estimate_tokens(sum(chars.values())),
-        codes=listed_codes(profile, desk),
+        codes=codes,
     )
 
 
@@ -179,9 +186,10 @@ def _unreadable(raw: RawAnswer) -> bool:
 
 def find_changes(profile: Profile, desk: Desk, key: str, client: LLMClient, *, effort: str = "low",
                  history_format: HistoryFormat = "csv", block: str | None = None, gate: TokenGate | None = None,
-                 budget: BudgetGuard | None = None) -> tuple[ChangeReport, RawAnswer, Request]:
+                 budget: BudgetGuard | None = None, customers: list[str] | None = None,
+                 ) -> tuple[ChangeReport, RawAnswer, Request]:
     """Ask the whole history where the desk changed how it keys one field; a cut-off or unreadable answer is asked once more."""
-    request = build_request(profile, desk, key, history_format=history_format, block=block)
+    request = build_request(profile, desk, key, history_format=history_format, block=block, customers=customers)
     fmt = {"type": "json_schema", "json_schema": {"name": "changes", "strict": True, "schema": change_schema(profile, request.codes)}}
     reserved = budget.reserved(worst_case_usd(request.est_tokens)) if budget is not None else nullcontext()
     held = gate.held(request.est_tokens) if gate is not None else nullcontext()
