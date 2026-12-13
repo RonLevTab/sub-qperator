@@ -75,7 +75,15 @@ def chunks(profile: Profile, desk: Desk) -> list[list[dict[str, Any]]]:
                 used = 0
             pieces[-1].append(row)
             used += line
-    return [p for p in pieces if p]
+    return [q for p in pieces if p for q in _fitting(profile, desk, p)]
+
+
+def _fitting(profile: Profile, desk: Desk, rows: list[dict[str, Any]]) -> list[list[dict[str, Any]]]:
+    """The piece, halved until each half's request fits, whatever the rows hold."""
+    if len(rows) < 2 or build_request(profile, replace(desk, history=rows), profile.keys[0]).est_tokens <= RETRIEVAL_TOKENS:
+        return [rows]
+    half = len(rows) // 2
+    return _fitting(profile, desk, rows[:half]) + _fitting(profile, desk, rows[half:])
 
 
 def tasks(arm: str, profile: Profile, desk: Desk) -> list[Task]:

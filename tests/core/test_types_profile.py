@@ -62,11 +62,18 @@ def test_base_profile_is_valid() -> None:
         (lambda d: d["tables"][1].update(file="sub/c.csv"), "plain file name"),
         (lambda d: d["tables"][1].update(file="C:c.csv"), "plain file name"),
         (lambda d: d["tables"][1].update(file=".c.csv"), "plain file name"),
+        (lambda d: d.update(watch=["customer_code", "colour"]), "watch names fields the profile does not have: colour"),
     ],
 )
 def test_invalid_profiles_fail_clearly(change, message: str) -> None:
     with pytest.raises(ValidationError, match=message):
         Profile.model_validate(_with(change))
+
+
+def test_watch_takes_the_profiles_fields_or_none(profile: Profile) -> None:
+    assert Profile.model_validate(BASE).watch == []
+    assert Profile.model_validate({**BASE, "watch": ["customer_code"]}).watch == ["customer_code"]
+    assert "department_code" in profile.watch
 
 
 def test_order_model_types_values(profile: Profile) -> None:

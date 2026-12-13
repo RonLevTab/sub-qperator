@@ -102,6 +102,24 @@ def paired(run: str) -> list[list[Any]]:
     return rows
 
 
+CHANGE_ARMS = {"whole": "The whole desk, one request per field", "chunks": "128k pieces, customers kept whole",
+               "bm25": "Search, filled to 128k"}
+
+
+def changes_table() -> dict[str, Any] | None:
+    """What changed (bench.changes): the planted habit changes each arm found."""
+    path = ROOT / "results" / "changes.json"
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    rows = [[CHANGE_ARMS.get(r["arm"], r["arm"]), r["requests"], f"{r['matched']} of {r['planted']} ({r['recall']:.0%})",
+             f"{r['precision']:.0%}", f"{r['new_value_right']:.0%}", f"{r['day_within_14']:.0%}", f"${r['cost_usd']:.2f}"]
+            for r in data["arms"]]
+    return {"id": "changes", "title": f"What changed: the {data['planted']} habit changes planted in the desk, found",
+            "columns": ["Savant reads", "Requests", "Found", "Precision", "New value right", "Day within 14 days",
+                        "Cost at list price"], "rows": rows}
+
+
 def summary(runs: dict[str, dict[str, Any]], tokens: dict[str, float], method: str) -> dict[str, Any]:
     names = dict(ARMS)
     present = [arm for arm, _ in ARMS if arm in runs]
@@ -133,6 +151,15 @@ def summary(runs: dict[str, dict[str, Any]], tokens: dict[str, float], method: s
         paired_rows = paired(f["run"])
     else:
         shown = []
+    tables = [
+        {"id": "arms", "title": "Every arm on the same mails", "columns": ["Arm", "Tokens", "Habit fields", "Stated fields", "Ready", "Mandatory right", "Wrong fills /100", "p50", "Cost / order"], "rows": overview_rows},
+        {"id": "paired", "title": f"{names.get(method, method)} against each arm, paired by mail", "columns": ["Against", "Habit points", "95% interval", "Ready only it / only other", "McNemar p"], "rows": paired_rows},
+        {"id": "challenges", "title": "Habit fields right, by what makes an order hard", "columns": ["Tag", "Orders", *(names[a] for a in shown)], "rows": tag_rows},
+        {"id": "fields", "title": f"{names.get(method, method)}, field by field (* mandatory)", "columns": ["Field", "Right", "Wrong", "Empty", "Spurious", "Rate"], "rows": field_rows},
+    ]
+    changes = changes_table()
+    if changes is not None:
+        tables.insert(0, changes)
     return {
         "headline": headline,
         "charts": [
@@ -141,12 +168,7 @@ def summary(runs: dict[str, dict[str, Any]], tokens: dict[str, float], method: s
             {"id": "ready", "kind": "bar", "title": "Orders ready as they are", "y_format": "percent",
              "categories": [names[a] for a in present], "series": [{"name": "ready", "values": [runs[a]["ready"]["rate"] for a in present]}]},
         ],
-        "tables": [
-            {"id": "arms", "title": "Every arm on the same mails", "columns": ["Arm", "Tokens", "Habit fields", "Stated fields", "Ready", "Mandatory right", "Wrong fills /100", "p50", "Cost / order"], "rows": overview_rows},
-            {"id": "paired", "title": f"{names.get(method, method)} against each arm, paired by mail", "columns": ["Against", "Habit points", "95% interval", "Ready only it / only other", "McNemar p"], "rows": paired_rows},
-            {"id": "challenges", "title": "Habit fields right, by what makes an order hard", "columns": ["Tag", "Orders", *(names[a] for a in shown)], "rows": tag_rows},
-            {"id": "fields", "title": f"{names.get(method, method)}, field by field (* mandatory)", "columns": ["Field", "Right", "Wrong", "Empty", "Spurious", "Rate"], "rows": field_rows},
-        ],
+        "tables": tables,
     }
 
 
