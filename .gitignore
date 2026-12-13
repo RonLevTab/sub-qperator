@@ -2,7 +2,7 @@
 .venv/
 __pycache__/
 *.pyc
-runs/
+/runs/
 data/generated/
 .pytest_cache/
 var/

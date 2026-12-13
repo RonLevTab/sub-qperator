@@ -1,0 +1,1170 @@
+{
+ "orders": 56,
+ "orders_read": 56,
+ "others": 60,
+ "others_set_aside": 59,
+ "latency_ms_p50": 1539.5,
+ "latency_ms_p95": 1975,
+ "results": [
+  {
+   "mail": "dev-001.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9981953303019205,
+   "order_probability": 0.9988063789787702,
+   "latency_ms": 1680
+  },
+  {
+   "mail": "dev-002.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9969752728939056,
+   "order_probability": 0.9977457190980203,
+   "latency_ms": 1777
+  },
+  {
+   "mail": "dev-003.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9988748629887899,
+   "order_probability": 0.9993017691012938,
+   "latency_ms": 1779
+  },
+  {
+   "mail": "dev-004.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9993821481863657,
+   "order_probability": 0.999688285330194,
+   "latency_ms": 1770
+  },
+  {
+   "mail": "dev-005.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9995003640651703,
+   "order_probability": 0.9997018936846871,
+   "latency_ms": 1776
+  },
+  {
+   "mail": "dev-006.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9971702595551809,
+   "order_probability": 0.9988011256791651,
+   "latency_ms": 1771
+  },
+  {
+   "mail": "dev-007.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.986824631690979,
+   "order_probability": 0.9901827605208382,
+   "latency_ms": 1771
+  },
+  {
+   "mail": "dev-008.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9994399348894755,
+   "order_probability": 0.999703059263993,
+   "latency_ms": 1763
+  },
+  {
+   "mail": "dev-009.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9993140697479248,
+   "order_probability": 0.999603157499223,
+   "latency_ms": 1640
+  },
+  {
+   "mail": "dev-010.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9611753324667612,
+   "order_probability": 0.9680999448755756,
+   "latency_ms": 1391
+  },
+  {
+   "mail": "dev-011.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9980984628200531,
+   "order_probability": 0.998813820828218,
+   "latency_ms": 1380
+  },
+  {
+   "mail": "dev-012.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.998131146033605,
+   "order_probability": 0.9988155046885367,
+   "latency_ms": 1384
+  },
+  {
+   "mail": "dev-013.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.993103007475535,
+   "order_probability": 0.9962425518315285,
+   "latency_ms": 1450
+  },
+  {
+   "mail": "dev-014.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.997432698806127,
+   "order_probability": 0.9985707987216301,
+   "latency_ms": 1433
+  },
+  {
+   "mail": "dev-015.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9986464281876882,
+   "order_probability": 0.9994397533591837,
+   "latency_ms": 1419
+  },
+  {
+   "mail": "dev-016.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9903953770796458,
+   "order_probability": 0.9934522191761062,
+   "latency_ms": 1377
+  },
+  {
+   "mail": "dev-017.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9991384843985239,
+   "order_probability": 0.9995283105236012,
+   "latency_ms": 826
+  },
+  {
+   "mail": "dev-018.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9985590179761251,
+   "order_probability": 0.9992297678545583,
+   "latency_ms": 1730
+  },
+  {
+   "mail": "dev-019.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9988676309585571,
+   "order_probability": 0.9992378969036508,
+   "latency_ms": 1359
+  },
+  {
+   "mail": "dev-020.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9926669299602509,
+   "order_probability": 0.995243469486013,
+   "latency_ms": 1274
+  },
+  {
+   "mail": "dev-021.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9806588391462961,
+   "order_probability": 0.9845096579520032,
+   "latency_ms": 1410
+  },
+  {
+   "mail": "dev-022.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.946032295624415,
+   "order_probability": 0.9894235320389271,
+   "latency_ms": 1399
+  },
+  {
+   "mail": "dev-023.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9474741121133169,
+   "order_probability": 0.9576724867802113,
+   "latency_ms": 1382
+  },
+  {
+   "mail": "dev-024.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9881674945354462,
+   "order_probability": 0.9911950413370505,
+   "latency_ms": 1606
+  },
+  {
+   "mail": "dev-025.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9993925789992014,
+   "order_probability": 0.9996613027906278,
+   "latency_ms": 1584
+  },
+  {
+   "mail": "dev-026.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9395537873109182,
+   "order_probability": 0.9496031031012535,
+   "latency_ms": 1372
+  },
+  {
+   "mail": "dev-027.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9966830015182495,
+   "order_probability": 0.9981265112874098,
+   "latency_ms": 1501
+  },
+  {
+   "mail": "dev-028.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9978823363780975,
+   "order_probability": 0.9989967246656306,
+   "latency_ms": 1599
+  },
+  {
+   "mail": "dev-029.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9335662225882212,
+   "order_probability": 0.9458355749957263,
+   "latency_ms": 1595
+  },
+  {
+   "mail": "dev-030.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9980707168579102,
+   "order_probability": 0.998764355230378,
+   "latency_ms": 1592
+  },
+  {
+   "mail": "dev-031.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9980352520942688,
+   "order_probability": 0.9987787639838643,
+   "latency_ms": 1518
+  },
+  {
+   "mail": "dev-032.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.998732308546702,
+   "order_probability": 0.999465573055204,
+   "latency_ms": 1605
+  },
+  {
+   "mail": "dev-033.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9984448353449503,
+   "order_probability": 0.9990810351446271,
+   "latency_ms": 1448
+  },
+  {
+   "mail": "dev-034.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9992706080277761,
+   "order_probability": 0.9995972367032664,
+   "latency_ms": 1427
+  },
+  {
+   "mail": "dev-035.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9905537863572439,
+   "order_probability": 0.9927029698737897,
+   "latency_ms": 1444
+  },
+  {
+   "mail": "dev-036.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.997491180896759,
+   "order_probability": 0.9983854874153621,
+   "latency_ms": 1621
+  },
+  {
+   "mail": "dev-037.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.995684285958608,
+   "order_probability": 0.9966046162007842,
+   "latency_ms": 1254
+  },
+  {
+   "mail": "dev-038.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9749354521433512,
+   "order_probability": 0.9791353211039677,
+   "latency_ms": 1487
+  },
+  {
+   "mail": "dev-039.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9943737586339315,
+   "order_probability": 0.9983456069603562,
+   "latency_ms": 1473
+  },
+  {
+   "mail": "dev-040.eml",
+   "want": "order",
+   "label": "bench_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9989455143610636,
+   "order_probability": 0.9994899263838306,
+   "latency_ms": 1373
+  },
+  {
+   "mail": "t000.eml",
+   "want": "not_order",
+   "label": "quote_request",
+   "got": "not_order",
+   "category": "quote_request",
+   "confidence": 0.9991309742132822,
+   "order_probability": 0.0005610653461189941,
+   "latency_ms": 1449
+  },
+  {
+   "mail": "t001.eml",
+   "want": "not_order",
+   "label": "quote_request",
+   "got": "not_order",
+   "category": "quote_request",
+   "confidence": 0.9993365307648977,
+   "order_probability": 0.00042078023034264334,
+   "latency_ms": 1321
+  },
+  {
+   "mail": "t002.eml",
+   "want": "not_order",
+   "label": "quote_request",
+   "got": "not_order",
+   "category": "quote_request",
+   "confidence": 0.9995849927266439,
+   "order_probability": 0.0002723348297877237,
+   "latency_ms": 1712
+  },
+  {
+   "mail": "t003.eml",
+   "want": "not_order",
+   "label": "quote_request",
+   "got": "not_order",
+   "category": "quote_request",
+   "confidence": 0.9996646145979563,
+   "order_probability": 0.00021490271319635212,
+   "latency_ms": 1715
+  },
+  {
+   "mail": "t004.eml",
+   "want": "not_order",
+   "label": "quote_request",
+   "got": "not_order",
+   "category": "quote_request",
+   "confidence": 0.9993037780125936,
+   "order_probability": 0.0004720063352579018,
+   "latency_ms": 1394
+  },
+  {
+   "mail": "t005.eml",
+   "want": "not_order",
+   "label": "quote_request",
+   "got": "not_order",
+   "category": "quote_request",
+   "confidence": 0.9994635780652364,
+   "order_probability": 0.0003619093131419504,
+   "latency_ms": 1554
+  },
+  {
+   "mail": "t006.eml",
+   "want": "not_order",
+   "label": "quote_request",
+   "got": "not_order",
+   "category": "quote_request",
+   "confidence": 0.9994574586550394,
+   "order_probability": 0.00036552780511556193,
+   "latency_ms": 1567
+  },
+  {
+   "mail": "t007.eml",
+   "want": "not_order",
+   "label": "quote_request",
+   "got": "not_order",
+   "category": "quote_request",
+   "confidence": 0.9994324247042338,
+   "order_probability": 0.00037492318733711727,
+   "latency_ms": 1469
+  },
+  {
+   "mail": "t008.eml",
+   "want": "not_order",
+   "label": "quote_request",
+   "got": "not_order",
+   "category": "quote_request",
+   "confidence": 0.9995773434638977,
+   "order_probability": 0.0002740655527304625,
+   "latency_ms": 1437
+  },
+  {
+   "mail": "t009.eml",
+   "want": "not_order",
+   "label": "quote_request",
+   "got": "not_order",
+   "category": "quote_request",
+   "confidence": 0.9995514750480652,
+   "order_probability": 0.00030082535340625327,
+   "latency_ms": 1650
+  },
+  {
+   "mail": "t010.eml",
+   "want": "not_order",
+   "label": "quote_request",
+   "got": "not_order",
+   "category": "quote_request",
+   "confidence": 0.9994921584924062,
+   "order_probability": 0.0003562632355169626,
+   "latency_ms": 1330
+  },
+  {
+   "mail": "t011.eml",
+   "want": "not_order",
+   "label": "quote_request",
+   "got": "not_order",
+   "category": "quote_request",
+   "confidence": 0.9994683762391409,
+   "order_probability": 0.00036358547913550865,
+   "latency_ms": 1499
+  },
+  {
+   "mail": "t012.eml",
+   "want": "not_order",
+   "label": "invoice_or_payment",
+   "got": "not_order",
+   "category": "invoice_or_payment",
+   "confidence": 0.9995380540688833,
+   "order_probability": 0.00016000304094632156,
+   "latency_ms": 1494
+  },
+  {
+   "mail": "t013.eml",
+   "want": "not_order",
+   "label": "invoice_or_payment",
+   "got": "not_order",
+   "category": "invoice_or_payment",
+   "confidence": 0.9996605813503265,
+   "order_probability": 0.00012864790460298536,
+   "latency_ms": 1476
+  },
+  {
+   "mail": "t014.eml",
+   "want": "not_order",
+   "label": "invoice_or_payment",
+   "got": "not_order",
+   "category": "invoice_or_payment",
+   "confidence": 0.999256561199824,
+   "order_probability": 7.814818127371836e-05,
+   "latency_ms": 1459
+  },
+  {
+   "mail": "t015.eml",
+   "want": "not_order",
+   "label": "invoice_or_payment",
+   "got": "not_order",
+   "category": "invoice_or_payment",
+   "confidence": 0.9993176857630411,
+   "order_probability": 7.640617150173057e-05,
+   "latency_ms": 1259
+  },
+  {
+   "mail": "t016.eml",
+   "want": "not_order",
+   "label": "invoice_or_payment",
+   "got": "not_order",
+   "category": "invoice_or_payment",
+   "confidence": 0.9993572533130646,
+   "order_probability": 6.496341666206717e-05,
+   "latency_ms": 1259
+  },
+  {
+   "mail": "t017.eml",
+   "want": "not_order",
+   "label": "invoice_or_payment",
+   "got": "not_order",
+   "category": "invoice_or_payment",
+   "confidence": 0.9996370077133179,
+   "order_probability": 4.5529021008405834e-05,
+   "latency_ms": 1370
+  },
+  {
+   "mail": "t018.eml",
+   "want": "not_order",
+   "label": "invoice_or_payment",
+   "got": "not_order",
+   "category": "invoice_or_payment",
+   "confidence": 0.9994211594263712,
+   "order_probability": 0.00018800391990225762,
+   "latency_ms": 1421
+  },
+  {
+   "mail": "t019.eml",
+   "want": "not_order",
+   "label": "invoice_or_payment",
+   "got": "not_order",
+   "category": "invoice_or_payment",
+   "confidence": 0.9991015593210856,
+   "order_probability": 0.0003320672258269042,
+   "latency_ms": 1424
+  },
+  {
+   "mail": "t020.eml",
+   "want": "not_order",
+   "label": "invoice_or_payment",
+   "got": "not_order",
+   "category": "invoice_or_payment",
+   "confidence": 0.8561321099599203,
+   "order_probability": 0.005528022302314639,
+   "latency_ms": 1499
+  },
+  {
+   "mail": "t021.eml",
+   "want": "not_order",
+   "label": "invoice_or_payment",
+   "got": "not_order",
+   "category": "invoice_or_payment",
+   "confidence": 0.8133659164110819,
+   "order_probability": 0.004649361362680793,
+   "latency_ms": 1464
+  },
+  {
+   "mail": "t022.eml",
+   "want": "not_order",
+   "label": "status_question",
+   "got": "not_order",
+   "category": "status_question",
+   "confidence": 0.9996619721253713,
+   "order_probability": 0.00016865598809090443,
+   "latency_ms": 1414
+  },
+  {
+   "mail": "t023.eml",
+   "want": "not_order",
+   "label": "status_question",
+   "got": "not_order",
+   "category": "status_question",
+   "confidence": 0.9996492465337118,
+   "order_probability": 0.00016774361210991628,
+   "latency_ms": 1418
+  },
+  {
+   "mail": "t024.eml",
+   "want": "not_order",
+   "label": "status_question",
+   "got": "not_order",
+   "category": "status_question",
+   "confidence": 0.9992352823416392,
+   "order_probability": 0.00046782363642705604,
+   "latency_ms": 1477
+  },
+  {
+   "mail": "t025.eml",
+   "want": "not_order",
+   "label": "status_question",
+   "got": "not_order",
+   "category": "status_question",
+   "confidence": 0.9989516337712606,
+   "order_probability": 0.0006444096798077226,
+   "latency_ms": 1362
+  },
+  {
+   "mail": "t026.eml",
+   "want": "not_order",
+   "label": "status_question",
+   "got": "not_order",
+   "category": "status_question",
+   "confidence": 0.9996207356452942,
+   "order_probability": 0.00018380952315055765,
+   "latency_ms": 1651
+  },
+  {
+   "mail": "t027.eml",
+   "want": "not_order",
+   "label": "status_question",
+   "got": "not_order",
+   "category": "status_question",
+   "confidence": 0.999639093875885,
+   "order_probability": 0.00017737496818881482,
+   "latency_ms": 1379
+  },
+  {
+   "mail": "t028.eml",
+   "want": "not_order",
+   "label": "status_question",
+   "got": "not_order",
+   "category": "status_question",
+   "confidence": 0.9994717140992483,
+   "order_probability": 0.0002924946093116887,
+   "latency_ms": 1446
+  },
+  {
+   "mail": "t029.eml",
+   "want": "not_order",
+   "label": "status_question",
+   "got": "not_order",
+   "category": "status_question",
+   "confidence": 0.9996583561102549,
+   "order_probability": 0.00018180600091000088,
+   "latency_ms": 1439
+  },
+  {
+   "mail": "t030.eml",
+   "want": "not_order",
+   "label": "status_question",
+   "got": "not_order",
+   "category": "status_question",
+   "confidence": 0.9997522334257761,
+   "order_probability": 0.0001262721089005936,
+   "latency_ms": 1525
+  },
+  {
+   "mail": "t031.eml",
+   "want": "not_order",
+   "label": "status_question",
+   "got": "not_order",
+   "category": "status_question",
+   "confidence": 0.9997594654560089,
+   "order_probability": 0.00012139919635956176,
+   "latency_ms": 1497
+  },
+  {
+   "mail": "t032.eml",
+   "want": "not_order",
+   "label": "status_question",
+   "got": "not_order",
+   "category": "status_question",
+   "confidence": 0.9901119371255239,
+   "order_probability": 0.005509695503860712,
+   "latency_ms": 1370
+  },
+  {
+   "mail": "t033.eml",
+   "want": "not_order",
+   "label": "status_question",
+   "got": "not_order",
+   "category": "status_question",
+   "confidence": 0.994933545589447,
+   "order_probability": 0.003049934282898903,
+   "latency_ms": 1238
+  },
+  {
+   "mail": "t034.eml",
+   "want": "not_order",
+   "label": "newsletter_or_marketing",
+   "got": "not_order",
+   "category": "newsletter_or_marketing",
+   "confidence": 0.9986670811971029,
+   "order_probability": 0.00010007534001488239,
+   "latency_ms": 1631
+  },
+  {
+   "mail": "t035.eml",
+   "want": "not_order",
+   "label": "newsletter_or_marketing",
+   "got": "not_order",
+   "category": "newsletter_or_marketing",
+   "confidence": 0.9983627100785574,
+   "order_probability": 0.00011019596058758907,
+   "latency_ms": 1616
+  },
+  {
+   "mail": "t036.eml",
+   "want": "not_order",
+   "label": "newsletter_or_marketing",
+   "got": "not_order",
+   "category": "newsletter_or_marketing",
+   "confidence": 0.9975571036338806,
+   "order_probability": 0.0001886760292109102,
+   "latency_ms": 1740
+  },
+  {
+   "mail": "t037.eml",
+   "want": "not_order",
+   "label": "newsletter_or_marketing",
+   "got": "not_order",
+   "category": "newsletter_or_marketing",
+   "confidence": 0.9980458915233612,
+   "order_probability": 0.0001459964769310318,
+   "latency_ms": 1474
+  },
+  {
+   "mail": "t038.eml",
+   "want": "not_order",
+   "label": "newsletter_or_marketing",
+   "got": "not_order",
+   "category": "newsletter_or_marketing",
+   "confidence": 0.7001434763272604,
+   "order_probability": 0.0015709141734987497,
+   "latency_ms": 1598
+  },
+  {
+   "mail": "t039.eml",
+   "want": "not_order",
+   "label": "newsletter_or_marketing",
+   "got": "not_order",
+   "category": "newsletter_or_marketing",
+   "confidence": 0.6732209225495657,
+   "order_probability": 0.0016190165770240128,
+   "latency_ms": 1630
+  },
+  {
+   "mail": "t040.eml",
+   "want": "not_order",
+   "label": "newsletter_or_marketing",
+   "got": "not_order",
+   "category": "newsletter_or_marketing",
+   "confidence": 0.9982742567857107,
+   "order_probability": 0.00015624093430233188,
+   "latency_ms": 1396
+  },
+  {
+   "mail": "t041.eml",
+   "want": "not_order",
+   "label": "newsletter_or_marketing",
+   "got": "not_order",
+   "category": "newsletter_or_marketing",
+   "confidence": 0.9987607498963674,
+   "order_probability": 0.0001237264441442676,
+   "latency_ms": 1755
+  },
+  {
+   "mail": "t042.eml",
+   "want": "not_order",
+   "label": "other",
+   "got": "not_order",
+   "category": "other",
+   "confidence": 0.9974828362464905,
+   "order_probability": 0.000318165824864991,
+   "latency_ms": 1494
+  },
+  {
+   "mail": "t043.eml",
+   "want": "not_order",
+   "label": "other",
+   "got": "not_order",
+   "category": "other",
+   "confidence": 0.9971783955891927,
+   "order_probability": 0.0003800947160925716,
+   "latency_ms": 1476
+  },
+  {
+   "mail": "t044.eml",
+   "want": "not_order",
+   "label": "other",
+   "got": "not_order",
+   "category": "other",
+   "confidence": 0.9996481339136759,
+   "order_probability": 0.00013524424866773188,
+   "latency_ms": 1471
+  },
+  {
+   "mail": "t045.eml",
+   "want": "not_order",
+   "label": "other",
+   "got": "not_order",
+   "category": "other",
+   "confidence": 0.9995440344015757,
+   "order_probability": 0.00022250072652241215,
+   "latency_ms": 1601
+  },
+  {
+   "mail": "t046.eml",
+   "want": "not_order",
+   "label": "other",
+   "got": "not_order",
+   "category": "other",
+   "confidence": 0.7546197175979614,
+   "order_probability": 0.14780546072870493,
+   "latency_ms": 1702
+  },
+  {
+   "mail": "t047.eml",
+   "want": "not_order",
+   "label": "other",
+   "got": "order",
+   "category": "other",
+   "confidence": 0.41299675901730853,
+   "order_probability": 0.41996369883418083,
+   "latency_ms": 1729
+  },
+  {
+   "mail": "t048.eml",
+   "want": "not_order",
+   "label": "other",
+   "got": "not_order",
+   "category": "other",
+   "confidence": 0.7168937623500824,
+   "order_probability": 0.08350189588963985,
+   "latency_ms": 1735
+  },
+  {
+   "mail": "t049.eml",
+   "want": "not_order",
+   "label": "other",
+   "got": "not_order",
+   "category": "other",
+   "confidence": 0.6455086171627045,
+   "order_probability": 0.07286801375448704,
+   "latency_ms": 1700
+  },
+  {
+   "mail": "t050.eml",
+   "want": "not_order",
+   "label": "other",
+   "got": "not_order",
+   "category": "other",
+   "confidence": 0.9699798425038656,
+   "order_probability": 0.01464555086567998,
+   "latency_ms": 1633
+  },
+  {
+   "mail": "t051.eml",
+   "want": "not_order",
+   "label": "other",
+   "got": "not_order",
+   "category": "other",
+   "confidence": 0.9730896850426992,
+   "order_probability": 0.013845476321876049,
+   "latency_ms": 1632
+  },
+  {
+   "mail": "t052.eml",
+   "want": "not_order",
+   "label": "other",
+   "got": "not_order",
+   "category": "other",
+   "confidence": 0.7617219885190328,
+   "order_probability": 0.012728340923786163,
+   "latency_ms": 1633
+  },
+  {
+   "mail": "t053.eml",
+   "want": "not_order",
+   "label": "other",
+   "got": "not_order",
+   "category": "other",
+   "confidence": 0.6651490032672882,
+   "order_probability": 0.012980953324586153,
+   "latency_ms": 1841
+  },
+  {
+   "mail": "t054.eml",
+   "want": "not_order",
+   "label": "other",
+   "got": "not_order",
+   "category": "other",
+   "confidence": 0.9616902669270834,
+   "order_probability": 0.018408753210678697,
+   "latency_ms": 1744
+  },
+  {
+   "mail": "t055.eml",
+   "want": "not_order",
+   "label": "other",
+   "got": "not_order",
+   "category": "other",
+   "confidence": 0.9650905032952627,
+   "order_probability": 0.012570617953315377,
+   "latency_ms": 1702
+  },
+  {
+   "mail": "t056.eml",
+   "want": "not_order",
+   "label": "other",
+   "got": "not_order",
+   "category": "other",
+   "confidence": 0.9963340560595194,
+   "order_probability": 0.00024228456459240988,
+   "latency_ms": 1654
+  },
+  {
+   "mail": "t057.eml",
+   "want": "not_order",
+   "label": "other",
+   "got": "not_order",
+   "category": "other",
+   "confidence": 0.9962727228800455,
+   "order_probability": 0.00022865203209221363,
+   "latency_ms": 1773
+  },
+  {
+   "mail": "t058.eml",
+   "want": "not_order",
+   "label": "other",
+   "got": "not_order",
+   "category": "newsletter_or_marketing",
+   "confidence": 0.596508135398229,
+   "order_probability": 0.006721180863678455,
+   "latency_ms": 1478
+  },
+  {
+   "mail": "t059.eml",
+   "want": "not_order",
+   "label": "other",
+   "got": "not_order",
+   "category": "newsletter_or_marketing",
+   "confidence": 0.5943917234738668,
+   "order_probability": 0.006042075343430042,
+   "latency_ms": 1601
+  },
+  {
+   "mail": "t060.eml",
+   "want": "order",
+   "label": "order_change",
+   "got": "order",
+   "category": "order_change",
+   "confidence": 0.9996468822161356,
+   "order_probability": 0.9998515494953608,
+   "latency_ms": 1471
+  },
+  {
+   "mail": "t061.eml",
+   "want": "order",
+   "label": "order_change",
+   "got": "order",
+   "category": "order_change",
+   "confidence": 0.999624768892924,
+   "order_probability": 0.9998453465814237,
+   "latency_ms": 1761
+  },
+  {
+   "mail": "t062.eml",
+   "want": "order",
+   "label": "order_change",
+   "got": "order",
+   "category": "order_change",
+   "confidence": 0.9997448623180389,
+   "order_probability": 0.9998877130637993,
+   "latency_ms": 1760
+  },
+  {
+   "mail": "t063.eml",
+   "want": "order",
+   "label": "order_change",
+   "got": "order",
+   "category": "order_change",
+   "confidence": 0.9997461140155792,
+   "order_probability": 0.9999006492289482,
+   "latency_ms": 1907
+  },
+  {
+   "mail": "t064.eml",
+   "want": "order",
+   "label": "order_change",
+   "got": "order",
+   "category": "order_change",
+   "confidence": 0.9995685815811157,
+   "order_probability": 0.9998563607077813,
+   "latency_ms": 1742
+  },
+  {
+   "mail": "t065.eml",
+   "want": "order",
+   "label": "order_change",
+   "got": "order",
+   "category": "order_change",
+   "confidence": 0.9993369479974111,
+   "order_probability": 0.9997894440894015,
+   "latency_ms": 1753
+  },
+  {
+   "mail": "t066.eml",
+   "want": "order",
+   "label": "order_change",
+   "got": "order",
+   "category": "order_change",
+   "confidence": 0.9994783898194631,
+   "order_probability": 0.9997834632376907,
+   "latency_ms": 1997
+  },
+  {
+   "mail": "t067.eml",
+   "want": "order",
+   "label": "order_change",
+   "got": "order",
+   "category": "order_change",
+   "confidence": 0.9996165633201599,
+   "order_probability": 0.999847871979,
+   "latency_ms": 1993
+  },
+  {
+   "mail": "t068.eml",
+   "want": "order",
+   "label": "transport_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9954085648059845,
+   "order_probability": 0.997637438820675,
+   "latency_ms": 1975
+  },
+  {
+   "mail": "t069.eml",
+   "want": "order",
+   "label": "transport_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9948192238807678,
+   "order_probability": 0.9974274632986635,
+   "latency_ms": 1675
+  },
+  {
+   "mail": "t070.eml",
+   "want": "order",
+   "label": "transport_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9688672920068105,
+   "order_probability": 0.9867695653811097,
+   "latency_ms": 2338
+  },
+  {
+   "mail": "t071.eml",
+   "want": "order",
+   "label": "transport_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9506943821907043,
+   "order_probability": 0.9786403011530638,
+   "latency_ms": 1660
+  },
+  {
+   "mail": "t072.eml",
+   "want": "order",
+   "label": "transport_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9936736424763998,
+   "order_probability": 0.9959051243495196,
+   "latency_ms": 1875
+  },
+  {
+   "mail": "t073.eml",
+   "want": "order",
+   "label": "transport_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9935843547185262,
+   "order_probability": 0.9955947293201461,
+   "latency_ms": 2215
+  },
+  {
+   "mail": "t074.eml",
+   "want": "order",
+   "label": "transport_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9982078472773234,
+   "order_probability": 0.9992048906278796,
+   "latency_ms": 2060
+  },
+  {
+   "mail": "t075.eml",
+   "want": "order",
+   "label": "transport_order",
+   "got": "order",
+   "category": "transport_order",
+   "confidence": 0.9966168701648712,
+   "order_probability": 0.9986345372162759,
+   "latency_ms": 2054
+  }
+ ]
+}

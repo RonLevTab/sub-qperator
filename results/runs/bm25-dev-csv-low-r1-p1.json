@@ -1,0 +1,342 @@
+{
+ "mails": 40,
+ "orders": 40,
+ "failed": 0,
+ "missed_orders": 0,
+ "extra_orders": 0,
+ "order_count_right": 40,
+ "fields": {
+  "customer_code": {
+   "right": 40,
+   "wrong": 0,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 40,
+   "rate": 1.0,
+   "mandatory": true
+  },
+  "invoice_party_code": {
+   "right": 40,
+   "wrong": 0,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 40,
+   "rate": 1.0,
+   "mandatory": true
+  },
+  "customer_reference": {
+   "right": 35,
+   "wrong": 0,
+   "empty": 0,
+   "spurious": 1,
+   "na": 4,
+   "scored": 35,
+   "rate": 1.0,
+   "mandatory": true
+  },
+  "office_code": {
+   "right": 40,
+   "wrong": 0,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 40,
+   "rate": 1.0,
+   "mandatory": true
+  },
+  "department_code": {
+   "right": 38,
+   "wrong": 2,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 40,
+   "rate": 0.95,
+   "mandatory": true
+  },
+  "load_indicator": {
+   "right": 40,
+   "wrong": 0,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 40,
+   "rate": 1.0,
+   "mandatory": true
+  },
+  "equipment_type": {
+   "right": 39,
+   "wrong": 1,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 40,
+   "rate": 0.975,
+   "mandatory": true
+  },
+  "load_site_code": {
+   "right": 38,
+   "wrong": 2,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 40,
+   "rate": 0.95,
+   "mandatory": true
+  },
+  "load_date": {
+   "right": 39,
+   "wrong": 0,
+   "empty": 0,
+   "spurious": 0,
+   "na": 1,
+   "scored": 39,
+   "rate": 1.0,
+   "mandatory": true
+  },
+  "load_time": {
+   "right": 32,
+   "wrong": 1,
+   "empty": 1,
+   "spurious": 3,
+   "na": 3,
+   "scored": 34,
+   "rate": 0.9411764705882353,
+   "mandatory": false
+  },
+  "load_reference": {
+   "right": 30,
+   "wrong": 2,
+   "empty": 0,
+   "spurious": 1,
+   "na": 7,
+   "scored": 32,
+   "rate": 0.9375,
+   "mandatory": true
+  },
+  "unload_site_code": {
+   "right": 37,
+   "wrong": 3,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 40,
+   "rate": 0.925,
+   "mandatory": true
+  },
+  "unload_date": {
+   "right": 16,
+   "wrong": 0,
+   "empty": 0,
+   "spurious": 0,
+   "na": 24,
+   "scored": 16,
+   "rate": 1.0,
+   "mandatory": true
+  },
+  "unload_time": {
+   "right": 25,
+   "wrong": 1,
+   "empty": 0,
+   "spurious": 3,
+   "na": 11,
+   "scored": 26,
+   "rate": 0.9615384615384616,
+   "mandatory": false
+  },
+  "unload_reference": {
+   "right": 20,
+   "wrong": 1,
+   "empty": 0,
+   "spurious": 1,
+   "na": 18,
+   "scored": 21,
+   "rate": 0.9523809523809523,
+   "mandatory": false
+  },
+  "goods_description": {
+   "right": 30,
+   "wrong": 10,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 40,
+   "rate": 0.75,
+   "mandatory": true
+  },
+  "product_group": {
+   "right": 40,
+   "wrong": 0,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 40,
+   "rate": 1.0,
+   "mandatory": false
+  },
+  "package_type": {
+   "right": 38,
+   "wrong": 2,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 40,
+   "rate": 0.95,
+   "mandatory": false
+  },
+  "package_count": {
+   "right": 36,
+   "wrong": 2,
+   "empty": 2,
+   "spurious": 0,
+   "na": 0,
+   "scored": 40,
+   "rate": 0.9,
+   "mandatory": false
+  },
+  "gross_weight_kg": {
+   "right": 33,
+   "wrong": 6,
+   "empty": 1,
+   "spurious": 0,
+   "na": 0,
+   "scored": 40,
+   "rate": 0.825,
+   "mandatory": true
+  },
+  "loading_meters": {
+   "right": 39,
+   "wrong": 0,
+   "empty": 1,
+   "spurious": 0,
+   "na": 0,
+   "scored": 40,
+   "rate": 0.975,
+   "mandatory": false
+  }
+ },
+ "habit_accuracy": {
+  "value": 0.9210526315789473,
+  "lo": 0.8896713615023474,
+  "hi": 0.9477434679334917
+ },
+ "stated_accuracy": {
+  "value": 0.9870967741935484,
+  "lo": 0.97,
+  "hi": 1.0
+ },
+ "all_core_accuracy": {
+  "value": 0.95,
+  "lo": 0.9315789473684211,
+  "hi": 0.9671052631578947
+ },
+ "hours_accuracy": {
+  "value": 0.8875,
+  "lo": 0.8125,
+  "hi": 0.95
+ },
+ "ready": {
+  "count": 17,
+  "rate": 0.425,
+  "wilson": [
+   0.28509168524815875,
+   0.5780519956394001
+  ]
+ },
+ "one_two_edits": 20,
+ "three_plus_edits": 3,
+ "pushable": {
+  "count": 18,
+  "rate": 0.45,
+  "wilson": [
+   0.30705075280944694,
+   0.6017117011155924
+  ]
+ },
+ "wrong_fills_per_100": 85.0,
+ "invented_dates_per_100": 0.0,
+ "challenges": {
+  "ambiguous_site": {
+   "n": 6,
+   "habit_accuracy": 0.9661016949152542,
+   "ready": 0.6666666666666666
+  },
+  "date_is_week": {
+   "n": 1,
+   "habit_accuracy": 0.875,
+   "ready": 0.0
+  },
+  "drifted_habit": {
+   "n": 11,
+   "habit_accuracy": 0.9736842105263158,
+   "ready": 0.7272727272727273
+  },
+  "mail_overrides_habit": {
+   "n": 5,
+   "habit_accuracy": 0.9375,
+   "ready": 0.4
+  },
+  "new_lane": {
+   "n": 4,
+   "habit_accuracy": 0.8260869565217391,
+   "ready": 0.25
+  },
+  "old_lane": {
+   "n": 14,
+   "habit_accuracy": 0.9230769230769231,
+   "ready": 0.35714285714285715
+  },
+  "principal_unnamed": {
+   "n": 4,
+   "habit_accuracy": 0.9302325581395349,
+   "ready": 0.25
+  },
+  "quoted_stale_order": {
+   "n": 3,
+   "habit_accuracy": 0.9642857142857143,
+   "ready": 0.6666666666666666
+  },
+  "reference_shape": {
+   "n": 11,
+   "habit_accuracy": 0.8648648648648649,
+   "ready": 0.36363636363636365
+  },
+  "relative_date": {
+   "n": 8,
+   "habit_accuracy": 0.925,
+   "ready": 0.625
+  },
+  "sender_not_customer": {
+   "n": 13,
+   "habit_accuracy": 0.9402985074626866,
+   "ready": 0.46153846153846156
+  }
+ },
+ "flags": {
+  "required_empty": 37,
+  "empty_with_source": 22,
+  "bad_format": 4,
+  "orders_disagree": 4
+ },
+ "latency_s": {
+  "p50": 85.604,
+  "p95": 228.755
+ },
+ "mean_prompt_tokens": 99945.6,
+ "mean_cached_tokens": 71430.4,
+ "mean_completion_tokens": 8631.45,
+ "mean_reasoning_tokens": 7455.35,
+ "cost_usd_per_mail": 0.00788155,
+ "cost_usd_per_order": 0.00788155,
+ "run": "bm25-dev-csv-low-r1-p1",
+ "meta": {
+  "arm": "bm25",
+  "split": "dev",
+  "format": "csv",
+  "effort": "low",
+  "rep": 1
+ },
+ "data": "data/desk-v1"
+}

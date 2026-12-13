@@ -1,0 +1,372 @@
+{
+ "mails": 30,
+ "orders": 57,
+ "failed": 0,
+ "missed_orders": 0,
+ "extra_orders": 0,
+ "order_count_right": 30,
+ "fields": {
+  "customer_code": {
+   "right": 57,
+   "wrong": 0,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 57,
+   "rate": 1.0,
+   "mandatory": true
+  },
+  "invoice_party_code": {
+   "right": 57,
+   "wrong": 0,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 57,
+   "rate": 1.0,
+   "mandatory": true
+  },
+  "customer_reference": {
+   "right": 49,
+   "wrong": 0,
+   "empty": 0,
+   "spurious": 0,
+   "na": 8,
+   "scored": 49,
+   "rate": 1.0,
+   "mandatory": true
+  },
+  "office_code": {
+   "right": 57,
+   "wrong": 0,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 57,
+   "rate": 1.0,
+   "mandatory": true
+  },
+  "department_code": {
+   "right": 56,
+   "wrong": 1,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 57,
+   "rate": 0.9824561403508771,
+   "mandatory": true
+  },
+  "load_indicator": {
+   "right": 57,
+   "wrong": 0,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 57,
+   "rate": 1.0,
+   "mandatory": true
+  },
+  "equipment_type": {
+   "right": 55,
+   "wrong": 2,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 57,
+   "rate": 0.9649122807017544,
+   "mandatory": true
+  },
+  "load_site_code": {
+   "right": 55,
+   "wrong": 2,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 57,
+   "rate": 0.9649122807017544,
+   "mandatory": true
+  },
+  "load_date": {
+   "right": 55,
+   "wrong": 0,
+   "empty": 0,
+   "spurious": 0,
+   "na": 2,
+   "scored": 55,
+   "rate": 1.0,
+   "mandatory": true
+  },
+  "load_time": {
+   "right": 36,
+   "wrong": 2,
+   "empty": 1,
+   "spurious": 3,
+   "na": 15,
+   "scored": 39,
+   "rate": 0.9230769230769231,
+   "mandatory": false
+  },
+  "load_reference": {
+   "right": 51,
+   "wrong": 2,
+   "empty": 0,
+   "spurious": 0,
+   "na": 4,
+   "scored": 53,
+   "rate": 0.9622641509433962,
+   "mandatory": true
+  },
+  "unload_site_code": {
+   "right": 51,
+   "wrong": 2,
+   "empty": 4,
+   "spurious": 0,
+   "na": 0,
+   "scored": 57,
+   "rate": 0.8947368421052632,
+   "mandatory": true
+  },
+  "unload_date": {
+   "right": 32,
+   "wrong": 0,
+   "empty": 0,
+   "spurious": 0,
+   "na": 25,
+   "scored": 32,
+   "rate": 1.0,
+   "mandatory": true
+  },
+  "unload_time": {
+   "right": 27,
+   "wrong": 1,
+   "empty": 3,
+   "spurious": 7,
+   "na": 19,
+   "scored": 31,
+   "rate": 0.8709677419354839,
+   "mandatory": false
+  },
+  "unload_reference": {
+   "right": 34,
+   "wrong": 0,
+   "empty": 2,
+   "spurious": 1,
+   "na": 20,
+   "scored": 36,
+   "rate": 0.9444444444444444,
+   "mandatory": false
+  },
+  "goods_description": {
+   "right": 32,
+   "wrong": 25,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 57,
+   "rate": 0.5614035087719298,
+   "mandatory": true
+  },
+  "product_group": {
+   "right": 57,
+   "wrong": 0,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 57,
+   "rate": 1.0,
+   "mandatory": false
+  },
+  "package_type": {
+   "right": 55,
+   "wrong": 2,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 57,
+   "rate": 0.9649122807017544,
+   "mandatory": false
+  },
+  "package_count": {
+   "right": 52,
+   "wrong": 4,
+   "empty": 1,
+   "spurious": 0,
+   "na": 0,
+   "scored": 57,
+   "rate": 0.9122807017543859,
+   "mandatory": false
+  },
+  "gross_weight_kg": {
+   "right": 49,
+   "wrong": 8,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 57,
+   "rate": 0.8596491228070176,
+   "mandatory": true
+  },
+  "loading_meters": {
+   "right": 57,
+   "wrong": 0,
+   "empty": 0,
+   "spurious": 0,
+   "na": 0,
+   "scored": 57,
+   "rate": 1.0,
+   "mandatory": false
+  }
+ },
+ "habit_accuracy": {
+  "value": 0.9131175468483816,
+  "lo": 0.8807531380753139,
+  "hi": 0.9400479616306955
+ },
+ "stated_accuracy": {
+  "value": 0.9890590809628009,
+  "lo": 0.9798206278026906,
+  "hi": 0.9976415094339622
+ },
+ "all_core_accuracy": {
+  "value": 0.948291782086796,
+  "lo": 0.9328947368421052,
+  "hi": 0.9614035087719298
+ },
+ "hours_accuracy": {
+  "value": 0.8508771929824561,
+  "lo": 0.7745098039215687,
+  "hi": 0.9285714285714286
+ },
+ "ready": {
+  "count": 19,
+  "rate": 0.3333333333333333,
+  "wilson": [
+   0.2249363598222627,
+   0.4627773097722252
+  ]
+ },
+ "one_two_edits": 37,
+ "three_plus_edits": 1,
+ "pushable": {
+  "count": 24,
+  "rate": 0.42105263157894735,
+  "wilson": [
+   0.3018739975305186,
+   0.5502008985931862
+  ]
+ },
+ "wrong_fills_per_100": 85.96491228070175,
+ "invented_dates_per_100": 0.0,
+ "challenges": {
+  "ambiguous_site": {
+   "n": 25,
+   "habit_accuracy": 0.9411764705882353,
+   "ready": 0.44
+  },
+  "big_customer": {
+   "n": 11,
+   "habit_accuracy": 0.8796296296296297,
+   "ready": 0.36363636363636365
+  },
+  "date_is_week": {
+   "n": 2,
+   "habit_accuracy": 1.0,
+   "ready": 0.5
+  },
+  "drifted_habit": {
+   "n": 29,
+   "habit_accuracy": 0.921311475409836,
+   "ready": 0.3793103448275862
+  },
+  "mail_overrides_habit": {
+   "n": 8,
+   "habit_accuracy": 0.8974358974358975,
+   "ready": 0.375
+  },
+  "multi_load": {
+   "n": 35,
+   "habit_accuracy": 0.9175531914893617,
+   "ready": 0.3142857142857143
+  },
+  "multi_principal": {
+   "n": 13,
+   "habit_accuracy": 0.8527131782945736,
+   "ready": 0.0
+  },
+  "new_lane": {
+   "n": 8,
+   "habit_accuracy": 0.9397590361445783,
+   "ready": 0.375
+  },
+  "old_lane": {
+   "n": 17,
+   "habit_accuracy": 0.9157303370786517,
+   "ready": 0.23529411764705882
+  },
+  "pdf_only": {
+   "n": 7,
+   "habit_accuracy": 0.9,
+   "ready": 0.2857142857142857
+  },
+  "principal_unnamed": {
+   "n": 9,
+   "habit_accuracy": 0.8666666666666667,
+   "ready": 0.2222222222222222
+  },
+  "quoted_stale_order": {
+   "n": 2,
+   "habit_accuracy": 0.9411764705882353,
+   "ready": 0.5
+  },
+  "reference_shape": {
+   "n": 9,
+   "habit_accuracy": 0.8709677419354839,
+   "ready": 0.3333333333333333
+  },
+  "relative_date": {
+   "n": 4,
+   "habit_accuracy": 0.9473684210526315,
+   "ready": 0.75
+  },
+  "sender_not_customer": {
+   "n": 20,
+   "habit_accuracy": 0.8802083333333334,
+   "ready": 0.2
+  }
+ },
+ "flags": {
+  "quote_not_found": 66,
+  "required_empty": 43,
+  "empty_with_source": 10,
+  "orders_disagree": 2
+ },
+ "latency_s": {
+  "p50": 120.5145,
+  "p95": 253.238,
+  "max": 268.658
+ },
+ "latency_cold_s": {
+  "n": 7,
+  "p50": 53.686
+ },
+ "latency_warm_first_try_s": {
+  "n": 20,
+  "p50": 139.2715
+ },
+ "retried_calls": 3,
+ "mean_prompt_tokens": 97793.43333333333,
+ "mean_cached_tokens": 52019.2,
+ "mean_completion_tokens": 10775.833333333334,
+ "mean_reasoning_tokens": 8657.466666666667,
+ "cost_usd_per_mail": 0.010485533333333333,
+ "cost_usd_per_order": 0.005518701754385965,
+ "run": "v2-bm25-dev-csv-low-r1-p5",
+ "meta": {
+  "arm": "bm25",
+  "split": "dev",
+  "format": "csv",
+  "effort": "low",
+  "rep": 1
+ },
+ "data": "data/desk-v2"
+}
