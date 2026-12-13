@@ -1,0 +1,17 @@
+{
+ "mails": 80,
+ "habit_accuracy_diff": {
+  "value": 0.06286454957874277,
+  "lo": 0.004268292682926833,
+  "hi": 0.159273115980759
+ },
+ "ready": {
+  "a": 86,
+  "b": 99,
+  "only_a": 15,
+  "only_b": 28,
+  "mcnemar_p": 0.0659940344557981
+ },
+ "a": "v2-full_focus-test-csv-low-r1-p6",
+ "b": "v2-keyed-test-csv-low-r1-p6"
+}
