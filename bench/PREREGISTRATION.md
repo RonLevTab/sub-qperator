@@ -149,6 +149,22 @@ exists. Desk v1's test split stays unread.
   and the postponement), as `data/desk-v2n/manifest.json` says. Nothing else changes.
 - Operational, 13 Dec, 21:23: the machine ran low on memory and both arms were stopped at 21:11 (keyed_search 38 of
   80 mails, keyed_mailbox 6); both resumed unchanged, keeping the saved answers.
+- Change, 13 Dec, 22:36, on Ron's call, for time (the free API ends at about 09:00): keyed_mailbox stops reading the
+  test mails no notice concerns and reads only the 30 that carry notice fields (89 fields), 9 of them already read.
+  The primary measure is unchanged, since every notice field is on those 30 mails; the guard (fields the mail
+  leaves out) is compared on the mails both arms read. Its answers on 16 other mails, already saved, are kept
+  and count in the guard. keyed_search still reads all 80.
+- Exploratory, 13 Dec, 22:48, after reading keyed_search on desk v2n (82 of 83 notice fields right) and keyed_mailbox
+  on 26 mails (43 of 45), before any call on the new data: the search put nearly every notice in every 128k request
+  (the United Kingdom memo and the key-account memo in all 30 notice mails), because the routine mail came from a few
+  templates and the notices were the only mails with unusual words. That says the mock mailbox was too uniform, not
+  that a search finds notices in a real one. Desk v2r (`bench/realmail.py`) keeps desk v2n's tables, truth, 14
+  notices and 52 look-alikes and replaces the routine mail with about 4,000 mails a model writes (Savant, effort
+  low, one batch of ten checked by eye first) from the desk's recent orders, each in its sender's language and
+  manner, a third of them news that changes no order (new contacts, phone numbers, holiday hours, surcharges,
+  booking portals, roadworks, safety rules), 40% about the notices' own sites and customers, then dressed with the
+  signature, footer and quoted mail desk v2n's routine mail had. Same two arms, same budgets, on the 30 test mails
+  that carry notice fields; primary and guard as before. Both tests are reported.
 
 ## Hypotheses (desk v2 test)
 

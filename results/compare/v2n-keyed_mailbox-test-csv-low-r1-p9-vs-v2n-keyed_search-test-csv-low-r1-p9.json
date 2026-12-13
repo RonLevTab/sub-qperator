@@ -1,0 +1,22 @@
+{
+ "notice_accuracy_diff": {
+  "value": 0.0449438202247191,
+  "lo": -0.05660377358490565,
+  "hi": 0.20481927710843373
+ },
+ "mails": 46,
+ "habit_accuracy_diff": {
+  "value": 0.06048780487804872,
+  "lo": -0.0161943319838056,
+  "hi": 0.1922365988909428
+ },
+ "ready": {
+  "a": 65,
+  "b": 60,
+  "only_a": 13,
+  "only_b": 8,
+  "mcnemar_p": 0.38331031799316406
+ },
+ "a": "v2n-keyed_search-test-csv-low-r1-p9",
+ "b": "v2n-keyed_mailbox-test-csv-low-r1-p9"
+}

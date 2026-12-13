@@ -56,6 +56,26 @@ point. The test was designed after every earlier test result had been read, on t
 reported as an exploratory test of one claim, never as accuracy in general. The design and every change to it are
 in [the pre-registration](../bench/PREREGISTRATION.md), each written before the call it governs.
 
+## Result: a tie
+
+`keyed_search` read all 80 test mails; `keyed_mailbox` read the 30 that carry notice fields and 16 others (cut for
+time, recorded before the cut). On the 46 mails both read:
+
+| Measure | 128k + mail search | Whole mailbox, 1.5M tokens |
+|---|---|---|
+| Notice fields right, on the 45 mails both answered | 82 of 83 | 80 of 83 (86 of 89 with test-035) |
+| Notice fields, difference (paired bootstrap, 46 mails) | | +4.5 points [-5.7, +20.5] |
+| Same, leaving out test-035 | | -2.4 points [-7.4, +0.0] |
+| Habit fields, difference | | +6.0 points [-1.6, +19.2] |
+| Orders ready as they are | 60 of 109 | 65 of 109 |
+
+The search arm's one failure, test-035, is SubQ timing out nine times (2.8 hours), not a wrong answer; by the
+pre-registered rule it counts. Either way the intervals hold zero: on this mailbox a word search found the notices
+too. Reading the requests shows why: the routine mail came from a few templates, so the notices were the only mails
+with unusual words, and the search put nearly every notice in every request (the United Kingdom memo and the
+key-account memo in all 30). The next test, desk v2r (`docs/rulebook.md`), replaces that mail with mail a model wrote
+in many voices and languages, a third of it news that changes no order.
+
 ## Reproduce
 
 ```
