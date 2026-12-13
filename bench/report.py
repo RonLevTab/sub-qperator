@@ -106,12 +106,23 @@ CHANGE_ARMS = {"whole": "The whole desk, one request per field", "chunks": "128k
                "bm25": "Search, filled to 128k"}
 
 
-def changes_table() -> dict[str, Any] | None:
-    """What changed (bench.changes): the planted habit changes each arm found."""
+def changes_results() -> dict[str, Any] | None:
     path = ROOT / "results" / "changes.json"
-    if not path.exists():
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def changes_tile(data: dict[str, Any]) -> dict[str, str] | None:
+    arms = {r["arm"]: r for r in data["arms"]}
+    if "whole" not in arms:
         return None
-    data = json.loads(path.read_text(encoding="utf-8"))
+    w = arms["whole"]
+    others = "; ".join(f"{CHANGE_ARMS[a].split(',')[0].lower()}: {arms[a]['matched']}" for a in ("chunks", "bm25") if a in arms)
+    return {"label": "Habit changes found, one request per field", "value": f"{w['matched']} of {w['planted']}",
+            "note": f"{w['requests']} requests" + (f"; {others}" if others else "")}
+
+
+def changes_table(data: dict[str, Any]) -> dict[str, Any]:
+    """What changed (bench.changes): the planted habit changes each arm found."""
     rows = [[CHANGE_ARMS.get(r["arm"], r["arm"]), r["requests"], f"{r['matched']} of {r['planted']} ({r['recall']:.0%})",
              f"{r['precision']:.0%}", f"{r['new_value_right']:.0%}", f"{r['day_within_14']:.0%}", f"${r['cost_usd']:.2f}"]
             for r in data["arms"]]
@@ -157,9 +168,12 @@ def summary(runs: dict[str, dict[str, Any]], tokens: dict[str, float], method: s
         {"id": "challenges", "title": "Habit fields right, by what makes an order hard", "columns": ["Tag", "Orders", *(names[a] for a in shown)], "rows": tag_rows},
         {"id": "fields", "title": f"{names.get(method, method)}, field by field (* mandatory)", "columns": ["Field", "Right", "Wrong", "Empty", "Spurious", "Rate"], "rows": field_rows},
     ]
-    changes = changes_table()
+    changes = changes_results()
     if changes is not None:
-        tables.insert(0, changes)
+        tables.insert(0, changes_table(changes))
+        tile = changes_tile(changes)
+        if tile:
+            headline.insert(1, tile)
     return {
         "headline": headline,
         "charts": [

@@ -12,3 +12,4 @@ outbox/
 web/node_modules/
 web/dist/
 web/dist-static/
+brag-output/
