@@ -90,6 +90,15 @@ exists. Desk v1's test split stays unread.
   replaces it: every 4th customer, so the rows each question needs are spread over the whole history, and one
   row per customer, its values over time written before its changes: 28 requests over the same cached desk.
 
+- Post-hoc, 13 Dec, 12:35, after the eight-mail check (goods right on 26 of 32 orders against version 6's 20; all
+  fields 85.6% against 80.6%) and before the first call of the full run: version 7 is run on all 80 test mails
+  (the five test mails of that check are kept, not read again) and reported as post-hoc beside version 6.
+- Exploratory, 13 Dec, 12:35: the rows arm was stopped after 6 of its 28 answers: equipment wrote sets of values,
+  not their order in time, and found no change on one group and one row of 75 on another; goods found 0, 10, 7
+  and 0. A one-request pilot then asked for each customer's five newest and five oldest equipment values over
+  the same cached desk: it filled 75 of 75 rows, but read the wrong values for both planted switches and found
+  no change. What changed stays as measured: the whole desk 23 of 119, the 128k pieces 81, search 7.
+
 ## Hypotheses (desk v2 test)
 
 - **H1 (primary).** Habit-field accuracy is higher for P than for `keyed`: the 95% interval of the paired
