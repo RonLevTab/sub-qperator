@@ -1,0 +1,181 @@
+[
+ {
+  "mail_id": "test-057",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-10T10:13:25+01:00",
+  "sender": "Dirk Verstraeten <dirk.verstraeten@velbrug.example>",
+  "customer_code": "VELBRAUTPUU01",
+  "lane": [
+   "BEPUU009",
+   "BEANR039"
+  ],
+  "style": "short",
+  "language": "en",
+  "template_ids": [
+   "en.goods-parts.2",
+   "en.subject-route.1",
+   "en.load-line.3",
+   "en.unload-line.2",
+   "en.cargo-line.3",
+   "en.release-line.2",
+   "en.closing.3",
+   "en.iphone.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "VELBRAUTPUU01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "velbrug.example"
+   },
+   "invoice_party_code": {
+    "expected": "VELBRAUTPUU01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 MEGA",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BEPUU009",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Velbrug Components (Puurs)"
+   },
+   "load_date": {
+    "expected": "2026-12-10",
+    "basis": "mail",
+    "stated": true,
+    "surface": "10/12"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "FR5980629",
+    "basis": "mail",
+    "stated": true,
+    "surface": "FR5980629"
+   },
+   "unload_site_code": {
+    "expected": "BEANR039",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Antwerp"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "EXHAUST SYSTEMS",
+    "basis": "habit",
+    "stated": false,
+    "surface": "car parts"
+   },
+   "product_group": {
+    "expected": "AUTOMOTIVE",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "CRATE",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "30",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "6000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "ambiguous_site"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "BEPUU009"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "city",
+     "candidates": [
+      "BEANR018",
+      "BEANR039"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "sender_domain": "velbrug.example",
+   "lane_last_order": "2026-11-30"
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

@@ -37,9 +37,10 @@ from qperator.engine.pointer import (
     words,
 )
 from qperator.engine.prompt import build_messages, mailbox_block, stable_block
+from qperator.engine.rulebook import in_force
 from qperator.mail import parse_mime
 from qperator.profile import load_profile
-from qperator.types import Desk, Mail, Profile
+from qperator.types import Desk, Mail, Profile, Rule, Rulebook
 
 ROOT = Path(__file__).resolve().parents[1]
 RETRIEVAL_TOKENS = WINDOW_TOKENS
@@ -53,10 +54,12 @@ SCOPES = {
     "full_keyed": "every order the desk keyed",
 }
 ARMS = ("mail", "window60", "window180", "bm25", "keyed", "oracle", "full", "full_dist", "full_focus", "full_keyed",
-        "keyed_search", "keyed_mailbox")
+        "keyed_search", "keyed_mailbox", "keyed_nomail", "keyed_rules_whole", "keyed_rules_chunked")
 SHARED_PREFIX = {"mail", "window60", "window180", "full", "full_dist", "full_focus", "full_keyed"}
 WINDOW_DAYS = {"window60": 60, "window180": 180}
-RETRIEVED = {"bm25", "keyed", "oracle", "full_focus", "full_keyed", "keyed_search", "keyed_mailbox"}
+RULE_ARMS = {"keyed_rules_whole", "keyed_rules_chunked"}
+LEAN_ARMS = {"keyed_search", "keyed_mailbox", "keyed_nomail", *RULE_ARMS}  # one 128k layout: lean sites, keyed orders
+RETRIEVED = {"bm25", "keyed", "oracle", "full_focus", "full_keyed", *LEAN_ARMS}
 MAILBOX_ARMS = {"keyed_search", "keyed_mailbox"}
 SEARCHED_MAIL_CHARS = 385_000  # about 107k tokens of mail (3.6 characters a token, measured on dev-007), so the
 # request stays near 123k with the sites, past orders and question (about 16k; dev-007 took 106k at 330,000)
@@ -82,6 +85,7 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--max-tokens", type=int, default=4_700_000, help="input tokens in flight (SubQ allows 5M)")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--keys-run", help="the mail arm's run whose reading keyed search keys on")
+    parser.add_argument("--rulebook", help="a rulebook.json the rule arms read (bench.rulebook writes one)")
     return parser.parse_args(argv)
 
 
@@ -124,6 +128,7 @@ class Run:
     stable: str | None
     retriever: Retriever | None
     mailbox: list[dict[str, Any]] = field(default_factory=list)
+    rules: list[Rule] = field(default_factory=list)
     mail_index: BM25 | None = None
     site_index: BM25 | None = None
 
@@ -150,10 +155,15 @@ def prepare(args: argparse.Namespace) -> Run:
     desk = load_desk(profile, data / "tables", extra=extra)
     shared = shared_desk(args.arm, desk)
     mailbox = load_mailbox(data / "mailbox" / "mailbox.jsonl") if args.arm in MAILBOX_ARMS else []
+    rulebook = getattr(args, "rulebook", None)
+    if args.arm in RULE_ARMS and not rulebook:
+        raise SystemExit(f"{args.arm} needs --rulebook")
     return Run(
         mailbox=mailbox,
+        rules=Rulebook.model_validate_json((ROOT / rulebook).read_text(encoding="utf-8")).rules if args.arm in RULE_ARMS else [],
         mail_index=BM25([words(f"{m['from']} {m['subject']} {m['text']}") for m in mailbox]) if mailbox else None,
-        site_index=BM25([words(" ".join(str(v) for v in r.values())) for r in desk.directories.get("sites", [])]) if mailbox else None,
+        site_index=BM25([words(" ".join(str(v) for v in r.values())) for r in desk.directories.get("sites", [])])
+        if args.arm in LEAN_ARMS else None,
         args=args,
         rid=run_id(args.arm, args.split, args.format, args.effort, args.rep, data.name),
         data=data,
@@ -174,7 +184,7 @@ def desk_for(run: Run, mail: Mail) -> Desk:
         assert run.shared is not None and run.retriever is not None
         return replace(run.shared, pointer=keyed_from_mail_run(run, mail)[:POINTER_ROWS],
                        sender_records=run.retriever.sender_records(mail.sender_domain))
-    if run.args.arm in MAILBOX_ARMS:
+    if run.args.arm in LEAN_ARMS:
         return with_mail(run, mail)
     if run.shared is not None:
         return run.shared
@@ -215,14 +225,19 @@ def lane_sites(run: Run, mail: Mail, keys: list[Keys], rows: list[dict[str, Any]
 
 def with_mail(run: Run, mail: Mail) -> Desk:
     """The keyed past orders and the sites they need, beside the mails a search finds (keyed_search, a 128k
-    request) or beside the whole mailbox (keyed_mailbox); the two differ in the mailbox only."""
+    request), the whole mailbox (keyed_mailbox), the rulebook's rules in force (the rule arms) or nothing
+    (keyed_nomail); the arms differ in that only."""
     keys = keys_from_run(keys_folder(run), mail.id)
     ranked = keyed_rows(run.retriever, keys, mail.text())
     desk = lane_sites(run, mail, keys, ranked[:200])
     view = fit_history(run.profile, desk, ranked, mail, history_format=run.args.format,
                        limit=estimate_tokens(HISTORY_CHARS) + build_messages(run.profile, replace(desk, history=[]), mail).est_tokens)
-    found = searched_mails(run, mail, keys, SEARCHED_MAIL_CHARS)
-    return replace(view, mailbox=found if run.args.arm == "keyed_search" else run.mailbox)
+    arm = run.args.arm
+    if arm in RULE_ARMS:
+        return replace(view, rules=in_force(run.rules, mail.received_at.date()))
+    if arm not in MAILBOX_ARMS:
+        return view
+    return replace(view, mailbox=searched_mails(run, mail, keys, SEARCHED_MAIL_CHARS) if arm == "keyed_search" else run.mailbox)
 
 
 def retrieved(run: Run, mail: Mail) -> list[dict[str, Any]]:

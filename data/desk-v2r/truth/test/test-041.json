@@ -1,0 +1,1023 @@
+[
+ {
+  "mail_id": "test-041",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-08T12:44:07+01:00",
+  "sender": "Koen Verstraeten <koen.verstraeten@rijmans-warehousing.example>",
+  "customer_code": "KEMLACHELOM01",
+  "lane": [
+   "BEHSL002",
+   "BEANR015"
+  ],
+  "style": "warehouse_list:lines",
+  "language": "nl",
+  "template_ids": [
+   "nl.package-bag.1",
+   "nl.equipment-13-6-tautliner.2",
+   "nl.package-pcs.1",
+   "nl.package-bigbag.1",
+   "nl.equipment-13-6-tautliner.3",
+   "nl.package-bigbag.2",
+   "nl.label-customer-reference.1",
+   "nl.label-load-date.1",
+   "nl.label-load-site.3",
+   "nl.label-unload-site.2",
+   "nl.label-unload-date.1",
+   "nl.label-load-reference.1",
+   "nl.label-unload-reference.2",
+   "nl.label-package.1",
+   "nl.label-weight.2",
+   "nl.label-equipment.1",
+   "nl.principals-intro.1",
+   "nl.list-close.3",
+   "nl.greeting.4",
+   "nl.signoff.4",
+   "nl.role.5",
+   "nl.sig-tel.1",
+   "nl.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "KEMLACHELOM01",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "invoice_party_code": {
+    "expected": "KEMLACHELOM01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4502197846",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4502197846"
+   },
+   "office_code": {
+    "expected": "GNK",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "mail",
+    "stated": true,
+    "surface": "schuifzeil"
+   },
+   "load_site_code": {
+    "expected": "BEHSL002",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Rijmans"
+   },
+   "load_date": {
+    "expected": "2026-12-11",
+    "basis": "mail",
+    "stated": true,
+    "surface": "11/12"
+   },
+   "load_time": {
+    "expected": "09:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "4502197846",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "BEANR015",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Fabrieksstraat 90, 2018 Antwerpen"
+   },
+   "unload_date": {
+    "expected": "2026-12-11",
+    "basis": "mail",
+    "stated": true,
+    "surface": "11/12"
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "LS479971",
+    "basis": "mail",
+    "stated": true,
+    "surface": "LS479971"
+   },
+   "goods_description": {
+    "expected": "PE GRANULATE LD 2420",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "BAG",
+    "basis": "mail",
+    "stated": true,
+    "surface": "zakken"
+   },
+   "package_count": {
+    "expected": "960",
+    "basis": "mail",
+    "stated": true,
+    "surface": "960 zakken"
+   },
+   "gross_weight_kg": {
+    "expected": "24000",
+    "basis": "mail",
+    "stated": true,
+    "surface": "24.000 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "sender_not_customer",
+   "principal_unnamed",
+   "old_lane",
+   "ambiguous_site",
+   "unseen_template",
+   "multi_load",
+   "multi_principal",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "BEHSL001",
+      "BEHSL002"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "address",
+     "candidates": [
+      "BEANR015"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": false,
+   "layout": "lines",
+   "sender_domain": "rijmans-warehousing.example",
+   "lane_last_order": "2026-05-13",
+   "unseen_ids": [
+    "nl.principals-intro.1"
+   ]
+  },
+  "order_index": 0,
+  "order_count": 5
+ },
+ {
+  "mail_id": "test-041",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-08T12:44:07+01:00",
+  "sender": "Koen Verstraeten <koen.verstraeten@rijmans-warehousing.example>",
+  "customer_code": "FONRIAUTCRL01",
+  "lane": [
+   "BEHSL002",
+   "BELOM007"
+  ],
+  "style": "warehouse_list:lines",
+  "language": "nl",
+  "template_ids": [
+   "nl.package-bag.1",
+   "nl.equipment-13-6-tautliner.2",
+   "nl.package-pcs.1",
+   "nl.package-bigbag.1",
+   "nl.equipment-13-6-tautliner.3",
+   "nl.package-bigbag.2",
+   "nl.label-customer-reference.1",
+   "nl.label-load-date.1",
+   "nl.label-load-site.3",
+   "nl.label-unload-site.2",
+   "nl.label-unload-date.1",
+   "nl.label-load-reference.1",
+   "nl.label-unload-reference.2",
+   "nl.label-package.1",
+   "nl.label-weight.2",
+   "nl.label-equipment.1",
+   "nl.principals-intro.1",
+   "nl.list-close.3",
+   "nl.greeting.4",
+   "nl.signoff.4",
+   "nl.role.5",
+   "nl.sig-tel.1",
+   "nl.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "FONRIAUTCRL01",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "invoice_party_code": {
+    "expected": "FONRIAUTCRL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "VK191355",
+    "basis": "mail",
+    "stated": true,
+    "surface": "VK191355"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "mail",
+    "stated": true,
+    "surface": "schuifzeil"
+   },
+   "load_site_code": {
+    "expected": "BEHSL002",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Rijmans"
+   },
+   "load_date": {
+    "expected": "2026-12-11",
+    "basis": "mail",
+    "stated": true,
+    "surface": "11/12"
+   },
+   "load_time": {
+    "expected": "09:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "PK33172662",
+    "basis": "mail",
+    "stated": true,
+    "surface": "PK33172662"
+   },
+   "unload_site_code": {
+    "expected": "BELOM007",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Lommel"
+   },
+   "unload_date": {
+    "expected": "2026-12-11",
+    "basis": "mail",
+    "stated": true,
+    "surface": "11/12"
+   },
+   "unload_time": {
+    "expected": "07:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "PASSENGER CAR TYRES BIO",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "AUTOMOTIVE",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PCS",
+    "basis": "mail",
+    "stated": true,
+    "surface": "stuks"
+   },
+   "package_count": {
+    "expected": "600",
+    "basis": "mail",
+    "stated": true,
+    "surface": "600 stuks"
+   },
+   "gross_weight_kg": {
+    "expected": "5000",
+    "basis": "mail",
+    "stated": true,
+    "surface": "5.000 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "sender_not_customer",
+   "principal_unnamed",
+   "old_lane",
+   "ambiguous_site",
+   "unseen_template",
+   "multi_load",
+   "multi_principal",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "BEHSL001",
+      "BEHSL002"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "city",
+     "candidates": [
+      "BELOM007"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": false,
+   "layout": "lines",
+   "sender_domain": "rijmans-warehousing.example",
+   "lane_last_order": "2026-09-16",
+   "unseen_ids": [
+    "nl.principals-intro.1"
+   ]
+  },
+  "order_index": 1,
+  "order_count": 5
+ },
+ {
+  "mail_id": "test-041",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-08T12:44:07+01:00",
+  "sender": "Koen Verstraeten <koen.verstraeten@rijmans-warehousing.example>",
+  "customer_code": "NARELCHEMIL01",
+  "lane": [
+   "BEHSL002",
+   "ITBLQ002"
+  ],
+  "style": "warehouse_list:lines",
+  "language": "nl",
+  "template_ids": [
+   "nl.package-bag.1",
+   "nl.equipment-13-6-tautliner.2",
+   "nl.package-pcs.1",
+   "nl.package-bigbag.1",
+   "nl.equipment-13-6-tautliner.3",
+   "nl.package-bigbag.2",
+   "nl.label-customer-reference.1",
+   "nl.label-load-date.1",
+   "nl.label-load-site.3",
+   "nl.label-unload-site.2",
+   "nl.label-unload-date.1",
+   "nl.label-load-reference.1",
+   "nl.label-unload-reference.2",
+   "nl.label-package.1",
+   "nl.label-weight.2",
+   "nl.label-equipment.1",
+   "nl.principals-intro.1",
+   "nl.list-close.3",
+   "nl.greeting.4",
+   "nl.signoff.4",
+   "nl.role.5",
+   "nl.sig-tel.1",
+   "nl.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "NARELCHEMIL01",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "invoice_party_code": {
+    "expected": "NARELCHEMIL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "ORD-48409",
+    "basis": "mail",
+    "stated": true,
+    "surface": "ORD-48409"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "EXP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "mail",
+    "stated": true,
+    "surface": "tautliner"
+   },
+   "load_site_code": {
+    "expected": "BEHSL002",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Rijmans"
+   },
+   "load_date": {
+    "expected": "2026-12-11",
+    "basis": "mail",
+    "stated": true,
+    "surface": "11/12"
+   },
+   "load_time": {
+    "expected": "09:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "PU586588",
+    "basis": "mail",
+    "stated": true,
+    "surface": "PU586588"
+   },
+   "unload_site_code": {
+    "expected": "ITBLQ002",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Galiano Magazzini Generali DC Bologna, Via del Commercio 4, 40138 Bologna, Italië"
+   },
+   "unload_date": {
+    "expected": "2026-12-14",
+    "basis": "mail",
+    "stated": true,
+    "surface": "14/12"
+   },
+   "unload_time": {
+    "expected": "10:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "ORD-48409",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "PET RESIN BOTTLE GRADE",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "BIGBAG",
+    "basis": "mail",
+    "stated": true,
+    "surface": "bigbags"
+   },
+   "package_count": {
+    "expected": "21",
+    "basis": "mail",
+    "stated": true,
+    "surface": "21 bigbags"
+   },
+   "gross_weight_kg": {
+    "expected": "21000",
+    "basis": "mail",
+    "stated": true,
+    "surface": "21.000 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "sender_not_customer",
+   "principal_unnamed",
+   "ambiguous_site",
+   "unseen_template",
+   "multi_load",
+   "multi_principal"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "BEHSL001",
+      "BEHSL002"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "ITBLQ002"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": false,
+   "layout": "lines",
+   "sender_domain": "rijmans-warehousing.example",
+   "lane_last_order": "2026-11-20",
+   "unseen_ids": [
+    "nl.principals-intro.1"
+   ]
+  },
+  "order_index": 2,
+  "order_count": 5
+ },
+ {
+  "mail_id": "test-041",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-08T12:44:07+01:00",
+  "sender": "Koen Verstraeten <koen.verstraeten@rijmans-warehousing.example>",
+  "customer_code": "NARELCHEMIL01",
+  "lane": [
+   "BEHSL002",
+   "ITBLQ002"
+  ],
+  "style": "warehouse_list:lines",
+  "language": "nl",
+  "template_ids": [
+   "nl.package-bag.1",
+   "nl.equipment-13-6-tautliner.2",
+   "nl.package-pcs.1",
+   "nl.package-bigbag.1",
+   "nl.equipment-13-6-tautliner.3",
+   "nl.package-bigbag.2",
+   "nl.label-customer-reference.1",
+   "nl.label-load-date.1",
+   "nl.label-load-site.3",
+   "nl.label-unload-site.2",
+   "nl.label-unload-date.1",
+   "nl.label-load-reference.1",
+   "nl.label-unload-reference.2",
+   "nl.label-package.1",
+   "nl.label-weight.2",
+   "nl.label-equipment.1",
+   "nl.principals-intro.1",
+   "nl.list-close.3",
+   "nl.greeting.4",
+   "nl.signoff.4",
+   "nl.role.5",
+   "nl.sig-tel.1",
+   "nl.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "NARELCHEMIL01",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "invoice_party_code": {
+    "expected": "NARELCHEMIL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "ORD-86118",
+    "basis": "mail",
+    "stated": true,
+    "surface": "ORD-86118"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "EXP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "mail",
+    "stated": true,
+    "surface": "tautliner"
+   },
+   "load_site_code": {
+    "expected": "BEHSL002",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Rijmans"
+   },
+   "load_date": {
+    "expected": "2026-12-14",
+    "basis": "mail",
+    "stated": true,
+    "surface": "14/12"
+   },
+   "load_time": {
+    "expected": "09:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "PU896675",
+    "basis": "mail",
+    "stated": true,
+    "surface": "PU896675"
+   },
+   "unload_site_code": {
+    "expected": "ITBLQ002",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Galiano Magazzini Generali DC Bologna, Via del Commercio 4, 40138 Bologna, Italië"
+   },
+   "unload_date": {
+    "expected": "2026-12-17",
+    "basis": "mail",
+    "stated": true,
+    "surface": "17/12"
+   },
+   "unload_time": {
+    "expected": "10:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "ORD-86118",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "PET RESIN BOTTLE GRADE",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "BIGBAG",
+    "basis": "mail",
+    "stated": true,
+    "surface": "bigbags"
+   },
+   "package_count": {
+    "expected": "22",
+    "basis": "mail",
+    "stated": true,
+    "surface": "22 bigbags"
+   },
+   "gross_weight_kg": {
+    "expected": "22000",
+    "basis": "mail",
+    "stated": true,
+    "surface": "22.000 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "sender_not_customer",
+   "principal_unnamed",
+   "ambiguous_site",
+   "unseen_template",
+   "multi_load",
+   "multi_principal"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "BEHSL001",
+      "BEHSL002"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "ITBLQ002"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": false,
+   "layout": "lines",
+   "sender_domain": "rijmans-warehousing.example",
+   "lane_last_order": "2026-11-20",
+   "unseen_ids": [
+    "nl.principals-intro.1"
+   ]
+  },
+  "order_index": 3,
+  "order_count": 5
+ },
+ {
+  "mail_id": "test-041",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-08T12:44:07+01:00",
+  "sender": "Koen Verstraeten <koen.verstraeten@rijmans-warehousing.example>",
+  "customer_code": "FONRIAUTCRL01",
+  "lane": [
+   "BEHSL002",
+   "BELOM007"
+  ],
+  "style": "warehouse_list:lines",
+  "language": "nl",
+  "template_ids": [
+   "nl.package-bag.1",
+   "nl.equipment-13-6-tautliner.2",
+   "nl.package-pcs.1",
+   "nl.package-bigbag.1",
+   "nl.equipment-13-6-tautliner.3",
+   "nl.package-bigbag.2",
+   "nl.label-customer-reference.1",
+   "nl.label-load-date.1",
+   "nl.label-load-site.3",
+   "nl.label-unload-site.2",
+   "nl.label-unload-date.1",
+   "nl.label-load-reference.1",
+   "nl.label-unload-reference.2",
+   "nl.label-package.1",
+   "nl.label-weight.2",
+   "nl.label-equipment.1",
+   "nl.principals-intro.1",
+   "nl.list-close.3",
+   "nl.greeting.4",
+   "nl.signoff.4",
+   "nl.role.5",
+   "nl.sig-tel.1",
+   "nl.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "FONRIAUTCRL01",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "invoice_party_code": {
+    "expected": "FONRIAUTCRL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "VK042269",
+    "basis": "mail",
+    "stated": true,
+    "surface": "VK042269"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "mail",
+    "stated": true,
+    "surface": "tautliner"
+   },
+   "load_site_code": {
+    "expected": "BEHSL002",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Rijmans"
+   },
+   "load_date": {
+    "expected": "2026-12-15",
+    "basis": "mail",
+    "stated": true,
+    "surface": "15/12"
+   },
+   "load_time": {
+    "expected": "09:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "PK90558716",
+    "basis": "mail",
+    "stated": true,
+    "surface": "PK90558716"
+   },
+   "unload_site_code": {
+    "expected": "BELOM007",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Lommel"
+   },
+   "unload_date": {
+    "expected": "2026-12-15",
+    "basis": "mail",
+    "stated": true,
+    "surface": "15/12"
+   },
+   "unload_time": {
+    "expected": "07:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "PASSENGER CAR TYRES BIO",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "AUTOMOTIVE",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PCS",
+    "basis": "mail",
+    "stated": true,
+    "surface": "stuks"
+   },
+   "package_count": {
+    "expected": "570",
+    "basis": "mail",
+    "stated": true,
+    "surface": "570 stuks"
+   },
+   "gross_weight_kg": {
+    "expected": "4750",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4.750 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "sender_not_customer",
+   "principal_unnamed",
+   "old_lane",
+   "ambiguous_site",
+   "unseen_template",
+   "multi_load",
+   "multi_principal",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "BEHSL001",
+      "BEHSL002"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "city",
+     "candidates": [
+      "BELOM007"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": false,
+   "layout": "lines",
+   "sender_domain": "rijmans-warehousing.example",
+   "lane_last_order": "2026-09-16",
+   "unseen_ids": [
+    "nl.principals-intro.1"
+   ]
+  },
+  "order_index": 4,
+  "order_count": 5
+ }
+]

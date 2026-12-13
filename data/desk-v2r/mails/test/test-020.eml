@@ -1,0 +1,46 @@
+From: Jan Visser <jan.visser@linmans.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Mon, 07 Dec 2026 09:34:54 +0100
+Subject: Nieuwe boeking
+Message-ID: <3b970b40e10bd5ed7f60@linmans.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==3f1cc00afc2c051a6a9d7772=="
+
+--==3f1cc00afc2c051a6a9d7772==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hallo,
+
+Gelieve het volgende transport voor ons te regelen:
+
+Losadres | Goederen     | Verpakking | Brutogewicht | Laadmeter | PO-nummer
+---------------------------------------------------------------------------
+Liège    | ENGINE PARTS | 30 kisten  | 9.980 kg     | 13,6 lm   | 4585155047
+
+Zelfde laadadres als altijd asap.
+
+Vriendelijke groet,
+Jan Visser
+Transportplanning
+Linmans Components BV
+Logistiekweg 193
+5651 GH Eindhoven
+Nederland
+T +31 40 897 9397
+Fax +31 40 340 2011
+Btw-nr. NL934316168B01
+
+--==3f1cc00afc2c051a6a9d7772==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><p>Hallo,</p>
+<p>Gelieve het volgende transport voor ons te regelen:</p>
+<table border="1" cellpadding="4"><tr><th>Losadres</th><th>Goederen</th><th>Verpakking</th><th>Brutogewicht</th><th>Laadmeter</th><th>PO-nummer</th></tr>
+<tr><td>Liège</td><td>ENGINE PARTS</td><td>30 kisten</td><td>9.980 kg</td><td>13,6 lm</td><td>4585155047</td></tr></table>
+<p>Zelfde laadadres als altijd asap.</p>
+<p>Vriendelijke groet,<br>Jan Visser<br>Transportplanning<br>Linmans Components BV<br>Logistiekweg 193<br>5651 GH Eindhoven<br>Nederland<br>T +31 40 897 9397<br>Fax +31 40 340 2011<br>Btw-nr. NL934316168B01</p></body></html>
+
+--==3f1cc00afc2c051a6a9d7772==--

@@ -1,0 +1,612 @@
+[
+ {
+  "mail_id": "dev-028",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T11:31:23+01:00",
+  "sender": "Griet Lambrechts <griet.lambrechts@demervliet-warehousing.example>",
+  "customer_code": "ZWALTCONANR01",
+  "lane": [
+   "BEBRU003",
+   "BEGNT018"
+  ],
+  "style": "warehouse_list:lines",
+  "language": "nl",
+  "template_ids": [
+   "nl.goods-building.1",
+   "nl.package-plt.1",
+   "nl.package-plt.2",
+   "nl.goods-paper.2",
+   "nl.package-roll.1",
+   "nl.package-roll.2",
+   "nl.label-principal.1",
+   "nl.label-customer-reference.1",
+   "nl.label-load-date.1",
+   "nl.label-load-site.1",
+   "nl.label-unload-site.2",
+   "nl.label-unload-date.2",
+   "nl.label-load-reference.1",
+   "nl.label-unload-reference.1",
+   "nl.label-goods.1",
+   "nl.label-package.2",
+   "nl.label-weight.2",
+   "nl.principals-intro.3",
+   "nl.list-close.3",
+   "nl.greeting.4",
+   "nl.signoff.2",
+   "nl.role.1",
+   "nl.sig-tel.2",
+   "nl.sig-vat.2",
+   "nl.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "ZWALTCONANR01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Zwalthove Bouwstoffen"
+   },
+   "invoice_party_code": {
+    "expected": "ZWALTCONANR01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "26-97459",
+    "basis": "mail",
+    "stated": true,
+    "surface": "26-97459"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "DOM",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 MEGA",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BEBRU003",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Brussel"
+   },
+   "load_date": {
+    "expected": "2026-12-09",
+    "basis": "mail",
+    "stated": true,
+    "surface": "9/12"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "REL830002",
+    "basis": "mail",
+    "stated": true,
+    "surface": "REL830002"
+   },
+   "unload_site_code": {
+    "expected": "BEGNT018",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Merhoeve Groothandel (Gent)"
+   },
+   "unload_date": {
+    "expected": "2026-12-09",
+    "basis": "mail",
+    "stated": true,
+    "surface": "9/12"
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "MINERAL WOOL PANELS",
+    "basis": "habit",
+    "stated": false,
+    "surface": "bouwmaterialen"
+   },
+   "product_group": {
+    "expected": "CONSTRUCT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "mail",
+    "stated": true,
+    "surface": "europallets"
+   },
+   "package_count": {
+    "expected": "30",
+    "basis": "mail",
+    "stated": true,
+    "surface": "30 europallets"
+   },
+   "gross_weight_kg": {
+    "expected": "6000",
+    "basis": "mail",
+    "stated": true,
+    "surface": "6.000 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "sender_not_customer",
+   "old_lane",
+   "multi_load",
+   "multi_principal"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "BEBRU003"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "BEGNT018"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "lines",
+   "sender_domain": "demervliet-warehousing.example",
+   "lane_last_order": "2026-09-29"
+  },
+  "order_index": 0,
+  "order_count": 3
+ },
+ {
+  "mail_id": "dev-028",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T11:31:23+01:00",
+  "sender": "Griet Lambrechts <griet.lambrechts@demervliet-warehousing.example>",
+  "customer_code": "ARDOVPAPDKK01",
+  "lane": [
+   "BEBRU003",
+   "FRLIL012"
+  ],
+  "style": "warehouse_list:lines",
+  "language": "nl",
+  "template_ids": [
+   "nl.goods-building.1",
+   "nl.package-plt.1",
+   "nl.package-plt.2",
+   "nl.goods-paper.2",
+   "nl.package-roll.1",
+   "nl.package-roll.2",
+   "nl.label-principal.1",
+   "nl.label-customer-reference.1",
+   "nl.label-load-date.1",
+   "nl.label-load-site.1",
+   "nl.label-unload-site.2",
+   "nl.label-unload-date.2",
+   "nl.label-load-reference.1",
+   "nl.label-unload-reference.1",
+   "nl.label-goods.1",
+   "nl.label-package.2",
+   "nl.label-weight.2",
+   "nl.principals-intro.3",
+   "nl.list-close.3",
+   "nl.greeting.4",
+   "nl.signoff.2",
+   "nl.role.1",
+   "nl.sig-tel.2",
+   "nl.sig-vat.2",
+   "nl.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "ARDOVPAPDKK01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Ardoville Papeterie"
+   },
+   "invoice_party_code": {
+    "expected": "ARDOVPAPDKK01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4593280910",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4593280910"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "EXP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 MEGA",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BEBRU003",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Brussel"
+   },
+   "load_date": {
+    "expected": "2026-12-09",
+    "basis": "mail",
+    "stated": true,
+    "surface": "9/12"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "ABH-35827",
+    "basis": "mail",
+    "stated": true,
+    "surface": "ABH-35827"
+   },
+   "unload_site_code": {
+    "expected": "FRLIL012",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Valard Distribution, 114 Allée des Transporteurs, 59000 Rijsel"
+   },
+   "unload_date": {
+    "expected": "2026-12-10",
+    "basis": "mail",
+    "stated": true,
+    "surface": "10/12"
+   },
+   "unload_time": {
+    "expected": "07:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "LS817545",
+    "basis": "mail",
+    "stated": true,
+    "surface": "LS817545"
+   },
+   "goods_description": {
+    "expected": "TISSUE PARENT REELS",
+    "basis": "habit",
+    "stated": false,
+    "surface": "papierrollen"
+   },
+   "product_group": {
+    "expected": "PAPER/PACK",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "ROLL",
+    "basis": "mail",
+    "stated": true,
+    "surface": "bobijnen"
+   },
+   "package_count": {
+    "expected": "24",
+    "basis": "mail",
+    "stated": true,
+    "surface": "24 bobijnen"
+   },
+   "gross_weight_kg": {
+    "expected": "12000",
+    "basis": "mail",
+    "stated": true,
+    "surface": "12.000 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "sender_not_customer",
+   "old_lane",
+   "multi_load",
+   "multi_principal"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "BEBRU003"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "FRLIL012"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "lines",
+   "sender_domain": "demervliet-warehousing.example",
+   "lane_last_order": "2025-12-25"
+  },
+  "order_index": 1,
+  "order_count": 3
+ },
+ {
+  "mail_id": "dev-028",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T11:31:23+01:00",
+  "sender": "Griet Lambrechts <griet.lambrechts@demervliet-warehousing.example>",
+  "customer_code": "EDERHCONHAM01",
+  "lane": [
+   "BEBRU003",
+   "DEFRA001"
+  ],
+  "style": "warehouse_list:lines",
+  "language": "nl",
+  "template_ids": [
+   "nl.goods-building.1",
+   "nl.package-plt.1",
+   "nl.package-plt.2",
+   "nl.goods-paper.2",
+   "nl.package-roll.1",
+   "nl.package-roll.2",
+   "nl.label-principal.1",
+   "nl.label-customer-reference.1",
+   "nl.label-load-date.1",
+   "nl.label-load-site.1",
+   "nl.label-unload-site.2",
+   "nl.label-unload-date.2",
+   "nl.label-load-reference.1",
+   "nl.label-unload-reference.1",
+   "nl.label-goods.1",
+   "nl.label-package.2",
+   "nl.label-weight.2",
+   "nl.principals-intro.3",
+   "nl.list-close.3",
+   "nl.greeting.4",
+   "nl.signoff.2",
+   "nl.role.1",
+   "nl.sig-tel.2",
+   "nl.sig-vat.2",
+   "nl.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "EDERHCONHAM01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Ederhagen Keramik"
+   },
+   "invoice_party_code": {
+    "expected": "EDERHCONHAM01",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "PO-885264",
+    "basis": "mail",
+    "stated": true,
+    "surface": "PO-885264"
+   },
+   "office_code": {
+    "expected": "GNK",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BEBRU003",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Brussel"
+   },
+   "load_date": {
+    "expected": "2026-12-10",
+    "basis": "mail",
+    "stated": true,
+    "surface": "10/12"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "PK92626115",
+    "basis": "mail",
+    "stated": true,
+    "surface": "PK92626115"
+   },
+   "unload_site_code": {
+    "expected": "DEFRA001",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Steinfurt Spedition, Hafenstraße 45, 60314 Frankfurt am Main"
+   },
+   "unload_date": {
+    "expected": "2026-12-11",
+    "basis": "mail",
+    "stated": true,
+    "surface": "11/12"
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "CEMENT CEM II IN BAGS",
+    "basis": "habit",
+    "stated": false,
+    "surface": "bouwmaterialen"
+   },
+   "product_group": {
+    "expected": "CONSTRUCT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "mail",
+    "stated": true,
+    "surface": "europallets"
+   },
+   "package_count": {
+    "expected": "26",
+    "basis": "mail",
+    "stated": true,
+    "surface": "26 europallets"
+   },
+   "gross_weight_kg": {
+    "expected": "26000",
+    "basis": "mail",
+    "stated": true,
+    "surface": "26.000 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "sender_not_customer",
+   "drifted_habit",
+   "ambiguous_site",
+   "multi_load",
+   "multi_principal",
+   "big_customer",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "BEBRU003",
+      "BEBRU014"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "DEFRA001"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "lines",
+   "sender_domain": "demervliet-warehousing.example",
+   "drift": [
+    {
+     "kind": "department_change",
+     "field": "department_code",
+     "day": "2026-05-29",
+     "new": "KA1",
+     "history_mode": "EXP"
+    }
+   ],
+   "lane_last_order": "2026-11-27"
+  },
+  "order_index": 2,
+  "order_count": 3
+ }
+]

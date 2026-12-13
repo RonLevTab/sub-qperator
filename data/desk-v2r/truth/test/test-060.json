@@ -1,0 +1,962 @@
+[
+ {
+  "mail_id": "test-060",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-10T11:27:09+01:00",
+  "sender": "Helen Wilson <helen.wilson@halmere-food-group.example>",
+  "customer_code": "HALMEFOOBHX01",
+  "lane": [
+   "GBBHX019",
+   "FRSXB016"
+  ],
+  "style": "list:pdf",
+  "language": "en",
+  "template_ids": [
+   "en.goods-food.2",
+   "en.goods-food.1",
+   "en.label-customer-reference.2",
+   "en.label-load-date.1",
+   "en.label-load-site.2",
+   "en.label-unload-site.3",
+   "en.label-unload-date.1",
+   "en.label-goods.2",
+   "en.label-weight.2",
+   "en.list-attached.4",
+   "en.file-word.2",
+   "en.list-title.1",
+   "en.list-close.1",
+   "en.greeting.3",
+   "en.signoff.3",
+   "en.role.5",
+   "en.sig-tel.2",
+   "en.subject-list.3"
+  ],
+  "has_pdf": true,
+  "fields": {
+   "customer_code": {
+    "expected": "HALMEFOOBHX01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "halmere-food-group.example"
+   },
+   "invoice_party_code": {
+    "expected": "HALMEFOOBHX01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "2026980429",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026980429"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "XTR",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "45FT BOX",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "GBBHX019",
+    "basis": "directory",
+    "stated": true,
+    "surface": "HFG"
+   },
+   "load_date": {
+    "expected": "2026-12-11",
+    "basis": "mail",
+    "stated": true,
+    "surface": "11 December 2026"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "HAL-2026980429",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "FRSXB016",
+    "basis": "directory",
+    "stated": true,
+    "surface": "79 Avenue du Port, 67100 Strasbourg"
+   },
+   "unload_date": {
+    "expected": "2026-12-14",
+    "basis": "mail",
+    "stated": true,
+    "surface": "14 December 2026"
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "CANNED TOMATOES",
+    "basis": "habit",
+    "stated": false,
+    "surface": "groceries"
+   },
+   "product_group": {
+    "expected": "FOOD",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "26",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "24000",
+    "basis": "mail",
+    "stated": true,
+    "surface": "24.000 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "new_lane",
+   "pdf_only",
+   "multi_load",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "GBBHX019"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "address",
+     "candidates": [
+      "FRSXB016"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "pdf",
+   "sender_domain": "halmere-food-group.example",
+   "lane_last_order": ""
+  },
+  "order_index": 0,
+  "order_count": 5
+ },
+ {
+  "mail_id": "test-060",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-10T11:27:09+01:00",
+  "sender": "Helen Wilson <helen.wilson@halmere-food-group.example>",
+  "customer_code": "HALMEFOOBHX01",
+  "lane": [
+   "GBBHX019",
+   "DEKOE006"
+  ],
+  "style": "list:pdf",
+  "language": "en",
+  "template_ids": [
+   "en.goods-food.2",
+   "en.goods-food.1",
+   "en.label-customer-reference.2",
+   "en.label-load-date.1",
+   "en.label-load-site.2",
+   "en.label-unload-site.3",
+   "en.label-unload-date.1",
+   "en.label-goods.2",
+   "en.label-weight.2",
+   "en.list-attached.4",
+   "en.file-word.2",
+   "en.list-title.1",
+   "en.list-close.1",
+   "en.greeting.3",
+   "en.signoff.3",
+   "en.role.5",
+   "en.sig-tel.2",
+   "en.subject-list.3"
+  ],
+  "has_pdf": true,
+  "fields": {
+   "customer_code": {
+    "expected": "HALMEFOOBHX01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "halmere-food-group.example"
+   },
+   "invoice_party_code": {
+    "expected": "HALMEFOOBHX01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "2026858065",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026858065"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "XTR",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "GBBHX019",
+    "basis": "directory",
+    "stated": true,
+    "surface": "HFG"
+   },
+   "load_date": {
+    "expected": "2026-12-14",
+    "basis": "mail",
+    "stated": true,
+    "surface": "14 December 2026"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "HAL-2026858065",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "DEKOE006",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Werrawerth Distribution, Logistikring 72, 50829 Cologne"
+   },
+   "unload_date": {
+    "expected": "2026-12-16",
+    "basis": "mail",
+    "stated": true,
+    "surface": "16 December 2026"
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "CANNED TOMATOES",
+    "basis": "habit",
+    "stated": false,
+    "surface": "groceries"
+   },
+   "product_group": {
+    "expected": "FOOD",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "26",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "24270",
+    "basis": "mail",
+    "stated": true,
+    "surface": "24.270 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "old_lane",
+   "pdf_only",
+   "multi_load",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "GBBHX019"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "DEKOE006"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "pdf",
+   "sender_domain": "halmere-food-group.example",
+   "lane_last_order": "2026-05-28"
+  },
+  "order_index": 1,
+  "order_count": 5
+ },
+ {
+  "mail_id": "test-060",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-10T11:27:09+01:00",
+  "sender": "Helen Wilson <helen.wilson@halmere-food-group.example>",
+  "customer_code": "HALMEFOOBHX01",
+  "lane": [
+   "GBBHX019",
+   "FRSXB016"
+  ],
+  "style": "list:pdf",
+  "language": "en",
+  "template_ids": [
+   "en.goods-food.2",
+   "en.goods-food.1",
+   "en.label-customer-reference.2",
+   "en.label-load-date.1",
+   "en.label-load-site.2",
+   "en.label-unload-site.3",
+   "en.label-unload-date.1",
+   "en.label-goods.2",
+   "en.label-weight.2",
+   "en.list-attached.4",
+   "en.file-word.2",
+   "en.list-title.1",
+   "en.list-close.1",
+   "en.greeting.3",
+   "en.signoff.3",
+   "en.role.5",
+   "en.sig-tel.2",
+   "en.subject-list.3"
+  ],
+  "has_pdf": true,
+  "fields": {
+   "customer_code": {
+    "expected": "HALMEFOOBHX01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "halmere-food-group.example"
+   },
+   "invoice_party_code": {
+    "expected": "HALMEFOOBHX01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "2026103775",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026103775"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "XTR",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "45FT BOX",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "GBBHX019",
+    "basis": "directory",
+    "stated": true,
+    "surface": "HFG"
+   },
+   "load_date": {
+    "expected": "2026-12-14",
+    "basis": "mail",
+    "stated": true,
+    "surface": "14 December 2026"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "HAL-2026103775",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "FRSXB016",
+    "basis": "directory",
+    "stated": true,
+    "surface": "79 Avenue du Port, 67100 Strasbourg"
+   },
+   "unload_date": {
+    "expected": "2026-12-16",
+    "basis": "mail",
+    "stated": true,
+    "surface": "16 December 2026"
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "CANNED TOMATOES",
+    "basis": "habit",
+    "stated": false,
+    "surface": "groceries"
+   },
+   "product_group": {
+    "expected": "FOOD",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "26",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "24000",
+    "basis": "mail",
+    "stated": true,
+    "surface": "24.000 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "new_lane",
+   "pdf_only",
+   "multi_load",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "GBBHX019"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "address",
+     "candidates": [
+      "FRSXB016"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "pdf",
+   "sender_domain": "halmere-food-group.example",
+   "lane_last_order": ""
+  },
+  "order_index": 2,
+  "order_count": 5
+ },
+ {
+  "mail_id": "test-060",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-10T11:27:09+01:00",
+  "sender": "Helen Wilson <helen.wilson@halmere-food-group.example>",
+  "customer_code": "HALMEFOOBHX01",
+  "lane": [
+   "GBBHX019",
+   "FRSXB016"
+  ],
+  "style": "list:pdf",
+  "language": "en",
+  "template_ids": [
+   "en.goods-food.2",
+   "en.goods-food.1",
+   "en.label-customer-reference.2",
+   "en.label-load-date.1",
+   "en.label-load-site.2",
+   "en.label-unload-site.3",
+   "en.label-unload-date.1",
+   "en.label-goods.2",
+   "en.label-weight.2",
+   "en.list-attached.4",
+   "en.file-word.2",
+   "en.list-title.1",
+   "en.list-close.1",
+   "en.greeting.3",
+   "en.signoff.3",
+   "en.role.5",
+   "en.sig-tel.2",
+   "en.subject-list.3"
+  ],
+  "has_pdf": true,
+  "fields": {
+   "customer_code": {
+    "expected": "HALMEFOOBHX01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "halmere-food-group.example"
+   },
+   "invoice_party_code": {
+    "expected": "HALMEFOOBHX01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "2026609848",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026609848"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "XTR",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "45FT BOX",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "GBBHX019",
+    "basis": "directory",
+    "stated": true,
+    "surface": "HFG"
+   },
+   "load_date": {
+    "expected": "2026-12-15",
+    "basis": "mail",
+    "stated": true,
+    "surface": "15 December 2026"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "HAL-2026609848",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "FRSXB016",
+    "basis": "directory",
+    "stated": true,
+    "surface": "79 Avenue du Port, 67100 Strasbourg"
+   },
+   "unload_date": {
+    "expected": "2026-12-17",
+    "basis": "mail",
+    "stated": true,
+    "surface": "17 December 2026"
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "CANNED TOMATOES",
+    "basis": "habit",
+    "stated": false,
+    "surface": "groceries"
+   },
+   "product_group": {
+    "expected": "FOOD",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "26",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "24070",
+    "basis": "mail",
+    "stated": true,
+    "surface": "24.070 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "new_lane",
+   "pdf_only",
+   "multi_load",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "GBBHX019"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "address",
+     "candidates": [
+      "FRSXB016"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "pdf",
+   "sender_domain": "halmere-food-group.example",
+   "lane_last_order": ""
+  },
+  "order_index": 3,
+  "order_count": 5
+ },
+ {
+  "mail_id": "test-060",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-10T11:27:09+01:00",
+  "sender": "Helen Wilson <helen.wilson@halmere-food-group.example>",
+  "customer_code": "HALMEFOOBHX01",
+  "lane": [
+   "GBBHX019",
+   "FRSXB016"
+  ],
+  "style": "list:pdf",
+  "language": "en",
+  "template_ids": [
+   "en.goods-food.2",
+   "en.goods-food.1",
+   "en.label-customer-reference.2",
+   "en.label-load-date.1",
+   "en.label-load-site.2",
+   "en.label-unload-site.3",
+   "en.label-unload-date.1",
+   "en.label-goods.2",
+   "en.label-weight.2",
+   "en.list-attached.4",
+   "en.file-word.2",
+   "en.list-title.1",
+   "en.list-close.1",
+   "en.greeting.3",
+   "en.signoff.3",
+   "en.role.5",
+   "en.sig-tel.2",
+   "en.subject-list.3"
+  ],
+  "has_pdf": true,
+  "fields": {
+   "customer_code": {
+    "expected": "HALMEFOOBHX01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "halmere-food-group.example"
+   },
+   "invoice_party_code": {
+    "expected": "HALMEFOOBHX01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "2026815329",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026815329"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "XTR",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "GBBHX019",
+    "basis": "directory",
+    "stated": true,
+    "surface": "HFG"
+   },
+   "load_date": {
+    "expected": "2026-12-16",
+    "basis": "mail",
+    "stated": true,
+    "surface": "16 December 2026"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "HAL-2026815329",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "FRSXB016",
+    "basis": "directory",
+    "stated": true,
+    "surface": "79 Avenue du Port, 67100 Strasbourg"
+   },
+   "unload_date": {
+    "expected": "2026-12-18",
+    "basis": "mail",
+    "stated": true,
+    "surface": "18 December 2026"
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "CANNED TOMATOES",
+    "basis": "habit",
+    "stated": false,
+    "surface": "groceries"
+   },
+   "product_group": {
+    "expected": "FOOD",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "26",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "24770",
+    "basis": "mail",
+    "stated": true,
+    "surface": "24.770 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "new_lane",
+   "pdf_only",
+   "multi_load",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "GBBHX019"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "address",
+     "candidates": [
+      "FRSXB016"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "pdf",
+   "sender_domain": "halmere-food-group.example",
+   "lane_last_order": ""
+  },
+  "order_index": 4,
+  "order_count": 5
+ }
+]

@@ -20,6 +20,9 @@ ARMS = {
     "full_keyed": "whole desk + keyed pointer",
     "keyed_search": "keyed search + mail search (128k)",
     "keyed_mailbox": "keyed search + whole mailbox",
+    "keyed_nomail": "keyed search, no mail (128k)",
+    "keyed_rules_chunked": "keyed search + notices from 128k parts",
+    "keyed_rules_whole": "keyed search + notices from the whole mailbox",
 }
 VERSIONS = {
     ("desk-v1", "1"): ("pilot", "Desk v1 (small customers, one order a mail): the first prompt."),

@@ -1,0 +1,195 @@
+[
+ {
+  "mail_id": "test-024",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-07T10:29:06+01:00",
+  "sender": "Jan Aerts <jan.aerts@harbrug-opslag.example>",
+  "customer_code": "LAVVACHECRL01",
+  "lane": [
+   "BEGNT008",
+   "NLMST010"
+  ],
+  "style": "warehouse",
+  "language": "nl",
+  "template_ids": [
+   "nl.goods-granulate.2",
+   "nl.subject-plain.3",
+   "nl.greeting-formal.2",
+   "nl.warehouse-unnamed.1",
+   "nl.label-load-site.1",
+   "nl.label-load-date.1",
+   "nl.label-load-reference.1",
+   "nl.label-unload-site.1",
+   "nl.label-unload-date.2",
+   "nl.label-unload-reference.2",
+   "nl.label-goods.3",
+   "nl.label-customer-reference.2",
+   "nl.announce-line.1",
+   "nl.signoff.2",
+   "nl.role.4",
+   "nl.sig-tel.1",
+   "nl.disclaimer.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "LAVVACHECRL01",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "invoice_party_code": {
+    "expected": "LAVVACHECRL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "2026899948",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026899948"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "EXP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BEGNT008",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Gent"
+   },
+   "load_date": {
+    "expected": "2026-12-08",
+    "basis": "mail",
+    "stated": true,
+    "surface": "08-12-2026"
+   },
+   "load_time": {
+    "expected": "13:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "0457869",
+    "basis": "mail",
+    "stated": true,
+    "surface": "0457869"
+   },
+   "unload_site_code": {
+    "expected": "NLMST010",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Noorhoeve Handelshuis, Kanaaldijk 148, 6222 NJ Maastricht"
+   },
+   "unload_date": {
+    "expected": "2026-12-09",
+    "basis": "mail",
+    "stated": true,
+    "surface": "9/12"
+   },
+   "unload_time": {
+    "expected": "10:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "LS344827",
+    "basis": "mail",
+    "stated": true,
+    "surface": "LS344827"
+   },
+   "goods_description": {
+    "expected": "PVC COMPOUND K67",
+    "basis": "habit",
+    "stated": false,
+    "surface": "kunststofkorrels"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "BIGBAG",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "20",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "16000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "sender_not_customer",
+   "principal_unnamed",
+   "old_lane",
+   "unseen_template"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "BEGNT008"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "NLMST010"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": false,
+   "sender_domain": "harbrug-opslag.example",
+   "lane_last_order": "2026-05-15",
+   "unseen_ids": [
+    "nl.greeting-formal.2"
+   ]
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

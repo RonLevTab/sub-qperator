@@ -1,0 +1,207 @@
+[
+ {
+  "mail_id": "test-025",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-07T10:56:02+01:00",
+  "sender": "Frank Wagner <frank.wagner@ederfeld-lagerhaus.example>",
+  "customer_code": "DORHOAUTBRU01",
+  "lane": [
+   "DELEV002",
+   "BEBRU019"
+  ],
+  "style": "warehouse",
+  "language": "de",
+  "template_ids": [
+   "de.load-indicator-ftl.3",
+   "de.subject-ref.4",
+   "de.greeting-formal.1",
+   "de.warehouse-unnamed.1",
+   "de.label-load-site.2",
+   "de.label-load-date.1",
+   "de.label-load-time.1",
+   "de.label-unload-site.3",
+   "de.label-unload-date.1",
+   "de.label-unload-time.2",
+   "de.label-load-indicator.2",
+   "de.label-customer-reference.3",
+   "de.dock-line.2",
+   "de.announce-line.2",
+   "de.decoy.3",
+   "de.decoy.4",
+   "de.signoff.4",
+   "de.role.5",
+   "de.sig-tel.2",
+   "de.disclaimer.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "DORHOAUTBRU01",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "invoice_party_code": {
+    "expected": "DORHOAUTBRU01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "ORD-14908",
+    "basis": "mail",
+    "stated": true,
+    "surface": "ORD-14908"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "IMP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "mail",
+    "stated": true,
+    "surface": "FTL"
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "DELEV002",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Ederfeld Lagerhaus, Leverkusen"
+   },
+   "load_date": {
+    "expected": "2026-12-09",
+    "basis": "mail",
+    "stated": true,
+    "surface": "09.12.2026"
+   },
+   "load_time": {
+    "expected": "10:00",
+    "basis": "mail",
+    "stated": true,
+    "surface": "10:00 Uhr"
+   },
+   "load_reference": {
+    "expected": "ORD-14908",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "BEBRU019",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Dorhout Components, Fabrieksstraat 196, 1070 Brussel"
+   },
+   "unload_date": {
+    "expected": "2026-12-10",
+    "basis": "mail",
+    "stated": true,
+    "surface": "Donnerstag, den 10. Dezember"
+   },
+   "unload_time": {
+    "expected": "06:00",
+    "basis": "mail",
+    "stated": true,
+    "surface": "6:00 Uhr"
+   },
+   "unload_reference": {
+    "expected": "ORD-14908",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "CAR PARTS IN GITTERBOXES",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "AUTOMOTIVE",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "CRATE",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "40",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "12000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "sender_not_customer",
+   "drifted_habit",
+   "reference_shape"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "DELEV002"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "BEBRU019"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": false,
+   "sender_domain": "ederfeld-lagerhaus.example",
+   "drift": [
+    {
+     "kind": "equipment_switch",
+     "field": "equipment_type",
+     "day": "2026-09-02",
+     "new": "13.6 TAUTLINER",
+     "history_mode": "13.6 MEGA"
+    }
+   ],
+   "lane_last_order": "2026-11-24",
+   "decoys": [
+    "C-80555",
+    "AWB 193-38192418"
+   ]
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

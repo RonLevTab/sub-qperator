@@ -1,0 +1,1589 @@
+[
+ {
+  "mail_id": "dev-022",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T09:32:03+01:00",
+  "sender": "Silvia Russo <silvia.russo@luanti-chimica.example>",
+  "customer_code": "LUANTCHEMIL01",
+  "lane": [
+   "ITMIL029",
+   "BECRL012"
+  ],
+  "style": "list:xlsx",
+  "language": "it",
+  "template_ids": [
+   "it.goods-granulate.1",
+   "it.goods-granulate.2",
+   "it.label-customer-reference.3",
+   "it.label-load-date.2",
+   "it.label-load-site.3",
+   "it.label-unload-site.2",
+   "it.label-unload-reference.1",
+   "it.label-goods.1",
+   "it.list-attached.2",
+   "it.file-word.2",
+   "it.list-title.1",
+   "it.list-close.3",
+   "it.greeting.4",
+   "it.signoff.1",
+   "it.role.3",
+   "it.sig-tel.2",
+   "it.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "LUANTCHEMIL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "luanti-chimica.example"
+   },
+   "invoice_party_code": {
+    "expected": "LUANTCHEMIL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "ORD-21177",
+    "basis": "mail",
+    "stated": true,
+    "surface": "ORD-21177"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "IMP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ITMIL029",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Milano"
+   },
+   "load_date": {
+    "expected": "2026-12-07",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026-12-07 00:00:00"
+   },
+   "load_time": {
+    "expected": "13:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "ORD-21177",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "BECRL012",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Brieière Distribution, 210 Quai des Usines, 6000 Charleroi"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "PVC COMPOUND K67",
+    "basis": "habit",
+    "stated": false,
+    "surface": "granulo"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "BIGBAG",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "20",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "20000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "old_lane",
+   "ambiguous_site",
+   "multi_load"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "ITMIL023",
+      "ITMIL029"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "BECRL012"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "xlsx",
+   "sender_domain": "luanti-chimica.example",
+   "drift": [
+    {
+     "kind": "site_migration",
+     "field": "load_site_code",
+     "day": "2026-06-15",
+     "new": "ITMIL029",
+     "history_mode": "ITMIL023"
+    }
+   ],
+   "lane_last_order": "2026-04-10"
+  },
+  "order_index": 0,
+  "order_count": 8
+ },
+ {
+  "mail_id": "dev-022",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T09:32:03+01:00",
+  "sender": "Silvia Russo <silvia.russo@luanti-chimica.example>",
+  "customer_code": "LUANTCHEMIL01",
+  "lane": [
+   "ITMIL029",
+   "DEDUS011"
+  ],
+  "style": "list:xlsx",
+  "language": "it",
+  "template_ids": [
+   "it.goods-granulate.1",
+   "it.goods-granulate.2",
+   "it.label-customer-reference.3",
+   "it.label-load-date.2",
+   "it.label-load-site.3",
+   "it.label-unload-site.2",
+   "it.label-unload-reference.1",
+   "it.label-goods.1",
+   "it.list-attached.2",
+   "it.file-word.2",
+   "it.list-title.1",
+   "it.list-close.3",
+   "it.greeting.4",
+   "it.signoff.1",
+   "it.role.3",
+   "it.sig-tel.2",
+   "it.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "LUANTCHEMIL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "luanti-chimica.example"
+   },
+   "invoice_party_code": {
+    "expected": "LUANTCHEMIL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "ORD-05342",
+    "basis": "mail",
+    "stated": true,
+    "surface": "ORD-05342"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "XTR",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ITMIL029",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Milano"
+   },
+   "load_date": {
+    "expected": "2026-12-07",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026-12-07 00:00:00"
+   },
+   "load_time": {
+    "expected": "13:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "ORD-05342",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "DEDUS011",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Düsseldorf"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "80987839",
+    "basis": "mail",
+    "stated": true,
+    "surface": "80987839"
+   },
+   "goods_description": {
+    "expected": "PVC COMPOUND K67",
+    "basis": "habit",
+    "stated": false,
+    "surface": "granulo"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "BIGBAG",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "13",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "13500",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "old_lane",
+   "ambiguous_site",
+   "multi_load"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "ITMIL023",
+      "ITMIL029"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "city",
+     "candidates": [
+      "DEDUS011"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "xlsx",
+   "sender_domain": "luanti-chimica.example",
+   "drift": [
+    {
+     "kind": "site_migration",
+     "field": "load_site_code",
+     "day": "2026-06-15",
+     "new": "ITMIL029",
+     "history_mode": "ITMIL023"
+    }
+   ],
+   "lane_last_order": "2026-09-29"
+  },
+  "order_index": 1,
+  "order_count": 8
+ },
+ {
+  "mail_id": "dev-022",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T09:32:03+01:00",
+  "sender": "Silvia Russo <silvia.russo@luanti-chimica.example>",
+  "customer_code": "LUANTCHEMIL01",
+  "lane": [
+   "ITMIL029",
+   "DEDUS011"
+  ],
+  "style": "list:xlsx",
+  "language": "it",
+  "template_ids": [
+   "it.goods-granulate.1",
+   "it.goods-granulate.2",
+   "it.label-customer-reference.3",
+   "it.label-load-date.2",
+   "it.label-load-site.3",
+   "it.label-unload-site.2",
+   "it.label-unload-reference.1",
+   "it.label-goods.1",
+   "it.list-attached.2",
+   "it.file-word.2",
+   "it.list-title.1",
+   "it.list-close.3",
+   "it.greeting.4",
+   "it.signoff.1",
+   "it.role.3",
+   "it.sig-tel.2",
+   "it.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "LUANTCHEMIL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "luanti-chimica.example"
+   },
+   "invoice_party_code": {
+    "expected": "LUANTCHEMIL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "ORD-68052",
+    "basis": "mail",
+    "stated": true,
+    "surface": "ORD-68052"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "XTR",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ITMIL029",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Milano"
+   },
+   "load_date": {
+    "expected": "2026-12-08",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026-12-08 00:00:00"
+   },
+   "load_time": {
+    "expected": "13:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "ORD-68052",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "DEDUS011",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Düsseldorf"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "80490093",
+    "basis": "mail",
+    "stated": true,
+    "surface": "80490093"
+   },
+   "goods_description": {
+    "expected": "PVC COMPOUND K67",
+    "basis": "habit",
+    "stated": false,
+    "surface": "granulo"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "20",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "20000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "old_lane",
+   "ambiguous_site",
+   "multi_load"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "ITMIL023",
+      "ITMIL029"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "city",
+     "candidates": [
+      "DEDUS011"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "xlsx",
+   "sender_domain": "luanti-chimica.example",
+   "drift": [
+    {
+     "kind": "site_migration",
+     "field": "load_site_code",
+     "day": "2026-06-15",
+     "new": "ITMIL029",
+     "history_mode": "ITMIL023"
+    }
+   ],
+   "lane_last_order": "2026-09-29"
+  },
+  "order_index": 2,
+  "order_count": 8
+ },
+ {
+  "mail_id": "dev-022",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T09:32:03+01:00",
+  "sender": "Silvia Russo <silvia.russo@luanti-chimica.example>",
+  "customer_code": "LUANTCHEMIL01",
+  "lane": [
+   "ITMIL029",
+   "DEDUS011"
+  ],
+  "style": "list:xlsx",
+  "language": "it",
+  "template_ids": [
+   "it.goods-granulate.1",
+   "it.goods-granulate.2",
+   "it.label-customer-reference.3",
+   "it.label-load-date.2",
+   "it.label-load-site.3",
+   "it.label-unload-site.2",
+   "it.label-unload-reference.1",
+   "it.label-goods.1",
+   "it.list-attached.2",
+   "it.file-word.2",
+   "it.list-title.1",
+   "it.list-close.3",
+   "it.greeting.4",
+   "it.signoff.1",
+   "it.role.3",
+   "it.sig-tel.2",
+   "it.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "LUANTCHEMIL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "luanti-chimica.example"
+   },
+   "invoice_party_code": {
+    "expected": "LUANTCHEMIL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "ORD-71850",
+    "basis": "mail",
+    "stated": true,
+    "surface": "ORD-71850"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "XTR",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ITMIL029",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Milano"
+   },
+   "load_date": {
+    "expected": "2026-12-09",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026-12-09 00:00:00"
+   },
+   "load_time": {
+    "expected": "13:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "ORD-71850",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "DEDUS011",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Düsseldorf"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "80805064",
+    "basis": "mail",
+    "stated": true,
+    "surface": "80805064"
+   },
+   "goods_description": {
+    "expected": "PVC COMPOUND K67",
+    "basis": "habit",
+    "stated": false,
+    "surface": "granulo"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "BIGBAG",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "20",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "20000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "old_lane",
+   "ambiguous_site",
+   "multi_load"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "ITMIL023",
+      "ITMIL029"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "city",
+     "candidates": [
+      "DEDUS011"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "xlsx",
+   "sender_domain": "luanti-chimica.example",
+   "drift": [
+    {
+     "kind": "site_migration",
+     "field": "load_site_code",
+     "day": "2026-06-15",
+     "new": "ITMIL029",
+     "history_mode": "ITMIL023"
+    }
+   ],
+   "lane_last_order": "2026-09-29"
+  },
+  "order_index": 3,
+  "order_count": 8
+ },
+ {
+  "mail_id": "dev-022",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T09:32:03+01:00",
+  "sender": "Silvia Russo <silvia.russo@luanti-chimica.example>",
+  "customer_code": "LUANTCHEMIL01",
+  "lane": [
+   "ITMIL029",
+   "DEDUS011"
+  ],
+  "style": "list:xlsx",
+  "language": "it",
+  "template_ids": [
+   "it.goods-granulate.1",
+   "it.goods-granulate.2",
+   "it.label-customer-reference.3",
+   "it.label-load-date.2",
+   "it.label-load-site.3",
+   "it.label-unload-site.2",
+   "it.label-unload-reference.1",
+   "it.label-goods.1",
+   "it.list-attached.2",
+   "it.file-word.2",
+   "it.list-title.1",
+   "it.list-close.3",
+   "it.greeting.4",
+   "it.signoff.1",
+   "it.role.3",
+   "it.sig-tel.2",
+   "it.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "LUANTCHEMIL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "luanti-chimica.example"
+   },
+   "invoice_party_code": {
+    "expected": "LUANTCHEMIL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "ORD-33469",
+    "basis": "mail",
+    "stated": true,
+    "surface": "ORD-33469"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "XTR",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ITMIL029",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Milano"
+   },
+   "load_date": {
+    "expected": "2026-12-10",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026-12-10 00:00:00"
+   },
+   "load_time": {
+    "expected": "13:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "ORD-33469",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "DEDUS011",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Düsseldorf"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "80662268",
+    "basis": "mail",
+    "stated": true,
+    "surface": "80662268"
+   },
+   "goods_description": {
+    "expected": "PVC COMPOUND K67",
+    "basis": "habit",
+    "stated": false,
+    "surface": "granulo"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "20",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "20000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "old_lane",
+   "ambiguous_site",
+   "multi_load"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "ITMIL023",
+      "ITMIL029"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "city",
+     "candidates": [
+      "DEDUS011"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "xlsx",
+   "sender_domain": "luanti-chimica.example",
+   "drift": [
+    {
+     "kind": "site_migration",
+     "field": "load_site_code",
+     "day": "2026-06-15",
+     "new": "ITMIL029",
+     "history_mode": "ITMIL023"
+    }
+   ],
+   "lane_last_order": "2026-09-29"
+  },
+  "order_index": 4,
+  "order_count": 8
+ },
+ {
+  "mail_id": "dev-022",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T09:32:03+01:00",
+  "sender": "Silvia Russo <silvia.russo@luanti-chimica.example>",
+  "customer_code": "LUANTCHEMIL01",
+  "lane": [
+   "ITMIL029",
+   "DEMHG004"
+  ],
+  "style": "list:xlsx",
+  "language": "it",
+  "template_ids": [
+   "it.goods-granulate.1",
+   "it.goods-granulate.2",
+   "it.label-customer-reference.3",
+   "it.label-load-date.2",
+   "it.label-load-site.3",
+   "it.label-unload-site.2",
+   "it.label-unload-reference.1",
+   "it.label-goods.1",
+   "it.list-attached.2",
+   "it.file-word.2",
+   "it.list-title.1",
+   "it.list-close.3",
+   "it.greeting.4",
+   "it.signoff.1",
+   "it.role.3",
+   "it.sig-tel.2",
+   "it.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "LUANTCHEMIL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "luanti-chimica.example"
+   },
+   "invoice_party_code": {
+    "expected": "LUANTCHEMIL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "ORD-69313",
+    "basis": "mail",
+    "stated": true,
+    "surface": "ORD-69313"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "XTR",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ITMIL029",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Milano"
+   },
+   "load_date": {
+    "expected": "2026-12-10",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026-12-10 00:00:00"
+   },
+   "load_time": {
+    "expected": "13:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "ORD-69313",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "DEMHG004",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Lipphof Handels GmbH (Mannheim)"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "80316420",
+    "basis": "mail",
+    "stated": true,
+    "surface": "80316420"
+   },
+   "goods_description": {
+    "expected": "PVC COMPOUND K67",
+    "basis": "habit",
+    "stated": false,
+    "surface": "granulo"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "BIGBAG",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "20",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "20000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "ambiguous_site",
+   "multi_load"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "ITMIL023",
+      "ITMIL029"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "DEMHG004"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "xlsx",
+   "sender_domain": "luanti-chimica.example",
+   "lane_last_order": "2026-10-27"
+  },
+  "order_index": 5,
+  "order_count": 8
+ },
+ {
+  "mail_id": "dev-022",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T09:32:03+01:00",
+  "sender": "Silvia Russo <silvia.russo@luanti-chimica.example>",
+  "customer_code": "LUANTCHEMIL01",
+  "lane": [
+   "ITMIL029",
+   "DELUD019"
+  ],
+  "style": "list:xlsx",
+  "language": "it",
+  "template_ids": [
+   "it.goods-granulate.1",
+   "it.goods-granulate.2",
+   "it.label-customer-reference.3",
+   "it.label-load-date.2",
+   "it.label-load-site.3",
+   "it.label-unload-site.2",
+   "it.label-unload-reference.1",
+   "it.label-goods.1",
+   "it.list-attached.2",
+   "it.file-word.2",
+   "it.list-title.1",
+   "it.list-close.3",
+   "it.greeting.4",
+   "it.signoff.1",
+   "it.role.3",
+   "it.sig-tel.2",
+   "it.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "LUANTCHEMIL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "luanti-chimica.example"
+   },
+   "invoice_party_code": {
+    "expected": "LUANTCHEMIL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "ORD-03185",
+    "basis": "mail",
+    "stated": true,
+    "surface": "ORD-03185"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "XTR",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ITMIL029",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Milano"
+   },
+   "load_date": {
+    "expected": "2026-12-11",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026-12-11 00:00:00"
+   },
+   "load_time": {
+    "expected": "13:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "ORD-03185",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "DELUD019",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Feldloh Logistikzentrum GmbH, Logistikring 202, 67063 Ludwigshafen"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "06:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "PVC COMPOUND K67",
+    "basis": "habit",
+    "stated": false,
+    "surface": "granulo"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "BIGBAG",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "20",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "20000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "old_lane",
+   "ambiguous_site",
+   "multi_load"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "ITMIL023",
+      "ITMIL029"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "DELUD019"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "xlsx",
+   "sender_domain": "luanti-chimica.example",
+   "lane_last_order": "2026-09-04"
+  },
+  "order_index": 6,
+  "order_count": 8
+ },
+ {
+  "mail_id": "dev-022",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T09:32:03+01:00",
+  "sender": "Silvia Russo <silvia.russo@luanti-chimica.example>",
+  "customer_code": "LUANTCHEMIL01",
+  "lane": [
+   "ITMIL029",
+   "PLWRO008"
+  ],
+  "style": "list:xlsx",
+  "language": "it",
+  "template_ids": [
+   "it.goods-granulate.1",
+   "it.goods-granulate.2",
+   "it.label-customer-reference.3",
+   "it.label-load-date.2",
+   "it.label-load-site.3",
+   "it.label-unload-site.2",
+   "it.label-unload-reference.1",
+   "it.label-goods.1",
+   "it.list-attached.2",
+   "it.file-word.2",
+   "it.list-title.1",
+   "it.list-close.3",
+   "it.greeting.4",
+   "it.signoff.1",
+   "it.role.3",
+   "it.sig-tel.2",
+   "it.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "LUANTCHEMIL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "luanti-chimica.example"
+   },
+   "invoice_party_code": {
+    "expected": "LUANTCHEMIL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "ORD-25386",
+    "basis": "mail",
+    "stated": true,
+    "surface": "ORD-25386"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "XTR",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ITMIL029",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Milano"
+   },
+   "load_date": {
+    "expected": "2026-12-11",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026-12-11 00:00:00"
+   },
+   "load_time": {
+    "expected": "13:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "ORD-25386",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "PLWRO008",
+    "basis": "directory",
+    "stated": true,
+    "surface": "ul. Kolejowa 201, 54-614 Wrocław"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "08:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "PVC COMPOUND K67",
+    "basis": "habit",
+    "stated": false,
+    "surface": "granulo"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "BIGBAG",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "20",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "20000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "new_lane",
+   "ambiguous_site",
+   "multi_load"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "ITMIL023",
+      "ITMIL029"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "address",
+     "candidates": [
+      "PLWRO008"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "xlsx",
+   "sender_domain": "luanti-chimica.example",
+   "drift": [
+    {
+     "kind": "site_migration",
+     "field": "load_site_code",
+     "day": "2026-06-15",
+     "new": "ITMIL029",
+     "history_mode": "ITMIL023"
+    }
+   ],
+   "lane_last_order": ""
+  },
+  "order_index": 7,
+  "order_count": 8
+ }
+]

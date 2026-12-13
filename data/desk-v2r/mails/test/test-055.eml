@@ -1,0 +1,43 @@
+From: Thomas Michel <thomas.michel@belmont.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Cc: Nathalie Bernard <nathalie.bernard@belmont.example>
+Date: Thu, 10 Dec 2026 08:15:48 +0100
+Subject: Commande 4575755579
+Message-ID: <9f3ac7eb3a3958bae497@belmont.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==0e666917f28fb1e7b61da302=="
+
+--==0e666917f28fb1e7b61da302==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Bonjour à tous,
+
+Nous souhaitons réserver un camion pour le chargement ci-dessous.
+
+Lieu de chargement          | Date d'enlèvement    | Chargement à partir de | Adresse de livraison     | Colis          | Poids     | Type de véhicule | Complet/groupage | Notre référence
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Noorderlaan 85, 8000 Bruges | vendredi 11 décembre | 14h00                  | Serelle Entrepôts, Lille | 8 europalettes | 16 tonnes | méga             | camion complet   | 4575755579
+
+Salutations,
+Thomas Michel
+Responsable supply chain
+Belmont Aciers NV
+204 Rue des Entrepôts
+6000 Charleroi
+Téléphone +32 71 604 87 20
+N° TVA BE 0410.592.015
+
+--==0e666917f28fb1e7b61da302==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><p>Bonjour à tous,</p>
+<p>Nous souhaitons réserver un camion pour le chargement ci-dessous.</p>
+<table border="1" cellpadding="4"><tr><th>Lieu de chargement</th><th>Date d&#x27;enlèvement</th><th>Chargement à partir de</th><th>Adresse de livraison</th><th>Colis</th><th>Poids</th><th>Type de véhicule</th><th>Complet/groupage</th><th>Notre référence</th></tr>
+<tr><td>Noorderlaan 85, 8000 Bruges</td><td>vendredi 11 décembre</td><td>14h00</td><td>Serelle Entrepôts, Lille</td><td>8 europalettes</td><td>16 tonnes</td><td>méga</td><td>camion complet</td><td>4575755579</td></tr></table>
+
+<p>Salutations,<br>Thomas Michel<br>Responsable supply chain<br>Belmont Aciers NV<br>204 Rue des Entrepôts<br>6000 Charleroi<br>Téléphone +32 71 604 87 20<br>N° TVA BE 0410.592.015</p></body></html>
+
+--==0e666917f28fb1e7b61da302==--

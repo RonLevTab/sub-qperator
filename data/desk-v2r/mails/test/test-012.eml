@@ -1,0 +1,42 @@
+From: Inge Bakker <inge.bakker@duinrode.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Fri, 04 Dec 2026 12:41:39 +0100
+Subject: Boeking TR684403
+Message-ID: <fc34e48a85907dfe8d57@duinrode.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==78dc2bf3b7132bb00b8df323=="
+
+--==78dc2bf3b7132bb00b8df323==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Goedemorgen,
+
+Kunnen jullie onderstaand transport organiseren?
+
+Ophaaladres | Ophaaldatum | Leveradres | Losdatum | Leverref. | Goederen      | Verpakking | Onze referentie
+------------------------------------------------------------------------------------------------------------
+Duinrode    | 07-12-2026  | VLC        | 08-12-26 | BL306194  | voedingswaren | 26 pallets | TR684403
+
+Met vriendelijke groeten,
+Inge Bakker
+Expeditie
+Duinrode Foods BV
+Kanaaldijk 163
+5048 AB Tilburg
+Nederland
+T +31 13 897 7466
+
+--==78dc2bf3b7132bb00b8df323==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><p>Goedemorgen,</p>
+<p>Kunnen jullie onderstaand transport organiseren?</p>
+<table border="1" cellpadding="4"><tr><th>Ophaaladres</th><th>Ophaaldatum</th><th>Leveradres</th><th>Losdatum</th><th>Leverref.</th><th>Goederen</th><th>Verpakking</th><th>Onze referentie</th></tr>
+<tr><td>Duinrode</td><td>07-12-2026</td><td>VLC</td><td>08-12-26</td><td>BL306194</td><td>voedingswaren</td><td>26 pallets</td><td>TR684403</td></tr></table>
+
+<p>Met vriendelijke groeten,<br>Inge Bakker<br>Expeditie<br>Duinrode Foods BV<br>Kanaaldijk 163<br>5048 AB Tilburg<br>Nederland<br>T +31 13 897 7466</p></body></html>
+
+--==78dc2bf3b7132bb00b8df323==--

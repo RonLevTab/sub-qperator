@@ -1,0 +1,199 @@
+[
+ {
+  "mail_id": "test-044",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-08T13:18:46+01:00",
+  "sender": "Agnieszka Kamiński <agnieszka.kaminski@gortrans-steel.example>",
+  "customer_code": "GORTRSTEWAW01",
+  "lane": [
+   "PLWAW004",
+   "FRRBX004"
+  ],
+  "style": "short",
+  "language": "en",
+  "template_ids": [
+   "en.package-coil.1",
+   "en.subject-ref.4",
+   "en.greeting.3",
+   "en.load-line.2",
+   "en.unload-line.2",
+   "en.cargo-line.2",
+   "en.release-line.1",
+   "en.ref-line.1",
+   "en.decoy.5",
+   "en.decoy.2",
+   "en.unload-open.2",
+   "en.closing.4"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "GORTRSTEWAW01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "gortrans-steel.example"
+   },
+   "invoice_party_code": {
+    "expected": "GORTRSTEWAW01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4600391062",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4600391062"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "XTR",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "COIL TRAILER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "PLWAW004",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Gortrans"
+   },
+   "load_date": {
+    "expected": "2026-12-08",
+    "basis": "mail",
+    "stated": true,
+    "surface": "8 December 2026"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "RLS-873281",
+    "basis": "mail",
+    "stated": true,
+    "surface": "RLS-873281"
+   },
+   "unload_site_code": {
+    "expected": "FRRBX004",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Roubaix"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "COLD ROLLED COILS BIO",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "STEEL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "COIL",
+    "basis": "mail",
+    "stated": true,
+    "surface": "coils"
+   },
+   "package_count": {
+    "expected": "2",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2 coils"
+   },
+   "gross_weight_kg": {
+    "expected": "25000",
+    "basis": "mail",
+    "stated": true,
+    "surface": "25 t"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "old_lane",
+   "reference_shape"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "PLWAW004"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "city",
+     "candidates": [
+      "FRRBX004"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "sender_domain": "gortrans-steel.example",
+   "drift": [
+    {
+     "kind": "goods_rename",
+     "field": "goods_description",
+     "day": "2026-07-22",
+     "new": "COLD ROLLED COILS BIO",
+     "history_mode": "COLD ROLLED COILS"
+    }
+   ],
+   "lane_last_order": "2026-09-16",
+   "decoys": [
+    "WH-26-82255",
+    "J100136"
+   ]
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

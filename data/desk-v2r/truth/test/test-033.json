@@ -1,0 +1,178 @@
+[
+ {
+  "mail_id": "test-033",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-08T09:12:52+01:00",
+  "sender": "Anja Koch <anja.koch@waldbeck.example>",
+  "customer_code": "WALDBSTENUE01",
+  "lane": [
+   "DENUE007",
+   "NLROO004"
+  ],
+  "style": "short",
+  "language": "de",
+  "template_ids": [
+   "de.subject-ref.1",
+   "de.load-line.4",
+   "de.unload-line.3",
+   "de.cargo-line.3",
+   "de.delivery-line.2",
+   "de.ref-line.3"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "WALDBSTENUE01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "waldbeck.example"
+   },
+   "invoice_party_code": {
+    "expected": "WALDBSTENUE01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "26-51645",
+    "basis": "mail",
+    "stated": true,
+    "surface": "26-51645"
+   },
+   "office_code": {
+    "expected": "GNK",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "XTR",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "DENUE007",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Waldbeck Stahlhandel, Nürnberg"
+   },
+   "load_date": {
+    "expected": "2026-12-09",
+    "basis": "mail",
+    "stated": true,
+    "surface": "09.12.2026"
+   },
+   "load_time": {
+    "expected": "13:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "26-51645",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "NLROO004",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Noorderlaan 196, 4704 RK Roosendaal"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "10:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "LS436616",
+    "basis": "mail",
+    "stated": true,
+    "surface": "LS436616"
+   },
+   "goods_description": {
+    "expected": "WELDED STEEL TUBES",
+    "basis": "mail",
+    "stated": true,
+    "surface": "WELDED STEEL TUBES"
+   },
+   "product_group": {
+    "expected": "STEEL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PCS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "30",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "21270",
+    "basis": "mail",
+    "stated": true,
+    "surface": "21.270 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "old_lane"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "DENUE007"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "address",
+     "candidates": [
+      "NLROO004"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": false,
+   "sender_domain": "waldbeck.example",
+   "lane_last_order": "2026-06-10"
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

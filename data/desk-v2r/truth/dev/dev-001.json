@@ -1,0 +1,202 @@
+[
+ {
+  "mail_id": "dev-001",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-01T07:27:08+01:00",
+  "sender": "Élodie Simon <elodie.simon@ardoois-aciers.example>",
+  "customer_code": "ARDOOSTELYS01",
+  "lane": [
+   "BEKRT008",
+   "BEANR016"
+  ],
+  "style": "formal",
+  "language": "en",
+  "template_ids": [
+   "en.subject-ref.4",
+   "en.greeting-formal.3",
+   "en.intro.1",
+   "en.label-load-site.3",
+   "en.label-load-date.2",
+   "en.label-load-time.2",
+   "en.label-load-reference.2",
+   "en.label-unload-site.2",
+   "en.label-unload-date.2",
+   "en.label-unload-reference.2",
+   "en.label-weight.1",
+   "en.label-customer-reference.3",
+   "en.decoy.1",
+   "en.decoy.2",
+   "en.closing.4",
+   "en.signoff.1",
+   "en.role.2",
+   "en.sig-tel.1",
+   "en.disclaimer.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "ARDOOSTELYS01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "ardoois-aciers.example"
+   },
+   "invoice_party_code": {
+    "expected": "ARDOOSTELYS01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "26-87277",
+    "basis": "mail",
+    "stated": true,
+    "surface": "26-87277"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "DOM",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BEKRT008",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Kortrijk"
+   },
+   "load_date": {
+    "expected": "2026-12-01",
+    "basis": "mail",
+    "stated": true,
+    "surface": "01-12-26"
+   },
+   "load_time": {
+    "expected": "07:30",
+    "basis": "mail",
+    "stated": true,
+    "surface": "7:30"
+   },
+   "load_reference": {
+    "expected": "PK29781952",
+    "basis": "mail",
+    "stated": true,
+    "surface": "PK29781952"
+   },
+   "unload_site_code": {
+    "expected": "BEANR016",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Demermere Retail DC BV, Antwerp"
+   },
+   "unload_date": {
+    "expected": "2026-12-01",
+    "basis": "mail",
+    "stated": true,
+    "surface": "1 December 2026"
+   },
+   "unload_time": {
+    "expected": "09:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "80826179",
+    "basis": "mail",
+    "stated": true,
+    "surface": "80826179"
+   },
+   "goods_description": {
+    "expected": "STEEL SHEETS 2MM",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "STEEL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "12000",
+    "basis": "mail",
+    "stated": true,
+    "surface": "12 tons"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "mail_overrides_habit",
+   "reference_shape"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "BEKRT008"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "BEANR016"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": false,
+   "sender_domain": "ardoois-aciers.example",
+   "lane_last_order": "2026-10-19",
+   "overrides": {
+    "gross_weight_kg": {
+     "stated": "12000",
+     "habit": "24000"
+    }
+   },
+   "decoys": [
+    "WH-26-66562",
+    "AWB 923-17331159"
+   ]
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

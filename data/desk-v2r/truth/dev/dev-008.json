@@ -1,0 +1,205 @@
+[
+ {
+  "mail_id": "dev-008",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-01T11:50:42+01:00",
+  "sender": "Katrin Klein <katrin.klein@ederhagen.example>",
+  "customer_code": "EDERHCONHAM01",
+  "lane": [
+   "BECRL001",
+   "DEHAM011"
+  ],
+  "style": "quoted:form",
+  "language": "de",
+  "template_ids": [
+   "de.goods-building.1",
+   "de.package-plt.2",
+   "de.load-indicator-ftl.3",
+   "de.subject-plain.3",
+   "de.form-title.2",
+   "de.label-load-site.3",
+   "de.label-load-date.1",
+   "de.label-load-time.2",
+   "de.label-unload-site.1",
+   "de.label-unload-date.2",
+   "de.label-unload-time.2",
+   "de.label-unload-reference.1",
+   "de.label-goods.3",
+   "de.label-package.1",
+   "de.label-weight.2",
+   "de.label-load-indicator.2",
+   "de.label-customer-reference.2",
+   "de.signoff.4",
+   "de.greeting.1",
+   "de.load-line.4",
+   "de.unload-line.1",
+   "de.cargo-line.3",
+   "de.ref-line.2",
+   "de.closing.3",
+   "de.quoted-intro.3",
+   "de.reply-header.1",
+   "de.re-prefix.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "EDERHCONHAM01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "ederhagen.example"
+   },
+   "invoice_party_code": {
+    "expected": "EDERHCONHAM01",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "PO-119709",
+    "basis": "mail",
+    "stated": true,
+    "surface": "PO-119709"
+   },
+   "office_code": {
+    "expected": "GNK",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "mail",
+    "stated": true,
+    "surface": "FTL"
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BECRL001",
+    "basis": "directory",
+    "stated": true,
+    "surface": "MEL"
+   },
+   "load_date": {
+    "expected": "2026-12-02",
+    "basis": "mail",
+    "stated": true,
+    "surface": "02.12.2026"
+   },
+   "load_time": {
+    "expected": "07:00",
+    "basis": "mail",
+    "stated": true,
+    "surface": "07:00 Uhr"
+   },
+   "load_reference": {
+    "expected": "PO-119709",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "DEHAM011",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Steinfeld Großhandel, Zum Güterbahnhof 44, 20457 Hamburg"
+   },
+   "unload_date": {
+    "expected": "2026-12-03",
+    "basis": "mail",
+    "stated": true,
+    "surface": "03.12.2026"
+   },
+   "unload_time": {
+    "expected": "13:00",
+    "basis": "mail",
+    "stated": true,
+    "surface": "13 Uhr"
+   },
+   "unload_reference": {
+    "expected": "LS728262",
+    "basis": "mail",
+    "stated": true,
+    "surface": "LS728262"
+   },
+   "goods_description": {
+    "expected": "CEMENT CEM II IN BAGS",
+    "basis": "habit",
+    "stated": false,
+    "surface": "Baustoffe"
+   },
+   "product_group": {
+    "expected": "CONSTRUCT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "mail",
+    "stated": true,
+    "surface": "Europaletten"
+   },
+   "package_count": {
+    "expected": "26",
+    "basis": "mail",
+    "stated": true,
+    "surface": "26 Europaletten"
+   },
+   "gross_weight_kg": {
+    "expected": "26000",
+    "basis": "mail",
+    "stated": true,
+    "surface": "26 t"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "quoted_stale_order",
+   "big_customer",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "BECRL001"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "DEHAM011"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "sender_domain": "ederhagen.example",
+   "lane_last_order": "2026-10-05",
+   "stale_order": {
+    "order_no": "SF419451",
+    "customer_reference": "PO-984411"
+   }
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

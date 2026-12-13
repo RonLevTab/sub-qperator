@@ -1,0 +1,179 @@
+[
+ {
+  "mail_id": "dev-018",
+  "split": "dev",
+  "booster": true,
+  "received_at": "2026-12-02T15:41:57+01:00",
+  "sender": "Matteo Ferrari <matteo.ferrari@adozzi-polimeri.example>",
+  "customer_code": "ADOZZCHEMIL01",
+  "lane": [
+   "ITMIL026",
+   "BEHSL008"
+  ],
+  "style": "table",
+  "language": "it",
+  "template_ids": [
+   "it.package-bag.1",
+   "it.subject-plain.2",
+   "it.label-unload-site.2",
+   "it.label-goods.1",
+   "it.label-package.1",
+   "it.label-weight.2",
+   "it.label-loading-meters.2",
+   "it.greeting.3",
+   "it.intro.2",
+   "it.load-usual.3",
+   "it.signoff.3",
+   "it.role.4",
+   "it.sig-tel.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "ADOZZCHEMIL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "adozzi-polimeri.example"
+   },
+   "invoice_party_code": {
+    "expected": "HARMACHEWAA01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "IMP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ITMIL026",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_date": {
+    "expected": "2026-12-07",
+    "basis": "mail",
+    "stated": true,
+    "surface": "lunedì 7 dicembre"
+   },
+   "load_time": {
+    "expected": "13:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "BEHSL008",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Leiedonk Logistiek Centrum BV, Kanaalstraat 171, 3500 Hasselt"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "08:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "POLYPROPYLENE PP-H 450",
+    "basis": "mail",
+    "stated": true,
+    "surface": "POLYPROPYLENE PP-H 450"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "BAG",
+    "basis": "mail",
+    "stated": true,
+    "surface": "sacchi"
+   },
+   "package_count": {
+    "expected": "960",
+    "basis": "mail",
+    "stated": true,
+    "surface": "960 sacchi"
+   },
+   "gross_weight_kg": {
+    "expected": "23440",
+    "basis": "mail",
+    "stated": true,
+    "surface": "23.440 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "mail",
+    "stated": true,
+    "surface": "13,6 ldm"
+   }
+  },
+  "challenges": [
+   "old_lane"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "BEHSL008"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "sender_domain": "adozzi-polimeri.example",
+   "lane_last_order": "2026-05-19"
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

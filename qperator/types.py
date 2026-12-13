@@ -26,6 +26,8 @@ TableRole = Literal["history", "directory"]
 OutputKind = Literal["json", "csv", "tms_xml", "iftmin", "jinja"]
 ConnectorKind = Literal["webhook", "imap", "folder", "graph", "gmail", "smtp", "outbox", "http"]
 FlagLevel = Literal["warn", "info"]
+RuleCover = Literal["sites", "customers", "countries", "all"]
+RuleState = Literal["in_force", "postponed", "withdrawn"]
 
 SOURCES: tuple[str, ...] = ("mail", "history", "directory", "notice", "empty")
 KEY_PATTERN = re.compile(r"^[a-z][a-z0-9_]{0,47}$")
@@ -360,6 +362,7 @@ class Desk:
     pointer: list[dict[str, Any]] = field(default_factory=list)
     sender_records: list[dict[str, Any]] = field(default_factory=list)
     mailbox: list[dict[str, Any]] = field(default_factory=list)  # what the desk was sent besides orders, oldest first
+    rules: list[Rule] = field(default_factory=list)  # the rulebook's rules a reading is shown, already picked by day
 
 
 # --- What Savant answers, and what code makes of it ---------------------------------------------
@@ -481,3 +484,42 @@ class Reading(Strict):
             return [Extraction(values={}, evidence={}, summary=self.summary, **call)]
         n = len(self.orders)
         return [o.model_copy(update={**call, "order_index": i, "order_count": n}) for i, o in enumerate(self.orders)]
+
+
+class Rule(Strict):
+    """One notice in the desk's rulebook: which orders it covers, the field it sets, and the days it holds."""
+
+    id: str
+    field: str
+    covers: RuleCover
+    codes: list[str] = Field(default_factory=list)  # site, customer or country codes; none when it covers every order
+    replaces: str = ""  # the value it replaces when it replaces only one
+    value: str
+    starts: date | None = None
+    ends: date | None = None
+    state: RuleState = "in_force"
+    mail: str = ""  # the heading of the mail that set it: date | from | subject
+    mail_id: str = ""
+    quote: str = ""
+    later: str = ""  # the later mails that postponed, changed or withdrew it, and their words
+    note: str = ""
+    flags: list[Flag] = Field(default_factory=list)
+
+    @property
+    def verified(self) -> bool:
+        return not any(f.level == "warn" for f in self.flags)
+
+
+class Rulebook(Strict):
+    """What one read of the desk's mailbox found: the rules, and what the calls cost."""
+
+    rules: list[Rule] = Field(default_factory=list)
+    summary: str = ""
+    method: str = "whole"
+    mails: int = 0
+    through: datetime | None = None  # the newest mail read
+    calls: int = 0
+    request: RequestMeta | None = None
+    usage: Usage | None = None
+    raw: str | None = None
+    error: str | None = None

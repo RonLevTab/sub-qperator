@@ -1,0 +1,202 @@
+[
+ {
+  "mail_id": "dev-005",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-01T10:43:59+01:00",
+  "sender": "Marc Leroy <marc.leroy@belmont.example>",
+  "customer_code": "BELMOSTECRL01",
+  "lane": [
+   "BECRL014",
+   "FRLIL013"
+  ],
+  "style": "form",
+  "language": "fr",
+  "template_ids": [
+   "fr.equipment-coil-trailer.1",
+   "fr.subject-ref.1",
+   "fr.form-title.1",
+   "fr.label-load-site.2",
+   "fr.label-load-date.1",
+   "fr.label-unload-site.3",
+   "fr.label-unload-date.1",
+   "fr.label-weight.2",
+   "fr.label-equipment.2",
+   "fr.label-customer-reference.2",
+   "fr.decoy.3",
+   "fr.decoy.4",
+   "fr.signoff.2",
+   "fr.role.1",
+   "fr.sig-tel.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "BELMOSTECRL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "belmont.example"
+   },
+   "invoice_party_code": {
+    "expected": "BELMOSTECRL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4594713517",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4594713517"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "COIL TRAILER",
+    "basis": "mail",
+    "stated": true,
+    "surface": "porte-bobines"
+   },
+   "load_site_code": {
+    "expected": "BECRL014",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Belmont Aciers Site 4, 215 Rue des Usines, 6041 Charleroi"
+   },
+   "load_date": {
+    "expected": "2026-12-03",
+    "basis": "mail",
+    "stated": true,
+    "surface": "03/12/2026"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "4594713517",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "FRLIL013",
+    "basis": "directory",
+    "stated": true,
+    "surface": "161 Rue des Usines, 59000 Lille"
+   },
+   "unload_date": {
+    "expected": "2026-12-04",
+    "basis": "mail",
+    "stated": true,
+    "surface": "04/12/2026"
+   },
+   "unload_time": {
+    "expected": "07:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "HOT ROLLED COILS PLUS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "STEEL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "COIL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "1",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "23230",
+    "basis": "mail",
+    "stated": true,
+    "surface": "23 230 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "reference_shape",
+   "big_customer"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "full",
+     "candidates": [
+      "BECRL014"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "address",
+     "candidates": [
+      "FRLIL013"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": false,
+   "sender_domain": "belmont.example",
+   "drift": [
+    {
+     "kind": "department_change",
+     "field": "department_code",
+     "day": "2026-06-10",
+     "new": "KA1",
+     "history_mode": "EXP"
+    }
+   ],
+   "lane_last_order": "2026-11-17",
+   "decoys": [
+    "K-9798/26",
+    "J501437"
+   ]
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

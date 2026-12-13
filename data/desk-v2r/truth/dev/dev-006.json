@@ -1,0 +1,189 @@
+[
+ {
+  "mail_id": "dev-006",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-01T11:04:11+01:00",
+  "sender": "Pieter Aerts <pieter.aerts@dekmere.example>",
+  "customer_code": "DEKMECHEWAA01",
+  "lane": [
+   "NLWAA010",
+   "DEBRM003"
+  ],
+  "style": "form",
+  "language": "en",
+  "template_ids": [
+   "en.goods-powder.1",
+   "en.package-bag.2",
+   "en.subject-ref.3",
+   "en.form-title.3",
+   "en.label-load-site.3",
+   "en.label-load-date.1",
+   "en.label-load-time.2",
+   "en.label-load-reference.1",
+   "en.label-unload-site.1",
+   "en.label-unload-date.2",
+   "en.label-goods.2",
+   "en.label-package.1",
+   "en.label-weight.1",
+   "en.label-customer-reference.2",
+   "en.signoff.3",
+   "en.role.1",
+   "en.sig-tel.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "DEKMECHEWAA01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "dekmere.example"
+   },
+   "invoice_party_code": {
+    "expected": "DEKMECHEWAA01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "2026666397",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026666397"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "XTR",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "NLWAA010",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Industrieweg 63, 5145 PZ Waalwijk"
+   },
+   "load_date": {
+    "expected": "2026-12-03",
+    "basis": "mail",
+    "stated": true,
+    "surface": "Thu 3 Dec"
+   },
+   "load_time": {
+    "expected": "07:00",
+    "basis": "mail",
+    "stated": true,
+    "surface": "07:00"
+   },
+   "load_reference": {
+    "expected": "RLS-943022",
+    "basis": "mail",
+    "stated": true,
+    "surface": "RLS-943022"
+   },
+   "unload_site_code": {
+    "expected": "DEBRM003",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Lahnkamp Handels GmbH, Hansestraße 114, 28197 Bremen"
+   },
+   "unload_date": {
+    "expected": "2026-12-04",
+    "basis": "mail",
+    "stated": true,
+    "surface": "04.12.2026"
+   },
+   "unload_time": {
+    "expected": "08:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "IRON OXIDE PIGMENT",
+    "basis": "habit",
+    "stated": false,
+    "surface": "powder"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "BAG",
+    "basis": "mail",
+    "stated": true,
+    "surface": "sacks"
+   },
+   "package_count": {
+    "expected": "800",
+    "basis": "mail",
+    "stated": true,
+    "surface": "800 sacks"
+   },
+   "gross_weight_kg": {
+    "expected": "17540",
+    "basis": "mail",
+    "stated": true,
+    "surface": "17.540 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "address",
+     "candidates": [
+      "NLWAA010"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "DEBRM003"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "sender_domain": "dekmere.example",
+   "lane_last_order": "2026-11-19"
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

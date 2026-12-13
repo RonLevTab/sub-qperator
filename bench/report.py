@@ -27,6 +27,9 @@ ARMS = [
     ("full_keyed", "Whole desk + keyed pointer"),
     ("keyed_search", "Keyed search + mail search, 128k"),
     ("keyed_mailbox", "Keyed search + whole mailbox"),
+    ("keyed_nomail", "Keyed search, no mail, 128k"),
+    ("keyed_rules_chunked", "Keyed search + notices from 128k parts"),
+    ("keyed_rules_whole", "Keyed search + notices from the whole mailbox"),
     ("full_dist", "Whole desk + 200 customers"),
 ]
 

@@ -1,0 +1,1065 @@
+[
+ {
+  "mail_id": "test-052",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-09T12:54:44+01:00",
+  "sender": "Julien Fontaine <julien.fontaine@belmont.example>",
+  "customer_code": "BELMOSTECRL01",
+  "lane": [
+   "BECRL014",
+   "PLWAW002"
+  ],
+  "style": "list:xlsx",
+  "language": "fr",
+  "template_ids": [
+   "fr.goods-coils.1",
+   "fr.package-coil.2",
+   "fr.goods-steel.2",
+   "fr.package-plt.2",
+   "fr.package-plt.1",
+   "fr.goods-coils.2",
+   "fr.package-coil.1",
+   "fr.goods-steel.1",
+   "fr.label-customer-reference.1",
+   "fr.label-load-date.2",
+   "fr.label-load-site.1",
+   "fr.label-unload-site.2",
+   "fr.label-unload-date.1",
+   "fr.label-unload-reference.2",
+   "fr.label-goods.2",
+   "fr.label-package.2",
+   "fr.list-attached.4",
+   "fr.file-word.2",
+   "fr.list-title.3",
+   "fr.list-close.2",
+   "fr.greeting.3",
+   "fr.signoff.2",
+   "fr.role.3",
+   "fr.sig-tel.2",
+   "fr.sig-fax.1",
+   "fr.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "BELMOSTECRL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "belmont.example"
+   },
+   "invoice_party_code": {
+    "expected": "BELMOSTECRL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4556066391",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4556066391"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "COIL TRAILER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BECRL014",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Belmont Aciers Site 4, Charleroi"
+   },
+   "load_date": {
+    "expected": "2026-12-14",
+    "basis": "mail",
+    "stated": true,
+    "surface": "14/12"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "4556066391",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "PLWAW002",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Radlan Dystrybucja Sp. z o.o., ul. Logistyczna 218, 02-285 Warszawa, Pologne"
+   },
+   "unload_date": {
+    "expected": "2026-12-16",
+    "basis": "mail",
+    "stated": true,
+    "surface": "16/12"
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "COLD ROLLED COILS",
+    "basis": "habit",
+    "stated": false,
+    "surface": "bobines d'acier"
+   },
+   "product_group": {
+    "expected": "STEEL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "COIL",
+    "basis": "mail",
+    "stated": true,
+    "surface": "coil"
+   },
+   "package_count": {
+    "expected": "1",
+    "basis": "mail",
+    "stated": true,
+    "surface": "1 coil"
+   },
+   "gross_weight_kg": {
+    "expected": "12000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "ambiguous_site",
+   "mail_overrides_habit",
+   "multi_load",
+   "big_customer"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "BECRL014"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "PLWAW002",
+      "PLWAW008"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "xlsx",
+   "sender_domain": "belmont.example",
+   "drift": [
+    {
+     "kind": "department_change",
+     "field": "department_code",
+     "day": "2026-06-10",
+     "new": "KA1",
+     "history_mode": "EXP"
+    }
+   ],
+   "lane_last_order": "2026-10-26",
+   "overrides": {
+    "package_count": {
+     "stated": "1",
+     "habit": "2"
+    }
+   }
+  },
+  "order_index": 0,
+  "order_count": 5
+ },
+ {
+  "mail_id": "test-052",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-09T12:54:44+01:00",
+  "sender": "Julien Fontaine <julien.fontaine@belmont.example>",
+  "customer_code": "BELMOSTECRL01",
+  "lane": [
+   "BEBRG003",
+   "FRLIL014"
+  ],
+  "style": "list:xlsx",
+  "language": "fr",
+  "template_ids": [
+   "fr.goods-coils.1",
+   "fr.package-coil.2",
+   "fr.goods-steel.2",
+   "fr.package-plt.2",
+   "fr.package-plt.1",
+   "fr.goods-coils.2",
+   "fr.package-coil.1",
+   "fr.goods-steel.1",
+   "fr.label-customer-reference.1",
+   "fr.label-load-date.2",
+   "fr.label-load-site.1",
+   "fr.label-unload-site.2",
+   "fr.label-unload-date.1",
+   "fr.label-unload-reference.2",
+   "fr.label-goods.2",
+   "fr.label-package.2",
+   "fr.list-attached.4",
+   "fr.file-word.2",
+   "fr.list-title.3",
+   "fr.list-close.2",
+   "fr.greeting.3",
+   "fr.signoff.2",
+   "fr.role.3",
+   "fr.sig-tel.2",
+   "fr.sig-fax.1",
+   "fr.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "BELMOSTECRL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "belmont.example"
+   },
+   "invoice_party_code": {
+    "expected": "BELMOSTECRL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4591881130",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4591881130"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 MEGA",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BEBRG003",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Belmont Aciers Site 3 (Bruges)"
+   },
+   "load_date": {
+    "expected": "2026-12-17",
+    "basis": "mail",
+    "stated": true,
+    "surface": "17/12"
+   },
+   "load_time": {
+    "expected": "13:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "BEL-4591881130",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "FRLIL014",
+    "basis": "directory",
+    "stated": true,
+    "surface": "202 Rue du Commerce, 59000 Lille"
+   },
+   "unload_date": {
+    "expected": "2026-12-18",
+    "basis": "mail",
+    "stated": true,
+    "surface": "18/12"
+   },
+   "unload_time": {
+    "expected": "07:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "STEEL SHEETS 2MM",
+    "basis": "habit",
+    "stated": false,
+    "surface": "produits sidérurgiques"
+   },
+   "product_group": {
+    "expected": "STEEL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "mail",
+    "stated": true,
+    "surface": "palettes"
+   },
+   "package_count": {
+    "expected": "12",
+    "basis": "mail",
+    "stated": true,
+    "surface": "12 palettes"
+   },
+   "gross_weight_kg": {
+    "expected": "24000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "multi_load",
+   "big_customer"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "BEBRG003"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "address",
+     "candidates": [
+      "FRLIL014"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "xlsx",
+   "sender_domain": "belmont.example",
+   "drift": [
+    {
+     "kind": "equipment_switch",
+     "field": "equipment_type",
+     "day": "2026-09-28",
+     "new": "13.6 MEGA",
+     "history_mode": "13.6 TAUTLINER"
+    },
+    {
+     "kind": "department_change",
+     "field": "department_code",
+     "day": "2026-06-10",
+     "new": "KA1",
+     "history_mode": "EXP"
+    }
+   ],
+   "lane_last_order": "2026-11-30"
+  },
+  "order_index": 1,
+  "order_count": 5
+ },
+ {
+  "mail_id": "test-052",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-09T12:54:44+01:00",
+  "sender": "Julien Fontaine <julien.fontaine@belmont.example>",
+  "customer_code": "BELMOSTECRL01",
+  "lane": [
+   "BECRL013",
+   "ITMIL013"
+  ],
+  "style": "list:xlsx",
+  "language": "fr",
+  "template_ids": [
+   "fr.goods-coils.1",
+   "fr.package-coil.2",
+   "fr.goods-steel.2",
+   "fr.package-plt.2",
+   "fr.package-plt.1",
+   "fr.goods-coils.2",
+   "fr.package-coil.1",
+   "fr.goods-steel.1",
+   "fr.label-customer-reference.1",
+   "fr.label-load-date.2",
+   "fr.label-load-site.1",
+   "fr.label-unload-site.2",
+   "fr.label-unload-date.1",
+   "fr.label-unload-reference.2",
+   "fr.label-goods.2",
+   "fr.label-package.2",
+   "fr.list-attached.4",
+   "fr.file-word.2",
+   "fr.list-title.3",
+   "fr.list-close.2",
+   "fr.greeting.3",
+   "fr.signoff.2",
+   "fr.role.3",
+   "fr.sig-tel.2",
+   "fr.sig-fax.1",
+   "fr.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "BELMOSTECRL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "belmont.example"
+   },
+   "invoice_party_code": {
+    "expected": "BELMOSTECRL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4550955039",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4550955039"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "COIL TRAILER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BECRL013",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Belmont Aciers Site 1, 204 Rue des Entrepôts, 6000 Charleroi"
+   },
+   "load_date": {
+    "expected": "2026-12-17",
+    "basis": "mail",
+    "stated": true,
+    "surface": "17/12"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "4550955039",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "ITMIL013",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Boreri Commerciale, Via dell'Artigianato 125, 20138 Milan"
+   },
+   "unload_date": {
+    "expected": "2026-12-21",
+    "basis": "mail",
+    "stated": true,
+    "surface": "21/12"
+   },
+   "unload_time": {
+    "expected": "08:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "BL632945",
+    "basis": "mail",
+    "stated": true,
+    "surface": "BL632945"
+   },
+   "goods_description": {
+    "expected": "COLD ROLLED COILS",
+    "basis": "habit",
+    "stated": false,
+    "surface": "bobines d'acier"
+   },
+   "product_group": {
+    "expected": "STEEL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "COIL",
+    "basis": "mail",
+    "stated": true,
+    "surface": "coils"
+   },
+   "package_count": {
+    "expected": "2",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2 coils"
+   },
+   "gross_weight_kg": {
+    "expected": "23000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "multi_load",
+   "big_customer"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "full",
+     "candidates": [
+      "BECRL013"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "ITMIL013"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "xlsx",
+   "sender_domain": "belmont.example",
+   "drift": [
+    {
+     "kind": "department_change",
+     "field": "department_code",
+     "day": "2026-06-10",
+     "new": "KA1",
+     "history_mode": "EXP"
+    }
+   ],
+   "lane_last_order": "2026-11-26"
+  },
+  "order_index": 2,
+  "order_count": 5
+ },
+ {
+  "mail_id": "test-052",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-09T12:54:44+01:00",
+  "sender": "Julien Fontaine <julien.fontaine@belmont.example>",
+  "customer_code": "BELMOSTECRL01",
+  "lane": [
+   "BECRL014",
+   "DEKRE005"
+  ],
+  "style": "list:xlsx",
+  "language": "fr",
+  "template_ids": [
+   "fr.goods-coils.1",
+   "fr.package-coil.2",
+   "fr.goods-steel.2",
+   "fr.package-plt.2",
+   "fr.package-plt.1",
+   "fr.goods-coils.2",
+   "fr.package-coil.1",
+   "fr.goods-steel.1",
+   "fr.label-customer-reference.1",
+   "fr.label-load-date.2",
+   "fr.label-load-site.1",
+   "fr.label-unload-site.2",
+   "fr.label-unload-date.1",
+   "fr.label-unload-reference.2",
+   "fr.label-goods.2",
+   "fr.label-package.2",
+   "fr.list-attached.4",
+   "fr.file-word.2",
+   "fr.list-title.3",
+   "fr.list-close.2",
+   "fr.greeting.3",
+   "fr.signoff.2",
+   "fr.role.3",
+   "fr.sig-tel.2",
+   "fr.sig-fax.1",
+   "fr.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "BELMOSTECRL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "belmont.example"
+   },
+   "invoice_party_code": {
+    "expected": "BELMOSTECRL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4526186607",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4526186607"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 MEGA",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BECRL014",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Belmont Aciers Site 4, Charleroi"
+   },
+   "load_date": {
+    "expected": "2026-12-17",
+    "basis": "mail",
+    "stated": true,
+    "surface": "17/12"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "4526186607",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "DEKRE005",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Hafenstraße 6, 47809 Krefeld"
+   },
+   "unload_date": {
+    "expected": "2026-12-18",
+    "basis": "mail",
+    "stated": true,
+    "surface": "18/12"
+   },
+   "unload_time": {
+    "expected": "07:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "BL240815",
+    "basis": "mail",
+    "stated": true,
+    "surface": "BL240815"
+   },
+   "goods_description": {
+    "expected": "STEEL SHEETS 2MM",
+    "basis": "habit",
+    "stated": false,
+    "surface": "produits sidérurgiques"
+   },
+   "product_group": {
+    "expected": "STEEL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "mail",
+    "stated": true,
+    "surface": "palettes"
+   },
+   "package_count": {
+    "expected": "12",
+    "basis": "mail",
+    "stated": true,
+    "surface": "12 palettes"
+   },
+   "gross_weight_kg": {
+    "expected": "24000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "multi_load",
+   "big_customer"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "BECRL014"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "address",
+     "candidates": [
+      "DEKRE005"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "xlsx",
+   "sender_domain": "belmont.example",
+   "drift": [
+    {
+     "kind": "equipment_switch",
+     "field": "equipment_type",
+     "day": "2026-09-28",
+     "new": "13.6 MEGA",
+     "history_mode": "13.6 TAUTLINER"
+    },
+    {
+     "kind": "department_change",
+     "field": "department_code",
+     "day": "2026-06-10",
+     "new": "KA1",
+     "history_mode": "EXP"
+    }
+   ],
+   "lane_last_order": "2026-11-26"
+  },
+  "order_index": 3,
+  "order_count": 5
+ },
+ {
+  "mail_id": "test-052",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-09T12:54:44+01:00",
+  "sender": "Julien Fontaine <julien.fontaine@belmont.example>",
+  "customer_code": "BELMOSTECRL01",
+  "lane": [
+   "BEBRG003",
+   "DENSS002"
+  ],
+  "style": "list:xlsx",
+  "language": "fr",
+  "template_ids": [
+   "fr.goods-coils.1",
+   "fr.package-coil.2",
+   "fr.goods-steel.2",
+   "fr.package-plt.2",
+   "fr.package-plt.1",
+   "fr.goods-coils.2",
+   "fr.package-coil.1",
+   "fr.goods-steel.1",
+   "fr.label-customer-reference.1",
+   "fr.label-load-date.2",
+   "fr.label-load-site.1",
+   "fr.label-unload-site.2",
+   "fr.label-unload-date.1",
+   "fr.label-unload-reference.2",
+   "fr.label-goods.2",
+   "fr.label-package.2",
+   "fr.list-attached.4",
+   "fr.file-word.2",
+   "fr.list-title.3",
+   "fr.list-close.2",
+   "fr.greeting.3",
+   "fr.signoff.2",
+   "fr.role.3",
+   "fr.sig-tel.2",
+   "fr.sig-fax.1",
+   "fr.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "BELMOSTECRL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "belmont.example"
+   },
+   "invoice_party_code": {
+    "expected": "BELMOSTECRL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4558697762",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4558697762"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "COIL TRAILER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BEBRG003",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Belmont Aciers Site 3 (Bruges)"
+   },
+   "load_date": {
+    "expected": "2026-12-18",
+    "basis": "mail",
+    "stated": true,
+    "surface": "18/12"
+   },
+   "load_time": {
+    "expected": "13:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "4558697762",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "DENSS002",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Neuss"
+   },
+   "unload_date": {
+    "expected": "2026-12-21",
+    "basis": "mail",
+    "stated": true,
+    "surface": "21/12"
+   },
+   "unload_time": {
+    "expected": "08:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "COLD ROLLED COILS",
+    "basis": "habit",
+    "stated": false,
+    "surface": "bobines d'acier"
+   },
+   "product_group": {
+    "expected": "STEEL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "COIL",
+    "basis": "mail",
+    "stated": true,
+    "surface": "coils"
+   },
+   "package_count": {
+    "expected": "2",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2 coils"
+   },
+   "gross_weight_kg": {
+    "expected": "24000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "multi_load",
+   "big_customer"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "BEBRG003"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "city",
+     "candidates": [
+      "DENSS002"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "xlsx",
+   "sender_domain": "belmont.example",
+   "drift": [
+    {
+     "kind": "department_change",
+     "field": "department_code",
+     "day": "2026-06-10",
+     "new": "KA1",
+     "history_mode": "EXP"
+    }
+   ],
+   "lane_last_order": "2026-11-27"
+  },
+  "order_index": 4,
+  "order_count": 5
+ }
+]
