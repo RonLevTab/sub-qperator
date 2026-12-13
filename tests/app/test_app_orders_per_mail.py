@@ -10,7 +10,7 @@ from appkit import PASTED, PLAN, FakeClient, loads, text_of
 from fastapi.testclient import TestClient
 
 from qperator.app.container import Services
-from qperator.app.repositories.db import SCHEMA, Database
+from qperator.app.repositories.db import SCHEMA, SCHEMA_VERSION, Database
 from qperator.types import Profile
 
 
@@ -110,6 +110,7 @@ def test_a_version_1_database_is_migrated_in_place(tmp_path: Path):
     path = tmp_path / "app.db"
     v1 = SCHEMA.replace("    order_index INTEGER NOT NULL DEFAULT 0,\n    order_count INTEGER NOT NULL DEFAULT 1,\n"
                         "    mail_summary TEXT,\n", "")
+    v1 = v1.replace("    rulebook_id INTEGER,\n    rule_alert TEXT,\n", "")
     v1 = v1.replace("CREATE UNIQUE INDEX IF NOT EXISTS orders_mail_index ON orders (mail_id, order_index);",
                     "CREATE INDEX IF NOT EXISTS orders_mail ON orders (mail_id);")
     with sqlite3.connect(path) as conn:
@@ -119,10 +120,10 @@ def test_a_version_1_database_is_migrated_in_place(tmp_path: Path):
                      "'2026-12-07T09:00:00+00:00', 'sha', 'mails/m1/raw.txt', '{}', '2026-12-07T09:00:00+00:00')")
         conn.execute("INSERT INTO orders (mail_id, status, created_at, updated_at) VALUES ('m1', 'review', 'x', 'x')")
     db = Database(path)
-    assert db.schema_version() == 2
+    assert db.schema_version() == SCHEMA_VERSION
     with db.read() as c:
         row = c.execute("SELECT order_index, order_count, mail_summary FROM orders").fetchone()
         indexes = {r["name"] for r in c.execute("SELECT name FROM sqlite_master WHERE type = 'index'")}
     assert tuple(row) == (0, 1, None)
     assert "orders_mail_index" in indexes and "orders_mail" not in indexes
-    assert Database(path).schema_version() == 2
+    assert Database(path).schema_version() == SCHEMA_VERSION

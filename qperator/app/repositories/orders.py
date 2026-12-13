@@ -8,7 +8,7 @@ from collections.abc import Collection
 from datetime import datetime
 from typing import Any, Protocol
 
-from qperator.app.models import STATUSES, OrderRecord, OrderStatus, OrderSummary
+from qperator.app.models import STATUSES, OrderRecord, OrderStatus, OrderSummary, RuleAlert
 from qperator.app.repositories.db import Database, loads, stamp
 from qperator.engine.triage import Triage
 from qperator.types import Extraction
@@ -46,7 +46,9 @@ class OrderRepo(Protocol):
     def save_triage(self, order_id: int, triage: Triage | None, status: OrderStatus) -> None: ...
     def save_reading(self, order_id: int, *, status: OrderStatus, reason: str | None, extraction: Extraction,
                      mail_summary: str, profile_hash: str, customer_code: str | None, flag_count: int,
-                     habit_count: int) -> None: ...
+                     habit_count: int, rulebook_id: int | None = None) -> None: ...
+    def set_rule_alert(self, order_id: int, alert: RuleAlert | None) -> None: ...
+    def open_readings(self) -> list[OrderRecord]: ...
     def remove_unapproved(self, mail_id: str, from_index: int) -> int: ...
     def save_draft(self, order_id: int, draft: dict[str, Any]) -> None: ...
     def approve(self, order_id: int, *, order_no: str, values: dict[str, Any], customer_code: str | None,
@@ -131,17 +133,29 @@ class SqliteOrders:
 
     def save_reading(self, order_id: int, *, status: OrderStatus, reason: str | None, extraction: Extraction,
                      mail_summary: str, profile_hash: str, customer_code: str | None, flag_count: int,
-                     habit_count: int) -> None:
+                     habit_count: int, rulebook_id: int | None = None) -> None:
         """A new reading of the order, replacing the last one and any draft; an approved order is left as it is."""
         now = stamp()
         with self.db.tx() as c:
             c.execute(
                 "UPDATE orders SET status = ?, status_reason = ?, extraction = ?, draft = NULL, order_count = ?, "
                 "mail_summary = ?, profile_hash = ?, customer_code = ?, flag_count = ?, habit_count = ?, "
-                "finished_at = ?, updated_at = ? WHERE id = ? AND status != 'approved'",
+                "rulebook_id = ?, rule_alert = NULL, finished_at = ?, updated_at = ? WHERE id = ? AND status != 'approved'",
                 (status, reason, extraction.model_dump_json(), extraction.order_count, mail_summary, profile_hash,
-                 customer_code, flag_count, habit_count, now, now, order_id),
+                 customer_code, flag_count, habit_count, rulebook_id, now, now, order_id),
             )
+
+    def set_rule_alert(self, order_id: int, alert: RuleAlert | None) -> None:
+        """A rule that came into force since the reading and would change it; None clears it."""
+        with self.db.tx() as c:
+            c.execute("UPDATE orders SET rule_alert = ?, updated_at = ? WHERE id = ? AND status = 'review'",
+                      (alert.model_dump_json() if alert else None, stamp(), order_id))
+
+    def open_readings(self) -> list[OrderRecord]:
+        """The orders waiting for review with a reading: the ones a new rule can still change."""
+        with self.db.read() as c:
+            rows = c.execute("SELECT * FROM orders WHERE status = 'review' AND extraction IS NOT NULL ORDER BY id").fetchall()
+        return [_record(r) for r in rows]
 
     def remove_unapproved(self, mail_id: str, from_index: int) -> int:
         """Drop the mail's orders from this index on that were never approved."""
@@ -218,7 +232,7 @@ def _search(search: str | None, codes: list[str]) -> dict[str, Any]:
 
 def _record(row: sqlite3.Row) -> OrderRecord:
     data = dict(row)
-    for column in ("triage", "extraction", "draft", "approved"):
+    for column in ("triage", "extraction", "draft", "approved", "rule_alert"):
         data[column] = loads(data[column])
     return OrderRecord.model_validate(data)
 

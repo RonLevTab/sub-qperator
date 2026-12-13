@@ -20,12 +20,13 @@ IDLE_WAIT_S = 2.0
 
 class Worker:
     def __init__(self, *, triage: Triager, reader: Reader, ingest: Ingest, settings: SettingsRepo,
-                 nudge: threading.Event, size: int = POOL_SIZE) -> None:
+                 nudge: threading.Event, size: int = POOL_SIZE, rules: Callable[[], object] = lambda: None) -> None:
         self.triage = triage
         self.reader = reader
         self.ingest = ingest
         self.settings = settings
         self.nudge = nudge
+        self.rules = rules
         self.size = size
         self._slots = threading.Semaphore(size)
         self._stop = threading.Event()
@@ -120,4 +121,8 @@ class Worker:
                     log.info("%d new mail(s) from the mailboxes", new)
             except Exception:  # the next poll tries again
                 log.exception("polling the mailboxes failed")
+            try:
+                self.rules()  # rebuilds the rulebook when a notice came in, or once a day
+            except Exception:
+                log.exception("the rulebook check failed")
             self._stop.wait(self.settings.get().poll_seconds)

@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 # what turns a database of the version before into this version, run before SCHEMA
 MIGRATIONS: dict[int, list[str]] = {
@@ -21,6 +21,10 @@ MIGRATIONS: dict[int, list[str]] = {
         "ALTER TABLE orders ADD COLUMN order_count INTEGER NOT NULL DEFAULT 1",
         "ALTER TABLE orders ADD COLUMN mail_summary TEXT",
         "DROP INDEX IF EXISTS orders_mail",
+    ],
+    3: [
+        "ALTER TABLE orders ADD COLUMN rulebook_id INTEGER",
+        "ALTER TABLE orders ADD COLUMN rule_alert TEXT",
     ],
 }
 
@@ -69,6 +73,8 @@ CREATE TABLE IF NOT EXISTS orders (
     started_at TEXT,
     finished_at TEXT,
     approved_at TEXT,
+    rulebook_id INTEGER,
+    rule_alert TEXT,
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
 );
@@ -132,6 +138,40 @@ CREATE TABLE IF NOT EXISTS deliveries (
     created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS deliveries_order ON deliveries (order_id);
+
+CREATE TABLE IF NOT EXISTS rulebooks (
+    id INTEGER PRIMARY KEY,
+    status TEXT NOT NULL CHECK (status IN ('building', 'ready', 'failed')),
+    method TEXT NOT NULL,
+    mails INTEGER NOT NULL DEFAULT 0,
+    mails_through TEXT,
+    summary TEXT NOT NULL DEFAULT '',
+    error TEXT,
+    usage TEXT,
+    started_at TEXT NOT NULL,
+    finished_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS rules (
+    rulebook_id INTEGER NOT NULL REFERENCES rulebooks (id) ON DELETE CASCADE,
+    id TEXT NOT NULL,
+    field TEXT NOT NULL,
+    covers TEXT NOT NULL CHECK (covers IN ('sites', 'customers', 'countries', 'all')),
+    codes TEXT NOT NULL DEFAULT '[]',
+    replaces TEXT NOT NULL DEFAULT '',
+    value TEXT NOT NULL,
+    starts TEXT,
+    ends TEXT,
+    state TEXT NOT NULL CHECK (state IN ('in_force', 'postponed', 'withdrawn')),
+    mail TEXT NOT NULL DEFAULT '',
+    mail_id TEXT NOT NULL DEFAULT '',
+    quote TEXT NOT NULL DEFAULT '',
+    later TEXT NOT NULL DEFAULT '',
+    note TEXT NOT NULL DEFAULT '',
+    flags TEXT NOT NULL DEFAULT '[]',
+    verified INTEGER NOT NULL,
+    PRIMARY KEY (rulebook_id, id)
+);
 """
 
 

@@ -22,6 +22,7 @@ CATEGORIES: dict[str, str] = {
     "quote_request": "Asks for a price or an offer; nothing is booked yet.",
     "invoice_or_payment": "An invoice, credit note, payment reminder or remittance advice.",
     "status_question": "Asks where a shipment is or when it arrives.",
+    "notice": "Tells the desk about a change from some day on: a site's equipment rules or opening, an invoice address, a product's new name, an office or team taking over customers, or a delay or withdrawal of such a change.",
     "newsletter_or_marketing": "A newsletter, advertising, an invitation or an automatic notification.",
     "other": "Anything else: an out-of-office reply, an internal note, spam.",
 }

@@ -22,6 +22,7 @@ from qperator.app.repositories.files import MailFiles, SetupFiles
 from qperator.app.repositories.mails import SqliteMails
 from qperator.app.repositories.memory import SqliteMemory
 from qperator.app.repositories.orders import SqliteOrders
+from qperator.app.repositories.rules import SqliteRules
 from qperator.app.repositories.runs import SqliteRuns
 from qperator.app.repositories.settings import SqliteSettings
 from qperator.app.routes import ROUTERS
@@ -38,6 +39,7 @@ from qperator.app.services.queue import Queue
 from qperator.app.services.reading import Reader
 from qperator.app.services.results import Results
 from qperator.app.services.review import Review
+from qperator.app.services.rulebook import DeskRules
 from qperator.app.services.seed import prepare, queue_demo
 from qperator.app.services.setup import Setup
 from qperator.app.services.tables import Tables
@@ -97,10 +99,14 @@ def build_services(config: Config, client: LLMClient | None = None, classifier: 
     budget = Budget(config.ledger, free=config.free, cap=lambda: settings.get().budget_cap_usd)
     delivery = Delivery(deliveries=deliveries, setup=setup_files)
     ingest = Ingest(mails=mails, orders=orders, files=mail_files, setup=setup_files, tx=db.tx, wake=nudge.set)
-    triage = Triager(orders=orders, mails=mails, runs=runs, settings=settings, classifier=classifier)
     gate = TokenGate()  # one gate: a reading and a question about the desk share SubQ's limits
     reader = Reader(orders=orders, mails=mails, runs=runs, mail_files=mail_files, setup=setup_files, desk=desk,
                     memory=memory, settings=settings, budget=budget, gate=gate, client=client, tx=db.tx)
+    rules = DeskRules(rules=SqliteRules(db), orders=orders, runs=runs, setup=setup_files, desk=desk, budget=budget,
+                      gate=gate, client=client, mailbox=reader.mailbox_before)
+    reader.rules = rules.for_mail
+    triage = Triager(orders=orders, mails=mails, runs=runs, settings=settings, classifier=classifier,
+                     on_notice=rules.mark_stale)
     queue = Queue(orders=orders, mails=mails, runs=runs, deliveries=deliveries, mail_files=mail_files,
                   setup=setup_files, desk=desk, memory=memory, delivery=delivery)
     services = Services(
@@ -118,7 +124,8 @@ def build_services(config: Config, client: LLMClient | None = None, classifier: 
         results=Results(config.results),
         changes=DeskChanges(setup=setup_files, desk=desk, budget=budget, gate=gate, client=client,
                             path=config.data / "changes.json"),
-        worker=Worker(triage=triage, reader=reader, ingest=ingest, settings=settings, nudge=nudge),
+        rules=rules,
+        worker=Worker(triage=triage, reader=reader, ingest=ingest, settings=settings, nudge=nudge, rules=rules.tick),
     )
     if config.demo:
         queue_demo(config, ingest)

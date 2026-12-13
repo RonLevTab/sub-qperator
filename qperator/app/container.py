@@ -14,6 +14,7 @@ from qperator.app.services.queue import Queue
 from qperator.app.services.reading import Reader
 from qperator.app.services.results import Results
 from qperator.app.services.review import Review
+from qperator.app.services.rulebook import DeskRules
 from qperator.app.services.setup import Setup
 from qperator.app.services.tables import Tables
 from qperator.app.services.triage import Triager
@@ -39,4 +40,5 @@ class Services:
     health: HealthService
     results: Results
     changes: DeskChanges
+    rules: DeskRules
     worker: Worker

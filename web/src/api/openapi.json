@@ -2645,6 +2645,86 @@
           }
         }
       }
+    },
+    "/api/notices": {
+      "get": {
+        "tags": [
+          "notices"
+        ],
+        "summary": "Rules",
+        "operationId": "rules_api_notices_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RulesOut"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "notices"
+        ],
+        "summary": "Rebuild Rules",
+        "operationId": "rebuild_rules_api_notices_post",
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RulesOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "Locked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2708,10 +2788,11 @@
               "pointer",
               "keyed_pointer",
               "keyed",
-              "keyed_mailbox"
+              "keyed_mailbox",
+              "keyed_rules"
             ],
             "title": "Method",
-            "description": "pointer: the whole desk and the past orders most like the mail. keyed_pointer: a first reading of the mail alone finds the customer and lane, then the whole desk with that lane's orders as the pointer. keyed: the same first reading, then only the lane's orders that fit a 128k window. keyed_mailbox: those orders and the desk's whole mailbox (imported and received mail before this one), so a notice from anyone applies.",
+            "description": "pointer: the whole desk and the past orders most like the mail. keyed_pointer: a first reading of the mail alone finds the customer and lane, then the whole desk with that lane's orders as the pointer. keyed: the same first reading, then only the lane's orders that fit a 128k window. keyed_mailbox: those orders and the desk's whole mailbox (imported and received mail before this one), so a notice from anyone applies. keyed_rules: those orders and the desk's notices, written down by Savant from one read of the whole mailbox, in force on the mail's day.",
             "default": "pointer"
           }
         },
@@ -4342,6 +4423,27 @@
             },
             "type": "array",
             "title": "Deliveries"
+          },
+          "rule_alert": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RuleAlert"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rulebook_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rulebook Id"
           }
         },
         "type": "object",
@@ -5033,6 +5135,192 @@
         "type": "object",
         "title": "RerunIn"
       },
+      "Rule": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "field": {
+            "type": "string",
+            "title": "Field"
+          },
+          "covers": {
+            "type": "string",
+            "enum": [
+              "sites",
+              "customers",
+              "countries",
+              "all"
+            ],
+            "title": "Covers"
+          },
+          "codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Codes"
+          },
+          "replaces": {
+            "type": "string",
+            "title": "Replaces",
+            "default": ""
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "starts": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Starts"
+          },
+          "ends": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ends"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "in_force",
+              "postponed",
+              "withdrawn"
+            ],
+            "title": "State",
+            "default": "in_force"
+          },
+          "mail": {
+            "type": "string",
+            "title": "Mail",
+            "default": ""
+          },
+          "mail_id": {
+            "type": "string",
+            "title": "Mail Id",
+            "default": ""
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote",
+            "default": ""
+          },
+          "later": {
+            "type": "string",
+            "title": "Later",
+            "default": ""
+          },
+          "note": {
+            "type": "string",
+            "title": "Note",
+            "default": ""
+          },
+          "flags": {
+            "items": {
+              "$ref": "#/components/schemas/Flag"
+            },
+            "type": "array",
+            "title": "Flags"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "field",
+          "covers",
+          "value"
+        ],
+        "title": "Rule",
+        "description": "One notice in the desk's rulebook: which orders it covers, the field it sets, and the days it holds."
+      },
+      "RuleAlert": {
+        "properties": {
+          "rulebook_id": {
+            "type": "integer",
+            "title": "Rulebook Id"
+          },
+          "rule_id": {
+            "type": "string",
+            "title": "Rule Id"
+          },
+          "field": {
+            "type": "string",
+            "title": "Field"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rulebook_id",
+          "rule_id",
+          "field",
+          "value",
+          "message"
+        ],
+        "title": "RuleAlert",
+        "description": "A rule that came into force after the order was read and would change it."
+      },
+      "RulesOut": {
+        "properties": {
+          "current": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StoredRulebook"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "building": {
+            "type": "boolean",
+            "title": "Building",
+            "default": false
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale",
+            "default": false
+          },
+          "last_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Error"
+          }
+        },
+        "type": "object",
+        "title": "RulesOut",
+        "description": "The desk's notices: the build in use, its notices, and whether a new build is on its way."
+      },
       "Sibling": {
         "properties": {
           "id": {
@@ -5078,6 +5366,103 @@
         ],
         "title": "Sibling",
         "description": "One order of the same mail, for moving between them."
+      },
+      "StoredRulebook": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "building",
+              "ready",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "mails": {
+            "type": "integer",
+            "title": "Mails",
+            "default": 0
+          },
+          "mails_through": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mails Through"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "default": ""
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "usage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Usage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Started At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/Rule"
+            },
+            "type": "array",
+            "title": "Rules"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "method",
+          "started_at"
+        ],
+        "title": "StoredRulebook",
+        "description": "One build of the desk's rulebook as kept: building, ready (in use when newest) or failed."
       },
       "TableDef": {
         "properties": {

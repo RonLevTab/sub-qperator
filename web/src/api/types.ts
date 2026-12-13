@@ -59,6 +59,8 @@ export type TemplateOut = Schemas["TemplateOut"];
 export type Settings = Schemas["AppSettings"];
 export type UsageSummary = Schemas["UsageSummary"];
 export type ChangesOut = Schemas["ChangesOut"];
+export type RulesOut = Schemas["RulesOut"];
+export type Rule = Schemas["Rule"];
 export type ChangeReport = Schemas["ChangeReport"];
 export type Change = Schemas["Change"];
 

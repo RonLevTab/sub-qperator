@@ -18,6 +18,7 @@ export function ReviewHeader({ order }: { order: OrderDetail }) {
       {order.usage && order.usage.prompt_tokens > 0 && <ReadingFact usage={order.usage} />}
       {order.rerun_note && <p className="rhead__note">Read again with the note: {order.rerun_note}</p>}
       {order.status_reason && order.status !== "not_order" && <p className="rhead__reason">{order.status_reason}</p>}
+      {order.rule_alert && <p className="rhead__note rhead__alert" role="status">{order.rule_alert.message}</p>}
     </header>
   );
 }

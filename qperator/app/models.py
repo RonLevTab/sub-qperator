@@ -10,12 +10,12 @@ from pydantic import BaseModel, Field
 
 from qperator.engine.pointer import POINTER_ROWS
 from qperator.engine.triage import Triage
-from qperator.types import Extraction, Mail, Usage
+from qperator.types import Extraction, Mail, Rule, Usage
 
 OrderStatus = Literal["received", "queued", "running", "review", "approved", "failed", "held", "not_order"]
 STATUSES: tuple[OrderStatus, ...] = ("received", "queued", "running", "review", "approved", "failed", "held", "not_order")
-Purpose = Literal["triage", "read"]
-ReadingMethod = Literal["pointer", "keyed_pointer", "keyed", "keyed_mailbox"]
+Purpose = Literal["triage", "read", "rulebook"]
+ReadingMethod = Literal["pointer", "keyed_pointer", "keyed", "keyed_mailbox", "keyed_rules"]
 
 
 class AppSettings(BaseModel):
@@ -30,7 +30,9 @@ class AppSettings(BaseModel):
         "pointer: the whole desk and the past orders most like the mail. keyed_pointer: a first reading of the mail "
         "alone finds the customer and lane, then the whole desk with that lane's orders as the pointer. keyed: the "
         "same first reading, then only the lane's orders that fit a 128k window. keyed_mailbox: those orders and the "
-        "desk's whole mailbox (imported and received mail before this one), so a notice from anyone applies."))
+        "desk's whole mailbox (imported and received mail before this one), so a notice from anyone applies. keyed_rules: "
+        "those orders and the desk's notices, written down by Savant from one read of the whole mailbox, in force on the "
+        "mail's day."))
 
 
 class StoredMail(BaseModel):
@@ -66,8 +68,36 @@ class OrderRecord(BaseModel):
     started_at: datetime | None = None
     finished_at: datetime | None = None
     approved_at: datetime | None = None
+    rulebook_id: int | None = None
+    rule_alert: RuleAlert | None = None
     created_at: datetime
     updated_at: datetime
+
+
+class RuleAlert(BaseModel):
+    """A rule that came into force after the order was read and would change it."""
+
+    rulebook_id: int
+    rule_id: str
+    field: str
+    value: str
+    message: str
+
+
+class StoredRulebook(BaseModel):
+    """One build of the desk's rulebook as kept: building, ready (in use when newest) or failed."""
+
+    id: int
+    status: Literal["building", "ready", "failed"]
+    method: str
+    mails: int = 0
+    mails_through: datetime | None = None
+    summary: str = ""
+    error: str | None = None
+    usage: Usage | None = None
+    started_at: datetime
+    finished_at: datetime | None = None
+    rules: list[Rule] = Field(default_factory=list)
 
 
 class OrderSummary(BaseModel):

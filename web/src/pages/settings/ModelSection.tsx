@@ -65,6 +65,7 @@ export function ModelSection() {
             ["keyed_pointer", "Whole desk + keyed pointer"],
             ["keyed", "Keyed search, 128k"],
             ["keyed_mailbox", "Keyed search + whole mailbox"],
+            ["keyed_rules", "Keyed search + notices"],
           ]}
           hint="Keyed: a first reading of the mail alone finds the customer and lane, then that lane's orders lead the request."
           onChange={(v) => set("method", v)}

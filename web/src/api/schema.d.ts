@@ -547,6 +547,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/notices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Rules */
+        get: operations["rules_api_notices_get"];
+        put?: never;
+        /** Rebuild Rules */
+        post: operations["rebuild_rules_api_notices_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -593,11 +611,11 @@ export interface components {
             focus_rows: number;
             /**
              * Method
-             * @description pointer: the whole desk and the past orders most like the mail. keyed_pointer: a first reading of the mail alone finds the customer and lane, then the whole desk with that lane's orders as the pointer. keyed: the same first reading, then only the lane's orders that fit a 128k window. keyed_mailbox: those orders and the desk's whole mailbox (imported and received mail before this one), so a notice from anyone applies.
+             * @description pointer: the whole desk and the past orders most like the mail. keyed_pointer: a first reading of the mail alone finds the customer and lane, then the whole desk with that lane's orders as the pointer. keyed: the same first reading, then only the lane's orders that fit a 128k window. keyed_mailbox: those orders and the desk's whole mailbox (imported and received mail before this one), so a notice from anyone applies. keyed_rules: those orders and the desk's notices, written down by Savant from one read of the whole mailbox, in force on the mail's day.
              * @default pointer
              * @enum {string}
              */
-            method: "pointer" | "keyed_pointer" | "keyed" | "keyed_mailbox";
+            method: "pointer" | "keyed_pointer" | "keyed" | "keyed_mailbox" | "keyed_rules";
         };
         /** ApproveOut */
         ApproveOut: {
@@ -1175,6 +1193,9 @@ export interface components {
             triage: components["schemas"]["Triage"] | null;
             /** Deliveries */
             deliveries: components["schemas"]["DeliveryOut"][];
+            rule_alert?: components["schemas"]["RuleAlert"] | null;
+            /** Rulebook Id */
+            rulebook_id?: number | null;
         };
         /** OrderList */
         OrderList: {
@@ -1431,6 +1452,102 @@ export interface components {
             note: string;
         };
         /**
+         * Rule
+         * @description One notice in the desk's rulebook: which orders it covers, the field it sets, and the days it holds.
+         */
+        Rule: {
+            /** Id */
+            id: string;
+            /** Field */
+            field: string;
+            /**
+             * Covers
+             * @enum {string}
+             */
+            covers: "sites" | "customers" | "countries" | "all";
+            /** Codes */
+            codes?: string[];
+            /**
+             * Replaces
+             * @default
+             */
+            replaces: string;
+            /** Value */
+            value: string;
+            /** Starts */
+            starts?: string | null;
+            /** Ends */
+            ends?: string | null;
+            /**
+             * State
+             * @default in_force
+             * @enum {string}
+             */
+            state: "in_force" | "postponed" | "withdrawn";
+            /**
+             * Mail
+             * @default
+             */
+            mail: string;
+            /**
+             * Mail Id
+             * @default
+             */
+            mail_id: string;
+            /**
+             * Quote
+             * @default
+             */
+            quote: string;
+            /**
+             * Later
+             * @default
+             */
+            later: string;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /** Flags */
+            flags?: components["schemas"]["Flag"][];
+        };
+        /**
+         * RuleAlert
+         * @description A rule that came into force after the order was read and would change it.
+         */
+        RuleAlert: {
+            /** Rulebook Id */
+            rulebook_id: number;
+            /** Rule Id */
+            rule_id: string;
+            /** Field */
+            field: string;
+            /** Value */
+            value: string;
+            /** Message */
+            message: string;
+        };
+        /**
+         * RulesOut
+         * @description The desk's notices: the build in use, its notices, and whether a new build is on its way.
+         */
+        RulesOut: {
+            current?: components["schemas"]["StoredRulebook"] | null;
+            /**
+             * Building
+             * @default false
+             */
+            building: boolean;
+            /**
+             * Stale
+             * @default false
+             */
+            stale: boolean;
+            /** Last Error */
+            last_error?: string | null;
+        };
+        /**
          * Sibling
          * @description One order of the same mail, for moving between them.
          */
@@ -1446,6 +1563,45 @@ export interface components {
             status: "received" | "queued" | "running" | "review" | "approved" | "failed" | "held" | "not_order";
             /** Label */
             label: string | null;
+        };
+        /**
+         * StoredRulebook
+         * @description One build of the desk's rulebook as kept: building, ready (in use when newest) or failed.
+         */
+        StoredRulebook: {
+            /** Id */
+            id: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "building" | "ready" | "failed";
+            /** Method */
+            method: string;
+            /**
+             * Mails
+             * @default 0
+             */
+            mails: number;
+            /** Mails Through */
+            mails_through?: string | null;
+            /**
+             * Summary
+             * @default
+             */
+            summary: string;
+            /** Error */
+            error?: string | null;
+            usage?: components["schemas"]["Usage"] | null;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Finished At */
+            finished_at?: string | null;
+            /** Rules */
+            rules?: components["schemas"]["Rule"][];
         };
         /**
          * TableDef
@@ -3785,6 +3941,82 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MailAccount"][];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Locked */
+            423: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    rules_api_notices_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RulesOut"];
+                };
+            };
+        };
+    };
+    rebuild_rules_api_notices_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RulesOut"];
                 };
             };
             /** @description Not Found */

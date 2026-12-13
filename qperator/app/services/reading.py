@@ -26,7 +26,7 @@ from qperator.engine.pointer import POINTER_ROWS, fit_history, order_keys
 from qperator.engine.prompt import stable_block
 from qperator.engine.shape import NO_ORDER, SCHEMA_MISMATCH
 from qperator.profile import profile_hash
-from qperator.types import Desk, Extraction, Mail, Profile, Reading
+from qperator.types import Desk, Extraction, Mail, Profile, Reading, Rule
 
 MAIL_ONLY = "no past orders"
 MAILBOX_CHARS = 6_000_000  # about 1.7M tokens of mail, newest kept
@@ -64,6 +64,7 @@ class Reader:
     def __init__(self, *, orders: OrderRepo, mails: MailRepo, runs: RunRepo, mail_files: MailFiles,
                  setup: SetupFiles, desk: DeskCache, memory: DeskMemory, settings: SettingsRepo, budget: Budget,
                  gate: TokenGate, client: LLMClient | None, tx: Callable[[], Any],
+                 rules: Callable[[Mail], tuple[int | None, list[Rule]]] = lambda mail: (None, []),
                  clock: Callable[[], datetime] = lambda: datetime.now(UTC)) -> None:
         self.orders = orders
         self.mails = mails
@@ -77,6 +78,7 @@ class Reader:
         self.gate = gate
         self.client = client
         self.tx = tx
+        self.rules = rules
         self.clock = clock
 
     def claim(self) -> OrderRecord | None:
@@ -92,9 +94,10 @@ class Reader:
             self.orders.set_status(order.id, "failed", "The order's mail is missing.")
             return "failed"
         previous = self._previous(order.mail_id) if order.rerun_note else []
+        book_id, rules = self.rules(stored.mail) if self.settings.get().method == "keyed_rules" else (None, [])
         try:
             reading = self.read_mail(stored.mail, self.blobs(stored), note=order.rerun_note,
-                                     previous=previous or None, order_id=order.id)
+                                     previous=previous or None, order_id=order.id, rules=rules)
         except Held as exc:
             self.orders.set_status(order.id, "held", exc.message)
             return "held"
@@ -102,11 +105,11 @@ class Reader:
             log.exception("reading order %s failed", order.id)
             self.orders.set_status(order.id, "failed", f"The reading failed: {type(exc).__name__}: {exc}"[:300])
             return "failed"
-        return self._keep(order, reading)
+        return self._keep(order, reading, book_id)
 
     def read_mail(self, mail: Mail, blobs: dict[str, bytes], *, note: str | None = None,
                   previous: list[dict[str, Any]] | None = None, order_id: int | None = None,
-                  effort: str | None = None) -> Reading:
+                  effort: str | None = None, rules: list[Rule] | None = None) -> Reading:
         """One reading, recorded in the usage ledger. Raises ``Held`` when the budget refuses it."""
         if self.client is None:
             raise Held("No model is set up: give a SubQ API key, or import recorded answers.")
@@ -130,18 +133,25 @@ class Reader:
                 desk, stable = fit_history(profile, desk, rows, mail, history_format=fmt), None
                 if settings.method == "keyed_mailbox":
                     desk = replace(desk, mailbox=self.mailbox(mail))
+                elif settings.method == "keyed_rules":
+                    desk = replace(desk, rules=rules if rules is not None else self.rules(mail)[1])
         return self._ask(profile, desk, mail, blobs, effort, fmt, order_id, stable=stable, note=note, previous=previous)
 
     def mailbox(self, mail: Mail) -> list[dict[str, Any]]:
-        """What the desk was sent before this mail: the imported mailbox and the stored mails, newest kept, once each."""
-        stored = self.mails.before(mail.received_at, mail.id, MAILBOX_CHARS)
+        """What the desk was sent before this mail."""
+        return self.mailbox_before(mail.received_at, mail.id)
+
+    def mailbox_before(self, at: datetime, exclude: str | None = None) -> list[dict[str, Any]]:
+        """What the desk was sent before ``at``: the imported mailbox and the stored mails, newest kept, once each,
+        oldest first."""
+        stored = self.mails.before(at, exclude or "", MAILBOX_CHARS)
         room = MAILBOX_CHARS - sum(len(m["text"]) + len(m["subject"]) + 80 for m in stored)
-        zone = mail.received_at.tzinfo
+        zone = at.tzinfo
         seen = {(m["from"], m["subject"], _moment(m["date"], zone)) for m in stored}
         imported, used = [], 0
         for m in sorted(load_mailbox(self.setup.mailbox), key=lambda m: _moment(m.get("date"), zone), reverse=True):
             moment = _moment(m.get("date"), zone)
-            if moment >= mail.received_at or (m.get("from"), m.get("subject"), moment) in seen:
+            if moment >= at or (m.get("from"), m.get("subject"), moment) in seen:
                 continue
             used += len(str(m.get("text", ""))) + len(str(m.get("subject", ""))) + 80
             if used > room:
@@ -193,7 +203,7 @@ class Reader:
         if not replayed:
             self.budget.record({"order_id": order_id, **usage.model_dump(mode="json"), "error": reading.error})
 
-    def _keep(self, order: OrderRecord, reading: Reading) -> OrderStatus:
+    def _keep(self, order: OrderRecord, reading: Reading, book_id: int | None = None) -> OrderStatus:
         """The mail's orders onto its rows by index: rows added or removed to fit, an approved row never touched."""
         if reading.error and order.extraction is not None and not order.extraction.error:
             reason = f"The new reading failed ({readable(reading.error)}); the previous reading stays."
@@ -205,16 +215,17 @@ class Reader:
             rows = {r.order_index: r.id for r in self.orders.siblings(order.mail_id)}
             for extraction in extractions:
                 row = rows.get(extraction.order_index) or self.orders.add(order.mail_id, extraction.order_index)
-                self._save(profile, row, extraction, reading.summary)
+                self._save(profile, row, extraction, reading.summary, book_id)
             self.orders.remove_unapproved(order.mail_id, len(extractions))
         return "failed" if reading.error else "review"
 
-    def _save(self, profile: Profile, order_id: int, extraction: Extraction, mail_summary: str) -> None:
+    def _save(self, profile: Profile, order_id: int, extraction: Extraction, mail_summary: str,
+              book_id: int | None = None) -> None:
         key = profile.customer_key
         self.orders.save_reading(
             order_id, status="failed" if extraction.error else "review",
             reason=readable(extraction.error) if extraction.error else None, extraction=extraction,
             mail_summary=mail_summary, profile_hash=profile_hash(profile),
             customer_code=extraction.values.get(key) if key else None, flag_count=extraction.flag_count,
-            habit_count=sum(e.source == "history" for e in extraction.evidence.values()),
+            habit_count=sum(e.source == "history" for e in extraction.evidence.values()), rulebook_id=book_id,
         )

@@ -3,6 +3,7 @@ import { filterOrders, filterRows, staticUrl } from "./static";
 import type {
   ApproveResult,
   ChangesOut,
+  RulesOut,
   Connector,
   ConnectorDef,
   ConnectorTest,
@@ -176,4 +177,6 @@ export const api = {
   results: () => get<Results>("/results"),
   changes: () => get<ChangesOut>("/changes"),
   askChanges: () => send<ChangesOut>("POST", "/changes"),
+  rules: () => get<RulesOut>("/notices"),
+  rebuildRules: () => send<RulesOut>("POST", "/notices"),
 };

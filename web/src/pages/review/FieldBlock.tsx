@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import type { Flag, HabitCount, OrderField, Value } from "../../api/types";
 import { Icon } from "../../components/Icon";
 import { cx } from "../../lib/cx";
@@ -91,6 +92,13 @@ function SourceChip({ field, onShow }: { field: OrderField; onShow: (tab: MailTa
   }[field.source];
   const tab: MailTab | null = field.source === "history" && cited ? "past" : field.quote_span ? "email" : null;
   const title = field.note || undefined;
+  const rule = field.source === "notice" ? ruleOf(field.note) : null;
+  if (rule)  // a notice the desk holds: it opens with the mail that set it and its words
+    return (
+      <Link className="src" to={`/notices#${rule}`} title={[field.quote && `"${field.quote}"`, field.note].filter(Boolean).join("\n")}>
+        {label} · {rule}
+      </Link>
+    );
   if (!tab)
     return (
       <span className="src" title={title}>
@@ -128,6 +136,9 @@ function FlagMarks({ flags }: { flags: Flag[] }) {
     </>
   );
 }
+
+/** The notice a value names in its note, as the notices are numbered (N7). */
+export const ruleOf = (note: string | null | undefined): string | null => note?.match(/\bN\d+\b/)?.[0] ?? null;
 
 const habitLine = (habit: HabitCount[]) => {
   const total = habit.reduce((sum, h) => sum + h.count, 0);

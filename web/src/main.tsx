@@ -4,6 +4,7 @@ import { Navigate, RouterProvider, createBrowserRouter, createHashRouter, type R
 import { AppShell } from "./app/AppShell";
 import { STATIC } from "./lib/env";
 import { ChangesPage } from "./pages/changes/ChangesPage";
+import { RulesPage } from "./pages/rules/RulesPage";
 import { OrdersPage } from "./pages/orders/OrdersPage";
 import { ResultsPage } from "./pages/results/ResultsPage";
 import { ReviewPage } from "./pages/review/ReviewPage";
@@ -22,6 +23,7 @@ const routes: RouteObject[] = [
       { path: "settings", element: <Navigate to="/settings/fields" replace /> },
       { path: "settings/:section", element: <SettingsPage /> },
       { path: "changes", element: <ChangesPage /> },
+      { path: "notices", element: <RulesPage /> },
       { path: "results", element: <ResultsPage /> },
       { path: "*", element: <Navigate to="/" replace /> },
     ],

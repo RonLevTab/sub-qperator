@@ -22,12 +22,14 @@ BY_HAND = frozenset({"paste", "typed", "document"})
 
 class Triager:
     def __init__(self, *, orders: OrderRepo, mails: MailRepo, runs: RunRepo, settings: SettingsRepo,
-                 classifier: Classifier | None, clock: Callable[[], datetime] = lambda: datetime.now(UTC)) -> None:
+                 classifier: Classifier | None, on_notice: Callable[[], None] = lambda: None,
+                 clock: Callable[[], datetime] = lambda: datetime.now(UTC)) -> None:
         self.orders = orders
         self.mails = mails
         self.runs = runs
         self.settings = settings
         self.classifier = classifier
+        self.on_notice = on_notice
         self.clock = clock
 
     def next(self, exclude: Collection[int] = ()) -> int | None:
@@ -52,4 +54,6 @@ class Triager:
                                 ok=ok, error=None if ok else result.reason, started_at=started))
         status: OrderStatus = "not_order" if result.decision == "not_order" else "queued"
         self.orders.save_triage(order_id, result, status)
+        if result.category == "notice":  # the rulebook is rebuilt with it
+            self.on_notice()
         return status

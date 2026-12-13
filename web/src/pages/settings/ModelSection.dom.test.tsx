@@ -46,7 +46,7 @@ async function show() {
 it("offers the four reading methods and a pick enables Save", async () => {
   const host = await show();
   const radios = [...host.querySelectorAll<HTMLInputElement>('input[name="Reading"]')];
-  expect(radios.map((r) => r.value)).toEqual(["pointer", "keyed_pointer", "keyed", "keyed_mailbox"]);
+  expect(radios.map((r) => r.value)).toEqual(["pointer", "keyed_pointer", "keyed", "keyed_mailbox", "keyed_rules"]);
   expect(radios.find((r) => r.checked)?.value).toBe("pointer");
   const save = [...host.querySelectorAll("button")].find((b) => b.textContent === "Save")!;
   expect(save.disabled).toBe(true);

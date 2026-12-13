@@ -111,6 +111,8 @@ class Queue:
             status=order.status,
             status_reason=order.status_reason,
             order_no=order.order_no,
+            rule_alert=order.rule_alert,
+            rulebook_id=order.rulebook_id,
             summary=order.mail_summary or label or "",
             customer_name=_customer_names(profile, base).get(str(customer)) if customer else None,
             error=extraction.error if extraction else None,

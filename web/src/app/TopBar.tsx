@@ -15,6 +15,9 @@ export function TopBar() {
         <TabLink to="/" end icon="inbox" active={Boolean(reviewing)}>
           Orders
         </TabLink>
+        <TabLink to="/notices" icon="list">
+          Notices
+        </TabLink>
         <TabLink to="/changes" icon="clock">
           What changed
         </TabLink>

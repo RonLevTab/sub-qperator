@@ -7,7 +7,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from qperator.app.models import OrderStatus
+from qperator.app.models import OrderStatus, RuleAlert, StoredRulebook
 from qperator.engine.triage import Triage
 from qperator.types import ChangeReport, FieldType, Flag, Origin, Profile, Source, TableRole
 
@@ -253,6 +253,8 @@ class OrderDetail(BaseModel):
     rerun_note: str | None
     triage: Triage | None
     deliveries: list[DeliveryOut]
+    rule_alert: RuleAlert | None = None
+    rulebook_id: int | None = None
 
 
 class ValuesIn(BaseModel):
@@ -386,3 +388,12 @@ class ChangesOut(BaseModel):
     orders: int = 0
     at: datetime | None = None
     running: bool = False
+
+
+class RulesOut(BaseModel):
+    """The desk's notices: the build in use, its notices, and whether a new build is on its way."""
+
+    current: StoredRulebook | None = None
+    building: bool = False
+    stale: bool = False
+    last_error: str | None = None
