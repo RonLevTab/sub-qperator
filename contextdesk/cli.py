@@ -1,4 +1,5 @@
-"""The command line, on the same services as the app: serve, extract, estimate, import-replays, export-static, demo-check."""
+"""The command line, on the same services as the app: serve, extract, estimate, sync-tables, import-replays,
+export-static, demo-check."""
 
 from __future__ import annotations
 
@@ -13,7 +14,7 @@ from contextdesk.app.services.export import export_static
 from contextdesk.app.services.ingest import read_file
 from contextdesk.app.shared import logging
 from contextdesk.app.shared.config import ROOT, Config
-from contextdesk.app.shared.errors import Held
+from contextdesk.app.shared.errors import DomainError, Held
 from contextdesk.demo_check import demo_check
 from contextdesk.engine.client import load_env
 from contextdesk.engine.triage import SnapClassifier
@@ -69,6 +70,26 @@ def estimate(args: argparse.Namespace) -> None:
     print(", ".join(f"{part} ~{tokens:,}" for part, tokens in stats.blocks.model_dump().items()))
 
 
+def sync_tables(args: argparse.Namespace) -> None:
+    services = build_services(Config.from_env(args.data))
+    names = args.table or services.tables.synced()
+    if not names:
+        sys.exit("No table of the profile has a database source.")
+    failed = False
+    for name in names:
+        try:
+            result = services.tables.sync(name)
+        except DomainError as exc:
+            print(f"{name}: {exc.message}", file=sys.stderr)
+            failed = True
+            continue
+        print(f"{name:<14} {result.table.rows:>8,} rows  ~{result.table.est_tokens:>10,} tokens  {result.table.file}")
+        for problem in result.problems:
+            print(f"  {problem}")
+    if failed:
+        sys.exit(1)
+
+
 def replays(args: argparse.Namespace) -> None:
     out = args.out or Config.from_env().replays
     report = import_replays(args.run, args.mails, out, SnapClassifier() if args.triage else None)
@@ -102,6 +123,9 @@ def parser() -> argparse.ArgumentParser:
     cmd.add_argument("--effort", choices=["low", "high", "max"])
     cmd = sub.add_parser("estimate", help="the desk's size in rows and tokens")
     cmd.add_argument("--data", type=Path)
+    cmd = sub.add_parser("sync-tables", help="copy the tables that have a database source from the desk's database")
+    cmd.add_argument("--table", action="append", help="one table by name (repeat for more); default every synced one")
+    cmd.add_argument("--data", type=Path)
     cmd = sub.add_parser("import-replays", help="recorded readings from a benchmark run")
     cmd.add_argument("--run", type=Path, required=True)
     cmd.add_argument("--mails", type=Path, required=True)
@@ -128,7 +152,7 @@ def check(args: argparse.Namespace) -> None:
 
 
 COMMANDS: dict[str, Callable[[argparse.Namespace], None]] = {
-    "serve": serve, "extract": extract, "estimate": estimate, "import-replays": replays,
+    "serve": serve, "extract": extract, "estimate": estimate, "sync-tables": sync_tables, "import-replays": replays,
     "import-changes": change_replays, "export-static": export, "demo-check": check,
 }
 

@@ -29,6 +29,10 @@ class Held(DomainError):
     """The budget refuses the call."""
 
 
+class Unreachable(DomainError):
+    """A system of the desk (its database) could not be reached or answered with an error."""
+
+
 @dataclass(frozen=True)
 class FieldError:
     loc: tuple[str | int, ...]

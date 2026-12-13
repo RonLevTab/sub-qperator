@@ -82,6 +82,53 @@ class FieldDef(Strict):
         return self.origin == "mail"
 
 
+ENV_NAME = re.compile(r"^[A-Z][A-Z0-9_]{0,63}$")
+_SQL_COMMENT = re.compile(r"--[^\n]*|/\*.*?\*/", re.DOTALL)
+_SQL_STRING = re.compile(r"'(?:[^']|'')*'")
+_SQL_WRITES = re.compile(
+    r"\b(insert|update|delete|merge|upsert|drop|alter|create|truncate|grant|revoke|copy|call|exec|execute|into|lock"
+    r"|attach|pragma)\b", re.IGNORECASE)
+
+
+def read_only_query(query: str) -> str:
+    """One SELECT (or WITH ... SELECT) statement, else ValueError. A read-only database user is still the guard."""
+    bare = _SQL_STRING.sub("''", _SQL_COMMENT.sub(" ", query)).strip().rstrip(";").strip()
+    if not bare:
+        raise ValueError("the query is empty")
+    if ";" in bare:
+        raise ValueError("the query is one statement")
+    if bare.split(None, 1)[0].lower() not in ("select", "with"):
+        raise ValueError("the query starts with SELECT or WITH")
+    write = _SQL_WRITES.search(bare)
+    if write:
+        raise ValueError(f"the query only reads: {write.group(0).upper()} is not allowed")
+    return query
+
+
+class TableSource(Strict):
+    """Where a table's rows are copied from: one read-only query on the desk's own database.
+
+    ``url_env`` names the environment variable that holds the database URL (SQLAlchemy form, such as
+    ``postgresql+psycopg://reader@host/desk``); the URL and its password never sit in the profile.
+    """
+
+    kind: Literal["sql"] = "sql"
+    url_env: str
+    query: str
+
+    @field_validator("url_env")
+    @classmethod
+    def _env_name(cls, name: str) -> str:
+        if not ENV_NAME.match(name):
+            raise ValueError(f"url_env is the name of an environment variable, such as DESK_DB_URL: {name!r}")
+        return name
+
+    @field_validator("query")
+    @classmethod
+    def _reads(cls, query: str) -> str:
+        return read_only_query(query)
+
+
 class TableDef(Strict):
     """A context table: the desk's history or one of its directories."""
 
@@ -93,6 +140,7 @@ class TableDef(Strict):
     date: str | None = None
     domain: str | None = None
     description: str = ""
+    source: TableSource | None = None
 
     @field_validator("file")
     @classmethod

@@ -16,6 +16,7 @@ dependencies = [
     "uvicorn>=0.30",
     "python-multipart>=0.0.9",
     "openpyxl>=3.1",
+    "sqlalchemy>=2.0",
 ]
 
 [dependency-groups]
@@ -30,6 +31,14 @@ dev = [
 
 [project.scripts]
 contextdesk = "contextdesk.cli:main"
+
+[project.optional-dependencies]
+postgres = [
+    "psycopg[binary]>=3.2",
+]
+mysql = [
+    "pymysql>=1.1",
+]
 
 [build-system]
 requires = ["hatchling"]

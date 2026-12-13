@@ -49,6 +49,11 @@ def upload_table(name: Annotated[str, Form()], file: UploadFile, svc: Svc) -> Ta
     return svc.tables.upload(name, file.filename or "", file.file.read())
 
 
+@router.post("/tables/{name}/sync")
+def sync_table(name: str, svc: Svc) -> TableUpload:
+    return svc.tables.sync(name)
+
+
 @router.get("/tables/{name}/rows")
 def table_rows(name: str, svc: Svc, q: str | None = None,
                limit: Annotated[int, Query(ge=1, le=1000)] = 50) -> TableRows:

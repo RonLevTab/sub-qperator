@@ -1,4 +1,4 @@
-"""The desk's tables: what each holds, a new version uploaded and checked against the profile, its rows."""
+"""The desk's tables: what each holds, a new version uploaded or copied from the desk's database, its rows."""
 
 from __future__ import annotations
 
@@ -6,18 +6,22 @@ import csv
 import io
 import json
 import os
+from collections.abc import Callable
 from pathlib import Path
 from uuid import uuid4
 
 from contextdesk.app.repositories.files import SetupFiles
+from contextdesk.app.repositories.source_db import SourceError, fetch_rows
 from contextdesk.app.schemas import TableInfo, TableRows, TableUpload
 from contextdesk.app.services.desk import DeskCache
 from contextdesk.app.services.memory import DeskMemory
-from contextdesk.app.shared.errors import FieldError, Invalid, NotFound
+from contextdesk.app.shared.errors import FieldError, Invalid, NotFound, Unreachable
 from contextdesk.desk import read_rows, type_history
 from contextdesk.engine.limits import CHARS_PER_TOKEN
 from contextdesk.fieldtypes import canonical
-from contextdesk.types import Profile, TableDef
+from contextdesk.types import Profile, TableDef, TableSource
+
+Fetch = Callable[..., tuple[list[str], list[dict[str, str]]]]
 
 SUFFIXES = (".csv", ".jsonl")
 MAX_PROBLEMS = 50
@@ -47,10 +51,11 @@ def _encode(rows: list[dict[str, str]], columns: list[str], suffix: str) -> byte
 
 
 class Tables:
-    def __init__(self, *, files: SetupFiles, desk: DeskCache, memory: DeskMemory) -> None:
+    def __init__(self, *, files: SetupFiles, desk: DeskCache, memory: DeskMemory, fetch: Fetch = fetch_rows) -> None:
         self.files = files
         self.desk = desk
         self.memory = memory
+        self.fetch = fetch
 
     def all(self) -> list[TableInfo]:
         profile = self.files.profile()
@@ -84,6 +89,29 @@ class Tables:
             self.files.save_table(table.file, _encode(rows, columns, target))
             staged.unlink(missing_ok=True)
         return TableUpload(table=self._info(profile, table), problems=problems)
+
+    def sync(self, name: str) -> TableUpload:
+        """Replace a table with the rows its database query returns now, checked as an upload is."""
+        profile = self.files.profile()
+        table = self._table(profile, name)
+        source: TableSource | None = table.source
+        if source is None:
+            raise Invalid(f"{table.name} has no database source; add source to the table in the profile.")
+        try:
+            columns, rows = self.fetch(source, date_column=table.date)
+        except SourceError as exc:
+            raise Unreachable(f"{table.name} could not be read from the database: {exc}") from None
+        missing = [c for c in _required(table) if c not in columns]
+        if missing:
+            raise Invalid(f"The query for {table.name} returns no column {', '.join(missing)}.",
+                          [FieldError(("source", "query", c), "Missing column.", "missing_column") for c in missing])
+        problems = self._problems(profile, table, columns, rows)
+        self.files.save_table(table.file, _encode(rows, columns, Path(table.file).suffix.lower()))
+        return TableUpload(table=self._info(profile, table), problems=problems)
+
+    def synced(self) -> list[str]:
+        """The tables whose rows come from a database."""
+        return [t.name for t in self.files.profile().tables if t.source is not None]
 
     def rows(self, name: str, q: str | None, limit: int) -> TableRows:
         """A table's rows as text, newest first for the history (approved orders on top), filtered by ``q``."""

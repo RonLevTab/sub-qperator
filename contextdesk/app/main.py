@@ -43,14 +43,24 @@ from contextdesk.app.services.tables import Tables
 from contextdesk.app.services.triage import Triager
 from contextdesk.app.services.usage import Budget, UsageService
 from contextdesk.app.shared.config import Config
-from contextdesk.app.shared.errors import BadTemplate, Conflict, DomainError, Held, Invalid, NotFound, Unauthorized
+from contextdesk.app.shared.errors import (
+    BadTemplate,
+    Conflict,
+    DomainError,
+    Held,
+    Invalid,
+    NotFound,
+    Unauthorized,
+    Unreachable,
+)
 from contextdesk.app.worker import Worker
 from contextdesk.engine.client import LLMClient, SubQClient
 from contextdesk.engine.limits import TokenGate
 from contextdesk.engine.triage import Classifier, SnapClassifier
 
 CORS_ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173"]
-STATUS: dict[type[DomainError], int] = {NotFound: 404, Conflict: 409, Invalid: 422, Held: 423, Unauthorized: 401}
+STATUS: dict[type[DomainError], int] = {NotFound: 404, Conflict: 409, Invalid: 422, Held: 423, Unauthorized: 401,
+                                        Unreachable: 502}
 
 
 def choose_client(config: Config, client: LLMClient | None) -> tuple[Literal["live", "replay", "none"], LLMClient | None]:

@@ -1355,6 +1355,78 @@
         }
       }
     },
+    "/api/tables/{name}/sync": {
+      "post": {
+        "tags": [
+          "setup"
+        ],
+        "summary": "Sync Table",
+        "operationId": "sync_table_api_tables__name__sync_post",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TableUpload"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "423": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Locked"
+          }
+        }
+      }
+    },
     "/api/tables/{name}/rows": {
       "get": {
         "tags": [
@@ -4759,6 +4831,16 @@
             "type": "string",
             "title": "Description",
             "default": ""
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TableSource"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -4858,6 +4940,32 @@
           "total"
         ],
         "title": "TableRows"
+      },
+      "TableSource": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "sql",
+            "title": "Kind",
+            "default": "sql"
+          },
+          "url_env": {
+            "type": "string",
+            "title": "Url Env"
+          },
+          "query": {
+            "type": "string",
+            "title": "Query"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "url_env",
+          "query"
+        ],
+        "title": "TableSource",
+        "description": "Where a table's rows are copied from: one read-only query on the desk's own database.\n\n``url_env`` names the environment variable that holds the database URL (SQLAlchemy form, such as\n``postgresql+psycopg://reader@host/desk``); the URL and its password never sit in the profile."
       },
       "TableUpload": {
         "properties": {

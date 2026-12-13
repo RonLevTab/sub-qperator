@@ -287,6 +287,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/tables/{name}/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sync Table */
+        post: operations["sync_table_api_tables__name__sync_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/tables/{name}/rows": {
         parameters: {
             query?: never;
@@ -1371,6 +1388,7 @@ export interface components {
              * @default
              */
             description: string;
+            source?: components["schemas"]["TableSource"] | null;
         };
         /** TableInfo */
         TableInfo: {
@@ -1404,6 +1422,25 @@ export interface components {
             }[];
             /** Total */
             total: number;
+        };
+        /**
+         * TableSource
+         * @description Where a table's rows are copied from: one read-only query on the desk's own database.
+         *
+         *     ``url_env`` names the environment variable that holds the database URL (SQLAlchemy form, such as
+         *     ``postgresql+psycopg://reader@host/desk``); the URL and its password never sit in the profile.
+         */
+        TableSource: {
+            /**
+             * Kind
+             * @default sql
+             * @constant
+             */
+            kind: "sql";
+            /** Url Env */
+            url_env: string;
+            /** Query */
+            query: string;
         };
         /** TableUpload */
         TableUpload: {
@@ -2598,6 +2635,64 @@ export interface operations {
                 "multipart/form-data": components["schemas"]["Body_upload_table_api_tables_post"];
             };
         };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableUpload"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Locked */
+            423: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    sync_table_api_tables__name__sync_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {
