@@ -1,0 +1,191 @@
+[
+ {
+  "mail_id": "test-029",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-07T14:03:01+01:00",
+  "sender": "Jens Richter <jens.richter@rheinbusch.example>",
+  "customer_code": "RHEINCHENUE01",
+  "lane": [
+   "DEKOE001",
+   "BEZEE016"
+  ],
+  "style": "table",
+  "language": "en",
+  "template_ids": [
+   "en.goods-granulate.2",
+   "en.load-indicator-ftl.3",
+   "en.subject-ref.1",
+   "en.label-unload-site.1",
+   "en.label-unload-date.2",
+   "en.label-unload-time.2",
+   "en.label-unload-reference.1",
+   "en.label-goods.3",
+   "en.label-weight.2",
+   "en.label-load-indicator.1",
+   "en.label-customer-reference.3",
+   "en.greeting.4",
+   "en.intro.3",
+   "en.load-usual.2",
+   "en.signoff.4",
+   "en.role.4",
+   "en.sig-tel.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "RHEINCHENUE01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "rheinbusch.example"
+   },
+   "invoice_party_code": {
+    "expected": "RHEINHQNSS01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "SO/2026/97067",
+    "basis": "mail",
+    "stated": true,
+    "surface": "SO/2026/97067"
+   },
+   "office_code": {
+    "expected": "GNK",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "IMP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "mail",
+    "stated": true,
+    "surface": "FTL"
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "DEKOE001",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_date": {
+    "expected": "2026-12-22",
+    "basis": "mail",
+    "stated": true,
+    "surface": "22-12-26"
+   },
+   "load_time": {
+    "expected": "06:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "BEZEE016",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Zeebrugge"
+   },
+   "unload_date": {
+    "expected": "2026-12-23",
+    "basis": "mail",
+    "stated": true,
+    "surface": "23.12.2026"
+   },
+   "unload_time": {
+    "expected": "11:00",
+    "basis": "mail",
+    "stated": true,
+    "surface": "11:00"
+   },
+   "unload_reference": {
+    "expected": "BL758137",
+    "basis": "mail",
+    "stated": true,
+    "surface": "BL758137"
+   },
+   "goods_description": {
+    "expected": "PE GRANULATE LD 2420",
+    "basis": "habit",
+    "stated": false,
+    "surface": "plastic granules"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "BAG",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "960",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "19200",
+    "basis": "mail",
+    "stated": true,
+    "surface": "19,200 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "ambiguous_site",
+   "mail_overrides_habit"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "unload_site_code": {
+     "kind": "city",
+     "candidates": [
+      "BEZEE013",
+      "BEZEE016"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": false,
+   "sender_domain": "rheinbusch.example",
+   "lane_last_order": "2026-11-24",
+   "overrides": {
+    "gross_weight_kg": {
+     "stated": "19200",
+     "habit": "24000"
+    }
+   }
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

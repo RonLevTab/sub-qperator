@@ -1,0 +1,408 @@
+[
+ {
+  "mail_id": "dev-009",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-01T13:22:58+01:00",
+  "sender": "Claire Lefèvre <claire.lefevre@domois.example>",
+  "customer_code": "DOMOICONRBX01",
+  "lane": [
+   "FRRBX012",
+   "BEANR018"
+  ],
+  "style": "list:xlsx",
+  "language": "fr",
+  "template_ids": [
+   "fr.goods-tiles.1",
+   "fr.package-plt.2",
+   "fr.package-plt.1",
+   "fr.label-customer-reference.1",
+   "fr.label-load-date.2",
+   "fr.label-load-site.2",
+   "fr.label-unload-site.2",
+   "fr.label-unload-date.1",
+   "fr.label-unload-reference.1",
+   "fr.label-goods.2",
+   "fr.label-package.1",
+   "fr.list-attached.3",
+   "fr.file-word.1",
+   "fr.list-title.1",
+   "fr.list-close.3",
+   "fr.greeting.3",
+   "fr.signoff.1",
+   "fr.role.4",
+   "fr.sig-tel.2",
+   "fr.sig-vat.2",
+   "fr.subject-list.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "DOMOICONRBX01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "domois.example"
+   },
+   "invoice_party_code": {
+    "expected": "DOMOICONRBX01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "PO-545460",
+    "basis": "mail",
+    "stated": true,
+    "surface": "PO-545460"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "IMP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "FRRBX012",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Domois Matériaux (Roubaix)"
+   },
+   "load_date": {
+    "expected": "2026-12-02",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026-12-02 00:00:00"
+   },
+   "load_time": {
+    "expected": "07:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "PO-545460",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "BEANR018",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Transportweg 95, 2040 Antwerpen"
+   },
+   "unload_date": {
+    "expected": "2026-12-03",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026-12-03 00:00:00"
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "80757428",
+    "basis": "mail",
+    "stated": true,
+    "surface": "80757428"
+   },
+   "goods_description": {
+    "expected": "PORCELAIN STONEWARE TILES HQ",
+    "basis": "habit",
+    "stated": false,
+    "surface": "carrelage"
+   },
+   "product_group": {
+    "expected": "CONSTRUCT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "mail",
+    "stated": true,
+    "surface": "europalettes"
+   },
+   "package_count": {
+    "expected": "23",
+    "basis": "mail",
+    "stated": true,
+    "surface": "23 europalettes"
+   },
+   "gross_weight_kg": {
+    "expected": "26000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "new_lane",
+   "multi_load"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "FRRBX012"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "address",
+     "candidates": [
+      "BEANR018"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "xlsx",
+   "sender_domain": "domois.example",
+   "drift": [
+    {
+     "kind": "goods_rename",
+     "field": "goods_description",
+     "day": "2026-07-09",
+     "new": "PORCELAIN STONEWARE TILES HQ",
+     "history_mode": "PORCELAIN STONEWARE TILES"
+    }
+   ],
+   "lane_last_order": ""
+  },
+  "order_index": 0,
+  "order_count": 2
+ },
+ {
+  "mail_id": "dev-009",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-01T13:22:58+01:00",
+  "sender": "Claire Lefèvre <claire.lefevre@domois.example>",
+  "customer_code": "DOMOICONRBX01",
+  "lane": [
+   "FRRBX012",
+   "PLPOZ005"
+  ],
+  "style": "list:xlsx",
+  "language": "fr",
+  "template_ids": [
+   "fr.goods-tiles.1",
+   "fr.package-plt.2",
+   "fr.package-plt.1",
+   "fr.label-customer-reference.1",
+   "fr.label-load-date.2",
+   "fr.label-load-site.2",
+   "fr.label-unload-site.2",
+   "fr.label-unload-date.1",
+   "fr.label-unload-reference.1",
+   "fr.label-goods.2",
+   "fr.label-package.1",
+   "fr.list-attached.3",
+   "fr.file-word.1",
+   "fr.list-title.1",
+   "fr.list-close.3",
+   "fr.greeting.3",
+   "fr.signoff.1",
+   "fr.role.4",
+   "fr.sig-tel.2",
+   "fr.sig-vat.2",
+   "fr.subject-list.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "DOMOICONRBX01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "domois.example"
+   },
+   "invoice_party_code": {
+    "expected": "DOMOICONRBX01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "99829720",
+    "basis": "mail",
+    "stated": true,
+    "surface": "99829720"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "XTR",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "FRRBX012",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Domois Matériaux (Roubaix)"
+   },
+   "load_date": {
+    "expected": "2026-12-07",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026-12-07 00:00:00"
+   },
+   "load_time": {
+    "expected": "07:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "99829720",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "PLPOZ005",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Sobmax Hurtownia, ul. Kolejowa 78, 62-080 Poznań, Pologne"
+   },
+   "unload_date": {
+    "expected": "2026-12-09",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026-12-09 00:00:00"
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "99829720",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "PORCELAIN STONEWARE TILES HQ",
+    "basis": "habit",
+    "stated": false,
+    "surface": "carrelage"
+   },
+   "product_group": {
+    "expected": "CONSTRUCT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "mail",
+    "stated": true,
+    "surface": "europalettes"
+   },
+   "package_count": {
+    "expected": "24",
+    "basis": "mail",
+    "stated": true,
+    "surface": "24 europalettes"
+   },
+   "gross_weight_kg": {
+    "expected": "26000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "old_lane",
+   "multi_load"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "FRRBX012"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "PLPOZ005"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "xlsx",
+   "sender_domain": "domois.example",
+   "drift": [
+    {
+     "kind": "goods_rename",
+     "field": "goods_description",
+     "day": "2026-07-09",
+     "new": "PORCELAIN STONEWARE TILES HQ",
+     "history_mode": "PORCELAIN STONEWARE TILES"
+    }
+   ],
+   "lane_last_order": "2026-06-11"
+  },
+  "order_index": 1,
+  "order_count": 2
+ }
+]

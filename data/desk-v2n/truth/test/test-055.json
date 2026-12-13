@@ -1,0 +1,217 @@
+[
+ {
+  "mail_id": "test-055",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-10T08:15:48+01:00",
+  "sender": "Thomas Michel <thomas.michel@belmont.example>",
+  "customer_code": "BELMOSTECRL01",
+  "lane": [
+   "BEBRG003",
+   "FRLIL014"
+  ],
+  "style": "table",
+  "language": "fr",
+  "template_ids": [
+   "fr.package-plt.2",
+   "fr.equipment-13-6-mega.1",
+   "fr.load-indicator-ftl.2",
+   "fr.subject-ref.2",
+   "fr.label-load-site.1",
+   "fr.label-load-date.2",
+   "fr.label-load-time.2",
+   "fr.label-unload-site.2",
+   "fr.label-package.1",
+   "fr.label-weight.2",
+   "fr.label-equipment.2",
+   "fr.label-load-indicator.2",
+   "fr.label-customer-reference.1",
+   "fr.greeting.2",
+   "fr.intro.2",
+   "fr.signoff.3",
+   "fr.role.5",
+   "fr.sig-tel.2",
+   "fr.sig-vat.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "BELMOSTECRL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "belmont.example"
+   },
+   "invoice_party_code": {
+    "expected": "BELMOSTECRL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4575755579",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4575755579"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "mail",
+    "stated": true,
+    "surface": "camion complet"
+   },
+   "equipment_type": {
+    "expected": "13.6 MEGA",
+    "basis": "mail",
+    "stated": true,
+    "surface": "méga"
+   },
+   "load_site_code": {
+    "expected": "BEBRG003",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Noorderlaan 85, 8000 Bruges"
+   },
+   "load_date": {
+    "expected": "2026-12-11",
+    "basis": "mail",
+    "stated": true,
+    "surface": "vendredi 11 décembre"
+   },
+   "load_time": {
+    "expected": "14:00",
+    "basis": "mail",
+    "stated": true,
+    "surface": "14h00"
+   },
+   "load_reference": {
+    "expected": "BEL-4575755579",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "FRLIL014",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Serelle Entrepôts, Lille"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "07:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "STEEL SHEETS 2MM",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "STEEL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "mail",
+    "stated": true,
+    "surface": "europalettes"
+   },
+   "package_count": {
+    "expected": "8",
+    "basis": "mail",
+    "stated": true,
+    "surface": "8 europalettes"
+   },
+   "gross_weight_kg": {
+    "expected": "16000",
+    "basis": "mail",
+    "stated": true,
+    "surface": "16 tonnes"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "mail_overrides_habit",
+   "unseen_template",
+   "big_customer"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "address",
+     "candidates": [
+      "BEBRG003"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "FRLIL014"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": false,
+   "sender_domain": "belmont.example",
+   "drift": [
+    {
+     "kind": "department_change",
+     "field": "department_code",
+     "day": "2026-06-10",
+     "new": "KA1",
+     "history_mode": "EXP"
+    }
+   ],
+   "lane_last_order": "2026-11-30",
+   "overrides": {
+    "package_count": {
+     "stated": "8",
+     "habit": "12"
+    },
+    "gross_weight_kg": {
+     "stated": "16000",
+     "habit": "24000"
+    }
+   },
+   "unseen_ids": [
+    "fr.role.5",
+    "fr.signoff.3"
+   ]
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

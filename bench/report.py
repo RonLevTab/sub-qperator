@@ -25,6 +25,8 @@ ARMS = [
     ("full", "Whole desk"),
     ("full_focus", "Whole desk + pointer"),
     ("full_keyed", "Whole desk + keyed pointer"),
+    ("keyed_search", "Keyed search + mail search, 128k"),
+    ("keyed_mailbox", "Keyed search + whole mailbox"),
     ("full_dist", "Whole desk + 200 customers"),
 ]
 

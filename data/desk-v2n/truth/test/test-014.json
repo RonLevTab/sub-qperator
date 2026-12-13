@@ -1,0 +1,956 @@
+[
+ {
+  "mail_id": "test-014",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-04T14:53:14+01:00",
+  "sender": "Elena Costa <elena.costa@adani-polimeri.example>",
+  "customer_code": "ADANICHENVR01",
+  "lane": [
+   "ITNVR015",
+   "BEZWD004"
+  ],
+  "style": "list:grid",
+  "language": "it",
+  "template_ids": [
+   "it.package-bag.1",
+   "it.package-plt.1",
+   "it.label-customer-reference.2",
+   "it.label-load-date.2",
+   "it.label-load-time.2",
+   "it.label-load-site.1",
+   "it.label-unload-site.3",
+   "it.label-unload-reference.2",
+   "it.label-package.2",
+   "it.label-weight.1",
+   "it.label-loading-meters.1",
+   "it.list-intro.1",
+   "it.list-close.3",
+   "it.greeting.3",
+   "it.signoff.1",
+   "it.role.5",
+   "it.sig-tel.2",
+   "it.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "ADANICHENVR01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "adani-polimeri.example"
+   },
+   "invoice_party_code": {
+    "expected": "ADANICHENVR01",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "95356812",
+    "basis": "mail",
+    "stated": true,
+    "surface": "95356812"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "IMP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ITNVR015",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Via del Lavoro 203, 28100 Novara"
+   },
+   "load_date": {
+    "expected": "2026-12-08",
+    "basis": "mail",
+    "stated": true,
+    "surface": "08/12/2026"
+   },
+   "load_time": {
+    "expected": "10:00",
+    "basis": "mail",
+    "stated": true,
+    "surface": "10:00"
+   },
+   "load_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "BEZWD004",
+    "basis": "directory",
+    "stated": true,
+    "surface": "DLC"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "DN4121681",
+    "basis": "mail",
+    "stated": true,
+    "surface": "DN4121681"
+   },
+   "goods_description": {
+    "expected": "IRON OXIDE PIGMENT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "BAG",
+    "basis": "mail",
+    "stated": true,
+    "surface": "sacchi"
+   },
+   "package_count": {
+    "expected": "800",
+    "basis": "mail",
+    "stated": true,
+    "surface": "800 sacchi"
+   },
+   "gross_weight_kg": {
+    "expected": "19730",
+    "basis": "mail",
+    "stated": true,
+    "surface": "19.730 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "mail",
+    "stated": true,
+    "surface": "13,6 lm"
+   }
+  },
+  "challenges": [
+   "ambiguous_site",
+   "multi_load",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "address",
+     "candidates": [
+      "ITNVR015"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "BEZWD004",
+      "NLTIL007"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "grid",
+   "sender_domain": "adani-polimeri.example",
+   "lane_last_order": "2026-10-15"
+  },
+  "order_index": 0,
+  "order_count": 5
+ },
+ {
+  "mail_id": "test-014",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-04T14:53:14+01:00",
+  "sender": "Elena Costa <elena.costa@adani-polimeri.example>",
+  "customer_code": "ADANICHENVR01",
+  "lane": [
+   "ITNVR015",
+   "BEANR045"
+  ],
+  "style": "list:grid",
+  "language": "it",
+  "template_ids": [
+   "it.package-bag.1",
+   "it.package-plt.1",
+   "it.label-customer-reference.2",
+   "it.label-load-date.2",
+   "it.label-load-time.2",
+   "it.label-load-site.1",
+   "it.label-unload-site.3",
+   "it.label-unload-reference.2",
+   "it.label-package.2",
+   "it.label-weight.1",
+   "it.label-loading-meters.1",
+   "it.list-intro.1",
+   "it.list-close.3",
+   "it.greeting.3",
+   "it.signoff.1",
+   "it.role.5",
+   "it.sig-tel.2",
+   "it.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "ADANICHENVR01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "adani-polimeri.example"
+   },
+   "invoice_party_code": {
+    "expected": "ADANICHENVR01",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "VK171830",
+    "basis": "mail",
+    "stated": true,
+    "surface": "VK171830"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "IMP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ITNVR015",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Via del Lavoro 203, 28100 Novara"
+   },
+   "load_date": {
+    "expected": "2026-12-10",
+    "basis": "mail",
+    "stated": true,
+    "surface": "10/12/2026"
+   },
+   "load_time": {
+    "expected": "07:30",
+    "basis": "mail",
+    "stated": true,
+    "surface": "07:30"
+   },
+   "load_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "BEANR045",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Zwalmere Bouwcenter, Westkaai 184, 2018 Anversa"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "VK171830",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "IRON OXIDE PIGMENT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "mail",
+    "stated": true,
+    "surface": "pallet"
+   },
+   "package_count": {
+    "expected": "20",
+    "basis": "mail",
+    "stated": true,
+    "surface": "20 pallet"
+   },
+   "gross_weight_kg": {
+    "expected": "21210",
+    "basis": "mail",
+    "stated": true,
+    "surface": "21.210 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "mail",
+    "stated": true,
+    "surface": "13,6 lm"
+   }
+  },
+  "challenges": [
+   "multi_load",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "address",
+     "candidates": [
+      "ITNVR015"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "BEANR045"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "grid",
+   "sender_domain": "adani-polimeri.example",
+   "lane_last_order": "2026-11-24"
+  },
+  "order_index": 1,
+  "order_count": 5
+ },
+ {
+  "mail_id": "test-014",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-04T14:53:14+01:00",
+  "sender": "Elena Costa <elena.costa@adani-polimeri.example>",
+  "customer_code": "ADANICHENVR01",
+  "lane": [
+   "ITNVR015",
+   "BEGNT027"
+  ],
+  "style": "list:grid",
+  "language": "it",
+  "template_ids": [
+   "it.package-bag.1",
+   "it.package-plt.1",
+   "it.label-customer-reference.2",
+   "it.label-load-date.2",
+   "it.label-load-time.2",
+   "it.label-load-site.1",
+   "it.label-unload-site.3",
+   "it.label-unload-reference.2",
+   "it.label-package.2",
+   "it.label-weight.1",
+   "it.label-loading-meters.1",
+   "it.list-intro.1",
+   "it.list-close.3",
+   "it.greeting.3",
+   "it.signoff.1",
+   "it.role.5",
+   "it.sig-tel.2",
+   "it.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "ADANICHENVR01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "adani-polimeri.example"
+   },
+   "invoice_party_code": {
+    "expected": "ADANICHENVR01",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "36611927",
+    "basis": "mail",
+    "stated": true,
+    "surface": "36611927"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "IMP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ITNVR015",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Via del Lavoro 203, 28100 Novara"
+   },
+   "load_date": {
+    "expected": "2026-12-10",
+    "basis": "mail",
+    "stated": true,
+    "surface": "10/12/2026"
+   },
+   "load_time": {
+    "expected": "08:00",
+    "basis": "mail",
+    "stated": true,
+    "surface": "08:00"
+   },
+   "load_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "BEGNT027",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Heirbaut Handelshuis NV, Distributieweg 71, 9042 Gent"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "07:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "DN7252668",
+    "basis": "mail",
+    "stated": true,
+    "surface": "DN7252668"
+   },
+   "goods_description": {
+    "expected": "IRON OXIDE PIGMENT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "BAG",
+    "basis": "mail",
+    "stated": true,
+    "surface": "sacchi"
+   },
+   "package_count": {
+    "expected": "800",
+    "basis": "mail",
+    "stated": true,
+    "surface": "800 sacchi"
+   },
+   "gross_weight_kg": {
+    "expected": "19850",
+    "basis": "mail",
+    "stated": true,
+    "surface": "19.850 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "mail",
+    "stated": true,
+    "surface": "13,6 lm"
+   }
+  },
+  "challenges": [
+   "old_lane",
+   "multi_load",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "address",
+     "candidates": [
+      "ITNVR015"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "BEGNT027"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "grid",
+   "sender_domain": "adani-polimeri.example",
+   "lane_last_order": "2026-06-12"
+  },
+  "order_index": 2,
+  "order_count": 5
+ },
+ {
+  "mail_id": "test-014",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-04T14:53:14+01:00",
+  "sender": "Elena Costa <elena.costa@adani-polimeri.example>",
+  "customer_code": "ADANICHENVR01",
+  "lane": [
+   "ITNVR015",
+   "BEANR045"
+  ],
+  "style": "list:grid",
+  "language": "it",
+  "template_ids": [
+   "it.package-bag.1",
+   "it.package-plt.1",
+   "it.label-customer-reference.2",
+   "it.label-load-date.2",
+   "it.label-load-time.2",
+   "it.label-load-site.1",
+   "it.label-unload-site.3",
+   "it.label-unload-reference.2",
+   "it.label-package.2",
+   "it.label-weight.1",
+   "it.label-loading-meters.1",
+   "it.list-intro.1",
+   "it.list-close.3",
+   "it.greeting.3",
+   "it.signoff.1",
+   "it.role.5",
+   "it.sig-tel.2",
+   "it.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "ADANICHENVR01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "adani-polimeri.example"
+   },
+   "invoice_party_code": {
+    "expected": "ADANICHENVR01",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "76971597",
+    "basis": "mail",
+    "stated": true,
+    "surface": "76971597"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "IMP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ITNVR015",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Via del Lavoro 203, 28100 Novara"
+   },
+   "load_date": {
+    "expected": "2026-12-11",
+    "basis": "mail",
+    "stated": true,
+    "surface": "11/12/2026"
+   },
+   "load_time": {
+    "expected": "08:30",
+    "basis": "mail",
+    "stated": true,
+    "surface": "08:30"
+   },
+   "load_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "BEANR045",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Zwalmere Bouwcenter, Westkaai 184, 2018 Anversa"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "76971597",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "IRON OXIDE PIGMENT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "mail",
+    "stated": true,
+    "surface": "pallet"
+   },
+   "package_count": {
+    "expected": "20",
+    "basis": "mail",
+    "stated": true,
+    "surface": "20 pallet"
+   },
+   "gross_weight_kg": {
+    "expected": "20770",
+    "basis": "mail",
+    "stated": true,
+    "surface": "20.770 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "mail",
+    "stated": true,
+    "surface": "13,6 lm"
+   }
+  },
+  "challenges": [
+   "multi_load",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "address",
+     "candidates": [
+      "ITNVR015"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "BEANR045"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "grid",
+   "sender_domain": "adani-polimeri.example",
+   "lane_last_order": "2026-11-24"
+  },
+  "order_index": 3,
+  "order_count": 5
+ },
+ {
+  "mail_id": "test-014",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-04T14:53:14+01:00",
+  "sender": "Elena Costa <elena.costa@adani-polimeri.example>",
+  "customer_code": "ADANICHENVR01",
+  "lane": [
+   "ITNVR015",
+   "BEGNT027"
+  ],
+  "style": "list:grid",
+  "language": "it",
+  "template_ids": [
+   "it.package-bag.1",
+   "it.package-plt.1",
+   "it.label-customer-reference.2",
+   "it.label-load-date.2",
+   "it.label-load-time.2",
+   "it.label-load-site.1",
+   "it.label-unload-site.3",
+   "it.label-unload-reference.2",
+   "it.label-package.2",
+   "it.label-weight.1",
+   "it.label-loading-meters.1",
+   "it.list-intro.1",
+   "it.list-close.3",
+   "it.greeting.3",
+   "it.signoff.1",
+   "it.role.5",
+   "it.sig-tel.2",
+   "it.subject-list.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "ADANICHENVR01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "adani-polimeri.example"
+   },
+   "invoice_party_code": {
+    "expected": "ADANICHENVR01",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "VK949288",
+    "basis": "mail",
+    "stated": true,
+    "surface": "VK949288"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "IMP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ITNVR015",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Via del Lavoro 203, 28100 Novara"
+   },
+   "load_date": {
+    "expected": "2026-12-11",
+    "basis": "mail",
+    "stated": true,
+    "surface": "11/12/2026"
+   },
+   "load_time": {
+    "expected": "10:30",
+    "basis": "mail",
+    "stated": true,
+    "surface": "10:30"
+   },
+   "load_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "BEGNT027",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Heirbaut Handelshuis NV, Distributieweg 71, 9042 Gent"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "07:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "DN9841281",
+    "basis": "mail",
+    "stated": true,
+    "surface": "DN9841281"
+   },
+   "goods_description": {
+    "expected": "IRON OXIDE PIGMENT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "BAG",
+    "basis": "mail",
+    "stated": true,
+    "surface": "sacchi"
+   },
+   "package_count": {
+    "expected": "800",
+    "basis": "mail",
+    "stated": true,
+    "surface": "800 sacchi"
+   },
+   "gross_weight_kg": {
+    "expected": "19310",
+    "basis": "mail",
+    "stated": true,
+    "surface": "19.310 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "mail",
+    "stated": true,
+    "surface": "13,6 lm"
+   }
+  },
+  "challenges": [
+   "old_lane",
+   "multi_load",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "address",
+     "candidates": [
+      "ITNVR015"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "BEGNT027"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "grid",
+   "sender_domain": "adani-polimeri.example",
+   "lane_last_order": "2026-06-12"
+  },
+  "order_index": 4,
+  "order_count": 5
+ }
+]

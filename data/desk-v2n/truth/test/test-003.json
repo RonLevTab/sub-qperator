@@ -1,0 +1,206 @@
+[
+ {
+  "mail_id": "test-003",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-04T08:56:43+01:00",
+  "sender": "Céline Leroy <celine.leroy@serery-logistique.example>",
+  "customer_code": "GARLIFOOLYS01",
+  "lane": [
+   "BELGG004",
+   "FRLIL011"
+  ],
+  "style": "warehouse",
+  "language": "fr",
+  "template_ids": [
+   "fr.package-plt.2",
+   "fr.subject-route.3",
+   "fr.greeting-formal.2",
+   "fr.warehouse-named.1",
+   "fr.label-load-site.3",
+   "fr.label-load-date.2",
+   "fr.label-load-reference.1",
+   "fr.label-unload-site.2",
+   "fr.label-unload-date.2",
+   "fr.label-unload-time.1",
+   "fr.label-unload-reference.1",
+   "fr.label-goods.1",
+   "fr.label-package.2",
+   "fr.label-weight.2",
+   "fr.label-customer-reference.1",
+   "fr.decoy.5",
+   "fr.signoff.4",
+   "fr.role.4",
+   "fr.sig-tel.2",
+   "fr.sig-vat.1",
+   "fr.disclaimer.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "GARLIFOOLYS01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Garlieu Foods SAS"
+   },
+   "invoice_party_code": {
+    "expected": "GARLIFOOLYS01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "B2026-5430",
+    "basis": "mail",
+    "stated": true,
+    "surface": "B2026-5430"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "EXP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "45FT BOX",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BELGG004",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Serery Logistique, Liège"
+   },
+   "load_date": {
+    "expected": "2026-12-09",
+    "basis": "mail",
+    "stated": true,
+    "surface": "09/12/2026"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "REL281773",
+    "basis": "mail",
+    "stated": true,
+    "surface": "REL281773"
+   },
+   "unload_site_code": {
+    "expected": "FRLIL011",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Cormont Centrale d'Achat, 149 Boulevard de l'Europe, 59160 Lille"
+   },
+   "unload_date": {
+    "expected": "2026-12-10",
+    "basis": "mail",
+    "stated": true,
+    "surface": "10/12/2026"
+   },
+   "unload_time": {
+    "expected": "07:00",
+    "basis": "mail",
+    "stated": true,
+    "surface": "7h00"
+   },
+   "unload_reference": {
+    "expected": "LS175893",
+    "basis": "mail",
+    "stated": true,
+    "surface": "LS175893"
+   },
+   "goods_description": {
+    "expected": "DURUM PASTA",
+    "basis": "mail",
+    "stated": true,
+    "surface": "DURUM PASTA"
+   },
+   "product_group": {
+    "expected": "FOOD",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "mail",
+    "stated": true,
+    "surface": "europalettes"
+   },
+   "package_count": {
+    "expected": "29",
+    "basis": "mail",
+    "stated": true,
+    "surface": "29 europalettes"
+   },
+   "gross_weight_kg": {
+    "expected": "19330",
+    "basis": "mail",
+    "stated": true,
+    "surface": "19 330 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "sender_not_customer",
+   "ambiguous_site",
+   "mail_overrides_habit",
+   "reference_shape"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "BELGG003",
+      "BELGG004"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "FRLIL011"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "sender_domain": "serery-logistique.example",
+   "lane_last_order": "2026-11-24",
+   "overrides": {
+    "gross_weight_kg": {
+     "stated": "19330",
+     "habit": "22000"
+    }
+   },
+   "decoys": [
+    "AWB 012-45309430"
+   ]
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

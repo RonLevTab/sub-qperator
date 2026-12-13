@@ -20,14 +20,14 @@ from qperator.fieldtypes import TYPES, Number
 from qperator.files import plain_name
 
 FieldType = Literal["text", "reference", "code", "enum", "date", "time", "integer", "weight", "decimal"]
-Source = Literal["mail", "history", "directory", "empty"]
+Source = Literal["mail", "history", "directory", "notice", "empty"]
 Origin = Literal["mail", "either", "habit"]
 TableRole = Literal["history", "directory"]
 OutputKind = Literal["json", "csv", "tms_xml", "iftmin", "jinja"]
 ConnectorKind = Literal["webhook", "imap", "folder", "graph", "gmail", "smtp", "outbox", "http"]
 FlagLevel = Literal["warn", "info"]
 
-SOURCES: tuple[str, ...] = ("mail", "history", "directory", "empty")
+SOURCES: tuple[str, ...] = ("mail", "history", "directory", "notice", "empty")
 KEY_PATTERN = re.compile(r"^[a-z][a-z0-9_]{0,47}$")
 
 
@@ -359,6 +359,7 @@ class Desk:
     history_scope: str = "every order the desk keyed"
     pointer: list[dict[str, Any]] = field(default_factory=list)
     sender_records: list[dict[str, Any]] = field(default_factory=list)
+    mailbox: list[dict[str, Any]] = field(default_factory=list)  # what the desk was sent besides orders, oldest first
 
 
 # --- What Savant answers, and what code makes of it ---------------------------------------------

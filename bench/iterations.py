@@ -18,6 +18,8 @@ ARMS = {
     "full": "whole desk",
     "full_focus": "whole desk + pointer",
     "full_keyed": "whole desk + keyed pointer",
+    "keyed_search": "keyed search + mail search (128k)",
+    "keyed_mailbox": "keyed search + whole mailbox",
 }
 VERSIONS = {
     ("desk-v1", "1"): ("pilot", "Desk v1 (small customers, one order a mail): the first prompt."),

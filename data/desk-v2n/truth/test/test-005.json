@@ -1,0 +1,390 @@
+[
+ {
+  "mail_id": "test-005",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-04T09:43:53+01:00",
+  "sender": "Katrien Van Damme <katrien.vandamme@mermere.example>",
+  "customer_code": "MERMERETANR01",
+  "lane": [
+   "BEANR066",
+   "BEKRT004"
+  ],
+  "style": "list:xlsx",
+  "language": "nl",
+  "template_ids": [
+   "nl.label-load-date.2",
+   "nl.label-load-site.2",
+   "nl.label-unload-site.1",
+   "nl.label-unload-date.2",
+   "nl.label-load-reference.1",
+   "nl.label-unload-reference.1",
+   "nl.label-goods.3",
+   "nl.label-loading-meters.2",
+   "nl.list-attached.1",
+   "nl.file-word.1",
+   "nl.list-title.1",
+   "nl.list-close.2",
+   "nl.greeting.2",
+   "nl.signoff.1",
+   "nl.role.5",
+   "nl.sig-tel.2",
+   "nl.sig-fax.1",
+   "nl.sig-vat.1",
+   "nl.subject-list.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "MERMERETANR01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "mermere.example"
+   },
+   "invoice_party_code": {
+    "expected": "MERMERETANR01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "DOM",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "45FT BOX",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BEANR066",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Mermere Retail, Logistiekweg 6, 2060 Antwerpen"
+   },
+   "load_date": {
+    "expected": "2026-12-08",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026-12-08 00:00:00"
+   },
+   "load_time": {
+    "expected": "07:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "PK47994906",
+    "basis": "mail",
+    "stated": true,
+    "surface": "PK47994906"
+   },
+   "unload_site_code": {
+    "expected": "BEKRT004",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Kortrijk"
+   },
+   "unload_date": {
+    "expected": "2026-12-08",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026-12-08 00:00:00"
+   },
+   "unload_time": {
+    "expected": "07:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "80154765",
+    "basis": "mail",
+    "stated": true,
+    "surface": "80154765"
+   },
+   "goods_description": {
+    "expected": "GARDEN FURNITURE",
+    "basis": "mail",
+    "stated": true,
+    "surface": "GARDEN FURNITURE"
+   },
+   "product_group": {
+    "expected": "RETAIL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "33",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "8000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "mail",
+    "stated": true,
+    "surface": "13,6 LDM"
+   }
+  },
+  "challenges": [
+   "unseen_template",
+   "multi_load"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "full",
+     "candidates": [
+      "BEANR066"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "city",
+     "candidates": [
+      "BEKRT004"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "xlsx",
+   "sender_domain": "mermere.example",
+   "lane_last_order": "2026-11-26",
+   "unseen_ids": [
+    "nl.list-attached.1"
+   ]
+  },
+  "order_index": 0,
+  "order_count": 2
+ },
+ {
+  "mail_id": "test-005",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-04T09:43:53+01:00",
+  "sender": "Katrien Van Damme <katrien.vandamme@mermere.example>",
+  "customer_code": "MERMERETANR01",
+  "lane": [
+   "BEANR007",
+   "NLRTM020"
+  ],
+  "style": "list:xlsx",
+  "language": "nl",
+  "template_ids": [
+   "nl.label-load-date.2",
+   "nl.label-load-site.2",
+   "nl.label-unload-site.1",
+   "nl.label-unload-date.2",
+   "nl.label-load-reference.1",
+   "nl.label-unload-reference.1",
+   "nl.label-goods.3",
+   "nl.label-loading-meters.2",
+   "nl.list-attached.1",
+   "nl.file-word.1",
+   "nl.list-title.1",
+   "nl.list-close.2",
+   "nl.greeting.2",
+   "nl.signoff.1",
+   "nl.role.5",
+   "nl.sig-tel.2",
+   "nl.sig-fax.1",
+   "nl.sig-vat.1",
+   "nl.subject-list.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "MERMERETANR01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "mermere.example"
+   },
+   "invoice_party_code": {
+    "expected": "MERMERETANR01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "EXP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "45FT BOX",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BEANR007",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Rupelhout Opslag DC Antwerpen, Oostkaai 182, 2030 Antwerpen"
+   },
+   "load_date": {
+    "expected": "2026-12-11",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026-12-11 00:00:00"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "PK67005172",
+    "basis": "mail",
+    "stated": true,
+    "surface": "PK67005172"
+   },
+   "unload_site_code": {
+    "expected": "NLRTM020",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Schelbrug"
+   },
+   "unload_date": {
+    "expected": "2026-12-14",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026-12-14 00:00:00"
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "80876946",
+    "basis": "mail",
+    "stated": true,
+    "surface": "80876946"
+   },
+   "goods_description": {
+    "expected": "GARDEN FURNITURE",
+    "basis": "mail",
+    "stated": true,
+    "surface": "GARDEN FURNITURE"
+   },
+   "product_group": {
+    "expected": "RETAIL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "33",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "7000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "mail",
+    "stated": true,
+    "surface": "13,6 LDM"
+   }
+  },
+  "challenges": [
+   "unseen_template",
+   "multi_load"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "full",
+     "candidates": [
+      "BEANR007"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "NLRTM020"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "xlsx",
+   "sender_domain": "mermere.example",
+   "lane_last_order": "2026-10-06",
+   "unseen_ids": [
+    "nl.list-attached.1"
+   ]
+  },
+  "order_index": 1,
+  "order_count": 2
+ }
+]

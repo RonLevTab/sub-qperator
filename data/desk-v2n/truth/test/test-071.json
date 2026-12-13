@@ -1,0 +1,588 @@
+[
+ {
+  "mail_id": "test-071",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-11T11:18:33+01:00",
+  "sender": "Kris De Vos <kris.devos@merstede-paper.example>",
+  "customer_code": "MERSTPAPAAL01",
+  "lane": [
+   "BEANR013",
+   "FRLYS027"
+  ],
+  "style": "list:pdf",
+  "language": "nl",
+  "template_ids": [
+   "nl.label-customer-reference.3",
+   "nl.label-load-date.1",
+   "nl.label-load-site.2",
+   "nl.label-unload-site.3",
+   "nl.label-load-reference.1",
+   "nl.label-goods.1",
+   "nl.label-weight.1",
+   "nl.list-attached.1",
+   "nl.file-word.2",
+   "nl.list-title.1",
+   "nl.list-close.1",
+   "nl.greeting.1",
+   "nl.signoff.2",
+   "nl.role.2",
+   "nl.sig-tel.2",
+   "nl.subject-list.2"
+  ],
+  "has_pdf": true,
+  "fields": {
+   "customer_code": {
+    "expected": "MERSTPAPAAL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "merstede-paper.example"
+   },
+   "invoice_party_code": {
+    "expected": "MERSTPAPAAL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "TR019432",
+    "basis": "mail",
+    "stated": true,
+    "surface": "TR019432"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "EXP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 MEGA",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BEANR013",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Rupelkamp Opslag Hal 7, Kanaaldijk 212, 2040 Antwerpen"
+   },
+   "load_date": {
+    "expected": "2026-12-14",
+    "basis": "mail",
+    "stated": true,
+    "surface": "14-12-2026"
+   },
+   "load_time": {
+    "expected": "06:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "ABH-91554",
+    "basis": "mail",
+    "stated": true,
+    "surface": "ABH-91554"
+   },
+   "unload_site_code": {
+    "expected": "FRLYS027",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Lorville Entrepôts, 67 Rue de la Gare, 69120 Lyon"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "10:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "CARDBOARD SHEETS",
+    "basis": "mail",
+    "stated": true,
+    "surface": "CARDBOARD SHEETS"
+   },
+   "product_group": {
+    "expected": "PAPER/PACK",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "30",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "18000",
+    "basis": "mail",
+    "stated": true,
+    "surface": "18.000 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "pdf_only",
+   "unseen_template",
+   "multi_load",
+   "big_customer"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "full",
+     "candidates": [
+      "BEANR013"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "FRLYS027"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "pdf",
+   "sender_domain": "merstede-paper.example",
+   "lane_last_order": "2026-11-18",
+   "unseen_ids": [
+    "nl.list-attached.1"
+   ]
+  },
+  "order_index": 0,
+  "order_count": 3
+ },
+ {
+  "mail_id": "test-071",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-11T11:18:33+01:00",
+  "sender": "Kris De Vos <kris.devos@merstede-paper.example>",
+  "customer_code": "MERSTPAPAAL01",
+  "lane": [
+   "BEAAL008",
+   "FRORL005"
+  ],
+  "style": "list:pdf",
+  "language": "nl",
+  "template_ids": [
+   "nl.label-customer-reference.3",
+   "nl.label-load-date.1",
+   "nl.label-load-site.2",
+   "nl.label-unload-site.3",
+   "nl.label-load-reference.1",
+   "nl.label-goods.1",
+   "nl.label-weight.1",
+   "nl.list-attached.1",
+   "nl.file-word.2",
+   "nl.list-title.1",
+   "nl.list-close.1",
+   "nl.greeting.1",
+   "nl.signoff.2",
+   "nl.role.2",
+   "nl.sig-tel.2",
+   "nl.subject-list.2"
+  ],
+  "has_pdf": true,
+  "fields": {
+   "customer_code": {
+    "expected": "MERSTPAPAAL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "merstede-paper.example"
+   },
+   "invoice_party_code": {
+    "expected": "MERSTPAPAAL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "TR825215",
+    "basis": "mail",
+    "stated": true,
+    "surface": "TR825215"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "EXP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BEAAL008",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Merstede"
+   },
+   "load_date": {
+    "expected": "2026-12-15",
+    "basis": "mail",
+    "stated": true,
+    "surface": "15-12-2026"
+   },
+   "load_time": {
+    "expected": "07:30",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "TR825215",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "FRORL005",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Garery Distribution, 170 Chemin de Halage, 45000 Orléans"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "06:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "TR825215",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "KRAFT PAPER REELS",
+    "basis": "mail",
+    "stated": true,
+    "surface": "KRAFT PAPER REELS"
+   },
+   "product_group": {
+    "expected": "PAPER/PACK",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "ROLL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "22",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "27000",
+    "basis": "mail",
+    "stated": true,
+    "surface": "27.000 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "pdf_only",
+   "unseen_template",
+   "multi_load",
+   "big_customer"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "BEAAL008"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "FRORL005"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "pdf",
+   "sender_domain": "merstede-paper.example",
+   "lane_last_order": "2026-11-27",
+   "unseen_ids": [
+    "nl.list-attached.1"
+   ]
+  },
+  "order_index": 1,
+  "order_count": 3
+ },
+ {
+  "mail_id": "test-071",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-11T11:18:33+01:00",
+  "sender": "Kris De Vos <kris.devos@merstede-paper.example>",
+  "customer_code": "MERSTPAPAAL01",
+  "lane": [
+   "BEAAL008",
+   "FRORL005"
+  ],
+  "style": "list:pdf",
+  "language": "nl",
+  "template_ids": [
+   "nl.label-customer-reference.3",
+   "nl.label-load-date.1",
+   "nl.label-load-site.2",
+   "nl.label-unload-site.3",
+   "nl.label-load-reference.1",
+   "nl.label-goods.1",
+   "nl.label-weight.1",
+   "nl.list-attached.1",
+   "nl.file-word.2",
+   "nl.list-title.1",
+   "nl.list-close.1",
+   "nl.greeting.1",
+   "nl.signoff.2",
+   "nl.role.2",
+   "nl.sig-tel.2",
+   "nl.subject-list.2"
+  ],
+  "has_pdf": true,
+  "fields": {
+   "customer_code": {
+    "expected": "MERSTPAPAAL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "merstede-paper.example"
+   },
+   "invoice_party_code": {
+    "expected": "MERSTPAPAAL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "TR421620",
+    "basis": "mail",
+    "stated": true,
+    "surface": "TR421620"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "EXP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BEAAL008",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Merstede"
+   },
+   "load_date": {
+    "expected": "2026-12-18",
+    "basis": "mail",
+    "stated": true,
+    "surface": "18-12-2026"
+   },
+   "load_time": {
+    "expected": "07:30",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "TR421620",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "FRORL005",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Garery Distribution, 170 Chemin de Halage, 45000 Orléans"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "06:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "TR421620",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "KRAFT PAPER REELS",
+    "basis": "mail",
+    "stated": true,
+    "surface": "KRAFT PAPER REELS"
+   },
+   "product_group": {
+    "expected": "PAPER/PACK",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "ROLL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "22",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "22090",
+    "basis": "mail",
+    "stated": true,
+    "surface": "22.090 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "mail_overrides_habit",
+   "pdf_only",
+   "unseen_template",
+   "multi_load",
+   "big_customer"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "BEAAL008"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "FRORL005"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "pdf",
+   "sender_domain": "merstede-paper.example",
+   "lane_last_order": "2026-11-27",
+   "overrides": {
+    "gross_weight_kg": {
+     "stated": "22090",
+     "habit": "27000"
+    }
+   },
+   "unseen_ids": [
+    "nl.list-attached.1"
+   ]
+  },
+  "order_index": 2,
+  "order_count": 3
+ }
+]

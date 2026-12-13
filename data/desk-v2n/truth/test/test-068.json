@@ -1,0 +1,172 @@
+[
+ {
+  "mail_id": "test-068",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-11T09:46:42+01:00",
+  "sender": "Stefan Schneider <stefan.schneider@niddloh-agrar.example>",
+  "customer_code": "NIDDLAGRHAM01",
+  "lane": [
+   "DELEV001",
+   "FRDKK012"
+  ],
+  "style": "table",
+  "language": "en",
+  "template_ids": [
+   "en.package-load.1",
+   "en.subject-ref.4",
+   "en.label-unload-reference.1",
+   "en.label-package.1",
+   "en.label-customer-reference.2",
+   "en.greeting.4",
+   "en.intro.3",
+   "en.load-usual.3",
+   "en.unload-usual.1",
+   "en.signoff.4",
+   "en.role.5",
+   "en.sig-tel.1",
+   "en.sig-fax.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "NIDDLAGRHAM01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "niddloh-agrar.example"
+   },
+   "invoice_party_code": {
+    "expected": "NIDDLAGRHAM01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "B2026-1080",
+    "basis": "mail",
+    "stated": true,
+    "surface": "B2026-1080"
+   },
+   "office_code": {
+    "expected": "GNK",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "XTR",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "WALKING FLOOR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "DELEV001",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_date": {
+    "expected": "2026-12-24",
+    "basis": "mail",
+    "stated": true,
+    "surface": "24/12"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "NID-B2026-1080",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "FRDKK012",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "80154091",
+    "basis": "mail",
+    "stated": true,
+    "surface": "80154091"
+   },
+   "goods_description": {
+    "expected": "WOOD PELLETS ENPLUS A1",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "AGRI",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "LOAD",
+    "basis": "mail",
+    "stated": true,
+    "surface": "load in bulk"
+   },
+   "package_count": {
+    "expected": "1",
+    "basis": "mail",
+    "stated": true,
+    "surface": "1 load in bulk"
+   },
+   "gross_weight_kg": {
+    "expected": "24000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "old_lane"
+  ],
+  "challenge_detail": {
+   "sites": {},
+   "load_date_kind": "absolute",
+   "principal_named": false,
+   "sender_domain": "niddloh-agrar.example",
+   "lane_last_order": "2026-10-08"
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

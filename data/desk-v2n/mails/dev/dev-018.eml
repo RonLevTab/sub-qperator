@@ -1,0 +1,44 @@
+From: Matteo Ferrari <matteo.ferrari@adozzi-polimeri.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Wed, 02 Dec 2026 15:41:57 +0100
+Subject: Nuova prenotazione
+Message-ID: <46c493e321ecde00230a@adozzi-polimeri.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==3e1728376288019639f82c25=="
+
+--==3e1728376288019639f82c25==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Salve,
+
+Desideriamo prenotare un camion per il carico sotto indicato.
+
+Indirizzo di consegna                                         | Merce                  | Colli      | Peso      | LDM
+---------------------------------------------------------------------------------------------------------------------
+Leiedonk Logistiek Centrum BV, Kanaalstraat 171, 3500 Hasselt | POLYPROPYLENE PP-H 450 | 960 sacchi | 23.440 kg | 13,6 ldm
+
+Carico presso il solito luogo lunedì 7 dicembre.
+
+Saluti,
+Matteo Ferrari
+Ufficio spedizioni
+Adozzi Polimeri S.p.A.
+Via Europa 190
+20151 Milano
+Italia
+Tel. +39 02 9600814
+
+--==3e1728376288019639f82c25==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><p>Salve,</p>
+<p>Desideriamo prenotare un camion per il carico sotto indicato.</p>
+<table border="1" cellpadding="4"><tr><th>Indirizzo di consegna</th><th>Merce</th><th>Colli</th><th>Peso</th><th>LDM</th></tr>
+<tr><td>Leiedonk Logistiek Centrum BV, Kanaalstraat 171, 3500 Hasselt</td><td>POLYPROPYLENE PP-H 450</td><td>960 sacchi</td><td>23.440 kg</td><td>13,6 ldm</td></tr></table>
+<p>Carico presso il solito luogo lunedì 7 dicembre.</p>
+<p>Saluti,<br>Matteo Ferrari<br>Ufficio spedizioni<br>Adozzi Polimeri S.p.A.<br>Via Europa 190<br>20151 Milano<br>Italia<br>Tel. +39 02 9600814</p></body></html>
+
+--==3e1728376288019639f82c25==--

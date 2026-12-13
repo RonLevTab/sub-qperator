@@ -1,0 +1,184 @@
+[
+ {
+  "mail_id": "dev-023",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T09:48:42+01:00",
+  "sender": "Jörg Neumann <jorg.neumann@ederhagen.example>",
+  "customer_code": "EDERHCONHAM01",
+  "lane": [
+   "DEDUI032",
+   "FRLIL014"
+  ],
+  "style": "short",
+  "language": "de",
+  "template_ids": [
+   "de.alias-plant.2",
+   "de.goods-building.1",
+   "de.subject-plain.1",
+   "de.greeting.3",
+   "de.load-line.3",
+   "de.unload-line.4",
+   "de.cargo-line.3",
+   "de.delivery-line.2",
+   "de.ref-line.3",
+   "de.closing.3",
+   "de.iphone.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "EDERHCONHAM01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "ederhagen.example"
+   },
+   "invoice_party_code": {
+    "expected": "EDERHCONHAM01",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "PO-563016",
+    "basis": "mail",
+    "stated": true,
+    "surface": "PO-563016"
+   },
+   "office_code": {
+    "expected": "GNK",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 MEGA",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "DEDUI032",
+    "basis": "directory",
+    "stated": true,
+    "surface": "unser Standort Duisburg"
+   },
+   "load_date": {
+    "expected": "2026-12-04",
+    "basis": "mail",
+    "stated": true,
+    "surface": "Freitag, den 4. Dezember"
+   },
+   "load_time": {
+    "expected": "07:30",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "PO-563016",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "FRLIL014",
+    "basis": "directory",
+    "stated": true,
+    "surface": "202 Rue du Commerce, 59000 Lille"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "07:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "LS491554",
+    "basis": "mail",
+    "stated": true,
+    "surface": "LS491554"
+   },
+   "goods_description": {
+    "expected": "MINERAL WOOL PANELS",
+    "basis": "habit",
+    "stated": false,
+    "surface": "Baustoffe"
+   },
+   "product_group": {
+    "expected": "CONSTRUCT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "30",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "6000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "big_customer",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "alias_city",
+     "candidates": [
+      "DEDUI032"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "address",
+     "candidates": [
+      "FRLIL014"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "sender_domain": "ederhagen.example",
+   "lane_last_order": "2026-11-30"
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

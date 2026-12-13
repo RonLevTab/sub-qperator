@@ -1,0 +1,847 @@
+[
+ {
+  "mail_id": "dev-021",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T09:21:33+01:00",
+  "sender": "Hilde Jacobs <hilde.jacobs@neterode-opslag.example>",
+  "customer_code": "GARIECHECRL01",
+  "lane": [
+   "BELEU004",
+   "BELOM007"
+  ],
+  "style": "warehouse_list:pdf",
+  "language": "nl",
+  "template_ids": [
+   "nl.goods-liquid.2",
+   "nl.goods-liquid.1",
+   "nl.goods-parts.2",
+   "nl.label-load-site.1",
+   "nl.label-principal.3",
+   "nl.label-customer-reference.3",
+   "nl.label-load-date.1",
+   "nl.label-load-time.1",
+   "nl.label-unload-site.1",
+   "nl.label-unload-time.2",
+   "nl.label-load-reference.2",
+   "nl.label-unload-reference.1",
+   "nl.label-goods.2",
+   "nl.label-loading-meters.1",
+   "nl.list-attached.4",
+   "nl.file-word.1",
+   "nl.list-title.3",
+   "nl.list-close.2",
+   "nl.greeting.2",
+   "nl.signoff.2",
+   "nl.role.5",
+   "nl.sig-tel.2",
+   "nl.subject-list.3"
+  ],
+  "has_pdf": true,
+  "fields": {
+   "customer_code": {
+    "expected": "GARIECHECRL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Garière Polymères NV"
+   },
+   "invoice_party_code": {
+    "expected": "GARIECHECRL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4600676952",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4600676952"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "DOM",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BELEU004",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Leuven"
+   },
+   "load_date": {
+    "expected": "2026-12-04",
+    "basis": "mail",
+    "stated": true,
+    "surface": "04-12-2026"
+   },
+   "load_time": {
+    "expected": "07:30",
+    "basis": "mail",
+    "stated": true,
+    "surface": "07:30"
+   },
+   "load_reference": {
+    "expected": "RLS-882545",
+    "basis": "mail",
+    "stated": true,
+    "surface": "RLS-882545"
+   },
+   "unload_site_code": {
+    "expected": "BELOM007",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Transportweg 99, 3920 Lommel"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "07:00",
+    "basis": "mail",
+    "stated": true,
+    "surface": "07:00"
+   },
+   "unload_reference": {
+    "expected": "DN1508693",
+    "basis": "mail",
+    "stated": true,
+    "surface": "DN1508693"
+   },
+   "goods_description": {
+    "expected": "CAUSTIC SODA 50% HQ",
+    "basis": "habit",
+    "stated": false,
+    "surface": "vloeistoffen"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "IBC",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "16",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "24000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "mail",
+    "stated": true,
+    "surface": "13,6 ldm"
+   }
+  },
+  "challenges": [
+   "sender_not_customer",
+   "drifted_habit",
+   "ambiguous_site",
+   "pdf_only",
+   "multi_load",
+   "multi_principal",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "BELEU004",
+      "BELEU007",
+      "BELEU008"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "address",
+     "candidates": [
+      "BELOM007"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "pdf",
+   "sender_domain": "neterode-opslag.example",
+   "shared_domain": [
+    "GARIECHECRL01",
+    "GARIECHEGNK01"
+   ],
+   "drift": [
+    {
+     "kind": "goods_rename",
+     "field": "goods_description",
+     "day": "2026-09-10",
+     "new": "CAUSTIC SODA 50% HQ",
+     "history_mode": "CAUSTIC SODA 50%"
+    }
+   ],
+   "lane_last_order": "2026-10-20"
+  },
+  "order_index": 0,
+  "order_count": 4
+ },
+ {
+  "mail_id": "dev-021",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T09:21:33+01:00",
+  "sender": "Hilde Jacobs <hilde.jacobs@neterode-opslag.example>",
+  "customer_code": "GARIECHECRL01",
+  "lane": [
+   "BELEU004",
+   "BELOM007"
+  ],
+  "style": "warehouse_list:pdf",
+  "language": "nl",
+  "template_ids": [
+   "nl.goods-liquid.2",
+   "nl.goods-liquid.1",
+   "nl.goods-parts.2",
+   "nl.label-load-site.1",
+   "nl.label-principal.3",
+   "nl.label-customer-reference.3",
+   "nl.label-load-date.1",
+   "nl.label-load-time.1",
+   "nl.label-unload-site.1",
+   "nl.label-unload-time.2",
+   "nl.label-load-reference.2",
+   "nl.label-unload-reference.1",
+   "nl.label-goods.2",
+   "nl.label-loading-meters.1",
+   "nl.list-attached.4",
+   "nl.file-word.1",
+   "nl.list-title.3",
+   "nl.list-close.2",
+   "nl.greeting.2",
+   "nl.signoff.2",
+   "nl.role.5",
+   "nl.sig-tel.2",
+   "nl.subject-list.3"
+  ],
+  "has_pdf": true,
+  "fields": {
+   "customer_code": {
+    "expected": "GARIECHECRL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Garière Polymères NV"
+   },
+   "invoice_party_code": {
+    "expected": "GARIECHECRL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4600002054",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4600002054"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "DOM",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BELEU004",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Leuven"
+   },
+   "load_date": {
+    "expected": "2026-12-07",
+    "basis": "mail",
+    "stated": true,
+    "surface": "07-12-2026"
+   },
+   "load_time": {
+    "expected": "06:30",
+    "basis": "mail",
+    "stated": true,
+    "surface": "06:30"
+   },
+   "load_reference": {
+    "expected": "RLS-312378",
+    "basis": "mail",
+    "stated": true,
+    "surface": "RLS-312378"
+   },
+   "unload_site_code": {
+    "expected": "BELOM007",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Transportweg 99, 3920 Lommel"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "07:30",
+    "basis": "mail",
+    "stated": true,
+    "surface": "07:30"
+   },
+   "unload_reference": {
+    "expected": "DN3128973",
+    "basis": "mail",
+    "stated": true,
+    "surface": "DN3128973"
+   },
+   "goods_description": {
+    "expected": "CAUSTIC SODA 50% HQ",
+    "basis": "habit",
+    "stated": false,
+    "surface": "vloeistoffen"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "IBC",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "16",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "24000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "mail",
+    "stated": true,
+    "surface": "13,6 ldm"
+   }
+  },
+  "challenges": [
+   "sender_not_customer",
+   "drifted_habit",
+   "ambiguous_site",
+   "pdf_only",
+   "multi_load",
+   "multi_principal",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "BELEU004",
+      "BELEU007",
+      "BELEU008"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "address",
+     "candidates": [
+      "BELOM007"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "pdf",
+   "sender_domain": "neterode-opslag.example",
+   "shared_domain": [
+    "GARIECHECRL01",
+    "GARIECHEGNK01"
+   ],
+   "drift": [
+    {
+     "kind": "goods_rename",
+     "field": "goods_description",
+     "day": "2026-09-10",
+     "new": "CAUSTIC SODA 50% HQ",
+     "history_mode": "CAUSTIC SODA 50%"
+    }
+   ],
+   "lane_last_order": "2026-10-20"
+  },
+  "order_index": 1,
+  "order_count": 4
+ },
+ {
+  "mail_id": "dev-021",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T09:21:33+01:00",
+  "sender": "Hilde Jacobs <hilde.jacobs@neterode-opslag.example>",
+  "customer_code": "BERBRAUTWAA01",
+  "lane": [
+   "BELEU004",
+   "NLWAA012"
+  ],
+  "style": "warehouse_list:pdf",
+  "language": "nl",
+  "template_ids": [
+   "nl.goods-liquid.2",
+   "nl.goods-liquid.1",
+   "nl.goods-parts.2",
+   "nl.label-load-site.1",
+   "nl.label-principal.3",
+   "nl.label-customer-reference.3",
+   "nl.label-load-date.1",
+   "nl.label-load-time.1",
+   "nl.label-unload-site.1",
+   "nl.label-unload-time.2",
+   "nl.label-load-reference.2",
+   "nl.label-unload-reference.1",
+   "nl.label-goods.2",
+   "nl.label-loading-meters.1",
+   "nl.list-attached.4",
+   "nl.file-word.1",
+   "nl.list-title.3",
+   "nl.list-close.2",
+   "nl.greeting.2",
+   "nl.signoff.2",
+   "nl.role.5",
+   "nl.sig-tel.2",
+   "nl.subject-list.3"
+  ],
+  "has_pdf": true,
+  "fields": {
+   "customer_code": {
+    "expected": "BERBRAUTWAA01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Berbrug Components BV"
+   },
+   "invoice_party_code": {
+    "expected": "BERBRAUTWAA01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "B2026-4459",
+    "basis": "mail",
+    "stated": true,
+    "surface": "B2026-4459"
+   },
+   "office_code": {
+    "expected": "GNK",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "EXP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 MEGA",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BELEU004",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Leuven"
+   },
+   "load_date": {
+    "expected": "2026-12-09",
+    "basis": "mail",
+    "stated": true,
+    "surface": "09-12-2026"
+   },
+   "load_time": {
+    "expected": "08:00",
+    "basis": "mail",
+    "stated": true,
+    "surface": "08:00"
+   },
+   "load_reference": {
+    "expected": "1616940",
+    "basis": "mail",
+    "stated": true,
+    "surface": "1616940"
+   },
+   "unload_site_code": {
+    "expected": "NLWAA012",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Waalwijk"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "06:00",
+    "basis": "mail",
+    "stated": true,
+    "surface": "06:00"
+   },
+   "unload_reference": {
+    "expected": "B2026-4459",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "EXHAUST SYSTEMS PLUS",
+    "basis": "habit",
+    "stated": false,
+    "surface": "auto-onderdelen"
+   },
+   "product_group": {
+    "expected": "AUTOMOTIVE",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "CRATE",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "30",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "5500",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "mail",
+    "stated": true,
+    "surface": "13,6 ldm"
+   }
+  },
+  "challenges": [
+   "sender_not_customer",
+   "ambiguous_site",
+   "pdf_only",
+   "multi_load",
+   "multi_principal",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "BELEU004",
+      "BELEU007"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "city",
+     "candidates": [
+      "NLWAA012"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "pdf",
+   "sender_domain": "neterode-opslag.example",
+   "lane_last_order": "2026-11-12"
+  },
+  "order_index": 2,
+  "order_count": 4
+ },
+ {
+  "mail_id": "dev-021",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T09:21:33+01:00",
+  "sender": "Hilde Jacobs <hilde.jacobs@neterode-opslag.example>",
+  "customer_code": "GARIECHECRL01",
+  "lane": [
+   "BELEU004",
+   "BELOM007"
+  ],
+  "style": "warehouse_list:pdf",
+  "language": "nl",
+  "template_ids": [
+   "nl.goods-liquid.2",
+   "nl.goods-liquid.1",
+   "nl.goods-parts.2",
+   "nl.label-load-site.1",
+   "nl.label-principal.3",
+   "nl.label-customer-reference.3",
+   "nl.label-load-date.1",
+   "nl.label-load-time.1",
+   "nl.label-unload-site.1",
+   "nl.label-unload-time.2",
+   "nl.label-load-reference.2",
+   "nl.label-unload-reference.1",
+   "nl.label-goods.2",
+   "nl.label-loading-meters.1",
+   "nl.list-attached.4",
+   "nl.file-word.1",
+   "nl.list-title.3",
+   "nl.list-close.2",
+   "nl.greeting.2",
+   "nl.signoff.2",
+   "nl.role.5",
+   "nl.sig-tel.2",
+   "nl.subject-list.3"
+  ],
+  "has_pdf": true,
+  "fields": {
+   "customer_code": {
+    "expected": "GARIECHECRL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Garière Polymères NV"
+   },
+   "invoice_party_code": {
+    "expected": "GARIECHECRL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4600570171",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4600570171"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "DOM",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BELEU004",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Leuven"
+   },
+   "load_date": {
+    "expected": "2026-12-10",
+    "basis": "mail",
+    "stated": true,
+    "surface": "10-12-2026"
+   },
+   "load_time": {
+    "expected": "07:30",
+    "basis": "mail",
+    "stated": true,
+    "surface": "07:30"
+   },
+   "load_reference": {
+    "expected": "RLS-678086",
+    "basis": "mail",
+    "stated": true,
+    "surface": "RLS-678086"
+   },
+   "unload_site_code": {
+    "expected": "BELOM007",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Transportweg 99, 3920 Lommel"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "07:00",
+    "basis": "mail",
+    "stated": true,
+    "surface": "07:00"
+   },
+   "unload_reference": {
+    "expected": "DN3726081",
+    "basis": "mail",
+    "stated": true,
+    "surface": "DN3726081"
+   },
+   "goods_description": {
+    "expected": "CAUSTIC SODA 50% HQ",
+    "basis": "habit",
+    "stated": false,
+    "surface": "vloeistoffen"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "IBC",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "16",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "24000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "mail",
+    "stated": true,
+    "surface": "13,6 ldm"
+   }
+  },
+  "challenges": [
+   "sender_not_customer",
+   "drifted_habit",
+   "ambiguous_site",
+   "pdf_only",
+   "multi_load",
+   "multi_principal",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "BELEU004",
+      "BELEU007",
+      "BELEU008"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "address",
+     "candidates": [
+      "BELOM007"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "pdf",
+   "sender_domain": "neterode-opslag.example",
+   "shared_domain": [
+    "GARIECHECRL01",
+    "GARIECHEGNK01"
+   ],
+   "drift": [
+    {
+     "kind": "goods_rename",
+     "field": "goods_description",
+     "day": "2026-09-10",
+     "new": "CAUSTIC SODA 50% HQ",
+     "history_mode": "CAUSTIC SODA 50%"
+    }
+   ],
+   "lane_last_order": "2026-10-20"
+  },
+  "order_index": 3,
+  "order_count": 4
+ }
+]

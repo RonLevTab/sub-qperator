@@ -12,7 +12,7 @@ import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
@@ -21,12 +21,22 @@ from typing import Any
 from bench.arms import CANDIDATES, window
 from bench.names import run_id
 from bench.truth import load_truth
-from qperator.desk import load_desk
+from qperator.desk import load_desk, load_mailbox
 from qperator.engine import read
 from qperator.engine.client import LLMClient, SubQClient, load_env
 from qperator.engine.limits import BudgetExceeded, BudgetGuard, TokenGate, cost_usd, estimate_tokens
-from qperator.engine.pointer import POINTER_ROWS, WINDOW_TOKENS, Retriever, fit_history, with_pointer
-from qperator.engine.prompt import build_messages, stable_block
+from qperator.engine.pointer import (
+    BM25,
+    POINTER_ROWS,
+    WINDOW_TOKENS,
+    Retriever,
+    fit_history,
+    lane_fields,
+    record_words,
+    with_pointer,
+    words,
+)
+from qperator.engine.prompt import build_messages, mailbox_block, stable_block
 from qperator.mail import parse_mime
 from qperator.profile import load_profile
 from qperator.types import Desk, Mail, Profile
@@ -42,10 +52,16 @@ SCOPES = {
     "full_focus": "every order the desk keyed",
     "full_keyed": "every order the desk keyed",
 }
-ARMS = ("mail", "window60", "window180", "bm25", "keyed", "oracle", "full", "full_dist", "full_focus", "full_keyed")
+ARMS = ("mail", "window60", "window180", "bm25", "keyed", "oracle", "full", "full_dist", "full_focus", "full_keyed",
+        "keyed_search", "keyed_mailbox")
 SHARED_PREFIX = {"mail", "window60", "window180", "full", "full_dist", "full_focus", "full_keyed"}
 WINDOW_DAYS = {"window60": 60, "window180": 180}
-RETRIEVED = {"bm25", "keyed", "oracle", "full_focus", "full_keyed"}
+RETRIEVED = {"bm25", "keyed", "oracle", "full_focus", "full_keyed", "keyed_search", "keyed_mailbox"}
+MAILBOX_ARMS = {"keyed_search", "keyed_mailbox"}
+SEARCHED_MAIL_CHARS = 385_000  # about 107k tokens of mail (3.6 characters a token, measured on dev-007), so the
+# request stays near 123k with the sites, past orders and question (about 16k; dev-007 took 106k at 330,000)
+HISTORY_CHARS = 15_000  # the keyed past orders, about 70 rows
+SITE_ROWS = 150  # the sites a 128k request lists: the keyed rows' and keys' sites, then the best word matches
 
 Keys = tuple[str | None, str | None, str | None]
 Mails = list[tuple[Mail, dict[str, bytes]]]
@@ -65,6 +81,7 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--cap", default="15")
     parser.add_argument("--max-tokens", type=int, default=4_700_000, help="input tokens in flight (SubQ allows 5M)")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--keys-run", help="the mail arm's run whose reading keyed search keys on")
     return parser.parse_args(argv)
 
 
@@ -106,6 +123,9 @@ class Run:
     shared: Desk | None
     stable: str | None
     retriever: Retriever | None
+    mailbox: list[dict[str, Any]] = field(default_factory=list)
+    mail_index: BM25 | None = None
+    site_index: BM25 | None = None
 
     @property
     def out(self) -> Path:
@@ -129,7 +149,11 @@ def prepare(args: argparse.Namespace) -> Run:
     extra = [data / "distractors"] if args.arm == "full_dist" else []
     desk = load_desk(profile, data / "tables", extra=extra)
     shared = shared_desk(args.arm, desk)
+    mailbox = load_mailbox(data / "mailbox" / "mailbox.jsonl") if args.arm in MAILBOX_ARMS else []
     return Run(
+        mailbox=mailbox,
+        mail_index=BM25([words(f"{m['from']} {m['subject']} {m['text']}") for m in mailbox]) if mailbox else None,
+        site_index=BM25([words(" ".join(str(v) for v in r.values())) for r in desk.directories.get("sites", [])]) if mailbox else None,
         args=args,
         rid=run_id(args.arm, args.split, args.format, args.effort, args.rep, data.name),
         data=data,
@@ -150,9 +174,55 @@ def desk_for(run: Run, mail: Mail) -> Desk:
         assert run.shared is not None and run.retriever is not None
         return replace(run.shared, pointer=keyed_from_mail_run(run, mail)[:POINTER_ROWS],
                        sender_records=run.retriever.sender_records(mail.sender_domain))
+    if run.args.arm in MAILBOX_ARMS:
+        return with_mail(run, mail)
     if run.shared is not None:
         return run.shared
     return fit(run, retrieved(run, mail), mail)
+
+
+def searched_mails(run: Run, mail: Mail, keys: list[Keys], room: int) -> list[dict[str, Any]]:
+    """The mailbox's mails most like this mail and its keys' records (names, streets, cities), up to ``room``."""
+    assert run.mail_index is not None
+    records = record_words(run.profile, run.desk)
+    fields = lane_fields(run.profile)
+    known = " ".join(records.get(f, {}).get(code, "") for k in keys for f, code in zip(fields, k, strict=True) if f and code)
+    chosen, used = [], 0
+    for i in run.mail_index.top(words(f"{mail.text()} {known}"), 1000):
+        size = len(mailbox_block([run.mailbox[i]]))
+        if used + size > room:
+            continue
+        chosen.append(run.mailbox[i])
+        used += size
+    return sorted(chosen, key=lambda m: m["date"])
+
+
+def lane_sites(run: Run, mail: Mail, keys: list[Keys], rows: list[dict[str, Any]]) -> Desk:
+    """The desk with the sites a 128k request can list: the past orders' and the keys' sites, then the mail's best
+    word matches; every other directory whole."""
+    assert run.site_index is not None
+    sites = run.desk.directories["sites"]
+    _, load, unload = lane_fields(run.profile)
+    codes = {str(r.get(c)) for r in rows for c in (load, unload) if c} | {k[i] for k in keys for i in (1, 2) if k[i]}
+    keep = [s for s in sites if s["code"] in codes]
+    for i in run.site_index.top(words(mail.text()), SITE_ROWS):
+        if len(keep) >= SITE_ROWS:
+            break
+        if sites[i] not in keep:
+            keep.append(sites[i])
+    return replace(run.desk, directories={**run.desk.directories, "sites": keep})
+
+
+def with_mail(run: Run, mail: Mail) -> Desk:
+    """The keyed past orders and the sites they need, beside the mails a search finds (keyed_search, a 128k
+    request) or beside the whole mailbox (keyed_mailbox); the two differ in the mailbox only."""
+    keys = keys_from_run(keys_folder(run), mail.id)
+    ranked = keyed_rows(run.retriever, keys, mail.text())
+    desk = lane_sites(run, mail, keys, ranked[:200])
+    view = fit_history(run.profile, desk, ranked, mail, history_format=run.args.format,
+                       limit=estimate_tokens(HISTORY_CHARS) + build_messages(run.profile, replace(desk, history=[]), mail).est_tokens)
+    found = searched_mails(run, mail, keys, SEARCHED_MAIL_CHARS)
+    return replace(view, mailbox=found if run.args.arm == "keyed_search" else run.mailbox)
 
 
 def retrieved(run: Run, mail: Mail) -> list[dict[str, Any]]:
@@ -169,10 +239,14 @@ def retrieved(run: Run, mail: Mail) -> list[dict[str, Any]]:
 
 def keyed_from_mail_run(run: Run, mail: Mail) -> list[dict[str, Any]]:
     """Keyed search's ranked rows, keyed on what the mail arm's reading (same split, effort and version) found."""
-    args, retriever = run.args, run.retriever
+    retriever = run.retriever
     assert retriever is not None
-    mail_run = ROOT / "runs" / run_id("mail", args.split, args.format, args.effort, args.rep, run.data.name)
-    return keyed_rows(retriever, keys_from_run(mail_run, mail.id), mail.text())
+    return keyed_rows(retriever, keys_from_run(keys_folder(run), mail.id), mail.text())
+
+
+def keys_folder(run: Run) -> Path:
+    args = run.args
+    return ROOT / "runs" / (getattr(args, "keys_run", None) or run_id("mail", args.split, args.format, args.effort, args.rep, run.data.name))
 
 
 def fit(run: Run, rows: list[dict[str, Any]], mail: Mail) -> Desk:

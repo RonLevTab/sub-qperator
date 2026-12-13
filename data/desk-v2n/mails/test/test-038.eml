@@ -1,0 +1,49 @@
+From: Frank Hoffmann <frank.hoffmann@niddloh-agrar.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Tue, 08 Dec 2026 11:17:41 +0100
+Subject: New booking
+Message-ID: <d8393f278058e7cc97b7@niddloh-agrar.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==d57b3d16618eb2fae60af7a3=="
+
+--==d57b3d16618eb2fae60af7a3==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Dear transport team,
+
+Please arrange the following transport for us:
+
+• Pick-up address: Niddloh Agrar Werk Nord, Hamburg
+• Loading date: next week
+• Consignee: 145 Rue de l'Industrie, 4040 Liège
+• Unloading date: Thu 17 Dec
+• Packing: 1 load in bulk
+• Gross weight: 24 t
+
+Please confirm.
+
+Kind regards,
+Frank Hoffmann
+Customer Service
+Niddloh Agrar GmbH
+Logistikring 182
+20457 Hamburg
+Germany
+Tel. +49 40 64254-21
+Fax +49 40 39969-50
+
+--==d57b3d16618eb2fae60af7a3==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body>
+<p>Dear transport team,</p>
+<p>Please arrange the following transport for us:</p>
+<p>• Pick-up address: Niddloh Agrar Werk Nord, Hamburg<br>• Loading date: next week<br>• Consignee: 145 Rue de l&#x27;Industrie, 4040 Liège<br>• Unloading date: Thu 17 Dec<br>• Packing: 1 load in bulk<br>• Gross weight: 24 t</p>
+<p>Please confirm.</p>
+<p>Kind regards,<br>Frank Hoffmann<br>Customer Service<br>Niddloh Agrar GmbH<br>Logistikring 182<br>20457 Hamburg<br>Germany<br>Tel. +49 40 64254-21<br>Fax +49 40 39969-50</p>
+</body></html>
+
+--==d57b3d16618eb2fae60af7a3==--

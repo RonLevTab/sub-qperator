@@ -1,0 +1,1616 @@
+[
+ {
+  "mail_id": "test-035",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-08T10:50:25+01:00",
+  "sender": "Chiara Gallo <chiara.gallo@torani-chimica.example>",
+  "customer_code": "TORANCHEPDV01",
+  "lane": [
+   "ITPDV011",
+   "BEMEC006"
+  ],
+  "style": "list:lines",
+  "language": "it",
+  "template_ids": [
+   "it.goods-granulate.1",
+   "it.package-bigbag.1",
+   "it.goods-liquid.1",
+   "it.package-drum.1",
+   "it.package-ibc.1",
+   "it.package-ibc.2",
+   "it.goods-granulate.2",
+   "it.goods-liquid.2",
+   "it.label-customer-reference.2",
+   "it.label-load-date.2",
+   "it.label-load-site.3",
+   "it.label-unload-site.2",
+   "it.label-load-reference.1",
+   "it.label-unload-reference.1",
+   "it.label-goods.2",
+   "it.label-package.2",
+   "it.label-loading-meters.1",
+   "it.list-intro.3",
+   "it.list-close.1",
+   "it.greeting.4",
+   "it.signoff.2",
+   "it.role.5",
+   "it.sig-tel.1",
+   "it.sig-vat.1",
+   "it.subject-list.4"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "TORANCHEPDV01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "torani-chimica.example"
+   },
+   "invoice_party_code": {
+    "expected": "TORANCHEPDV01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4545100483",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4545100483"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ITPDV011",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Padova"
+   },
+   "load_date": {
+    "expected": "2026-12-14",
+    "basis": "mail",
+    "stated": true,
+    "surface": "14/12/2026"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "4545100483",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "BEMEC006",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Schelrode Distributie, Nijverheidsstraat 11, 2800 Mechelen"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "10:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "BL956761",
+    "basis": "mail",
+    "stated": true,
+    "surface": "BL956761"
+   },
+   "goods_description": {
+    "expected": "PET RESIN BG-80",
+    "basis": "notice",
+    "stated": false,
+    "surface": "granulo"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "BIGBAG",
+    "basis": "mail",
+    "stated": true,
+    "surface": "big bag"
+   },
+   "package_count": {
+    "expected": "22",
+    "basis": "mail",
+    "stated": true,
+    "surface": "22 big bag"
+   },
+   "gross_weight_kg": {
+    "expected": "22000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "mail",
+    "stated": true,
+    "surface": "13,6 lm"
+   }
+  },
+  "challenges": [
+   "old_lane",
+   "ambiguous_site",
+   "multi_load",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "ITPDV010",
+      "ITPDV011"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "BEMEC006"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "lines",
+   "sender_domain": "torani-chimica.example",
+   "lane_last_order": "2026-09-10"
+  },
+  "order_index": 0,
+  "order_count": 8
+ },
+ {
+  "mail_id": "test-035",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-08T10:50:25+01:00",
+  "sender": "Chiara Gallo <chiara.gallo@torani-chimica.example>",
+  "customer_code": "TORANCHEPDV01",
+  "lane": [
+   "ITVCE005",
+   "DEAAH002"
+  ],
+  "style": "list:lines",
+  "language": "it",
+  "template_ids": [
+   "it.goods-granulate.1",
+   "it.package-bigbag.1",
+   "it.goods-liquid.1",
+   "it.package-drum.1",
+   "it.package-ibc.1",
+   "it.package-ibc.2",
+   "it.goods-granulate.2",
+   "it.goods-liquid.2",
+   "it.label-customer-reference.2",
+   "it.label-load-date.2",
+   "it.label-load-site.3",
+   "it.label-unload-site.2",
+   "it.label-load-reference.1",
+   "it.label-unload-reference.1",
+   "it.label-goods.2",
+   "it.label-package.2",
+   "it.label-loading-meters.1",
+   "it.list-intro.3",
+   "it.list-close.1",
+   "it.greeting.4",
+   "it.signoff.2",
+   "it.role.5",
+   "it.sig-tel.1",
+   "it.sig-vat.1",
+   "it.subject-list.4"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "TORANCHEPDV01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "torani-chimica.example"
+   },
+   "invoice_party_code": {
+    "expected": "TORANCHEPDV01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4542251379",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4542251379"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ITVCE005",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Torani Chimica Stabilimento Venezia, Venezia"
+   },
+   "load_date": {
+    "expected": "2026-12-14",
+    "basis": "mail",
+    "stated": true,
+    "surface": "14/12/2026"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "4542251379",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "DEAAH002",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Altstedt Zentrallager, Rheinuferstraße 143, 52068 Aquisgrana, Germania"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "4542251379",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "EPOXY RESIN LIQUID",
+    "basis": "habit",
+    "stated": false,
+    "surface": "prodotti chimici"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "DRUM",
+    "basis": "mail",
+    "stated": true,
+    "surface": "fusti"
+   },
+   "package_count": {
+    "expected": "80",
+    "basis": "mail",
+    "stated": true,
+    "surface": "80 fusti"
+   },
+   "gross_weight_kg": {
+    "expected": "17600",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "mail",
+    "stated": true,
+    "surface": "13,6 lm"
+   }
+  },
+  "challenges": [
+   "ambiguous_site",
+   "mail_overrides_habit",
+   "multi_load"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "ITVCE005"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "DEAAH002",
+      "DEAAH014"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "lines",
+   "sender_domain": "torani-chimica.example",
+   "lane_last_order": "2026-11-30",
+   "overrides": {
+    "package_type": {
+     "stated": "DRUM",
+     "habit": "BIGBAG"
+    },
+    "package_count": {
+     "stated": "80",
+     "habit": "22"
+    }
+   }
+  },
+  "order_index": 1,
+  "order_count": 8
+ },
+ {
+  "mail_id": "test-035",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-08T10:50:25+01:00",
+  "sender": "Chiara Gallo <chiara.gallo@torani-chimica.example>",
+  "customer_code": "TORANCHEPDV01",
+  "lane": [
+   "ITVCE005",
+   "DEHAJ004"
+  ],
+  "style": "list:lines",
+  "language": "it",
+  "template_ids": [
+   "it.goods-granulate.1",
+   "it.package-bigbag.1",
+   "it.goods-liquid.1",
+   "it.package-drum.1",
+   "it.package-ibc.1",
+   "it.package-ibc.2",
+   "it.goods-granulate.2",
+   "it.goods-liquid.2",
+   "it.label-customer-reference.2",
+   "it.label-load-date.2",
+   "it.label-load-site.3",
+   "it.label-unload-site.2",
+   "it.label-load-reference.1",
+   "it.label-unload-reference.1",
+   "it.label-goods.2",
+   "it.label-package.2",
+   "it.label-loading-meters.1",
+   "it.list-intro.3",
+   "it.list-close.1",
+   "it.greeting.4",
+   "it.signoff.2",
+   "it.role.5",
+   "it.sig-tel.1",
+   "it.sig-vat.1",
+   "it.subject-list.4"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "TORANCHEPDV01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "torani-chimica.example"
+   },
+   "invoice_party_code": {
+    "expected": "TORANCHEPDV01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4547068569",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4547068569"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "45FT BOX",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ITVCE005",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Torani Chimica Stabilimento Venezia, Venezia"
+   },
+   "load_date": {
+    "expected": "2026-12-14",
+    "basis": "mail",
+    "stated": true,
+    "surface": "14/12/2026"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "4547068569",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "DEHAJ004",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Niddheim Zentrallager, Hafenstraße 239, 30179 Hannover, Germania"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "BL914627",
+    "basis": "mail",
+    "stated": true,
+    "surface": "BL914627"
+   },
+   "goods_description": {
+    "expected": "PET RESIN BG-80",
+    "basis": "notice",
+    "stated": false,
+    "surface": "granulo"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "BIGBAG",
+    "basis": "mail",
+    "stated": true,
+    "surface": "big bag"
+   },
+   "package_count": {
+    "expected": "22",
+    "basis": "mail",
+    "stated": true,
+    "surface": "22 big bag"
+   },
+   "gross_weight_kg": {
+    "expected": "22000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "mail",
+    "stated": true,
+    "surface": "13,6 lm"
+   }
+  },
+  "challenges": [
+   "multi_load",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "ITVCE005"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "DEHAJ004"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "lines",
+   "sender_domain": "torani-chimica.example",
+   "lane_last_order": "2026-11-11"
+  },
+  "order_index": 2,
+  "order_count": 8
+ },
+ {
+  "mail_id": "test-035",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-08T10:50:25+01:00",
+  "sender": "Chiara Gallo <chiara.gallo@torani-chimica.example>",
+  "customer_code": "TORANCHEPDV01",
+  "lane": [
+   "ITMIL001",
+   "BELOM007"
+  ],
+  "style": "list:lines",
+  "language": "it",
+  "template_ids": [
+   "it.goods-granulate.1",
+   "it.package-bigbag.1",
+   "it.goods-liquid.1",
+   "it.package-drum.1",
+   "it.package-ibc.1",
+   "it.package-ibc.2",
+   "it.goods-granulate.2",
+   "it.goods-liquid.2",
+   "it.label-customer-reference.2",
+   "it.label-load-date.2",
+   "it.label-load-site.3",
+   "it.label-unload-site.2",
+   "it.label-load-reference.1",
+   "it.label-unload-reference.1",
+   "it.label-goods.2",
+   "it.label-package.2",
+   "it.label-loading-meters.1",
+   "it.list-intro.3",
+   "it.list-close.1",
+   "it.greeting.4",
+   "it.signoff.2",
+   "it.role.5",
+   "it.sig-tel.1",
+   "it.sig-vat.1",
+   "it.subject-list.4"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "TORANCHEPDV01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "torani-chimica.example"
+   },
+   "invoice_party_code": {
+    "expected": "TORANCHEPDV01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4502330422",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4502330422"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 MEGA",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ITMIL001",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Milano"
+   },
+   "load_date": {
+    "expected": "2026-12-15",
+    "basis": "mail",
+    "stated": true,
+    "surface": "15/12/2026"
+   },
+   "load_time": {
+    "expected": "08:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "PU396944",
+    "basis": "mail",
+    "stated": true,
+    "surface": "PU396944"
+   },
+   "unload_site_code": {
+    "expected": "BELOM007",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Brenvliet Handelshuis, Lommel"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "07:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "BL141554",
+    "basis": "mail",
+    "stated": true,
+    "surface": "BL141554"
+   },
+   "goods_description": {
+    "expected": "EPOXY RESIN LIQUID",
+    "basis": "habit",
+    "stated": false,
+    "surface": "prodotti chimici"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "IBC",
+    "basis": "mail",
+    "stated": true,
+    "surface": "IBC"
+   },
+   "package_count": {
+    "expected": "18",
+    "basis": "mail",
+    "stated": true,
+    "surface": "18 IBC"
+   },
+   "gross_weight_kg": {
+    "expected": "19800",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "mail",
+    "stated": true,
+    "surface": "13,6 lm"
+   }
+  },
+  "challenges": [
+   "old_lane",
+   "multi_load",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "ITMIL001"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "BELOM007"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "lines",
+   "sender_domain": "torani-chimica.example",
+   "lane_last_order": "2026-08-24"
+  },
+  "order_index": 3,
+  "order_count": 8
+ },
+ {
+  "mail_id": "test-035",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-08T10:50:25+01:00",
+  "sender": "Chiara Gallo <chiara.gallo@torani-chimica.example>",
+  "customer_code": "TORANCHEPDV01",
+  "lane": [
+   "ITPDV010",
+   "BEKRT004"
+  ],
+  "style": "list:lines",
+  "language": "it",
+  "template_ids": [
+   "it.goods-granulate.1",
+   "it.package-bigbag.1",
+   "it.goods-liquid.1",
+   "it.package-drum.1",
+   "it.package-ibc.1",
+   "it.package-ibc.2",
+   "it.goods-granulate.2",
+   "it.goods-liquid.2",
+   "it.label-customer-reference.2",
+   "it.label-load-date.2",
+   "it.label-load-site.3",
+   "it.label-unload-site.2",
+   "it.label-load-reference.1",
+   "it.label-unload-reference.1",
+   "it.label-goods.2",
+   "it.label-package.2",
+   "it.label-loading-meters.1",
+   "it.list-intro.3",
+   "it.list-close.1",
+   "it.greeting.4",
+   "it.signoff.2",
+   "it.role.5",
+   "it.sig-tel.1",
+   "it.sig-vat.1",
+   "it.subject-list.4"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "TORANCHEPDV01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "torani-chimica.example"
+   },
+   "invoice_party_code": {
+    "expected": "TORANCHEPDV01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4558934198",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4558934198"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ITPDV010",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Torani Chimica Stabilimento Padova, Padova"
+   },
+   "load_date": {
+    "expected": "2026-12-15",
+    "basis": "mail",
+    "stated": true,
+    "surface": "15/12/2026"
+   },
+   "load_time": {
+    "expected": "08:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "4558934198",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "BEKRT004",
+    "basis": "directory",
+    "stated": true,
+    "surface": "KRD"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "07:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "PET RESIN BG-80",
+    "basis": "notice",
+    "stated": false,
+    "surface": "granulo"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "BIGBAG",
+    "basis": "mail",
+    "stated": true,
+    "surface": "big bag"
+   },
+   "package_count": {
+    "expected": "22",
+    "basis": "mail",
+    "stated": true,
+    "surface": "22 big bag"
+   },
+   "gross_weight_kg": {
+    "expected": "22000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "mail",
+    "stated": true,
+    "surface": "13,6 lm"
+   }
+  },
+  "challenges": [
+   "ambiguous_site",
+   "multi_load",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "ITPDV010"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "BEKRT001",
+      "BEKRT003",
+      "BEKRT004"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "lines",
+   "sender_domain": "torani-chimica.example",
+   "lane_last_order": "2026-10-29"
+  },
+  "order_index": 4,
+  "order_count": 8
+ },
+ {
+  "mail_id": "test-035",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-08T10:50:25+01:00",
+  "sender": "Chiara Gallo <chiara.gallo@torani-chimica.example>",
+  "customer_code": "TORANCHEPDV01",
+  "lane": [
+   "ITVCE005",
+   "BECRL009"
+  ],
+  "style": "list:lines",
+  "language": "it",
+  "template_ids": [
+   "it.goods-granulate.1",
+   "it.package-bigbag.1",
+   "it.goods-liquid.1",
+   "it.package-drum.1",
+   "it.package-ibc.1",
+   "it.package-ibc.2",
+   "it.goods-granulate.2",
+   "it.goods-liquid.2",
+   "it.label-customer-reference.2",
+   "it.label-load-date.2",
+   "it.label-load-site.3",
+   "it.label-unload-site.2",
+   "it.label-load-reference.1",
+   "it.label-unload-reference.1",
+   "it.label-goods.2",
+   "it.label-package.2",
+   "it.label-loading-meters.1",
+   "it.list-intro.3",
+   "it.list-close.1",
+   "it.greeting.4",
+   "it.signoff.2",
+   "it.role.5",
+   "it.sig-tel.1",
+   "it.sig-vat.1",
+   "it.subject-list.4"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "TORANCHEPDV01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "torani-chimica.example"
+   },
+   "invoice_party_code": {
+    "expected": "TORANCHEPDV01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4552202791",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4552202791"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ITVCE005",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Torani Chimica Stabilimento Venezia, Venezia"
+   },
+   "load_date": {
+    "expected": "2026-12-16",
+    "basis": "mail",
+    "stated": true,
+    "surface": "16/12/2026"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "4552202791",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "BECRL009",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Charleroi"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "09:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "4552202791",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "PET RESIN BG-80",
+    "basis": "notice",
+    "stated": false,
+    "surface": "granulo"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "BIGBAG",
+    "basis": "mail",
+    "stated": true,
+    "surface": "big bag"
+   },
+   "package_count": {
+    "expected": "18",
+    "basis": "mail",
+    "stated": true,
+    "surface": "18 big bag"
+   },
+   "gross_weight_kg": {
+    "expected": "22000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "mail",
+    "stated": true,
+    "surface": "13,6 lm"
+   }
+  },
+  "challenges": [
+   "mail_overrides_habit",
+   "multi_load",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "ITVCE005"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "city",
+     "candidates": [
+      "BECRL009"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "lines",
+   "sender_domain": "torani-chimica.example",
+   "lane_last_order": "2026-11-30",
+   "overrides": {
+    "package_count": {
+     "stated": "18",
+     "habit": "22"
+    }
+   }
+  },
+  "order_index": 5,
+  "order_count": 8
+ },
+ {
+  "mail_id": "test-035",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-08T10:50:25+01:00",
+  "sender": "Chiara Gallo <chiara.gallo@torani-chimica.example>",
+  "customer_code": "TORANCHEPDV01",
+  "lane": [
+   "ITVCE005",
+   "DEHAJ004"
+  ],
+  "style": "list:lines",
+  "language": "it",
+  "template_ids": [
+   "it.goods-granulate.1",
+   "it.package-bigbag.1",
+   "it.goods-liquid.1",
+   "it.package-drum.1",
+   "it.package-ibc.1",
+   "it.package-ibc.2",
+   "it.goods-granulate.2",
+   "it.goods-liquid.2",
+   "it.label-customer-reference.2",
+   "it.label-load-date.2",
+   "it.label-load-site.3",
+   "it.label-unload-site.2",
+   "it.label-load-reference.1",
+   "it.label-unload-reference.1",
+   "it.label-goods.2",
+   "it.label-package.2",
+   "it.label-loading-meters.1",
+   "it.list-intro.3",
+   "it.list-close.1",
+   "it.greeting.4",
+   "it.signoff.2",
+   "it.role.5",
+   "it.sig-tel.1",
+   "it.sig-vat.1",
+   "it.subject-list.4"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "TORANCHEPDV01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "torani-chimica.example"
+   },
+   "invoice_party_code": {
+    "expected": "TORANCHEPDV01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4519654767",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4519654767"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "45FT BOX",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ITVCE005",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Torani Chimica Stabilimento Venezia, Venezia"
+   },
+   "load_date": {
+    "expected": "2026-12-16",
+    "basis": "mail",
+    "stated": true,
+    "surface": "16/12/2026"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "4519654767",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "DEHAJ004",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Niddheim Zentrallager, Hafenstraße 239, 30179 Hannover, Germania"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "BL836074",
+    "basis": "mail",
+    "stated": true,
+    "surface": "BL836074"
+   },
+   "goods_description": {
+    "expected": "PET RESIN BG-80",
+    "basis": "notice",
+    "stated": false,
+    "surface": "granulo"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "BIGBAG",
+    "basis": "mail",
+    "stated": true,
+    "surface": "big bag"
+   },
+   "package_count": {
+    "expected": "21",
+    "basis": "mail",
+    "stated": true,
+    "surface": "21 big bag"
+   },
+   "gross_weight_kg": {
+    "expected": "22000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "mail",
+    "stated": true,
+    "surface": "13,6 lm"
+   }
+  },
+  "challenges": [
+   "multi_load",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "ITVCE005"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "DEHAJ004"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "lines",
+   "sender_domain": "torani-chimica.example",
+   "lane_last_order": "2026-11-11"
+  },
+  "order_index": 6,
+  "order_count": 8
+ },
+ {
+  "mail_id": "test-035",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-08T10:50:25+01:00",
+  "sender": "Chiara Gallo <chiara.gallo@torani-chimica.example>",
+  "customer_code": "TORANCHEPDV01",
+  "lane": [
+   "ITVCE005",
+   "DEAAH002"
+  ],
+  "style": "list:lines",
+  "language": "it",
+  "template_ids": [
+   "it.goods-granulate.1",
+   "it.package-bigbag.1",
+   "it.goods-liquid.1",
+   "it.package-drum.1",
+   "it.package-ibc.1",
+   "it.package-ibc.2",
+   "it.goods-granulate.2",
+   "it.goods-liquid.2",
+   "it.label-customer-reference.2",
+   "it.label-load-date.2",
+   "it.label-load-site.3",
+   "it.label-unload-site.2",
+   "it.label-load-reference.1",
+   "it.label-unload-reference.1",
+   "it.label-goods.2",
+   "it.label-package.2",
+   "it.label-loading-meters.1",
+   "it.list-intro.3",
+   "it.list-close.1",
+   "it.greeting.4",
+   "it.signoff.2",
+   "it.role.5",
+   "it.sig-tel.1",
+   "it.sig-vat.1",
+   "it.subject-list.4"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "TORANCHEPDV01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "torani-chimica.example"
+   },
+   "invoice_party_code": {
+    "expected": "TORANCHEPDV01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4539387580",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4539387580"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ITVCE005",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Torani Chimica Stabilimento Venezia, Venezia"
+   },
+   "load_date": {
+    "expected": "2026-12-18",
+    "basis": "mail",
+    "stated": true,
+    "surface": "18/12/2026"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "4539387580",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "DEAAH002",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Altstedt Zentrallager, Rheinuferstraße 143, 52068 Aquisgrana, Germania"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "4539387580",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "EPOXY RESIN LIQUID",
+    "basis": "habit",
+    "stated": false,
+    "surface": "prodotti chimici"
+   },
+   "product_group": {
+    "expected": "CHEMICALS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "DRUM",
+    "basis": "mail",
+    "stated": true,
+    "surface": "fusti"
+   },
+   "package_count": {
+    "expected": "80",
+    "basis": "mail",
+    "stated": true,
+    "surface": "80 fusti"
+   },
+   "gross_weight_kg": {
+    "expected": "17600",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "mail",
+    "stated": true,
+    "surface": "13,6 lm"
+   }
+  },
+  "challenges": [
+   "ambiguous_site",
+   "mail_overrides_habit",
+   "multi_load"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "ITVCE005"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "DEAAH002",
+      "DEAAH014"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "lines",
+   "sender_domain": "torani-chimica.example",
+   "lane_last_order": "2026-11-30",
+   "overrides": {
+    "package_type": {
+     "stated": "DRUM",
+     "habit": "BIGBAG"
+    },
+    "package_count": {
+     "stated": "80",
+     "habit": "22"
+    }
+   }
+  },
+  "order_index": 7,
+  "order_count": 8
+ }
+]

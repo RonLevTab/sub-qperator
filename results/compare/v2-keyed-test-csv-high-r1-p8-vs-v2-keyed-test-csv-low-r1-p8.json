@@ -1,0 +1,17 @@
+{
+ "mails": 78,
+ "habit_accuracy_diff": {
+  "value": 0.0020618556701030855,
+  "lo": -0.014021669853409802,
+  "hi": 0.016000000000000014
+ },
+ "ready": {
+  "a": 93,
+  "b": 105,
+  "only_a": 9,
+  "only_b": 21,
+  "mcnemar_p": 0.04277394525706768
+ },
+ "a": "v2-keyed-test-csv-low-r1-p8",
+ "b": "v2-keyed-test-csv-high-r1-p8"
+}

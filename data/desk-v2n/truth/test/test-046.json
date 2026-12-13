@@ -1,0 +1,188 @@
+[
+ {
+  "mail_id": "test-046",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-08T14:50:57+01:00",
+  "sender": "Lies De Smet <lies.desmet@scheldt-forwarding.example>",
+  "customer_code": "DORKAFOOGNT01",
+  "lane": [
+   "BEGNT039",
+   "BEANR022"
+  ],
+  "style": "forward:short",
+  "language": "en",
+  "template_ids": [
+   "en.alias-plant.1",
+   "en.goods-food.2",
+   "en.subject-ref.1",
+   "en.load-line.2",
+   "en.unload-line.3",
+   "en.cargo-line.2",
+   "en.delivery-line.1",
+   "en.ref-line.3",
+   "en.unload-open.1",
+   "nl.forward-note.4",
+   "nl.forward-header.2",
+   "nl.fwd-prefix.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "DORKAFOOGNT01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "dorkamp.example"
+   },
+   "invoice_party_code": {
+    "expected": "DORKAFOOGNT01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4600852560",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4600852560"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "DOM",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BEGNT039",
+    "basis": "directory",
+    "stated": true,
+    "surface": "our plant in Ghent"
+   },
+   "load_date": {
+    "expected": "2026-12-10",
+    "basis": "mail",
+    "stated": true,
+    "surface": "10-12-26"
+   },
+   "load_time": {
+    "expected": "10:00",
+    "basis": "mail",
+    "stated": true,
+    "surface": "10:00"
+   },
+   "load_reference": {
+    "expected": "DOR-4600852560",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "BEANR022",
+    "basis": "directory",
+    "stated": true,
+    "surface": "VLC"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "06:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "DN2131169",
+    "basis": "mail",
+    "stated": true,
+    "surface": "DN2131169"
+   },
+   "goods_description": {
+    "expected": "CANNED TOMATOES",
+    "basis": "habit",
+    "stated": false,
+    "surface": "groceries"
+   },
+   "product_group": {
+    "expected": "FOOD",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "26",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "24000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "sender_not_customer",
+   "new_lane",
+   "ambiguous_site",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "alias_city",
+     "candidates": [
+      "BEGNT039"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "BEANR020",
+      "BEANR022"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "sender_domain": "scheldt-forwarding.example",
+   "lane_last_order": ""
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

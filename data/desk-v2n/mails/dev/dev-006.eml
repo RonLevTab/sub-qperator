@@ -1,0 +1,31 @@
+From: Pieter Aerts <pieter.aerts@dekmere.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Tue, 01 Dec 2026 11:04:11 +0100
+Subject: Booking 2026666397
+Message-ID: <0ab33653cdaafba12d1b@dekmere.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Order form
+
+Loading:          Industrieweg 63, 5145 PZ Waalwijk
+Loading date:     Thu 3 Dec
+Pick-up from:     07:00
+Pickup no.:       RLS-943022
+Delivery address: Lahnkamp Handels GmbH, Hansestraße 114, 28197 Bremen
+Unloading date:   04.12.2026
+Commodity:        powder
+Packages:         800 sacks
+Gross weight:     17.540 kg
+PO number:        2026666397
+
+Regards,
+Pieter Aerts
+Logistics Coordinator
+Dekmere Coatings BV
+Industrieweg 63
+5145 PZ Waalwijk
+Netherlands
+Tel. +31 416 844 7116
+www.dekmere.example

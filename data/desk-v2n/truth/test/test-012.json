@@ -1,0 +1,201 @@
+[
+ {
+  "mail_id": "test-012",
+  "split": "test",
+  "booster": true,
+  "received_at": "2026-12-04T12:41:39+01:00",
+  "sender": "Inge Bakker <inge.bakker@duinrode.example>",
+  "customer_code": "DUINRFOOTIL01",
+  "lane": [
+   "NLTIL009",
+   "BEANR022"
+  ],
+  "style": "table",
+  "language": "nl",
+  "template_ids": [
+   "nl.goods-food.1",
+   "nl.package-plt.1",
+   "nl.subject-ref.3",
+   "nl.label-load-site.2",
+   "nl.label-load-date.2",
+   "nl.label-unload-site.2",
+   "nl.label-unload-date.2",
+   "nl.label-unload-reference.2",
+   "nl.label-goods.1",
+   "nl.label-package.2",
+   "nl.label-customer-reference.1",
+   "nl.greeting.2",
+   "nl.intro.3",
+   "nl.signoff.1",
+   "nl.role.4",
+   "nl.sig-tel.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "DUINRFOOTIL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "duinrode.example"
+   },
+   "invoice_party_code": {
+    "expected": "DUINRFOOTIL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "TR684403",
+    "basis": "mail",
+    "stated": true,
+    "surface": "TR684403"
+   },
+   "office_code": {
+    "expected": "GNK",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "IMP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "NLTIL009",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Duinrode"
+   },
+   "load_date": {
+    "expected": "2026-12-07",
+    "basis": "mail",
+    "stated": true,
+    "surface": "07-12-2026"
+   },
+   "load_time": {
+    "expected": "07:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "TR684403",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "BEANR022",
+    "basis": "directory",
+    "stated": true,
+    "surface": "VLC"
+   },
+   "unload_date": {
+    "expected": "2026-12-08",
+    "basis": "mail",
+    "stated": true,
+    "surface": "08-12-26"
+   },
+   "unload_time": {
+    "expected": "06:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "BL306194",
+    "basis": "mail",
+    "stated": true,
+    "surface": "BL306194"
+   },
+   "goods_description": {
+    "expected": "CANNED TOMATOES FSC",
+    "basis": "habit",
+    "stated": false,
+    "surface": "voedingswaren"
+   },
+   "product_group": {
+    "expected": "FOOD",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "mail",
+    "stated": true,
+    "surface": "pallets"
+   },
+   "package_count": {
+    "expected": "26",
+    "basis": "mail",
+    "stated": true,
+    "surface": "26 pallets"
+   },
+   "gross_weight_kg": {
+    "expected": "24000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "old_lane",
+   "ambiguous_site",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "NLTIL009"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "BEANR020",
+      "BEANR022"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": false,
+   "sender_domain": "duinrode.example",
+   "drift": [
+    {
+     "kind": "goods_rename",
+     "field": "goods_description",
+     "day": "2026-09-17",
+     "new": "CANNED TOMATOES FSC",
+     "history_mode": "CANNED TOMATOES"
+    }
+   ],
+   "lane_last_order": "2026-08-07"
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

@@ -110,6 +110,39 @@ exists. Desk v1's test split stays unread.
   which 81 match a planted change) go to the whole history field by field, over the same cached desk, and the
   whole history keeps only what it finds lasting: 7 requests. Scored as the other arms; it can raise precision,
   never the recall of the pieces it checks.
+- Exploratory, 13 Dec, 19:45: the full_keyed run was stopped after 40 of its 80 test mails, on Ron's call, to free
+  the account. On its first 39 mails it trailed keyed search by 2.2 points on the fields the mail leaves out
+  [-5.6, +0.4] and had 38 orders ready against 53 (McNemar p 0.0015); it is reported as stopped, with those
+  numbers, and takes no part in the pick. The check arm starts now instead of after it.
+- Exploratory, 13 Dec, 20:00, before any call on it: the mailbox test (desk v2n, built by `bench/notices.py`). The
+  contest asks whether a project depends on one large request "in a way a short-context model with retrieval
+  couldn't match"; on every order-entry and What changed run so far, a 128k request did as well or better, because
+  one order needs only its mail and the customer's past orders. Desk v2n adds what the desk was sent besides orders:
+  5,266 mails (about 1.2M tokens), among them 15 notices from sites, customers and the desk's own team (a dock that
+  takes mega trailers only, an invoice address, a product's new name, a branch taking over a country's customers,
+  two new key accounts), one notice postponed by a later mail and three that start after the test's dates. The test
+  truth changes where a notice in force on the order's day changes a field (66 fields), and 26 fields a notice
+  concerns stay as they were; these 92 are scored as notice fields. Designed after reading every test result, on
+  the same 80 test mails, so it is reported as an exploratory test of this one claim, never as accuracy in general.
+  Two arms, prompt version 9 (one paragraph on the mailbox, and a source "notice"), keyed on the version-8 mail
+  reading: keyed_search, a 128k request holding the keyed past orders and the 35k tokens of mail a BM25 search
+  finds for the mail and its keys' names, streets and cities; and keyed_mailbox, the same past orders and the whole
+  mailbox in one request. Primary: notice-field accuracy, keyed_mailbox minus keyed_search, paired bootstrap over
+  mails. Guard: accuracy on the fields the mail leaves out drops by no more than 1 point. Dev mails first, as a check
+  that the arms run, never scored for the claim.
+- Exploratory, 13 Dec, 20:07, after one dev answer of keyed_search (never scored, deleted) and before any test call:
+  that answer took 184k tokens where 128k was meant, because Savant counts mail text at about 1.45 characters a
+  token, as it counts the history. The design is fixed now: the mailbox has 3,066 mails (about 1.9M tokens, same
+  notices, same truth); both arms list the same 150 sites (the keyed past orders' and the keys' sites, then the
+  mail's best word matches) and the same keyed past orders (about 15,000 characters, near 95 rows), and differ only
+  in the mailbox: keyed_search fills the rest of a 178,000-character request (about 123k tokens) with the mails the
+  search ranks highest, keyed_mailbox holds all 3,066.
+- Exploratory, 13 Dec, 20:18, after two dev size checks (dev-007 read by both arms, dev-021 by keyed_search; never
+  scored, deleted) and before any test call: mail text counts about 3.6 characters a token, not 1.45, so the first
+  design left the 128k arm at 54k tokens. Final: the mailbox has 6,066 mails (about 1.5M tokens; same notices, same
+  truth, more routine mail); keyed_search holds 385,000 characters of searched mail (dev-007 took 106k tokens at
+  330,000), keyed_mailbox all of it (dev-007: 1,517,988 tokens in one request). Both: 80 test mails, effort low,
+  keyed on the version-8 mail reading (v2-mail-test-csv-low-r1-p8).
 
 ## Hypotheses (desk v2 test)
 

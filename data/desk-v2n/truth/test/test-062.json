@@ -1,0 +1,183 @@
+[
+ {
+  "mail_id": "test-062",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-11T07:28:31+01:00",
+  "sender": "Sophie Masson <sophie.masson@scheldt-forwarding.example>",
+  "customer_code": "SIEGHAUTAAH01",
+  "lane": [
+   "DEDUI035",
+   "BENAM001"
+  ],
+  "style": "forward:short",
+  "language": "de",
+  "template_ids": [
+   "de.subject-ref.4",
+   "de.greeting.4",
+   "de.load-line.4",
+   "de.unload-line.3",
+   "de.delivery-line.1",
+   "de.ref-line.2",
+   "de.unload-open.2",
+   "fr.forward-note.4",
+   "fr.forward-header.2",
+   "fr.fwd-prefix.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "SIEGHAUTAAH01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "sieghagen-automotive.example"
+   },
+   "invoice_party_code": {
+    "expected": "SIEGHAUTAAH01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "12569429",
+    "basis": "mail",
+    "stated": true,
+    "surface": "12569429"
+   },
+   "office_code": {
+    "expected": "GNK",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "IMP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 MEGA",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "DEDUI035",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Sieghagen Automotive Werk Süd, Zum Güterbahnhof 147, 47138 Duisburg, Deutschland"
+   },
+   "load_date": {
+    "expected": "2026-12-15",
+    "basis": "mail",
+    "stated": true,
+    "surface": "15.12.26"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "12569429",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "BENAM001",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Vignard Négoce, 26 Avenue du Port, 5000 Namur"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "08:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "80097758",
+    "basis": "mail",
+    "stated": true,
+    "surface": "80097758"
+   },
+   "goods_description": {
+    "expected": "CAR SEATS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "AUTOMOTIVE",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "CRATE",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "36",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "5000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "sender_not_customer",
+   "old_lane"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "full",
+     "candidates": [
+      "DEDUI035"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "BENAM001"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "sender_domain": "scheldt-forwarding.example",
+   "lane_last_order": "2026-04-10"
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

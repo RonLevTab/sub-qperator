@@ -1,0 +1,1420 @@
+[
+ {
+  "mail_id": "dev-027",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T11:29:13+01:00",
+  "sender": "Céline Masson <celine.masson@vernay-emballages.example>",
+  "customer_code": "VERNAPAPGNV01",
+  "lane": [
+   "BEANR017",
+   "FRORL009"
+  ],
+  "style": "list:grid",
+  "language": "fr",
+  "template_ids": [
+   "fr.package-roll.1",
+   "fr.package-plt.1",
+   "fr.package-plt.2",
+   "fr.label-customer-reference.3",
+   "fr.label-load-date.1",
+   "fr.label-load-site.2",
+   "fr.label-unload-site.1",
+   "fr.label-unload-date.1",
+   "fr.label-unload-reference.2",
+   "fr.label-package.2",
+   "fr.list-intro.2",
+   "fr.list-close.1",
+   "fr.greeting.3",
+   "fr.signoff.1",
+   "fr.role.4",
+   "fr.sig-tel.2",
+   "fr.sig-vat.1",
+   "fr.subject-list.3"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "VERNAPAPGNV01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "vernay-emballages.example"
+   },
+   "invoice_party_code": {
+    "expected": "VERNAPAPGNV01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "2026693712",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026693712"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "EXP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 MEGA",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BEANR017",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Verdael"
+   },
+   "load_date": {
+    "expected": "2026-12-08",
+    "basis": "mail",
+    "stated": true,
+    "surface": "08/12/2026"
+   },
+   "load_time": {
+    "expected": "10:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "VER-2026693712",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "FRORL009",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Vernay Emballages Site 2, 227 Chemin de Halage, 45000 Orléans"
+   },
+   "unload_date": {
+    "expected": "2026-12-09",
+    "basis": "mail",
+    "stated": true,
+    "surface": "09/12/2026"
+   },
+   "unload_time": {
+    "expected": "07:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "DN3798976",
+    "basis": "mail",
+    "stated": true,
+    "surface": "DN3798976"
+   },
+   "goods_description": {
+    "expected": "TISSUE PARENT REELS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "PAPER/PACK",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "ROLL",
+    "basis": "mail",
+    "stated": true,
+    "surface": "rouleaux"
+   },
+   "package_count": {
+    "expected": "24",
+    "basis": "mail",
+    "stated": true,
+    "surface": "24 rouleaux"
+   },
+   "gross_weight_kg": {
+    "expected": "10000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "new_lane",
+   "multi_load"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "BEANR017"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "FRORL009"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "grid",
+   "sender_domain": "vernay-emballages.example",
+   "lane_last_order": ""
+  },
+  "order_index": 0,
+  "order_count": 7
+ },
+ {
+  "mail_id": "dev-027",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T11:29:13+01:00",
+  "sender": "Céline Masson <celine.masson@vernay-emballages.example>",
+  "customer_code": "VERNAPAPGNV01",
+  "lane": [
+   "FRGNV016",
+   "BEGNT019"
+  ],
+  "style": "list:grid",
+  "language": "fr",
+  "template_ids": [
+   "fr.package-roll.1",
+   "fr.package-plt.1",
+   "fr.package-plt.2",
+   "fr.label-customer-reference.3",
+   "fr.label-load-date.1",
+   "fr.label-load-site.2",
+   "fr.label-unload-site.1",
+   "fr.label-unload-date.1",
+   "fr.label-unload-reference.2",
+   "fr.label-package.2",
+   "fr.list-intro.2",
+   "fr.list-close.1",
+   "fr.greeting.3",
+   "fr.signoff.1",
+   "fr.role.4",
+   "fr.sig-tel.2",
+   "fr.sig-vat.1",
+   "fr.subject-list.3"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "VERNAPAPGNV01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "vernay-emballages.example"
+   },
+   "invoice_party_code": {
+    "expected": "VERNAPAPGNV01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "2026844560",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026844560"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "IMP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 MEGA",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "FRGNV016",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Gennevilliers"
+   },
+   "load_date": {
+    "expected": "2026-12-08",
+    "basis": "mail",
+    "stated": true,
+    "surface": "08/12/2026"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "VER-2026844560",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "BEGNT019",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Heirvliet Bouwcenter, Gent"
+   },
+   "unload_date": {
+    "expected": "2026-12-09",
+    "basis": "mail",
+    "stated": true,
+    "surface": "09/12/2026"
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "TISSUE PARENT REELS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "PAPER/PACK",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "ROLL",
+    "basis": "mail",
+    "stated": true,
+    "surface": "rouleaux"
+   },
+   "package_count": {
+    "expected": "24",
+    "basis": "mail",
+    "stated": true,
+    "surface": "24 rouleaux"
+   },
+   "gross_weight_kg": {
+    "expected": "8000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "ambiguous_site",
+   "multi_load"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "FRGNV012",
+      "FRGNV015",
+      "FRGNV016"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "BEGNT019"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "grid",
+   "sender_domain": "vernay-emballages.example",
+   "drift": [
+    {
+     "kind": "site_migration",
+     "field": "load_site_code",
+     "day": "2026-08-20",
+     "new": "FRGNV016",
+     "history_mode": "FRGNV015"
+    }
+   ],
+   "lane_last_order": "2026-11-05"
+  },
+  "order_index": 1,
+  "order_count": 7
+ },
+ {
+  "mail_id": "dev-027",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T11:29:13+01:00",
+  "sender": "Céline Masson <celine.masson@vernay-emballages.example>",
+  "customer_code": "VERNAPAPGNV01",
+  "lane": [
+   "FRGNV016",
+   "NLRTM039"
+  ],
+  "style": "list:grid",
+  "language": "fr",
+  "template_ids": [
+   "fr.package-roll.1",
+   "fr.package-plt.1",
+   "fr.package-plt.2",
+   "fr.label-customer-reference.3",
+   "fr.label-load-date.1",
+   "fr.label-load-site.2",
+   "fr.label-unload-site.1",
+   "fr.label-unload-date.1",
+   "fr.label-unload-reference.2",
+   "fr.label-package.2",
+   "fr.list-intro.2",
+   "fr.list-close.1",
+   "fr.greeting.3",
+   "fr.signoff.1",
+   "fr.role.4",
+   "fr.sig-tel.2",
+   "fr.sig-vat.1",
+   "fr.subject-list.3"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "VERNAPAPGNV01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "vernay-emballages.example"
+   },
+   "invoice_party_code": {
+    "expected": "VERNAPAPGNV01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "2026018251",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026018251"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "XTR",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 MEGA",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "FRGNV016",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Gennevilliers"
+   },
+   "load_date": {
+    "expected": "2026-12-08",
+    "basis": "mail",
+    "stated": true,
+    "surface": "08/12/2026"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "2026018251",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "NLRTM039",
+    "basis": "directory",
+    "stated": true,
+    "surface": "VLC"
+   },
+   "unload_date": {
+    "expected": "2026-12-09",
+    "basis": "mail",
+    "stated": true,
+    "surface": "09/12/2026"
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "DN2605273",
+    "basis": "mail",
+    "stated": true,
+    "surface": "DN2605273"
+   },
+   "goods_description": {
+    "expected": "CARDBOARD SHEETS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "PAPER/PACK",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "mail",
+    "stated": true,
+    "surface": "europalettes"
+   },
+   "package_count": {
+    "expected": "15",
+    "basis": "mail",
+    "stated": true,
+    "surface": "15 europalettes"
+   },
+   "gross_weight_kg": {
+    "expected": "9000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "new_lane",
+   "ambiguous_site",
+   "mail_overrides_habit",
+   "multi_load"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "FRGNV012",
+      "FRGNV015",
+      "FRGNV016"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "NLRTM039"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "grid",
+   "sender_domain": "vernay-emballages.example",
+   "drift": [
+    {
+     "kind": "site_migration",
+     "field": "load_site_code",
+     "day": "2026-08-20",
+     "new": "FRGNV016",
+     "history_mode": "FRGNV015"
+    }
+   ],
+   "lane_last_order": "",
+   "overrides": {
+    "package_count": {
+     "stated": "15",
+     "habit": "30"
+    }
+   }
+  },
+  "order_index": 2,
+  "order_count": 7
+ },
+ {
+  "mail_id": "dev-027",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T11:29:13+01:00",
+  "sender": "Céline Masson <celine.masson@vernay-emballages.example>",
+  "customer_code": "VERNAPAPGNV01",
+  "lane": [
+   "FRGNV016",
+   "BEGNT019"
+  ],
+  "style": "list:grid",
+  "language": "fr",
+  "template_ids": [
+   "fr.package-roll.1",
+   "fr.package-plt.1",
+   "fr.package-plt.2",
+   "fr.label-customer-reference.3",
+   "fr.label-load-date.1",
+   "fr.label-load-site.2",
+   "fr.label-unload-site.1",
+   "fr.label-unload-date.1",
+   "fr.label-unload-reference.2",
+   "fr.label-package.2",
+   "fr.list-intro.2",
+   "fr.list-close.1",
+   "fr.greeting.3",
+   "fr.signoff.1",
+   "fr.role.4",
+   "fr.sig-tel.2",
+   "fr.sig-vat.1",
+   "fr.subject-list.3"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "VERNAPAPGNV01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "vernay-emballages.example"
+   },
+   "invoice_party_code": {
+    "expected": "VERNAPAPGNV01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "2026168234",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026168234"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "IMP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 MEGA",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "FRGNV016",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Gennevilliers"
+   },
+   "load_date": {
+    "expected": "2026-12-09",
+    "basis": "mail",
+    "stated": true,
+    "surface": "09/12/2026"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "VER-2026168234",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "BEGNT019",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Heirvliet Bouwcenter, Gent"
+   },
+   "unload_date": {
+    "expected": "2026-12-10",
+    "basis": "mail",
+    "stated": true,
+    "surface": "10/12/2026"
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "TISSUE PARENT REELS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "PAPER/PACK",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "ROLL",
+    "basis": "mail",
+    "stated": true,
+    "surface": "rouleaux"
+   },
+   "package_count": {
+    "expected": "16",
+    "basis": "mail",
+    "stated": true,
+    "surface": "16 rouleaux"
+   },
+   "gross_weight_kg": {
+    "expected": "8000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "ambiguous_site",
+   "mail_overrides_habit",
+   "multi_load"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "FRGNV012",
+      "FRGNV015",
+      "FRGNV016"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "BEGNT019"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "grid",
+   "sender_domain": "vernay-emballages.example",
+   "drift": [
+    {
+     "kind": "site_migration",
+     "field": "load_site_code",
+     "day": "2026-08-20",
+     "new": "FRGNV016",
+     "history_mode": "FRGNV015"
+    }
+   ],
+   "lane_last_order": "2026-11-05",
+   "overrides": {
+    "package_count": {
+     "stated": "16",
+     "habit": "24"
+    }
+   }
+  },
+  "order_index": 3,
+  "order_count": 7
+ },
+ {
+  "mail_id": "dev-027",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T11:29:13+01:00",
+  "sender": "Céline Masson <celine.masson@vernay-emballages.example>",
+  "customer_code": "VERNAPAPGNV01",
+  "lane": [
+   "FRGNV016",
+   "NLRTM039"
+  ],
+  "style": "list:grid",
+  "language": "fr",
+  "template_ids": [
+   "fr.package-roll.1",
+   "fr.package-plt.1",
+   "fr.package-plt.2",
+   "fr.label-customer-reference.3",
+   "fr.label-load-date.1",
+   "fr.label-load-site.2",
+   "fr.label-unload-site.1",
+   "fr.label-unload-date.1",
+   "fr.label-unload-reference.2",
+   "fr.label-package.2",
+   "fr.list-intro.2",
+   "fr.list-close.1",
+   "fr.greeting.3",
+   "fr.signoff.1",
+   "fr.role.4",
+   "fr.sig-tel.2",
+   "fr.sig-vat.1",
+   "fr.subject-list.3"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "VERNAPAPGNV01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "vernay-emballages.example"
+   },
+   "invoice_party_code": {
+    "expected": "VERNAPAPGNV01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "2026930631",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026930631"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "XTR",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 MEGA",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "FRGNV016",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Gennevilliers"
+   },
+   "load_date": {
+    "expected": "2026-12-09",
+    "basis": "mail",
+    "stated": true,
+    "surface": "09/12/2026"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "2026930631",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "NLRTM039",
+    "basis": "directory",
+    "stated": true,
+    "surface": "VLC"
+   },
+   "unload_date": {
+    "expected": "2026-12-10",
+    "basis": "mail",
+    "stated": true,
+    "surface": "10/12/2026"
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "DN1528363",
+    "basis": "mail",
+    "stated": true,
+    "surface": "DN1528363"
+   },
+   "goods_description": {
+    "expected": "CARDBOARD SHEETS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "PAPER/PACK",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "mail",
+    "stated": true,
+    "surface": "europalettes"
+   },
+   "package_count": {
+    "expected": "30",
+    "basis": "mail",
+    "stated": true,
+    "surface": "30 europalettes"
+   },
+   "gross_weight_kg": {
+    "expected": "18000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "new_lane",
+   "ambiguous_site",
+   "multi_load"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "FRGNV012",
+      "FRGNV015",
+      "FRGNV016"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "NLRTM039"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "grid",
+   "sender_domain": "vernay-emballages.example",
+   "drift": [
+    {
+     "kind": "site_migration",
+     "field": "load_site_code",
+     "day": "2026-08-20",
+     "new": "FRGNV016",
+     "history_mode": "FRGNV015"
+    }
+   ],
+   "lane_last_order": ""
+  },
+  "order_index": 4,
+  "order_count": 7
+ },
+ {
+  "mail_id": "dev-027",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T11:29:13+01:00",
+  "sender": "Céline Masson <celine.masson@vernay-emballages.example>",
+  "customer_code": "VERNAPAPGNV01",
+  "lane": [
+   "FRGNV016",
+   "BEGNT019"
+  ],
+  "style": "list:grid",
+  "language": "fr",
+  "template_ids": [
+   "fr.package-roll.1",
+   "fr.package-plt.1",
+   "fr.package-plt.2",
+   "fr.label-customer-reference.3",
+   "fr.label-load-date.1",
+   "fr.label-load-site.2",
+   "fr.label-unload-site.1",
+   "fr.label-unload-date.1",
+   "fr.label-unload-reference.2",
+   "fr.label-package.2",
+   "fr.list-intro.2",
+   "fr.list-close.1",
+   "fr.greeting.3",
+   "fr.signoff.1",
+   "fr.role.4",
+   "fr.sig-tel.2",
+   "fr.sig-vat.1",
+   "fr.subject-list.3"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "VERNAPAPGNV01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "vernay-emballages.example"
+   },
+   "invoice_party_code": {
+    "expected": "VERNAPAPGNV01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "2026532073",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026532073"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "IMP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 MEGA",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "FRGNV016",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Gennevilliers"
+   },
+   "load_date": {
+    "expected": "2026-12-10",
+    "basis": "mail",
+    "stated": true,
+    "surface": "10/12/2026"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "VER-2026532073",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "BEGNT019",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Heirvliet Bouwcenter, Gent"
+   },
+   "unload_date": {
+    "expected": "2026-12-11",
+    "basis": "mail",
+    "stated": true,
+    "surface": "11/12/2026"
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "TISSUE PARENT REELS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "PAPER/PACK",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "ROLL",
+    "basis": "mail",
+    "stated": true,
+    "surface": "rouleaux"
+   },
+   "package_count": {
+    "expected": "24",
+    "basis": "mail",
+    "stated": true,
+    "surface": "24 rouleaux"
+   },
+   "gross_weight_kg": {
+    "expected": "8000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "ambiguous_site",
+   "multi_load"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "FRGNV012",
+      "FRGNV015",
+      "FRGNV016"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "BEGNT019"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "grid",
+   "sender_domain": "vernay-emballages.example",
+   "drift": [
+    {
+     "kind": "site_migration",
+     "field": "load_site_code",
+     "day": "2026-08-20",
+     "new": "FRGNV016",
+     "history_mode": "FRGNV015"
+    }
+   ],
+   "lane_last_order": "2026-11-05"
+  },
+  "order_index": 5,
+  "order_count": 7
+ },
+ {
+  "mail_id": "dev-027",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T11:29:13+01:00",
+  "sender": "Céline Masson <celine.masson@vernay-emballages.example>",
+  "customer_code": "VERNAPAPGNV01",
+  "lane": [
+   "FRGNV016",
+   "BEGNT019"
+  ],
+  "style": "list:grid",
+  "language": "fr",
+  "template_ids": [
+   "fr.package-roll.1",
+   "fr.package-plt.1",
+   "fr.package-plt.2",
+   "fr.label-customer-reference.3",
+   "fr.label-load-date.1",
+   "fr.label-load-site.2",
+   "fr.label-unload-site.1",
+   "fr.label-unload-date.1",
+   "fr.label-unload-reference.2",
+   "fr.label-package.2",
+   "fr.list-intro.2",
+   "fr.list-close.1",
+   "fr.greeting.3",
+   "fr.signoff.1",
+   "fr.role.4",
+   "fr.sig-tel.2",
+   "fr.sig-vat.1",
+   "fr.subject-list.3"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "VERNAPAPGNV01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "vernay-emballages.example"
+   },
+   "invoice_party_code": {
+    "expected": "VERNAPAPGNV01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "2026000157",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026000157"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "IMP",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 MEGA",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "FRGNV016",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Gennevilliers"
+   },
+   "load_date": {
+    "expected": "2026-12-11",
+    "basis": "mail",
+    "stated": true,
+    "surface": "11/12/2026"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "VER-2026000157",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "BEGNT019",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Heirvliet Bouwcenter, Gent"
+   },
+   "unload_date": {
+    "expected": "2026-12-14",
+    "basis": "mail",
+    "stated": true,
+    "surface": "14/12/2026"
+   },
+   "unload_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "TISSUE PARENT REELS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "PAPER/PACK",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "ROLL",
+    "basis": "mail",
+    "stated": true,
+    "surface": "rouleaux"
+   },
+   "package_count": {
+    "expected": "24",
+    "basis": "mail",
+    "stated": true,
+    "surface": "24 rouleaux"
+   },
+   "gross_weight_kg": {
+    "expected": "8000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "ambiguous_site",
+   "multi_load"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "city",
+     "candidates": [
+      "FRGNV012",
+      "FRGNV015",
+      "FRGNV016"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "BEGNT019"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "layout": "grid",
+   "sender_domain": "vernay-emballages.example",
+   "drift": [
+    {
+     "kind": "site_migration",
+     "field": "load_site_code",
+     "day": "2026-08-20",
+     "new": "FRGNV016",
+     "history_mode": "FRGNV015"
+    }
+   ],
+   "lane_last_order": "2026-11-05"
+  },
+  "order_index": 6,
+  "order_count": 7
+ }
+]

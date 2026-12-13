@@ -86,6 +86,7 @@ function SourceChip({ field, onShow }: { field: OrderField; onShow: (tab: MailTa
     mail: "Mail",
     directory: "Directory",
     empty: "Empty",
+    notice: "Notice",
     history: cited ? `History · ${plural(cited, "order")}` : "History",
   }[field.source];
   const tab: MailTab | null = field.source === "history" && cited ? "past" : field.quote_span ? "email" : null;

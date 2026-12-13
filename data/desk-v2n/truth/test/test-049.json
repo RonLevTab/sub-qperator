@@ -1,0 +1,190 @@
+[
+ {
+  "mail_id": "test-049",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-09T11:21:42+01:00",
+  "sender": "Lies De Smet <lies.desmet@scheldt-forwarding.example>",
+  "customer_code": "VELBRAUTPUU01",
+  "lane": [
+   "FRLEH007",
+   "DEKOE011"
+  ],
+  "style": "forward:form",
+  "language": "en",
+  "template_ids": [
+   "en.goods-tyres.1",
+   "en.package-pcs.2",
+   "en.subject-ref.1",
+   "en.form-title.2",
+   "en.label-load-site.1",
+   "en.label-load-date.1",
+   "en.label-load-time.1",
+   "en.label-load-reference.2",
+   "en.label-unload-site.1",
+   "en.label-unload-reference.2",
+   "en.label-goods.2",
+   "en.label-package.1",
+   "en.label-customer-reference.1",
+   "en.unload-open.1",
+   "en.signoff.3",
+   "nl.forward-note.1",
+   "nl.forward-header.1",
+   "nl.fwd-prefix.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "VELBRAUTPUU01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "velbrug.example"
+   },
+   "invoice_party_code": {
+    "expected": "VELBRAUTPUU01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "PO-683435",
+    "basis": "mail",
+    "stated": true,
+    "surface": "PO-683435"
+   },
+   "office_code": {
+    "expected": "ANR",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 MEGA",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "FRLEH007",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Clairière Centrale d'Achat, 222 Rue de l'Industrie, 76600 Le Havre, France"
+   },
+   "load_date": {
+    "expected": "2026-12-10",
+    "basis": "mail",
+    "stated": true,
+    "surface": "10-12-26"
+   },
+   "load_time": {
+    "expected": "09:30",
+    "basis": "mail",
+    "stated": true,
+    "surface": "9:30"
+   },
+   "load_reference": {
+    "expected": "FR5731630",
+    "basis": "mail",
+    "stated": true,
+    "surface": "FR5731630"
+   },
+   "unload_site_code": {
+    "expected": "DEKOE011",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Lagerweg 110, 50829 Köln"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "06:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "DN4095583",
+    "basis": "mail",
+    "stated": true,
+    "surface": "DN4095583"
+   },
+   "goods_description": {
+    "expected": "PASSENGER CAR TYRES",
+    "basis": "habit",
+    "stated": false,
+    "surface": "tyres"
+   },
+   "product_group": {
+    "expected": "AUTOMOTIVE",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PCS",
+    "basis": "mail",
+    "stated": true,
+    "surface": "pcs"
+   },
+   "package_count": {
+    "expected": "600",
+    "basis": "mail",
+    "stated": true,
+    "surface": "600 pcs"
+   },
+   "gross_weight_kg": {
+    "expected": "2000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "sender_not_customer"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "full",
+     "candidates": [
+      "FRLEH007"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "address",
+     "candidates": [
+      "DEKOE011"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": false,
+   "sender_domain": "scheldt-forwarding.example",
+   "lane_last_order": "2026-11-19"
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

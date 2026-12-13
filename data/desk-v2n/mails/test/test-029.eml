@@ -1,0 +1,45 @@
+From: Jens Richter <jens.richter@rheinbusch.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Mon, 07 Dec 2026 14:03:01 +0100
+Subject: Transport order SO/2026/97067
+Message-ID: <54d1207cbf636e142075@rheinbusch.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==779e8d1682b7cc8b18b1f903=="
+
+--==779e8d1682b7cc8b18b1f903==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hi team,
+
+Kindly organise the following transport.
+
+Delivery address | Unloading date | Unloading from | Delivery note | Product          | Weight    | Load type | Order no.
+-------------------------------------------------------------------------------------------------------------------------
+Zeebrugge        | 23.12.2026     | 11:00          | BL758137      | plastic granules | 19,200 kg | FTL       | SO/2026/97067
+
+Collection as always on 22-12-26.
+
+Thanks,
+Jens Richter
+Supply Chain Manager
+Rheinbusch Polymere GmbH
+Werkstraße 112
+90451 Nürnberg
+Germany
+Phone +49 911 62822-28
+www.rheinbusch.example
+
+--==779e8d1682b7cc8b18b1f903==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><p>Hi team,</p>
+<p>Kindly organise the following transport.</p>
+<table border="1" cellpadding="4"><tr><th>Delivery address</th><th>Unloading date</th><th>Unloading from</th><th>Delivery note</th><th>Product</th><th>Weight</th><th>Load type</th><th>Order no.</th></tr>
+<tr><td>Zeebrugge</td><td>23.12.2026</td><td>11:00</td><td>BL758137</td><td>plastic granules</td><td>19,200 kg</td><td>FTL</td><td>SO/2026/97067</td></tr></table>
+<p>Collection as always on 22-12-26.</p>
+<p>Thanks,<br>Jens Richter<br>Supply Chain Manager<br>Rheinbusch Polymere GmbH<br>Werkstraße 112<br>90451 Nürnberg<br>Germany<br>Phone +49 911 62822-28<br>www.rheinbusch.example</p></body></html>
+
+--==779e8d1682b7cc8b18b1f903==--

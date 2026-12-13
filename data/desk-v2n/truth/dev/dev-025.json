@@ -1,0 +1,194 @@
+[
+ {
+  "mail_id": "dev-025",
+  "split": "dev",
+  "booster": false,
+  "received_at": "2026-12-03T10:02:55+01:00",
+  "sender": "Peter Peeters <peter.peeters@walvaart-bouwmaterialen.example>",
+  "customer_code": "WALVACONVEN01",
+  "lane": [
+   "NLVEN028",
+   "BEBRU014"
+  ],
+  "style": "quote_booking:formal",
+  "language": "nl",
+  "template_ids": [
+   "nl.equipment-13-6-tautliner.3",
+   "nl.subject-plain.2",
+   "nl.goods-tiles.1",
+   "nl.subject-quote.1",
+   "nl.greeting.4",
+   "nl.quote-request.3",
+   "nl.load-line.1",
+   "nl.unload-line.4",
+   "nl.cargo-line.3",
+   "nl.signoff.2",
+   "nl.greeting.2",
+   "nl.rate-reply.1",
+   "nl.signoff.4",
+   "nl.reply-header.1",
+   "nl.re-prefix.1",
+   "nl.booking-ok.1",
+   "nl.label-load-site.3",
+   "nl.label-load-date.2",
+   "nl.label-load-reference.1",
+   "nl.label-unload-date.1",
+   "nl.label-unload-time.2",
+   "nl.label-unload-reference.1",
+   "nl.label-equipment.2",
+   "nl.label-customer-reference.3",
+   "nl.closing.3",
+   "nl.role.4",
+   "nl.sig-tel.1",
+   "nl.reply-header.2"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "WALVACONVEN01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "walvaart-bouwmaterialen.example"
+   },
+   "invoice_party_code": {
+    "expected": "WALVACONVEN01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "PO-821517",
+    "basis": "mail",
+    "stated": true,
+    "surface": "PO-821517"
+   },
+   "office_code": {
+    "expected": "GNK",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "mail",
+    "stated": true,
+    "surface": "tautliner"
+   },
+   "load_site_code": {
+    "expected": "NLVEN028",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Molenweg 199, 5928 PH Venlo"
+   },
+   "load_date": {
+    "expected": "2026-12-08",
+    "basis": "mail",
+    "stated": true,
+    "surface": "08-12-26"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "RLS-594621",
+    "basis": "mail",
+    "stated": true,
+    "surface": "RLS-594621"
+   },
+   "unload_site_code": {
+    "expected": "BEBRU014",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_date": {
+    "expected": "2026-12-09",
+    "basis": "mail",
+    "stated": true,
+    "surface": "09-12-2026"
+   },
+   "unload_time": {
+    "expected": "13:00",
+    "basis": "mail",
+    "stated": true,
+    "surface": "13u00"
+   },
+   "unload_reference": {
+    "expected": "BL608208",
+    "basis": "mail",
+    "stated": true,
+    "surface": "BL608208"
+   },
+   "goods_description": {
+    "expected": "PORCELAIN STONEWARE TILES",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "CONSTRUCT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PLT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "24",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "26000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "new_lane"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "address",
+     "candidates": [
+      "NLVEN028"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": false,
+   "sender_domain": "walvaart-bouwmaterialen.example",
+   "lane_last_order": ""
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

@@ -14,7 +14,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-Basis = Literal["mail", "habit", "rule", "directory", "none"]
+Basis = Literal["mail", "habit", "rule", "directory", "notice", "none"]
 Split = Literal["dev", "test"]
 
 CHALLENGES = (

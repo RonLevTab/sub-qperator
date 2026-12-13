@@ -1,0 +1,25 @@
+From: Pierre Renard <pierre.renard@gariere-group.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Cc: Antoine Bernard <antoine.bernard@gariere-group.example>
+Date: Fri, 11 Dec 2026 09:46:17 +0100
+Subject: Commande 4600839999
+Message-ID: <4c4c84bcf33f753672ae@gariere-group.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+ORDRE DE TRANSPORT
+
+Adresse d'enlèvement: Duindijk
+Date d'enlèvement:    mercredi 23 décembre
+Destinataire:         170 Rue du Canal, 6041 Charleroi
+Date de déchargement: 24/12/2026
+Heure de livraison:   9h30
+Bon de livraison:     DN2941601
+Désignation:          liquides
+Conditionnement:      16 GRV
+Poids:                24 tonnes
+N° de commande:       4600839999
+
+Bonne journée,
+Pierre Renard

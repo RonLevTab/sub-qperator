@@ -977,7 +977,7 @@ export interface components {
              * Source
              * @enum {string}
              */
-            source: "mail" | "history" | "directory" | "empty";
+            source: "mail" | "history" | "directory" | "notice" | "empty";
             /** Quote */
             quote: string;
             /** Quote Span */

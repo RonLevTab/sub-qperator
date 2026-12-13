@@ -3705,6 +3705,7 @@
               "mail",
               "history",
               "directory",
+              "notice",
               "empty"
             ],
             "title": "Source"

@@ -1,0 +1,183 @@
+[
+ {
+  "mail_id": "test-048",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-09T08:29:46+01:00",
+  "sender": "Nicolas Renard <nicolas.renard@vignlac-equipements.example>",
+  "customer_code": "VIGNLAUTLGG01",
+  "lane": [
+   "ESBCN006",
+   "BEGNT005"
+  ],
+  "style": "short",
+  "language": "en",
+  "template_ids": [
+   "en.goods-tyres.1",
+   "en.subject-ref.2",
+   "en.greeting.3",
+   "en.load-line.2",
+   "en.unload-line.4",
+   "en.cargo-line.2",
+   "en.ref-line.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "VIGNLAUTLGG01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "vignlac-equipements.example"
+   },
+   "invoice_party_code": {
+    "expected": "VIGNLAUTLGG01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "2026625890",
+    "basis": "mail",
+    "stated": true,
+    "surface": "2026625890"
+   },
+   "office_code": {
+    "expected": "GNK",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 MEGA",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "ESBCN006",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Solonda Almacenes S.L., Avenida del Puerto 123, 08040 Barcelona"
+   },
+   "load_date": {
+    "expected": "2026-12-11",
+    "basis": "mail",
+    "stated": true,
+    "surface": "Fri 11 Dec"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "2026625890",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_site_code": {
+    "expected": "BEGNT005",
+    "basis": "directory",
+    "stated": true,
+    "surface": "KOL"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "07:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "PASSENGER CAR TYRES",
+    "basis": "habit",
+    "stated": false,
+    "surface": "tyres"
+   },
+   "product_group": {
+    "expected": "AUTOMOTIVE",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PCS",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_count": {
+    "expected": "600",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "gross_weight_kg": {
+    "expected": "5000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "unseen_template"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "full",
+     "candidates": [
+      "ESBCN006"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "abbrev",
+     "candidates": [
+      "BEGNT005"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "sender_domain": "vignlac-equipements.example",
+   "lane_last_order": "2026-10-20",
+   "unseen_ids": [
+    "en.subject-ref.2",
+    "en.unload-line.4"
+   ]
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

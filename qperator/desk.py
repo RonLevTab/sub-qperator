@@ -24,6 +24,14 @@ def read_rows(path: Path) -> list[dict[str, str]]:
         return [dict(row) for row in csv.DictReader(handle)]
 
 
+def load_mailbox(path: Path) -> list[dict[str, Any]]:
+    """The desk's mailbox, one mail a line (date, from, subject, text), oldest first."""
+    if not path.exists():
+        return []
+    mails = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return sorted(mails, key=lambda m: str(m.get("date", "")))
+
+
 def type_history(profile: Profile, rows: list[dict[str, str]]) -> tuple[list[dict[str, Any]], list[str]]:
     """History rows with every field typed. Returns the rows and the problems found (cell by cell)."""
     table = profile.history

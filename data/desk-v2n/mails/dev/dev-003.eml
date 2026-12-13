@@ -1,0 +1,48 @@
+From: Thomas Dubois <thomas.dubois@rosois-commerce.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Tue, 01 Dec 2026 10:07:36 +0100
+Subject: Nouvelle =?utf-8?q?r=C3=A9servation?=
+Message-ID: <1282e89a579c9c8e4776@rosois-commerce.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==21d8062624c9e4e00aed1d31=="
+
+--==21d8062624c9e4e00aed1d31==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Bonjour à tous,
+
+Pouvez-vous organiser le transport suivant ?
+
+Adresse d'enlèvement                   | Date d'enlèvement | Réf. chargement | Lieu de livraison | Date de déchargement | Livraison à partir de | Désignation | Poids    | Notre référence
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Harbrug Opslag, Westkaai 46, 9000 Gand | 03/12/2026        | PK54572378      | Lyon              | 04/12/2026           | 9h                    | meubles     | 4 140 kg | 4600842540
+
+Réf. entrepôt WH-26-68342
+Bon de livraison précédent K-9133/26
+Réf. entrepôt J415888
+
+Cordialement,
+Thomas Dubois
+Service logistique
+Rosois Commerce SAS
+121 Rue des Usines
+69007 Lyon
+France
+Tél. +33 4 72 60 91
+
+--==21d8062624c9e4e00aed1d31==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+<html><body><p>Bonjour à tous,</p>
+<p>Pouvez-vous organiser le transport suivant ?</p>
+<table border="1" cellpadding="4"><tr><th>Adresse d&#x27;enlèvement</th><th>Date d&#x27;enlèvement</th><th>Réf. chargement</th><th>Lieu de livraison</th><th>Date de déchargement</th><th>Livraison à partir de</th><th>Désignation</th><th>Poids</th><th>Notre référence</th></tr>
+<tr><td>Harbrug Opslag, Westkaai 46, 9000 Gand</td><td>03/12/2026</td><td>PK54572378</td><td>Lyon</td><td>04/12/2026</td><td>9h</td><td>meubles</td><td>4 140 kg</td><td>4600842540</td></tr></table>
+<p>Réf. entrepôt WH-26-68342</p>
+<p>Bon de livraison précédent K-9133/26</p>
+<p>Réf. entrepôt J415888</p>
+<p>Cordialement,<br>Thomas Dubois<br>Service logistique<br>Rosois Commerce SAS<br>121 Rue des Usines<br>69007 Lyon<br>France<br>Tél. +33 4 72 60 91</p></body></html>
+
+--==21d8062624c9e4e00aed1d31==--

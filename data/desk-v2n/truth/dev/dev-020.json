@@ -1,0 +1,207 @@
+[
+ {
+  "mail_id": "dev-020",
+  "split": "dev",
+  "booster": true,
+  "received_at": "2026-12-03T08:21:17+01:00",
+  "sender": "Inge Verhoeven <inge.verhoeven@wesdonk-opslag.example>",
+  "customer_code": "BELMOSTECRL01",
+  "lane": [
+   "BEGNT012",
+   "DELUD008"
+  ],
+  "style": "warehouse",
+  "language": "nl",
+  "template_ids": [
+   "nl.when-vague.4",
+   "nl.goods-steel.1",
+   "nl.package-pcs.1",
+   "nl.subject-ref.1",
+   "nl.greeting-formal.1",
+   "nl.warehouse-named.2",
+   "nl.label-load-site.3",
+   "nl.label-load-date.2",
+   "nl.label-load-reference.1",
+   "nl.label-unload-site.2",
+   "nl.label-unload-time.1",
+   "nl.label-unload-reference.1",
+   "nl.label-goods.1",
+   "nl.label-package.2",
+   "nl.label-weight.2",
+   "nl.label-customer-reference.2",
+   "nl.ppe-line.2",
+   "nl.announce-line.1",
+   "nl.signoff.1",
+   "nl.role.1",
+   "nl.sig-tel.2",
+   "nl.sig-fax.1",
+   "nl.sig-vat.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "BELMOSTECRL01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Belmont Aciers NV"
+   },
+   "invoice_party_code": {
+    "expected": "BELMOSTECRL01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "4600378942",
+    "basis": "mail",
+    "stated": true,
+    "surface": "4600378942"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 TAUTLINER",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BEGNT012",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Wesdonk Opslag Hal 1, Industrieweg 54, 9000 Gent"
+   },
+   "load_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": "asap"
+   },
+   "load_time": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "RLS-517914",
+    "basis": "mail",
+    "stated": true,
+    "surface": "RLS-517914"
+   },
+   "unload_site_code": {
+    "expected": "DELUD008",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Waldrode Großhandel, Lagerweg 163, 67063 Ludwigshafen"
+   },
+   "unload_date": {
+    "expected": "",
+    "basis": "none",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_time": {
+    "expected": "10:00",
+    "basis": "mail",
+    "stated": true,
+    "surface": "10:00"
+   },
+   "unload_reference": {
+    "expected": "BL873528",
+    "basis": "mail",
+    "stated": true,
+    "surface": "BL873528"
+   },
+   "goods_description": {
+    "expected": "STEEL BEAMS HEA",
+    "basis": "habit",
+    "stated": false,
+    "surface": "staal"
+   },
+   "product_group": {
+    "expected": "STEEL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "PCS",
+    "basis": "mail",
+    "stated": true,
+    "surface": "stuks"
+   },
+   "package_count": {
+    "expected": "20",
+    "basis": "mail",
+    "stated": true,
+    "surface": "20 stuks"
+   },
+   "gross_weight_kg": {
+    "expected": "24510",
+    "basis": "mail",
+    "stated": true,
+    "surface": "24.510 kg"
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "sender_not_customer",
+   "drifted_habit",
+   "date_is_week",
+   "big_customer"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "load_site_code": {
+     "kind": "full",
+     "candidates": [
+      "BEGNT012"
+     ]
+    },
+    "unload_site_code": {
+     "kind": "full",
+     "candidates": [
+      "DELUD008"
+     ]
+    }
+   },
+   "load_date_kind": "vague",
+   "principal_named": true,
+   "sender_domain": "wesdonk-opslag.example",
+   "drift": [
+    {
+     "kind": "department_change",
+     "field": "department_code",
+     "day": "2026-06-10",
+     "new": "KA1",
+     "history_mode": "EXP"
+    }
+   ],
+   "lane_last_order": "2026-11-24"
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

@@ -1,0 +1,198 @@
+[
+ {
+  "mail_id": "test-079",
+  "split": "test",
+  "booster": false,
+  "received_at": "2026-12-11T15:22:07+01:00",
+  "sender": "Rachel Hughes <rachel.hughes@ashfield-automotive.example>",
+  "customer_code": "ASHFIAUTMAN01",
+  "lane": [
+   "BELGG006",
+   "GBMAN006"
+  ],
+  "style": "formal",
+  "language": "en",
+  "template_ids": [
+   "en.package-crate.1",
+   "en.subject-ref.4",
+   "en.greeting-formal.2",
+   "en.intro.1",
+   "en.load-usual.2",
+   "en.label-load-reference.2",
+   "en.label-unload-site.1",
+   "en.label-unload-date.2",
+   "en.label-package.2",
+   "en.label-customer-reference.2",
+   "en.decoy.2",
+   "en.decoy.5",
+   "en.closing.1",
+   "en.signoff.1",
+   "en.role.1",
+   "en.sig-tel.1"
+  ],
+  "has_pdf": false,
+  "fields": {
+   "customer_code": {
+    "expected": "ASHFIAUTMAN01",
+    "basis": "directory",
+    "stated": true,
+    "surface": "ashfield-automotive.example"
+   },
+   "invoice_party_code": {
+    "expected": "ASHFIAUTMAN01",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "customer_reference": {
+    "expected": "TR749894",
+    "basis": "mail",
+    "stated": true,
+    "surface": "TR749894"
+   },
+   "office_code": {
+    "expected": "GNT",
+    "basis": "notice",
+    "stated": false,
+    "surface": ""
+   },
+   "department_code": {
+    "expected": "KA1",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "load_indicator": {
+    "expected": "FTL",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "equipment_type": {
+    "expected": "13.6 MEGA",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_site_code": {
+    "expected": "BELGG006",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_date": {
+    "expected": "2026-12-14",
+    "basis": "mail",
+    "stated": true,
+    "surface": "Mon 14 Dec"
+   },
+   "load_time": {
+    "expected": "08:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "load_reference": {
+    "expected": "FR7056051",
+    "basis": "mail",
+    "stated": true,
+    "surface": "FR7056051"
+   },
+   "unload_site_code": {
+    "expected": "GBMAN006",
+    "basis": "directory",
+    "stated": true,
+    "surface": "Ashfield Automotive Plant 1 (Manchester)"
+   },
+   "unload_date": {
+    "expected": "2026-12-16",
+    "basis": "mail",
+    "stated": true,
+    "surface": "16/12"
+   },
+   "unload_time": {
+    "expected": "06:00",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "unload_reference": {
+    "expected": "",
+    "basis": "rule",
+    "stated": false,
+    "surface": ""
+   },
+   "goods_description": {
+    "expected": "CAR SEATS FSC",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "product_group": {
+    "expected": "AUTOMOTIVE",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "package_type": {
+    "expected": "CRATE",
+    "basis": "mail",
+    "stated": true,
+    "surface": "crates"
+   },
+   "package_count": {
+    "expected": "32",
+    "basis": "mail",
+    "stated": true,
+    "surface": "32 crates"
+   },
+   "gross_weight_kg": {
+    "expected": "5000",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   },
+   "loading_meters": {
+    "expected": "13.6",
+    "basis": "habit",
+    "stated": false,
+    "surface": ""
+   }
+  },
+  "challenges": [
+   "drifted_habit",
+   "reference_shape",
+   "notice"
+  ],
+  "challenge_detail": {
+   "sites": {
+    "unload_site_code": {
+     "kind": "name_city",
+     "candidates": [
+      "GBMAN006"
+     ]
+    }
+   },
+   "load_date_kind": "absolute",
+   "principal_named": true,
+   "sender_domain": "ashfield-automotive.example",
+   "drift": [
+    {
+     "kind": "goods_rename",
+     "field": "goods_description",
+     "day": "2026-09-08",
+     "new": "CAR SEATS FSC",
+     "history_mode": "CAR SEATS"
+    }
+   ],
+   "lane_last_order": "2026-11-27",
+   "decoys": [
+    "C-37042",
+    "Q-2026-1957",
+    "J103585"
+   ]
+  },
+  "order_index": 0,
+  "order_count": 1
+ }
+]

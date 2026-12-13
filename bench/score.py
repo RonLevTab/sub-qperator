@@ -238,7 +238,9 @@ def summarise(run: RunScores, profile: Profile) -> dict[str, Any]:
 
     metric("habit_accuracy", lambda ss: cell_rate(ss, {"habit", "rule"}, core))
     metric("stated_accuracy", lambda ss: cell_rate(ss, {"mail", "directory"}, core))
-    metric("all_core_accuracy", lambda ss: cell_rate(ss, {"mail", "directory", "habit", "rule", "none"}, core))
+    metric("all_core_accuracy", lambda ss: cell_rate(ss, {"mail", "directory", "habit", "rule", "notice", "none"}, core))
+    if any(b == "notice" for sc in scores for b in sc.basis.values()):
+        metric("notice_accuracy", lambda ss: cell_rate(ss, {"notice"}, core))
     metric("hours_accuracy", lambda ss: cell_rate(ss, {"mail", "directory", "habit", "rule", "none"}, HOURS))
     ready = sum(s.edits(core) == 0 for s in scores)
     pushable = sum(s.edits(mandatory) == 0 for s in scores)
@@ -283,14 +285,20 @@ def compare(a: RunScores, b: RunScores, profile: Profile) -> dict[str, Any]:
     amap, bmap = _by_mail(a.orders), _by_mail(b.orders)
     ids = sorted(set(amap) & set(bmap))
 
-    def habit(sample: list[str], m: dict[str, list[MailScore]]) -> float:
-        return cell_rate([s for i in sample for s in m[i]], {"habit", "rule"}, core)
+    def habit(sample: list[str], m: dict[str, list[MailScore]], bases: frozenset[str] = frozenset({"habit", "rule"})) -> float:
+        return cell_rate([s for i in sample for s in m[i]], set(bases), core)
 
     diff = habit(ids, bmap) - habit(ids, amap)
     lo, hi = bootstrap(ids, lambda sample: habit(sample, bmap) - habit(sample, amap))
     ready_a = {(s.mail_id, s.order_index) for i in ids for s in amap[i] if s.edits(core) == 0}
     ready_b = {(s.mail_id, s.order_index) for i in ids for s in bmap[i] if s.edits(core) == 0}
+    notice = frozenset({"notice"})
+    extra: dict[str, Any] = {}
+    if any(b == "notice" for i in ids for sc in amap[i] for b in sc.basis.values()):
+        nlo, nhi = bootstrap(ids, lambda sample: habit(sample, bmap, notice) - habit(sample, amap, notice))
+        extra["notice_accuracy_diff"] = {"value": habit(ids, bmap, notice) - habit(ids, amap, notice), "lo": nlo, "hi": nhi}
     return {
+        **extra,
         "mails": len(ids),
         "habit_accuracy_diff": {"value": diff, "lo": lo, "hi": hi},
         "ready": {"a": len(ready_a), "b": len(ready_b), "only_a": len(ready_a - ready_b), "only_b": len(ready_b - ready_a),
@@ -307,7 +315,9 @@ def print_summary(run: str, s: dict[str, Any]) -> None:
     print(f"orders ready as they are: {s['ready']['count']}/{s['orders']} ({pct(s['ready']['rate'])}); "
           f"mandatory all right: {s['pushable']['count']} ({pct(s['pushable']['rate'])}); "
           f"1-2 edits {s['one_two_edits']}, 3+ edits {s['three_plus_edits']}")
-    for name in ("habit_accuracy", "stated_accuracy", "all_core_accuracy", "hours_accuracy"):
+    for name in ("habit_accuracy", "notice_accuracy", "stated_accuracy", "all_core_accuracy", "hours_accuracy"):
+        if name not in s:
+            continue
         m = s[name]
         print(f"{name}: {pct(m['value'])} [{pct(m['lo'])}, {pct(m['hi'])}]")
     print(f"wrong fills per 100 orders: {s['wrong_fills_per_100']:.1f}; invented dates per 100: {s['invented_dates_per_100']:.1f}")
@@ -354,6 +364,9 @@ def main(argv: list[str] | None = None) -> None:
         d = c["habit_accuracy_diff"]
         print(f"\n{args.compare[1]} minus {args.compare[0]} on {c['mails']} mails: habit accuracy "
               f"{100 * d['value']:+.1f} points [{100 * d['lo']:+.1f}, {100 * d['hi']:+.1f}]; ready {c['ready']}")
+        if "notice_accuracy_diff" in c:
+            n = c["notice_accuracy_diff"]
+            print(f"notice fields {100 * n['value']:+.1f} points [{100 * n['lo']:+.1f}, {100 * n['hi']:+.1f}]")
 
 
 if __name__ == "__main__":

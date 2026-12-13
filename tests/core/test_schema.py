@@ -77,7 +77,7 @@ def test_enum_value_lists_allowed_values_plus_empty(profile) -> None:
     schema = order_schema(profile)
     assert schema["properties"]["load_indicator"]["properties"]["value"]["enum"] == ["FTL", "LTL", ""]
     assert "enum" not in schema["properties"]["load_date"]["properties"]["value"]
-    assert schema["properties"]["load_date"]["properties"]["source"]["enum"] == ["mail", "history", "directory", "empty"]
+    assert schema["properties"]["load_date"]["properties"]["source"]["enum"] == ["mail", "history", "directory", "notice", "empty"]
 
 
 def test_response_format_is_strict(profile) -> None:
