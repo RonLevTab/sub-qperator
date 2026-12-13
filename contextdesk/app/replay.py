@@ -10,10 +10,11 @@ from typing import Any
 
 from pydantic import BaseModel
 
+from contextdesk.engine.changes import question
 from contextdesk.engine.client import RawAnswer
 from contextdesk.engine.triage import Classifier, Triage, state_of
 from contextdesk.mail import parse_mime
-from contextdesk.types import Mail
+from contextdesk.types import Mail, Profile
 
 MAIL_START, MAIL_END = "<<<MAIL\n", "\nMAIL>>>"
 
@@ -140,6 +141,28 @@ def import_replays(run: Path, mails: Path, out: Path, classifier: Classifier | N
         _save(out / f"{key}.json", record.model_dump_json(indent=1))
         report.written += 1
     return report
+
+
+def import_change_replays(run: Path, profile: Profile, out: Path) -> int:
+    """A "What changed" run's answers as replay records, keyed by the question each answered."""
+    written = 0
+    for path in sorted(run.glob("*.json")):
+        stored = json.loads(path.read_text(encoding="utf-8"))
+        body, key = stored["report"], key_of(question(profile, stored["field"]))
+        if not body.get("raw") or body.get("error"):
+            continue
+        usage = body.get("usage") or {}
+        record = ReplayRecord(
+            key=key, mail_id=f"changes:{stored['field']}", run_id=run.name, content=body["raw"],
+            finish_reason=usage.get("finish_reason"),
+            usage={k: int(usage.get(k) or 0) for k in ("prompt_tokens", "cached_tokens", "completion_tokens",
+                                                       "reasoning_tokens")},
+            latency_ms=int(usage.get("latency_ms") or 0), attempts=int(usage.get("attempts") or 1),
+            model=(body.get("request") or {}).get("model") or "subq-savant",
+        )
+        _save(out / f"{key}.json", record.model_dump_json(indent=1))
+        written += 1
+    return written
 
 
 def _save(path: Path, text: str) -> None:

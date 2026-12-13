@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 
 from contextdesk.app.models import OrderStatus
 from contextdesk.engine.triage import Triage
-from contextdesk.types import FieldType, Flag, Origin, Profile, Source, TableRole
+from contextdesk.types import ChangeReport, FieldType, Flag, Origin, Profile, Source, TableRole
 
 JsonValue = str | int | float | bool | None
 
@@ -355,3 +355,13 @@ class TemplateIn(BaseModel):
 class TemplateOut(BaseModel):
     name: str
     text: str
+
+
+class ChangesOut(BaseModel):
+    """The latest "What changed" report: one answer per watched field, each over the whole desk."""
+
+    reports: list[ChangeReport] = Field(default_factory=list)
+    fields: list[str] = Field(default_factory=list)
+    orders: int = 0
+    at: datetime | None = None
+    running: bool = False

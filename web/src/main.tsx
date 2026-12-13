@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { Navigate, RouterProvider, createBrowserRouter, createHashRouter, type RouteObject } from "react-router-dom";
 import { AppShell } from "./app/AppShell";
 import { STATIC } from "./lib/env";
+import { ChangesPage } from "./pages/changes/ChangesPage";
 import { OrdersPage } from "./pages/orders/OrdersPage";
 import { ResultsPage } from "./pages/results/ResultsPage";
 import { ReviewPage } from "./pages/review/ReviewPage";
@@ -20,6 +21,7 @@ const routes: RouteObject[] = [
       { path: "orders/:id", element: <ReviewPage /> },
       { path: "settings", element: <Navigate to="/settings/fields" replace /> },
       { path: "settings/:section", element: <SettingsPage /> },
+      { path: "changes", element: <ChangesPage /> },
       { path: "results", element: <ResultsPage /> },
       { path: "*", element: <Navigate to="/" replace /> },
     ],

@@ -1,0 +1,80 @@
+/* One card holding the report, as Results holds its figures. */
+.changes {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 16px;
+  min-height: 0;
+  overflow: auto;
+  padding: 20px 24px 40px;
+}
+
+.changes:has(> .loader) {
+  align-content: center;
+}
+
+.changes__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.changes__lead {
+  max-width: 72ch;
+  margin-top: 4px;
+  color: var(--text-2);
+}
+
+.changes__field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px;
+}
+
+.changes__count {
+  margin-left: 6px;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+
+.changes__scroll {
+  overflow: auto;
+}
+
+.changes__name {
+  display: block;
+}
+
+.changes__code,
+.changes__then {
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+}
+
+.changes__old {
+  color: var(--text-2);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--text-2) 55%, transparent);
+}
+
+.changes__new {
+  font-weight: 600;
+}
+
+.changes__orders {
+  white-space: nowrap;
+}
+
+.changes__flag {
+  display: block;
+  color: var(--flag);
+  font-size: var(--fs-xs);
+}
+
+.changes__none {
+  color: var(--text-2);
+}

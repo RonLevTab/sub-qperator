@@ -54,6 +54,9 @@ export type Preview = Schemas["PreviewOut"];
 export type TemplateOut = Schemas["TemplateOut"];
 export type Settings = Schemas["AppSettings"];
 export type UsageSummary = Schemas["UsageSummary"];
+export type ChangesOut = Schemas["ChangesOut"];
+export type ChangeReport = Schemas["ChangeReport"];
+export type Change = Schemas["Change"];
 
 // The API types a connector's kind as any text; the page knows the kinds a connector can be saved as.
 export type Connector = Omit<Schemas["ConnectorOut"], "kind"> & { kind: ConnectorKind };

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import logging
+from collections.abc import Callable
 from contextlib import nullcontext
 from typing import Any
 
@@ -21,13 +22,16 @@ from contextdesk.types import Desk, Mail, Profile, Reading
 log = logging.getLogger(__name__)
 
 
-def _call(profile: Profile, request: Request, client: LLMClient, effort: str) -> RawAnswer:
+def ask(request: Request, client: LLMClient, fmt: dict[str, Any], effort: str) -> RawAnswer:
+    """One call to Savant. A failed call is an answer with an error, never a lost reading."""
     try:
-        return client.complete(request.messages, response_format=response_format(profile, request.codes), effort=effort,
-                               max_tokens=MAX_OUTPUT_TOKENS, cache_key=request.cache_key)
-    except Exception as exc:  # a failed call is an answer with an error, never a lost reading
+        return client.complete(request.messages, response_format=fmt, effort=effort, max_tokens=MAX_OUTPUT_TOKENS,
+                               cache_key=request.cache_key)
+    except Exception as exc:
         log.exception("model call failed")
         return RawAnswer(model=getattr(client, "model", "unknown"), error=f"{type(exc).__name__}: {exc}")
+
+
 
 
 def worth_asking_again(raw: RawAnswer) -> bool:
@@ -54,15 +58,21 @@ def _added(earlier: RawAnswer, again: RawAnswer) -> RawAnswer:
     return again
 
 
+def ask_until(request: Request, client: LLMClient, fmt: dict[str, Any], effort: str,
+              again: Callable[[RawAnswer], bool], attempts: int = 2) -> RawAnswer:
+    """Ask, and ask once more while ``again`` finds the answer worth it."""
+    raw = ask(request, client, fmt, effort)
+    for _ in range(attempts - 1):
+        if not again(raw):
+            break
+        raw = _added(raw, ask(request, client, fmt, effort))
+    return raw
+
+
 def call_answered(profile: Profile, request: Request, client: LLMClient, *, effort: str = "low",
                   attempts: int = 2) -> RawAnswer:
     """A mail that reaches Savant asks for at least one order, so an answer worth asking again is asked once more."""
-    raw = _call(profile, request, client, effort)
-    for _ in range(attempts - 1):
-        if not worth_asking_again(raw):
-            break
-        raw = _added(raw, _call(profile, request, client, effort))
-    return raw
+    return ask_until(request, client, response_format(profile, request.codes), effort, worth_asking_again, attempts)
 
 
 def read(
@@ -93,4 +103,4 @@ def read(
     return shape(profile, desk, mail, raw, request, effort=effort), raw, request
 
 
-__all__ = ["build_messages", "call_answered", "read", "shape", "worth_asking_again"]
+__all__ = ["ask", "ask_until", "build_messages", "call_answered", "read", "shape", "worth_asking_again"]

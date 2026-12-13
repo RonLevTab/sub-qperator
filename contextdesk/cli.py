@@ -8,7 +8,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from contextdesk.app.main import build_services, create_app
-from contextdesk.app.replay import import_replays
+from contextdesk.app.replay import import_change_replays, import_replays
 from contextdesk.app.services.export import export_static
 from contextdesk.app.services.ingest import read_file
 from contextdesk.app.shared import logging
@@ -17,6 +17,7 @@ from contextdesk.app.shared.errors import Held
 from contextdesk.engine.client import load_env
 from contextdesk.engine.triage import SnapClassifier
 from contextdesk.fieldtypes import canonical
+from contextdesk.profile import load_profile
 from contextdesk.types import Profile, Reading
 
 
@@ -74,6 +75,13 @@ def replays(args: argparse.Namespace) -> None:
           f"{report.missing} mails without a reading, {report.triaged} triaged.")
 
 
+def change_replays(args: argparse.Namespace) -> None:
+    config = Config.from_env()
+    profile = load_profile(args.profile or config.root / "profiles" / "road-freight.yaml")
+    out = args.out or config.replays
+    print(f"{import_change_replays(args.run, profile, out)} answers recorded in {out}.")
+
+
 def export(args: argparse.Namespace) -> None:
     services = build_services(Config.from_env(args.data))
     index = export_static(services, args.out, process=args.process)
@@ -98,6 +106,10 @@ def parser() -> argparse.ArgumentParser:
     cmd.add_argument("--mails", type=Path, required=True)
     cmd.add_argument("--out", type=Path)
     cmd.add_argument("--triage", action="store_true", help="also record a triage per mail (calls SubQ Snap)")
+    cmd = sub.add_parser("import-changes", help="recorded What changed answers from a benchmark run")
+    cmd.add_argument("--run", type=Path, required=True)
+    cmd.add_argument("--profile", type=Path)
+    cmd.add_argument("--out", type=Path)
     cmd = sub.add_parser("export-static", help="the read-only demo's data as files")
     cmd.add_argument("--out", type=Path, default=Path("web/public/demo"))
     cmd.add_argument("--data", type=Path)
@@ -106,7 +118,8 @@ def parser() -> argparse.ArgumentParser:
 
 
 COMMANDS: dict[str, Callable[[argparse.Namespace], None]] = {
-    "serve": serve, "extract": extract, "estimate": estimate, "import-replays": replays, "export-static": export,
+    "serve": serve, "extract": extract, "estimate": estimate, "import-replays": replays,
+    "import-changes": change_replays, "export-static": export,
 }
 
 

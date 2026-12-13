@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from contextdesk.app.repositories.db import Database
+from contextdesk.app.services.changes import DeskChanges
 from contextdesk.app.services.connections import Connections
 from contextdesk.app.services.health import HealthService
 from contextdesk.app.services.ingest import Ingest
@@ -35,4 +36,5 @@ class Services:
     usage: UsageService
     health: HealthService
     results: Results
+    changes: DeskChanges
     worker: Worker

@@ -26,6 +26,7 @@ from contextdesk.app.repositories.runs import SqliteRuns
 from contextdesk.app.repositories.settings import SqliteSettings
 from contextdesk.app.routes import ROUTERS
 from contextdesk.app.schemas import ErrorBody, ErrorItem, LineError
+from contextdesk.app.services.changes import DeskChanges
 from contextdesk.app.services.connections import Connections
 from contextdesk.app.services.delivery import Delivery
 from contextdesk.app.services.desk import DeskCache
@@ -84,8 +85,9 @@ def build_services(config: Config, client: LLMClient | None = None, classifier: 
     delivery = Delivery(deliveries=deliveries, setup=setup_files)
     ingest = Ingest(mails=mails, orders=orders, files=mail_files, setup=setup_files, tx=db.tx, wake=nudge.set)
     triage = Triager(orders=orders, mails=mails, runs=runs, settings=settings, classifier=classifier)
+    gate = TokenGate()  # one gate: a reading and a question about the desk share SubQ's limits
     reader = Reader(orders=orders, mails=mails, runs=runs, mail_files=mail_files, setup=setup_files, desk=desk,
-                    memory=memory, settings=settings, budget=budget, gate=TokenGate(), client=client, tx=db.tx)
+                    memory=memory, settings=settings, budget=budget, gate=gate, client=client, tx=db.tx)
     queue = Queue(orders=orders, mails=mails, runs=runs, deliveries=deliveries, mail_files=mail_files,
                   setup=setup_files, desk=desk, memory=memory, delivery=delivery)
     services = Services(
@@ -100,6 +102,8 @@ def build_services(config: Config, client: LLMClient | None = None, classifier: 
                              budget=budget, setup=setup_files, desk=desk, memory=memory, mails=mails,
                              orders=orders, settings=settings),
         results=Results(config.results),
+        changes=DeskChanges(setup=setup_files, desk=desk, budget=budget, gate=gate, client=client,
+                            path=config.data / "changes.json"),
         worker=Worker(triage=triage, reader=reader, ingest=ingest, settings=settings, nudge=nudge),
     )
     if config.demo:

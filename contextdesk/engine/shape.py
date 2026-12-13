@@ -69,8 +69,8 @@ def shape_field(field: FieldDef, answer: FieldAnswer, basis: Basis) -> tuple[Any
     return value, evidence
 
 
-def shape(profile: Profile, desk: Desk, mail: Mail, raw: RawAnswer, request: Request, *, effort: str) -> Reading:
-    usage = Usage(
+def usage_of(raw: RawAnswer) -> Usage:
+    return Usage(
         prompt_tokens=raw.usage.get("prompt_tokens", 0),
         cached_tokens=raw.usage.get("cached_tokens", 0),
         completion_tokens=raw.usage.get("completion_tokens", 0),
@@ -80,7 +80,10 @@ def shape(profile: Profile, desk: Desk, mail: Mail, raw: RawAnswer, request: Req
         finish_reason=raw.finish_reason,
         cost_usd=cost_usd(raw.usage),
     )
-    meta = RequestMeta(
+
+
+def meta_of(raw: RawAnswer, request: Request, effort: str) -> RequestMeta:
+    return RequestMeta(
         model=raw.model,
         effort=effort,
         history_format=request.history_format,
@@ -89,7 +92,10 @@ def shape(profile: Profile, desk: Desk, mail: Mail, raw: RawAnswer, request: Req
         block_chars=request.block_chars,
         history_rows=request.history_rows,
     )
-    reading = Reading(request=meta, usage=usage, raw=raw.content, reasoning=raw.reasoning)
+
+
+def shape(profile: Profile, desk: Desk, mail: Mail, raw: RawAnswer, request: Request, *, effort: str) -> Reading:
+    reading = Reading(request=meta_of(raw, request, effort), usage=usage_of(raw), raw=raw.content, reasoning=raw.reasoning)
     if raw.error or not raw.content:
         reading.error = raw.error or f"no answer (finish_reason {raw.finish_reason})"
         return reading

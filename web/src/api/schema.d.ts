@@ -461,6 +461,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Changes */
+        get: operations["changes_api_changes_get"];
+        put?: never;
+        /** Ask Changes */
+        post: operations["ask_changes_api_changes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -547,6 +565,96 @@ export interface components {
             spent: number;
             /** Free */
             free: boolean;
+        };
+        /**
+         * Change
+         * @description One lasting change in how the desk keys a field, as Savant found it, and what the checks found.
+         */
+        Change: {
+            /** Customer Code */
+            customer_code: string;
+            /**
+             * Customer Name
+             * @default
+             */
+            customer_name: string;
+            /**
+             * Scope
+             * @default
+             */
+            scope: string;
+            /**
+             * Old
+             * @default
+             */
+            old: string;
+            /**
+             * New
+             * @default
+             */
+            new: string;
+            /** Since */
+            since?: string | null;
+            /**
+             * Last Old Order
+             * @default
+             */
+            last_old_order: string;
+            /**
+             * First New Order
+             * @default
+             */
+            first_new_order: string;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /** Flags */
+            flags?: components["schemas"]["Flag"][];
+        };
+        /**
+         * ChangeReport
+         * @description One question about the whole desk: every change in how it keys one field, and what the call cost.
+         */
+        ChangeReport: {
+            /** Field */
+            field: string;
+            /**
+             * Summary
+             * @default
+             */
+            summary: string;
+            /** Changes */
+            changes?: components["schemas"]["Change"][];
+            request?: components["schemas"]["RequestMeta"] | null;
+            usage?: components["schemas"]["Usage"] | null;
+            /** Raw */
+            raw?: string | null;
+            /** Error */
+            error?: string | null;
+        };
+        /**
+         * ChangesOut
+         * @description The latest "What changed" report: one answer per watched field, each over the whole desk.
+         */
+        ChangesOut: {
+            /** Reports */
+            reports?: components["schemas"]["ChangeReport"][];
+            /** Fields */
+            fields?: string[];
+            /**
+             * Orders
+             * @default 0
+             */
+            orders: number;
+            /** At */
+            at?: string | null;
+            /**
+             * Running
+             * @default false
+             */
+            running: boolean;
         };
         /**
          * ConnectorDef
@@ -1125,6 +1233,8 @@ export interface components {
             fields: components["schemas"]["FieldDef-Input"][];
             /** Outputs */
             outputs?: components["schemas"]["OutputDef"][];
+            /** Watch */
+            watch?: string[];
         };
         /**
          * Profile
@@ -1154,6 +1264,8 @@ export interface components {
             fields: components["schemas"]["FieldDef-Output"][];
             /** Outputs */
             outputs?: components["schemas"]["OutputDef"][];
+            /** Watch */
+            watch?: string[];
         };
         /** ProfileOut */
         ProfileOut: {
@@ -1184,6 +1296,28 @@ export interface components {
             focus: number;
             /** Mail */
             mail: number;
+        };
+        /** RequestMeta */
+        RequestMeta: {
+            /** Model */
+            model: string;
+            /** Effort */
+            effort: string;
+            /** History Format */
+            history_format: string;
+            /** Cache Key */
+            cache_key: string;
+            /** Prompt Version */
+            prompt_version: string;
+            /** Block Chars */
+            block_chars?: {
+                [key: string]: number;
+            };
+            /**
+             * History Rows
+             * @default 0
+             */
+            history_rows: number;
         };
         /** RerunIn */
         RerunIn: {
@@ -1326,6 +1460,46 @@ export interface components {
              * @default
              */
             note: string;
+        };
+        /** Usage */
+        Usage: {
+            /**
+             * Prompt Tokens
+             * @default 0
+             */
+            prompt_tokens: number;
+            /**
+             * Cached Tokens
+             * @default 0
+             */
+            cached_tokens: number;
+            /**
+             * Completion Tokens
+             * @default 0
+             */
+            completion_tokens: number;
+            /**
+             * Reasoning Tokens
+             * @default 0
+             */
+            reasoning_tokens: number;
+            /**
+             * Latency Ms
+             * @default 0
+             */
+            latency_ms: number;
+            /**
+             * Attempts
+             * @default 1
+             */
+            attempts: number;
+            /** Finish Reason */
+            finish_reason?: string | null;
+            /**
+             * Cost Usd
+             * @default 0
+             */
+            cost_usd: number;
         };
         /** UsageDay */
         UsageDay: {
@@ -3207,6 +3381,82 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+        };
+    };
+    changes_api_changes_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChangesOut"];
+                };
+            };
+        };
+    };
+    ask_changes_api_changes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChangesOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Locked */
+            423: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
                 };
             };
         };

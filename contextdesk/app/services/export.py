@@ -85,5 +85,8 @@ def export_static(services: Services, out: Path, *, process: bool = False) -> di
     export.json("/api/settings", s.setup.settings())
     export.json("/api/usage", s.usage.summary())
     export.json("/api/results", s.results.summary())
+    if not s.changes.latest().reports and s.changes.client is not None:
+        s.changes.run()
+    export.json("/api/changes", s.changes.latest())
     (out / "index.json").write_bytes(json.dumps(export.index, indent=1).encode("utf-8"))
     return export.index

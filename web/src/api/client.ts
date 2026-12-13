@@ -2,6 +2,7 @@ import { BASE, STATIC, WRITE_DISABLED } from "../lib/env";
 import { filterOrders, filterRows, staticUrl } from "./static";
 import type {
   ApproveResult,
+  ChangesOut,
   Connector,
   ConnectorDef,
   ConnectorTest,
@@ -165,4 +166,6 @@ export const api = {
   saveSettings: (settings: Settings) => send<Settings>("PUT", "/settings", { json: settings }),
   usage: () => get<UsageSummary>("/usage"),
   results: () => get<Results>("/results"),
+  changes: () => get<ChangesOut>("/changes"),
+  askChanges: () => send<ChangesOut>("POST", "/changes"),
 };

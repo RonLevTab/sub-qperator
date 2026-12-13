@@ -2,7 +2,7 @@
 # Every field is typed; codes point at a directory table; the history table holds the desk's past orders.
 name: road-freight
 version: 1
-description: Road transport orders. One order per mail, one cargo line.
+description: Road transport orders, one per load, one cargo line each.
 order_no_prefix: CD-
 
 tables:
@@ -93,6 +93,9 @@ fields:
      role: goods.gross_weight_kg, hint: "The gross weight of the load in kilograms."}
   - {key: loading_meters, label: Loading metres, type: decimal, min: 0.4, max: 13.6, group: Goods, origin: habit,
      role: goods.loading_meters, hint: "The trailer length the load takes."}
+
+# What changed: the fields whose habits the whole desk is asked about.
+watch: [goods_description, equipment_type, gross_weight_kg, load_site_code, unload_site_code, customer_reference, department_code]
 
 outputs:
   - {name: json, kind: json, filename: "{order_no}.json"}

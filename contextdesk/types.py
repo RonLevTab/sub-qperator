@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 from typing import Any, Literal
 
@@ -143,6 +143,7 @@ class Profile(Strict):
     tables: list[TableDef]
     fields: list[FieldDef]
     outputs: list[OutputDef] = Field(default_factory=list)
+    watch: list[str] = Field(default_factory=list)  # the fields "What changed" asks the whole desk about
 
     @model_validator(mode="after")
     def _consistent(self) -> Profile:
@@ -162,6 +163,9 @@ class Profile(Strict):
         roles = [f.role for f in self.fields if f.role]
         if len(roles) != len(set(roles)):
             raise ValueError("field roles must be unique")
+        unknown = [k for k in self.watch if k not in keys]
+        if unknown:
+            raise ValueError(f"watch names fields the profile does not have: {', '.join(unknown)}")
         return self
 
     def field(self, key: str) -> FieldDef:
@@ -381,6 +385,33 @@ class Extraction(Strict):
     @property
     def flag_count(self) -> int:
         return sum(1 for e in self.evidence.values() for f in e.flags if f.level == "warn")
+
+
+class Change(Strict):
+    """One lasting change in how the desk keys a field, as Savant found it, and what the checks found."""
+
+    customer_code: str
+    customer_name: str = ""
+    scope: str = ""
+    old: str = ""
+    new: str = ""
+    since: date | None = None
+    last_old_order: str = ""
+    first_new_order: str = ""
+    note: str = ""
+    flags: list[Flag] = Field(default_factory=list)
+
+
+class ChangeReport(Strict):
+    """One question about the whole desk: every change in how it keys one field, and what the call cost."""
+
+    field: str
+    summary: str = ""
+    changes: list[Change] = Field(default_factory=list)
+    request: RequestMeta | None = None
+    usage: Usage | None = None
+    raw: str | None = None
+    error: str | None = None
 
 
 class Reading(Strict):
