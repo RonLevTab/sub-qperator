@@ -106,6 +106,10 @@ exists. Desk v1's test split stays unread.
   250 first rows as its pointer (full_keyed). The best of every order-entry run on the test is picked by one rule,
   set now: the highest accuracy on the fields the mail leaves out; within one point, more orders ready, then the
   lower cost per order. Picked after reading the test, the pick is post-hoc, and the README says so.
+- Exploratory, 13 Dec, 14:20, before its first call: What changed gets a check arm. The 128k pieces' finds (105, of
+  which 81 match a planted change) go to the whole history field by field, over the same cached desk, and the
+  whole history keeps only what it finds lasting: 7 requests. Scored as the other arms; it can raise precision,
+  never the recall of the pieces it checks.
 
 ## Hypotheses (desk v2 test)
 

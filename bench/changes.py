@@ -4,6 +4,7 @@
     uv run python -m bench.changes --arm chunks    # the same question over 128k pieces, customers kept whole
     uv run python -m bench.changes --arm bm25      # the rows that best match the question, filled to 128k
     uv run python -m bench.changes --arm rows      # the whole history each time; every 4th customer, one row each
+    uv run python -m bench.changes --arm check     # the chunks arm's finds, checked by the whole history per field
     uv run python -m bench.changes --score
 """
 
@@ -34,7 +35,7 @@ from contextdesk.types import Change, ChangeReport, Desk, Profile
 KINDS = {"goods_rename": {"goods_description"}, "equipment_switch": {"equipment_type"},
          "weight_change": {"gross_weight_kg"}, "site_migration": {"load_site_code", "unload_site_code"},
          "reference_format": {"customer_reference"}, "department_change": {"department_code"}}
-ARMS = ("whole", "chunks", "bm25", "rows")
+ARMS = ("whole", "chunks", "bm25", "rows", "check")
 NEAR_DAYS = 14
 GROUPS = 4
 
@@ -99,7 +100,18 @@ def groups(profile: Profile, desk: Desk, n: int = GROUPS) -> list[list[str]]:
     return [codes[i::n] for i in range(n)]
 
 
+def candidates(source: str = "chunks") -> dict[str, list[dict[str, Any]]]:
+    """Each field's changes another arm found, as the check arm hands them to the whole history."""
+    by_field: dict[str, list[dict[str, Any]]] = {}
+    for field, change in findings(source)[0]:
+        by_field.setdefault(field, []).append(change.model_dump(mode="json"))
+    return by_field
+
+
 def tasks(arm: str, profile: Profile, desk: Desk) -> list[Task]:
+    if arm == "check":
+        found = candidates()
+        return [(key, key, desk, None) for key in profile.watch if found.get(key)]
     if arm == "whole":
         return [(key, key, desk, None) for key in profile.watch]
     if arm == "rows":
@@ -123,19 +135,20 @@ def run(arm: str, data: Path, workers: int, max_tokens: int, cap: str) -> None:
     gate = TokenGate(max_tokens=max_tokens, max_requests=workers)
     budget = BudgetGuard(ROOT / "runs" / "ledger.jsonl", cap_usd=Decimal(cap), free=os.environ.get("SUBQ_FREE") == "1")
     client, started = SubQClient(), time.monotonic()
+    proposed = candidates() if arm == "check" else {}
 
     def one(task: Task) -> str:
         name, key, view, customers = task
         report, _, _ = find_changes(profile, view, key, client, gate=gate, budget=budget, customers=customers,
-                                    rows=arm == "rows")
+                                    rows=arm == "rows", candidates=proposed.get(key) if arm == "check" else None)
         record = {"arm": arm, "field": key, "name": name, "rows": len(view.history), "customers": customers,
-                  "report": report.model_dump(mode="json")}
+                  "candidates": len(proposed.get(key, [])), "report": report.model_dump(mode="json")}
         (out / f"{name}.json").write_text(json.dumps(record, indent=1), encoding="utf-8")
         u = report.usage
         return (f"{name}: {len(report.changes)} changes, prompt={u.prompt_tokens if u else 0} "
                 f"{(u.latency_ms if u else 0) / 1000:.0f}s {report.error or 'ok'} (elapsed {time.monotonic() - started:.0f}s)")
 
-    first, rest = (todo[:1], todo[1:]) if arm in ("whole", "rows") else ([], todo)  # the first whole read warms the cache
+    first, rest = (todo[:1], todo[1:]) if arm in ("whole", "rows", "check") else ([], todo)  # the first whole read warms the cache
     for task in first:
         print(one(task), flush=True)
     with ThreadPoolExecutor(max_workers=workers) as pool:

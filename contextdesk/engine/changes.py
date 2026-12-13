@@ -72,8 +72,19 @@ class _Rows(Strict):
     summary: str
 
 
-def question(profile: Profile, key: str, customers: list[str] | None = None, rows: bool = False) -> str:
+CANDIDATE_KEYS = ("customer_code", "scope", "old", "new", "since", "last_old_order", "first_new_order")
+
+
+def question(profile: Profile, key: str, customers: list[str] | None = None, rows: bool = False,
+             candidates: list[dict[str, Any]] | None = None) -> str:
     f = profile.field(key)
+    if candidates is not None:
+        listed = "\n".join(json.dumps({k: c.get(k) for k in CANDIDATE_KEYS}, ensure_ascii=False) for c in candidates)
+        return (f"A search over parts of the history proposed these changes in how the desk keys {f.label} ({key}), one "
+                "per line. Check each against the whole history above. Keep it only when it is a lasting change as "
+                "defined, correcting its day and orders when the history shows other ones; leave it out when the values "
+                "alternate with no turn, it rests on a single odd order, the lane or goods is new, or another customer's "
+                f"orders explain it. {f.hint}\n\n{listed}").replace("  ", " ")
     if rows and customers:
         return (f"Go through these customers one by one, in this order, and give one row for each: {', '.join(customers)}. "
                 f"For each, first write the values of {f.label} ({key}) its orders carry over time as the history shows "
@@ -162,10 +173,12 @@ def rows_schema(customers: list[str]) -> dict[str, Any]:
 
 
 def build_request(profile: Profile, desk: Desk, key: str, *, history_format: HistoryFormat = "csv",
-                  block: str | None = None, customers: list[str] | None = None, rows: bool = False) -> Request:
-    """The whole history, then the question; given customers, the question and the schema name only them."""
+                  block: str | None = None, customers: list[str] | None = None, rows: bool = False,
+                  candidates: list[dict[str, Any]] | None = None) -> Request:
+    """The whole history, then the question; given customers, the question and the schema name only them; given
+    candidates, the question asks which of them are lasting changes."""
     text = block if block is not None else history_block(profile, desk, history_format)
-    ask_text = question(profile, key, customers, rows)
+    ask_text = question(profile, key, customers, rows, candidates)
     codes = listed_codes(profile, desk)
     if customers and profile.customers:
         codes[profile.customers.name] = sorted(customers)
@@ -267,11 +280,13 @@ def _unreadable(raw: RawAnswer) -> bool:
 def find_changes(profile: Profile, desk: Desk, key: str, client: LLMClient, *, effort: str = "low",
                  history_format: HistoryFormat = "csv", block: str | None = None, gate: TokenGate | None = None,
                  budget: BudgetGuard | None = None, customers: list[str] | None = None, rows: bool = False,
-                 ) -> tuple[ChangeReport, RawAnswer, Request]:
+                 candidates: list[dict[str, Any]] | None = None) -> tuple[ChangeReport, RawAnswer, Request]:
     """Ask the whole history where the desk changed how it keys one field; a cut-off or unreadable answer is asked once more.
-    With rows, each customer asked about gets a row of its values over time before its changes."""
-    rows = rows and bool(customers)
-    request = build_request(profile, desk, key, history_format=history_format, block=block, customers=customers, rows=rows)
+    With rows, each customer asked about gets a row of its values over time before its changes. With candidates, the
+    whole history checks changes another search proposed."""
+    rows = rows and bool(customers) and candidates is None
+    request = build_request(profile, desk, key, history_format=history_format, block=block, customers=customers, rows=rows,
+                            candidates=candidates)
     schema = rows_schema(list(customers or [])) if rows else change_schema(profile, request.codes)
     fmt = {"type": "json_schema", "json_schema": {"name": "changes", "strict": True, "schema": schema}}
     reserved = budget.reserved(worst_case_usd(request.est_tokens)) if budget is not None else nullcontext()
