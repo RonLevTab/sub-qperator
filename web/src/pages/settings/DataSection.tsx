@@ -24,6 +24,16 @@ export function DataSection() {
     setTarget(name);
     picker.current?.click();
   };
+  const sync = async (name: string) => {
+    setStatus(`Copying ${name} from the database`);
+    try {
+      const result = await api.syncTable(name);
+      setStatus(`${name} now holds ${formatInt(result.table.rows)} rows from the database.${result.problems.length ? ` ${result.problems[0]}` : ""}`);
+      await tables.reload();
+    } catch (e) {
+      setStatus(`${name} was not copied: ${(e as Error).message}`);
+    }
+  };
   const upload = async (file?: File) => {
     if (!file || !target) return;
     setStatus(`Uploading ${file.name} to ${target}`);
@@ -67,6 +77,11 @@ export function DataSection() {
                   <Button size="sm" variant="ghost" onClick={() => setBrowsing(browsing === t.name ? null : t.name)}>
                     {browsing === t.name ? "Hide rows" : "Rows"}
                   </Button>
+                  {t.synced_from && (
+                    <Button size="sm" write title={`From the database in ${t.synced_from}`} onClick={() => sync(t.name)}>
+                      Sync now
+                    </Button>
+                  )}
                   <Button size="sm" icon="upload" write onClick={() => pick(t.name)}>
                     Upload
                   </Button>

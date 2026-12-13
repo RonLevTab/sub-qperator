@@ -4,6 +4,9 @@ import type { components, operations } from "./schema";
 type Schemas = components["schemas"];
 
 export type Health = Schemas["Health"];
+export type MailAccount = Schemas["MailAccount"];
+export type MailProvider = MailAccount["provider"];
+export type OAuthStart = Schemas["OAuthStart"];
 export type PromptBlocks = Schemas["PromptBlocks"];
 export type PromptBlock = keyof PromptBlocks;
 
@@ -44,6 +47,7 @@ export type OutputDef = Schemas["OutputDef"];
 export type OutputKind = OutputDef["kind"];
 export type TableInfo = Schemas["TableInfo"];
 export type TableRows = Schemas["TableRows"];
+export type TableUpload = Schemas["TableUpload"];
 export type Row = TableRows["rows"][number];
 export type ConnectorDef = Schemas["ConnectorDef"];
 export type ConnectorKind = ConnectorDef["kind"];

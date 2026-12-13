@@ -130,13 +130,15 @@ class Tables:
 
     def _info(self, profile: Profile, table: TableDef) -> TableInfo:
         path = self.files.table_path(table.file)
+        synced_from = table.source.url_env if table.source else None
         if not path.exists():
             return TableInfo(name=table.name, role=table.role, file=table.file, exists=False, rows=0, columns=[],
-                             est_tokens=0)
+                             est_tokens=0, synced_from=synced_from)
         desk = self.desk.base(profile).desk
         rows = len(desk.history) if table.role == "history" else len(desk.directories.get(table.name, []))
         return TableInfo(name=table.name, role=table.role, file=table.file, exists=True, rows=rows,
-                         columns=_header(path), est_tokens=int(path.stat().st_size / CHARS_PER_TOKEN))
+                         columns=_header(path), est_tokens=int(path.stat().st_size / CHARS_PER_TOKEN),
+                         synced_from=synced_from)
 
     @staticmethod
     def _table(profile: Profile, name: str) -> TableDef:

@@ -9,6 +9,7 @@ from qperator.app.services.changes import DeskChanges
 from qperator.app.services.connections import Connections
 from qperator.app.services.health import HealthService
 from qperator.app.services.ingest import Ingest
+from qperator.app.services.mail_oauth import MailOAuth
 from qperator.app.services.queue import Queue
 from qperator.app.services.reading import Reader
 from qperator.app.services.results import Results
@@ -33,6 +34,7 @@ class Services:
     setup: Setup
     tables: Tables
     connections: Connections
+    mail_oauth: MailOAuth
     usage: UsageService
     health: HealthService
     results: Results

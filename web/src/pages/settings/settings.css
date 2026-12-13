@@ -620,3 +620,32 @@
     grid-template-columns: 1fr;
   }
 }
+
+.signin {
+  display: grid;
+  gap: 8px;
+}
+
+.signin__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.signin__done,
+.signin__ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.signin__done svg,
+.signin__ok svg {
+  color: var(--success);
+}
+
+.signin__hint {
+  max-width: 80ch;
+  font-size: var(--fs-sm);
+}

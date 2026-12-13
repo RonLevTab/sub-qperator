@@ -201,3 +201,11 @@ def test_sync_tables_says_so_when_no_table_has_a_source(no_dotenv: None, tmp_pat
     with pytest.raises(SystemExit) as caught:
         cli.main(["sync-tables", "--data", str(data)])
     assert "No table of the profile has a database source" in str(caught.value.code)
+
+
+def test_tables_say_which_are_copied_from_a_database(api: TestClient, data: Path):
+    listed = {t["name"]: t["synced_from"] for t in api.get("/api/tables").json()}
+    assert listed == {"orders": "DESK_DB_URL", "customers": "DESK_DB_URL", "sites": None}
+    (data / "tables" / "customers.jsonl").unlink()
+    missing = next(t for t in api.get("/api/tables").json() if t["name"] == "customers")
+    assert missing["exists"] is False and missing["synced_from"] == "DESK_DB_URL"

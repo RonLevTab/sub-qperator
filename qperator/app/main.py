@@ -32,6 +32,7 @@ from qperator.app.services.delivery import Delivery
 from qperator.app.services.desk import DeskCache
 from qperator.app.services.health import HealthService
 from qperator.app.services.ingest import Ingest
+from qperator.app.services.mail_oauth import MailOAuth, SecretStore
 from qperator.app.services.memory import DeskMemory
 from qperator.app.services.queue import Queue
 from qperator.app.services.reading import Reader
@@ -86,6 +87,8 @@ def build_services(config: Config, client: LLMClient | None = None, classifier: 
     mails, orders, runs, settings = SqliteMails(db), SqliteOrders(db), SqliteRuns(db), SqliteSettings(db)
     deliveries = SqliteDeliveries(db)
     setup_files, mail_files = SetupFiles(config.data), MailFiles(config.data)
+    secret_store = SecretStore(config.data / "secrets.env")
+    secret_store.load()  # a connected mailbox's token, under the name its connector reads
     llm, client = choose_client(config, client)
     classifier = classifier if classifier is not None else choose_classifier(config)
     nudge = threading.Event()
@@ -107,6 +110,7 @@ def build_services(config: Config, client: LLMClient | None = None, classifier: 
         setup=Setup(files=setup_files, settings=settings, orders=orders, wake=nudge.set),
         tables=Tables(files=setup_files, desk=desk, memory=memory),
         connections=Connections(files=setup_files),
+        mail_oauth=MailOAuth(files=setup_files, store=secret_store),
         usage=UsageService(runs),
         health=HealthService(llm=llm, model=getattr(client, "model", None), triage=classifier is not None,
                              budget=budget, setup=setup_files, desk=desk, memory=memory, mails=mails,

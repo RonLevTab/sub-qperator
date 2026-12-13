@@ -1,6 +1,7 @@
 import { api } from "../../api/client";
 import type { Connector, ConnectorKind } from "../../api/types";
 import { ConnectorCard } from "./ConnectorCard";
+import { MailSignIn } from "./MailSignIn";
 import { SaveButton, Section, SectionLoading } from "./Section";
 import { useDraft } from "./useDraft";
 
@@ -25,11 +26,12 @@ export function ConnectorsSection() {
   return (
     <Section
       title="Connectors"
-      note="Secrets are never stored here: each is read from the environment variable its card names."
+      note="Secrets are read from the environment variable each card names. A mailbox connected by sign-in keeps its token in the data folder."
       actions={<SaveButton draft={draft} />}
     >
       {draft.error && <p className="alert sect__alert">{draft.error.message}</p>}
       <h2 className="sect__sub">Mail in</h2>
+      <MailSignIn onChanged={() => window.location.reload()} />
       <div className="cgrid">{inbound.map(card)}</div>
       <h2 className="sect__sub">Orders out</h2>
       <div className="cgrid">{outbound.map(card)}</div>

@@ -10,8 +10,11 @@ import type {
   FieldsOut,
   Health,
   Issue,
+  MailAccount,
   MailAttachment,
   MailCreated,
+  MailProvider,
+  OAuthStart,
   OrderDetail,
   OrderList,
   OrderQuery,
@@ -24,6 +27,7 @@ import type {
   Settings,
   TableInfo,
   TableRows,
+  TableUpload,
   TemplateOut,
   TypedOrder,
   UsageSummary,
@@ -138,6 +142,7 @@ export const api = {
   profileYamlHref: () => apiHref("/profile.yaml"),
 
   tables: () => get<TableInfo[]>("/tables"),
+  syncTable: (name: string) => send<TableUpload>("POST", `/tables/${id(name)}/sync`),
   uploadTable: (name: string, file: File) => send<unknown>("POST", "/tables", form({ file, name })),
   tableRows: async (name: string, q = "", limit = 50) =>
     STATIC
@@ -147,6 +152,9 @@ export const api = {
   connectors: () => get<Connector[]>("/connectors"),
   saveConnectors: (list: Connector[]) => send<Connector[]>("PUT", "/connectors", { json: list.map(definition) }),
   testConnector: (name: string) => send<ConnectorTest>("POST", `/connectors/${id(name)}/test`),
+  mailAccounts: () => get<MailAccount[]>("/oauth"),
+  startMailSignIn: (provider: MailProvider) => get<OAuthStart>(`/oauth/${provider}/start`),
+  disconnectMail: (provider: MailProvider) => send<MailAccount[]>("POST", `/oauth/${provider}/disconnect`),
 
   outputs: () => get<OutputDef[]>("/outputs"),
   saveOutputs: (list: OutputDef[]) => send<OutputDef[]>("PUT", "/outputs", { json: list }),

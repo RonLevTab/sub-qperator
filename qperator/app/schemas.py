@@ -307,6 +307,7 @@ class TableInfo(BaseModel):
     rows: int
     columns: list[str]
     est_tokens: int
+    synced_from: str | None = Field(default=None, description="The variable naming its database, when it is copied from one.")
 
 
 class TableUpload(BaseModel):
@@ -335,6 +336,25 @@ class ConnectorTest(BaseModel):
     ok: bool
     detail: str
     messages: int | None = None
+
+
+MailProvider = Literal["microsoft", "google"]
+
+
+class MailAccount(BaseModel):
+    """A mailbox that signs in with one click: whether the app is set up, and which address is connected."""
+
+    provider: MailProvider
+    label: str
+    configured: bool
+    client_id_env: str
+    connected: bool
+    address: str | None = None
+    connector: str | None = None
+
+
+class OAuthStart(BaseModel):
+    url: str
 
 
 class PreviewIn(BaseModel):
