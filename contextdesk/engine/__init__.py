@@ -36,8 +36,8 @@ def ask(request: Request, client: LLMClient, fmt: dict[str, Any], effort: str) -
 
 
 def worth_asking_again(raw: RawAnswer) -> bool:
-    """A cut-off, unreadable or empty answer, or one whose orders disagree with its own count of loads.
-    Not an error: the client already retried it."""
+    """A cut-off, unreadable or empty answer, or one whose orders disagree with its own count of loads (a count of
+    0 too: a mail that reaches Savant asks for at least one order). Not an error: the client already retried it."""
     if raw.error:
         return False
     if raw.finish_reason in CUT_OFF or not raw.content:
@@ -47,7 +47,7 @@ def worth_asking_again(raw: RawAnswer) -> bool:
         orders, loads = answer.get("orders"), answer.get("loads")
     except (ValueError, AttributeError):
         return True
-    return not orders or (isinstance(loads, int) and loads > 0 and loads != len(orders))
+    return not orders or (isinstance(loads, int) and loads != len(orders))
 
 
 def _added(earlier: RawAnswer, again: RawAnswer) -> RawAnswer:

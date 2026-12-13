@@ -24,6 +24,7 @@ ARMS = [
     ("window180", "Last 180 days"),
     ("full", "Whole desk"),
     ("full_focus", "Whole desk + pointer"),
+    ("full_keyed", "Whole desk + keyed pointer"),
     ("full_dist", "Whole desk + 200 customers"),
 ]
 

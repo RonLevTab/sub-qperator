@@ -98,6 +98,14 @@ exists. Desk v1's test split stays unread.
   and 0. A one-request pilot then asked for each customer's five newest and five oldest equipment values over
   the same cached desk: it filled 75 of 75 rows, but read the wrong values for both planted switches and found
   no change. What changed stays as measured: the whole desk 23 of 119, the 128k pieces 81, search 7.
+- Post-hoc, 13 Dec, 14:00, after scoring keyed search with version 6 (95.9% of the fields the mail leaves out, the
+  best run so far) and before any version-8 call: version 8 is version 7's prompt with one change to when an
+  answer is asked again: an answer that counts 0 loads is asked once more (on test-035 the whole desk declined to
+  book and answered one empty order with 0 loads). On the same 80 test mails: the mail arm, keyed search and BM25
+  with version 8; the mail arm and keyed search at high effort; and a new arm, the whole desk with keyed search's
+  250 first rows as its pointer (full_keyed). The best of every order-entry run on the test is picked by one rule,
+  set now: the highest accuracy on the fields the mail leaves out; within one point, more orders ready, then the
+  lower cost per order. Picked after reading the test, the pick is post-hoc, and the README says so.
 
 ## Hypotheses (desk v2 test)
 

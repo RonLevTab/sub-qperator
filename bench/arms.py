@@ -7,6 +7,8 @@
 - ``oracle``: keyed on the true customer and lane (the ceiling of retrieval).
 - ``full``: the whole desk. ``full_dist``: the whole desk and 200 other customers.
 - ``full_focus``: the whole desk, then the pointer: the 250 past orders most like the mail just before it.
+- ``full_keyed``: the whole desk, then keyed search's rows as the pointer: the 250 it ranks first, from the
+  customer and sites a first, mail-only reading found.
 """
 
 from __future__ import annotations

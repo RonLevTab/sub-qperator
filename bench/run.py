@@ -1,7 +1,7 @@
 """Run one arm over a split of the benchmark mails. Idempotent: a mail already answered is skipped.
 
 uv run python -m bench.run --arm full --split dev --rep 1
-uv run python -m bench.run --arm keyed --split test --rep 1     # needs the mail arm's run first
+uv run python -m bench.run --arm keyed --split test --rep 1     # needs the mail arm's run first (so does full_keyed)
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ from contextdesk.desk import load_desk
 from contextdesk.engine import read
 from contextdesk.engine.client import LLMClient, SubQClient, load_env
 from contextdesk.engine.limits import BudgetExceeded, BudgetGuard, TokenGate, cost_usd, estimate_tokens
-from contextdesk.engine.pointer import Retriever, with_pointer
+from contextdesk.engine.pointer import POINTER_ROWS, Retriever, with_pointer
 from contextdesk.engine.prompt import build_messages, stable_block
 from contextdesk.mail import parse_mime
 from contextdesk.profile import load_profile
@@ -40,12 +40,13 @@ SCOPES = {
     "full": "every order the desk keyed",
     "full_dist": "every order the desk keyed",
     "full_focus": "every order the desk keyed",
+    "full_keyed": "every order the desk keyed",
 }
 SELECTION = "a selection of the desk's orders chosen for this mail; other orders exist"
-ARMS = ("mail", "window60", "window180", "bm25", "keyed", "oracle", "full", "full_dist", "full_focus")
-SHARED_PREFIX = {"mail", "window60", "window180", "full", "full_dist", "full_focus"}
+ARMS = ("mail", "window60", "window180", "bm25", "keyed", "oracle", "full", "full_dist", "full_focus", "full_keyed")
+SHARED_PREFIX = {"mail", "window60", "window180", "full", "full_dist", "full_focus", "full_keyed"}
 WINDOW_DAYS = {"window60": 60, "window180": 180}
-RETRIEVED = {"bm25", "keyed", "oracle", "full_focus"}
+RETRIEVED = {"bm25", "keyed", "oracle", "full_focus", "full_keyed"}
 
 Keys = tuple[str | None, str | None, str | None]
 Mails = list[tuple[Mail, dict[str, bytes]]]
@@ -154,6 +155,10 @@ def desk_for(run: Run, mail: Mail) -> Desk:
     if run.args.arm == "full_focus":
         assert run.shared is not None and run.retriever is not None
         return with_pointer(run.shared, run.retriever, mail)
+    if run.args.arm == "full_keyed":
+        assert run.shared is not None and run.retriever is not None
+        return replace(run.shared, pointer=keyed_from_mail_run(run, mail)[:POINTER_ROWS],
+                       sender_records=run.retriever.sender_records(mail.sender_domain))
     if run.shared is not None:
         return run.shared
     return fit(run, retrieved(run, mail), mail)
@@ -166,10 +171,17 @@ def retrieved(run: Run, mail: Mail) -> list[dict[str, Any]]:
     if args.arm == "bm25":
         return retriever.bm25(text, mail.sender_domain, CANDIDATES)
     if args.arm == "keyed":
-        mail_run = ROOT / "runs" / run_id("mail", args.split, args.format, args.effort, args.rep, run.data.name)
-        return keyed_rows(retriever, keys_from_run(mail_run, mail.id), text)
+        return keyed_from_mail_run(run, mail)
     truths = load_truth(run.data / "truth" / args.split / f"{mail.id}.json")
     return keyed_rows(retriever, [(t.customer_code, t.lane[0], t.lane[1]) for t in truths], text)
+
+
+def keyed_from_mail_run(run: Run, mail: Mail) -> list[dict[str, Any]]:
+    """Keyed search's ranked rows, keyed on what the mail arm's reading (same split, effort and version) found."""
+    args, retriever = run.args, run.retriever
+    assert retriever is not None
+    mail_run = ROOT / "runs" / run_id("mail", args.split, args.format, args.effort, args.rep, run.data.name)
+    return keyed_rows(retriever, keys_from_run(mail_run, mail.id), mail.text())
 
 
 def fit(run: Run, rows: list[dict[str, Any]], mail: Mail) -> Desk:

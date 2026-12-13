@@ -17,6 +17,7 @@ ARMS = {
     "keyed": "keyed search, 128k",
     "full": "whole desk",
     "full_focus": "whole desk + pointer",
+    "full_keyed": "whole desk + keyed pointer",
 }
 VERSIONS = {
     ("desk-v1", "1"): ("pilot", "Desk v1 (small customers, one order a mail): the first prompt."),

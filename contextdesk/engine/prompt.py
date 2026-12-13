@@ -20,7 +20,7 @@ from contextdesk.engine.schema import Codes, listed_codes, value_form
 from contextdesk.fieldtypes import canonical
 from contextdesk.types import Attachment, Desk, Mail, Profile
 
-PROMPT_VERSION = "7"
+PROMPT_VERSION = "8"
 
 HistoryFormat = Literal["csv", "jsonl", "grouped"]
 
