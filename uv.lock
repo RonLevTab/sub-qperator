@@ -70,7 +70,7 @@ wheels = [
 ]
 
 [[package]]
-name = "contextdesk"
+name = "qperator"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

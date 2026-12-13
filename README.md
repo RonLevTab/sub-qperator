@@ -1,4 +1,4 @@
-# ContextDesk
+# Qperator
 
 **Order entry that reads the whole desk.** Built on SubQ Savant.
 
@@ -6,7 +6,7 @@ A freight forwarder's order desk turns customer mails into transport orders. The
 About half of the order is not in it: the office, the department, the equipment, who pays, which of two
 look-alike sites, the goods name the desk uses, the lane's usual weight. A clerk knows those by habit.
 
-ContextDesk gives Savant the habit itself. Every order the desk keyed in the last year, about TBD orders and
+Qperator gives Savant the habit itself. Every order the desk keyed in the last year, about TBD orders and
 TBD tokens, goes into one request, with the mail last. Savant fills the order, or every order when the mail
 lists several loads. For each value it says where the value came from: a quote from the mail, or the past
 orders it followed. Code checks every value. An operator reviews, edits and approves. The approved order goes
@@ -72,7 +72,7 @@ flowchart LR
   M --> E
 ```
 
-- **A pure core.** `contextdesk/engine` (prompt, schema, pointer, client, shape, checks, triage), `render`,
+- **A pure core.** `qperator/engine` (prompt, schema, pointer, client, shape, checks, triage), `render`,
   `connectors`, the mail parser and the typed models use no web framework and no database. Reading a mail is
   one function: build the request, call Savant, shape the answer. `shape` is pure, so stored answers are
   checked and scored again for free.

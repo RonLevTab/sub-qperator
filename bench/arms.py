@@ -16,8 +16,8 @@ from __future__ import annotations
 from datetime import date, timedelta
 from typing import Any
 
-from contextdesk.engine.pointer import Retriever, words
-from contextdesk.types import Desk
+from qperator.engine.pointer import Retriever, words
+from qperator.types import Desk
 
 CANDIDATES = 4000  # ranked rows offered; the runner keeps as many as fit a 128k model
 

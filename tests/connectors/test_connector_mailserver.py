@@ -16,10 +16,10 @@ from pathlib import Path
 import pytest
 from connector_samples import PDF_NAME, PDF_SHA, canonical_raw
 
-from contextdesk.connectors import ConnectorError, Incoming, build_source, send_reply
-from contextdesk.connectors.imap import ImapSource, mailbox_name
-from contextdesk.mail import parse_mime
-from contextdesk.types import ConnectorDef
+from qperator.connectors import ConnectorError, Incoming, build_source, send_reply
+from qperator.connectors.imap import ImapSource, mailbox_name
+from qperator.mail import parse_mime
+from qperator.types import ConnectorDef
 
 pytestmark = pytest.mark.mailserver
 

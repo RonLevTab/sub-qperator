@@ -37,9 +37,9 @@ from connector_samples import (
     sendgrid_fields,
 )
 
-from contextdesk.connectors import ConnectorConfigError, WebhookError, verify_webhook, webhook_to_mime, webhooks
-from contextdesk.mail import parse_mime
-from contextdesk.types import ConnectorDef
+from qperator.connectors import ConnectorConfigError, WebhookError, verify_webhook, webhook_to_mime, webhooks
+from qperator.mail import parse_mime
+from qperator.types import ConnectorDef
 
 
 def comparable(raw: bytes) -> tuple[dict, dict[str, bytes]]:
@@ -500,12 +500,12 @@ def test_cloudmailin_bearer_and_fixed_header() -> None:
 def test_sendgrid_token_in_the_query_or_a_header() -> None:
     defn = hook("sendgrid", {"token": "CD_TEST_HOOK_TOKEN"})
     assert verify_webhook("sendgrid", defn, headers={}, body=b"", form={"token": "tok-7f3a9c", "to": TO})
-    assert verify_webhook("sendgrid", defn, headers={"X-ContextDesk-Token": "tok-7f3a9c"}, body=b"", form=None)
+    assert verify_webhook("sendgrid", defn, headers={"X-Qperator-Token": "tok-7f3a9c"}, body=b"", form=None)
     assert not verify_webhook("sendgrid", defn, headers={}, body=b"", form={"token": "nope"})
     custom = hook("sendgrid", {"token": "CD_TEST_HOOK_TOKEN"}, token_header="X-Inbound-Key", token_param="k")
     assert verify_webhook("sendgrid", custom, headers={"x-inbound-key": "tok-7f3a9c"}, body=b"", form=None)
     assert verify_webhook("sendgrid", custom, headers={}, body=b"", form={"k": "tok-7f3a9c"})
-    assert not verify_webhook("sendgrid", custom, headers={"X-ContextDesk-Token": "tok-7f3a9c"}, body=b"", form=None)
+    assert not verify_webhook("sendgrid", custom, headers={"X-Qperator-Token": "tok-7f3a9c"}, body=b"", form=None)
 
 
 @pytest.mark.usefixtures("secrets")

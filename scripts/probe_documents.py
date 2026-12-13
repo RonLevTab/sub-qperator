@@ -15,10 +15,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from contextdesk.engine import read
-from contextdesk.engine.client import SubQClient, load_env
-from contextdesk.mail import parse_mime
-from contextdesk.profile import load_profile
+from qperator.engine import read
+from qperator.engine.client import SubQClient, load_env
+from qperator.mail import parse_mime
+from qperator.profile import load_profile
 from scripts.probe import filler_desk
 
 LINES = [

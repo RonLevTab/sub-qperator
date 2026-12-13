@@ -11,7 +11,7 @@ import os
 import tempfile
 from pathlib import Path
 
-from contextdesk.app.main import create_app
+from qperator.app.main import create_app
 
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / "web" / "src" / "api" / "openapi.json"
@@ -19,11 +19,11 @@ SNAPSHOT = ROOT / "web" / "src" / "api" / "openapi.json"
 
 def main() -> None:
     # Built as the tests build it: no key, no recorded readings, no frontend, an empty data folder.
-    for name in ("SUBQ_API_KEY", "SUBQ_FREE", "CONTEXTDESK_DEMO", "CONTEXTDESK_DATA"):
+    for name in ("SUBQ_API_KEY", "SUBQ_FREE", "QPERATOR_DEMO", "QPERATOR_DATA"):
         os.environ.pop(name, None)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
-        os.environ.update(CONTEXTDESK_REPLAYS=f"{tmp}/no-replays", CONTEXTDESK_WEB=f"{tmp}/no-web",
-                          CONTEXTDESK_RESULTS=f"{tmp}/no-results.json")
+        os.environ.update(QPERATOR_REPLAYS=f"{tmp}/no-replays", QPERATOR_WEB=f"{tmp}/no-web",
+                          QPERATOR_RESULTS=f"{tmp}/no-results.json")
         spec = create_app(Path(tmp) / "data", start_threads=False).openapi()
     SNAPSHOT.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {SNAPSHOT.relative_to(ROOT)}")

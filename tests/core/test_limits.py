@@ -7,7 +7,7 @@ from decimal import Decimal
 
 import pytest
 
-from contextdesk.engine.limits import BudgetExceeded, BudgetGuard, TokenGate, estimate_tokens, worst_case_usd
+from qperator.engine.limits import BudgetExceeded, BudgetGuard, TokenGate, estimate_tokens, worst_case_usd
 
 
 def _run(gate: TokenGate, sizes: list[int]) -> tuple[int, int]:

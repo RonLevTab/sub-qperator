@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from contextdesk.engine.prompt import PROMPT_VERSION
+from qperator.engine.prompt import PROMPT_VERSION
 
 
 def desk_prefix(desk: str) -> str:

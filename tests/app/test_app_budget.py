@@ -5,7 +5,7 @@ from __future__ import annotations
 from appkit import PASTED, FakeClient
 from fastapi.testclient import TestClient
 
-from contextdesk.app.container import Services
+from qperator.app.container import Services
 
 
 def test_a_cap_of_zero_holds_the_order_and_raising_it_reads_it(api: TestClient, services: Services, fake: FakeClient):

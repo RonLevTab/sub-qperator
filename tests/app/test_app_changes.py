@@ -9,13 +9,13 @@ from pathlib import Path
 from appkit import USAGE, FakeClient
 from fastapi.testclient import TestClient
 
-from contextdesk.app.container import Services
-from contextdesk.app.main import build_services, create_app
-from contextdesk.app.replay import ReplayClient, import_change_replays
-from contextdesk.app.services.export import export_static
-from contextdesk.app.shared.config import Config
-from contextdesk.engine.changes import question
-from contextdesk.types import Profile
+from qperator.app.container import Services
+from qperator.app.main import build_services, create_app
+from qperator.app.replay import ReplayClient, import_change_replays
+from qperator.app.services.export import export_static
+from qperator.app.shared.config import Config
+from qperator.engine.changes import question
+from qperator.types import Profile
 
 ANSWER = json.dumps({"summary": "Acme moved to Bulk.", "changes": [{
     "customer_code": "ACME01", "scope": "the customer", "old": "ROAD", "new": "BULK", "since": "2026-10-19",
@@ -87,7 +87,7 @@ def test_imported_answers_are_replayed_by_their_question(tmp_path: Path, profile
 
 def test_a_replayed_run_records_no_cost(tmp_path: Path, profile: Profile, data_dir: Path, monkeypatch):
     import_change_replays(bench_run(tmp_path, profile), profile, tmp_path / "replays")
-    monkeypatch.setenv("CONTEXTDESK_REPLAYS", str(tmp_path / "replays"))
+    monkeypatch.setenv("QPERATOR_REPLAYS", str(tmp_path / "replays"))
     app = create_app(data_dir, start_threads=False)
     with TestClient(app) as api:
         out = app.state.services.changes.run()

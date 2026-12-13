@@ -15,7 +15,7 @@ from bench.desk.entities import SHAPE_FIELDS
 from bench.gen.setups import HARD
 from bench.gen.tables import BIG_TOKENS
 from bench.truth import TruthRecord, load_truths
-from contextdesk.engine.limits import CHARS_PER_TOKEN
+from qperator.engine.limits import CHARS_PER_TOKEN
 
 NEWEST = 20
 MIN_PRIOR = 10

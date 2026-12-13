@@ -7,10 +7,10 @@ from decimal import Decimal
 
 import pytest
 
-from contextdesk.render import build_context, render
-from contextdesk.types import OutputDef, Profile
+from qperator.render import build_context, render
+from qperator.types import OutputDef, Profile
 
-NS = "{urn:contextdesk:transport-order:1}"
+NS = "{urn:qperator:transport-order:1}"
 
 
 def xml_of(context, templates, **options):

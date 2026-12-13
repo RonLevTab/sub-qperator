@@ -7,10 +7,10 @@ from decimal import Decimal
 import pytest
 from _support import answer_dict, order_dict, raw_answer, raw_json, raw_orders
 
-from contextdesk.engine import ask_until, call_answered, read, worth_asking_again
-from contextdesk.engine.client import RawAnswer
-from contextdesk.engine.limits import MAX_OUTPUT_TOKENS, BudgetExceeded, BudgetGuard, TokenGate, worst_case_usd
-from contextdesk.engine.prompt import Request
+from qperator.engine import ask_until, call_answered, read, worth_asking_again
+from qperator.engine.client import RawAnswer
+from qperator.engine.limits import MAX_OUTPUT_TOKENS, BudgetExceeded, BudgetGuard, TokenGate, worst_case_usd
+from qperator.engine.prompt import Request
 
 REQUEST = Request(messages=[{"role": "user", "content": "mail"}], cache_key="cd-test", prompt_version="2", history_format="csv")
 

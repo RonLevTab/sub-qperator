@@ -1,4 +1,4 @@
-# A throwaway mail server (GreenMail) for the connector tests and for trying ContextDesk without real accounts.
+# A throwaway mail server (GreenMail) for the connector tests and for trying Qperator without real accounts.
 #
 #   docker compose -f compose.mailtest.yaml up -d
 #   uv run python scripts/send_test_mails.py --smtp localhost:3025 --to orders@desk.example mail1.eml mail2.eml

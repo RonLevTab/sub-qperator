@@ -21,15 +21,15 @@ from typing import Any
 from bench.arms import CANDIDATES, keyed, window
 from bench.names import run_id
 from bench.truth import load_truth
-from contextdesk.desk import load_desk
-from contextdesk.engine import read
-from contextdesk.engine.client import LLMClient, SubQClient, load_env
-from contextdesk.engine.limits import BudgetExceeded, BudgetGuard, TokenGate, cost_usd, estimate_tokens
-from contextdesk.engine.pointer import POINTER_ROWS, Retriever, with_pointer
-from contextdesk.engine.prompt import build_messages, stable_block
-from contextdesk.mail import parse_mime
-from contextdesk.profile import load_profile
-from contextdesk.types import Desk, Mail, Profile
+from qperator.desk import load_desk
+from qperator.engine import read
+from qperator.engine.client import LLMClient, SubQClient, load_env
+from qperator.engine.limits import BudgetExceeded, BudgetGuard, TokenGate, cost_usd, estimate_tokens
+from qperator.engine.pointer import POINTER_ROWS, Retriever, with_pointer
+from qperator.engine.prompt import build_messages, stable_block
+from qperator.mail import parse_mime
+from qperator.profile import load_profile
+from qperator.types import Desk, Mail, Profile
 
 ROOT = Path(__file__).resolve().parents[1]
 RETRIEVAL_TOKENS = 120_000  # a 128k model's window, less room for the answer

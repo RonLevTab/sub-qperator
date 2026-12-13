@@ -14,12 +14,12 @@ from appkit import FakeClassifier, FakeClient
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from contextdesk import cli
-from contextdesk.app.container import Services
-from contextdesk.app.main import create_app
-from contextdesk.app.repositories.source_db import SourceError
-from contextdesk.app.services.tables import Tables
-from contextdesk.app.shared.errors import Invalid, NotFound, Unreachable
+from qperator import cli
+from qperator.app.container import Services
+from qperator.app.main import create_app
+from qperator.app.repositories.source_db import SourceError
+from qperator.app.services.tables import Tables
+from qperator.app.shared.errors import Invalid, NotFound, Unreachable
 
 SOURCE = {"url_env": "DESK_DB_URL", "query": "SELECT * FROM orders ORDER BY order_no"}
 PROFILE: dict[str, Any] = {

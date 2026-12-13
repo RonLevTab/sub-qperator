@@ -36,7 +36,7 @@ def main() -> None:
         page = browser.new_page(viewport={"width": 1440, "height": 900}, device_scale_factor=2,
                                 color_scheme="dark" if args.dark else "light")
         theme = "dark" if args.dark else "light"
-        page.add_init_script(f"localStorage.setItem('contextdesk-theme', '{theme}')")
+        page.add_init_script(f"localStorage.setItem('qperator-theme', '{theme}')")
         for name, path in PAGES:
             route = path.format(order=args.order)
             url = args.url.rstrip("/") + "/" + (route if args.hash else route.lstrip("#/"))

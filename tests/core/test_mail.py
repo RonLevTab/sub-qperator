@@ -4,7 +4,7 @@ import hashlib
 from datetime import timedelta
 from email.message import EmailMessage
 
-from contextdesk.mail import html_to_text, parse_mime, parse_text
+from qperator.mail import html_to_text, parse_mime, parse_text
 
 
 def _message(**headers: str) -> EmailMessage:

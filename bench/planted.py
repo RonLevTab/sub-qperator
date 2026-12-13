@@ -19,13 +19,13 @@ from pathlib import Path
 from typing import Any
 
 from bench.run import ROOT, load_mails
-from contextdesk.desk import directory_keys, load_desk
-from contextdesk.engine.checks import Basis
-from contextdesk.engine.schema import answer_model
-from contextdesk.engine.shape import shape_field
-from contextdesk.fieldtypes import Unreadable, parse
-from contextdesk.profile import load_profile
-from contextdesk.types import Desk, FieldAnswer, FieldDef, Profile
+from qperator.desk import directory_keys, load_desk
+from qperator.engine.checks import Basis
+from qperator.engine.schema import answer_model
+from qperator.engine.shape import shape_field
+from qperator.fieldtypes import Unreadable, parse
+from qperator.profile import load_profile
+from qperator.types import Desk, FieldAnswer, FieldDef, Profile
 
 FAKE_QUOTE = "please load on Thursday at 06:00 sharp, ref 7Q-PLANTED"
 Planter = Callable[[FieldDef, FieldAnswer, "Context"], FieldAnswer | None]

@@ -7,8 +7,8 @@ import httpx
 import openai
 import pytest
 
-from contextdesk.engine import client as client_module
-from contextdesk.engine.client import SubQClient, load_env
+from qperator.engine import client as client_module
+from qperator.engine.client import SubQClient, load_env
 
 OK_BODY = {
     "id": "c1",

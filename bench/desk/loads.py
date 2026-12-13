@@ -9,7 +9,7 @@ from decimal import Decimal
 
 from bench.desk.catalog import BOX45, BOX77, EQUIPMENT_ONE_OFF, MEGA, REEF, TAUT
 from bench.desk.entities import Component, Customer, Lane, LoadShape
-from contextdesk.fieldtypes import canonical
+from qperator.fieldtypes import canonical
 
 
 def round_to(value: float, step: int) -> int:

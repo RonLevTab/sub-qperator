@@ -28,9 +28,9 @@ from rapidfuzz import fuzz
 
 from bench.stats import bootstrap, mcnemar_exact, wilson
 from bench.truth import TruthRecord, load_truth
-from contextdesk.fieldtypes import Unreadable, parse
-from contextdesk.profile import load_profile
-from contextdesk.types import FieldDef, Profile
+from qperator.fieldtypes import Unreadable, parse
+from qperator.profile import load_profile
+from qperator.types import FieldDef, Profile
 
 ROOT = Path(__file__).resolve().parents[1]
 RIGHT = {"OK", "NEAR", "NA"}

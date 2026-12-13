@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from fastapi.testclient import TestClient
 
-from contextdesk.app.container import Services
+from qperator.app.container import Services
 
 
 def test_an_invalid_profile_is_refused_with_the_paths_of_its_errors(api: TestClient):

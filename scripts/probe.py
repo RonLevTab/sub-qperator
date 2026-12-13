@@ -18,11 +18,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from contextdesk.engine.client import SubQClient, load_env
-from contextdesk.engine.prompt import build_messages, stable_block
-from contextdesk.engine.schema import answer_model, response_format
-from contextdesk.profile import load_profile
-from contextdesk.types import Desk, Mail
+from qperator.engine.client import SubQClient, load_env
+from qperator.engine.prompt import build_messages, stable_block
+from qperator.engine.schema import answer_model, response_format
+from qperator.profile import load_profile
+from qperator.types import Desk, Mail
 
 CITIES = [("BE", "Antwerpen", "2030"), ("BE", "Genk", "3600"), ("NL", "Venlo", "5928"), ("DE", "Duisburg", "47059"),
           ("DE", "Koeln", "50829"), ("FR", "Lyon", "69007"), ("IT", "Novara", "28100"), ("IT", "Verona", "37139"),

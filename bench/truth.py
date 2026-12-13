@@ -1,7 +1,7 @@
 """What a test mail should come out as. Written by the generator, read by the scorer.
 
 Expected values are canonical strings (the same wire forms Savant writes, "" for empty); the scorer
-types them through ``contextdesk.fieldtypes.parse`` with the profile, so truth and answer are compared
+types them through ``qperator.fieldtypes.parse`` with the profile, so truth and answer are compared
 as dates, integers and decimals, never as text prefixes.
 """
 

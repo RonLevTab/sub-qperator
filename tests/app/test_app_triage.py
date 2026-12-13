@@ -5,7 +5,7 @@ from __future__ import annotations
 from appkit import FakeClassifier, FakeClient, eml
 from fastapi.testclient import TestClient
 
-from contextdesk.app.container import Services
+from qperator.app.container import Services
 
 
 def upload(api: TestClient, subject: str, message_id: str) -> int:

@@ -8,10 +8,10 @@ import pytest
 from appkit import PASTED, FakeClassifier, FakeClient, eml, text_of
 from fastapi.testclient import TestClient
 
-from contextdesk.app.container import Services
-from contextdesk.app.services.ingest import typed_text
-from contextdesk.app.shared.errors import Invalid
-from contextdesk.types import Profile
+from qperator.app.container import Services
+from qperator.app.services.ingest import typed_text
+from qperator.app.shared.errors import Invalid
+from qperator.types import Profile
 
 PDF = b"%PDF-1.4\n1 0 obj << /Type /Catalog >> endobj\ntrailer << /Root 1 0 R >>\n%%EOF\n"
 CSV = b"order,load_date,weight_kg\nPO-77,08.12.2026,24000\n"

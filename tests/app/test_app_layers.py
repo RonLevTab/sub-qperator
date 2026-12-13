@@ -10,13 +10,13 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from contextdesk.app.models import StoredMail
-from contextdesk.app.repositories.db import SCHEMA_VERSION, Database
-from contextdesk.app.repositories.mails import SqliteMails
-from contextdesk.app.repositories.orders import SqliteOrders
-from contextdesk.types import Mail
+from qperator.app.models import StoredMail
+from qperator.app.repositories.db import SCHEMA_VERSION, Database
+from qperator.app.repositories.mails import SqliteMails
+from qperator.app.repositories.orders import SqliteOrders
+from qperator.types import Mail
 
-APP = Path(__file__).resolve().parents[2] / "contextdesk" / "app"
+APP = Path(__file__).resolve().parents[2] / "qperator" / "app"
 
 
 def sources(folder: str) -> dict[str, str]:

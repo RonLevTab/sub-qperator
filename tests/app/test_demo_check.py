@@ -10,10 +10,10 @@ from pathlib import Path
 import pytest
 from appkit import TABLES, bench_run
 
-from contextdesk.app.replay import ReplayClient, ReplayRecord, import_replays, key_of
-from contextdesk.demo_check import demo_check
-from contextdesk.mail import parse_mime
-from contextdesk.types import Profile
+from qperator.app.replay import ReplayClient, ReplayRecord, import_replays, key_of
+from qperator.demo_check import demo_check
+from qperator.mail import parse_mime
+from qperator.types import Profile
 
 REPO = Path(__file__).resolve().parents[2]
 

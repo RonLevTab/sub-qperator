@@ -14,9 +14,9 @@ from typing import Any
 
 import pytest
 
-from contextdesk.profile import load_profile
-from contextdesk.render import Context, build_context
-from contextdesk.types import Evidence, Mail, Profile
+from qperator.profile import load_profile
+from qperator.render import Context, build_context
+from qperator.types import Evidence, Mail, Profile
 
 ROOT = Path(__file__).resolve().parents[2]
 

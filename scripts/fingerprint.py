@@ -15,14 +15,14 @@ from typing import Any
 
 from bench.arms import CANDIDATES, keyed
 from bench.truth import load_truth
-from contextdesk.desk import load_desk
-from contextdesk.engine.client import RawAnswer
-from contextdesk.engine.pointer import Retriever, with_pointer
-from contextdesk.engine.prompt import Request, build_messages, stable_block
-from contextdesk.engine.shape import shape
-from contextdesk.mail import parse_mime
-from contextdesk.profile import load_profile
-from contextdesk.types import Desk, Profile
+from qperator.desk import load_desk
+from qperator.engine.client import RawAnswer
+from qperator.engine.pointer import Retriever, with_pointer
+from qperator.engine.prompt import Request, build_messages, stable_block
+from qperator.engine.shape import shape
+from qperator.mail import parse_mime
+from qperator.profile import load_profile
+from qperator.types import Desk, Profile
 
 ROOT = Path(__file__).resolve().parents[1]
 DESKS = ("desk-v1", "desk-v2")

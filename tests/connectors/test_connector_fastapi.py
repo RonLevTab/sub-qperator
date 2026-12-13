@@ -15,9 +15,9 @@ from fastapi import FastAPI, Request, Response
 from fastapi.testclient import TestClient
 from starlette.datastructures import UploadFile
 
-from contextdesk.connectors import ConnectorConfigError, WebhookError, verify_webhook, webhook_to_mime
-from contextdesk.mail import parse_mime
-from contextdesk.types import ConnectorDef
+from qperator.connectors import ConnectorConfigError, WebhookError, verify_webhook, webhook_to_mime
+from qperator.mail import parse_mime
+from qperator.types import ConnectorDef
 
 MAILGUN_KEY = "key-3ax6xnjp29jd6fds4gc373sgvjxteol0"
 CONNECTORS = {

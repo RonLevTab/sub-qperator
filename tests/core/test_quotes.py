@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from contextdesk.quotes import find_quote, ref_shape
+from qperator.quotes import find_quote, ref_shape
 
 TEXT = "Hello desk,\nGross   weight:\n24.000 KG please.\nPO 4500012345"
 

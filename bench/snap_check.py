@@ -24,11 +24,11 @@ import httpx
 from bench.run import ROOT, load_mails
 from bench.score import match, orders_of, verdict
 from bench.truth import load_truth
-from contextdesk.desk import load_desk
-from contextdesk.engine.client import backoff, load_env, subq_url
-from contextdesk.engine.prompt import render_history
-from contextdesk.profile import load_profile
-from contextdesk.types import Desk, Profile
+from qperator.desk import load_desk
+from qperator.engine.client import backoff, load_env, subq_url
+from qperator.engine.prompt import render_history
+from qperator.profile import load_profile
+from qperator.types import Desk, Profile
 
 MODEL = "subq-snap-1.3"
 FIELDS = ("load_site_code", "unload_site_code", "goods_description")

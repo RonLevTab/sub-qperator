@@ -23,10 +23,10 @@ from bench.run import (
     retrieved,
     shared_desk,
 )
-from contextdesk.engine.pointer import POINTER_ROWS, Retriever
-from contextdesk.engine.prompt import build_messages, stable_block
-from contextdesk.profile import load_profile
-from contextdesk.types import Desk, Mail, Profile
+from qperator.engine.pointer import POINTER_ROWS, Retriever
+from qperator.engine.prompt import build_messages, stable_block
+from qperator.profile import load_profile
+from qperator.types import Desk, Mail, Profile
 
 ROOT = Path(__file__).resolve().parents[2]
 KEYS = {"customer_code": "ACME01", "load_site_code": "GENK01", "unload_site_code": "MILAN02"}

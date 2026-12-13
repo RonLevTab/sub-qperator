@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "ContextDesk",
+    "title": "Qperator",
     "description": "Order entry that reads the whole desk in one request, on SubQ Savant.",
     "version": "0.1.0"
   },

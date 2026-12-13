@@ -7,7 +7,7 @@ import pytest
 from _support import answer_dict, field_answer, order_dict
 from pydantic import ValidationError
 
-from contextdesk.engine.schema import (
+from qperator.engine.schema import (
     ANSWER_PROPERTIES,
     MAX_LISTED_CODES,
     answer_model,
@@ -17,7 +17,7 @@ from contextdesk.engine.schema import (
     order_schema,
     response_format,
 )
-from contextdesk.types import Desk
+from qperator.types import Desk
 
 ALLOWED_TYPES = {"string", "number", "integer", "boolean", "array", "object"}
 BANNED = {"$ref", "$defs", "anyOf", "oneOf", "allOf", "not", "const"}

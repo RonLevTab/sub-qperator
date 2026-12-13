@@ -8,8 +8,8 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from contextdesk.profile import load_profile, to_yaml
-from contextdesk.types import Profile, TableDef, TableSource, read_only_query
+from qperator.profile import load_profile, to_yaml
+from qperator.types import Profile, TableDef, TableSource, read_only_query
 
 PROFILE: dict[str, Any] = {
     "name": "t",

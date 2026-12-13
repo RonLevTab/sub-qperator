@@ -5,9 +5,9 @@ from __future__ import annotations
 import re
 from decimal import Decimal
 
-from contextdesk.render import build_context, render
-from contextdesk.render.iftmin import ascii_text
-from contextdesk.types import OutputDef
+from qperator.render import build_context, render
+from qperator.render.iftmin import ascii_text
+from qperator.types import OutputDef
 
 UNA = "UNA:+.? '"
 
@@ -63,7 +63,7 @@ def test_an_interchange_of_one_message_that_counts_its_segments(context, templat
     unh, unt = tags.index("UNH"), tags.index("UNT")
     assert elements(found[unt])[1:] == [[str(unt - unh + 1)], ["1"]]
     assert elements(found[unh])[1:] == [["1"], ["IFTMIN", "D", "96A", "UN"]]
-    assert elements(found[0])[1:] == [["UNOC", "3"], ["CONTEXTDESK"], ["TMS"], ["261212", "0930"], ["CD000123"]]
+    assert elements(found[0])[1:] == [["UNOC", "3"], ["QPERATOR"], ["TMS"], ["261212", "0930"], ["CD000123"]]
     assert elements(found[-1])[1:] == [["1"], ["CD000123"]]
 
 

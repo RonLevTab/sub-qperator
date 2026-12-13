@@ -9,10 +9,10 @@ from appkit import TABLES, FakeClassifier, FakeClient, fake_client
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from contextdesk.app.container import Services
-from contextdesk.app.main import create_app
-from contextdesk.profile import load_profile
-from contextdesk.types import Profile
+from qperator.app.container import Services
+from qperator.app.main import create_app
+from qperator.profile import load_profile
+from qperator.types import Profile
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -20,11 +20,11 @@ ROOT = Path(__file__).resolve().parents[2]
 @pytest.fixture(autouse=True)
 def quiet_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """No real key, no recorded answers, no built frontend: every test runs on its own fakes."""
-    for name in ("SUBQ_API_KEY", "SUBQ_FREE", "CONTEXTDESK_DEMO", "CONTEXTDESK_DATA"):
+    for name in ("SUBQ_API_KEY", "SUBQ_FREE", "QPERATOR_DEMO", "QPERATOR_DATA"):
         monkeypatch.delenv(name, raising=False)
-    monkeypatch.setenv("CONTEXTDESK_REPLAYS", str(tmp_path / "no-replays"))
-    monkeypatch.setenv("CONTEXTDESK_WEB", str(tmp_path / "no-web"))
-    monkeypatch.setenv("CONTEXTDESK_RESULTS", str(tmp_path / "no-results.json"))
+    monkeypatch.setenv("QPERATOR_REPLAYS", str(tmp_path / "no-replays"))
+    monkeypatch.setenv("QPERATOR_WEB", str(tmp_path / "no-web"))
+    monkeypatch.setenv("QPERATOR_RESULTS", str(tmp_path / "no-results.json"))
 
 
 @pytest.fixture(scope="session")

@@ -7,8 +7,8 @@ import hashlib
 import pytest
 from jinja2.exceptions import SecurityError
 
-from contextdesk.render import TemplateProblem, render
-from contextdesk.types import OutputDef
+from qperator.render import TemplateProblem, render
+from qperator.types import OutputDef
 
 
 def custom(template: str, *, filename: str = "{order_no}.{ext}", **options: str) -> OutputDef:
