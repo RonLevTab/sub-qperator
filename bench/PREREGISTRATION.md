@@ -78,6 +78,13 @@ exists. Desk v1's test split stays unread.
   (test-004, 007, 012, 026, 027; dev-002, 015, 024), an exploratory check chosen by those errors and never
   reported as accuracy; only a run on all 80 test mails would be, as post-hoc beside version 6.
 
+- Post-hoc, 13 Dec, 12:40, before any keyed version-6 call (its mail reading had started minutes before):
+  version 6's three fixes are run for the keyed arm too, on the same 80 test mails, so the whole desk and the
+  128k search are compared with the same fixes. Reported beside the pre-registered result, never in its place.
+- Exploratory, 13 Dec, 12:40, before its first call: "What changed" (never pre-registered) found 23 of 119
+  planted changes with the whole desk and 81 with 128k pieces. The groups arm keeps the whole history in
+  context and asks each field about one of four runs of customers (about 4,900 orders each): 28 requests.
+
 ## Hypotheses (desk v2 test)
 
 - **H1 (primary).** Habit-field accuracy is higher for P than for `keyed`: the 95% interval of the paired
