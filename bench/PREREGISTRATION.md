@@ -70,6 +70,14 @@ exists. Desk v1's test split stays unread.
   not the desk's name for them (most of P's 40 wrong goods names). Version 6 is run on dev, then on the
   same test mails, and reported as post-hoc beside the pre-registered result, never in its place.
 
+- Post-hoc, 13 Dec, 10:20, after reading the version-6 test answers and before any version-7 call: version 7
+  changes one sentence, the goods field's meaning: the desk's name for the goods is the one this customer's
+  past orders on the same lane write, the newest name when it changed (of version 6's ten wrong or empty goods
+  names on the test so far, the lane's own orders give the right name for eight and the newest name for one
+  more). It is first run on the eight mails where version 6 missed a goods name
+  (test-004, 007, 012, 026, 027; dev-002, 015, 024), an exploratory check chosen by those errors and never
+  reported as accuracy; only a run on all 80 test mails would be, as post-hoc beside version 6.
+
 ## Hypotheses (desk v2 test)
 
 - **H1 (primary).** Habit-field accuracy is higher for P than for `keyed`: the 95% interval of the paired

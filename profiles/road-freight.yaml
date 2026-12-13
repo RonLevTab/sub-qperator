@@ -80,7 +80,7 @@ fields:
 
   # --- Goods (one line) --------------------------------------------------------------------
   - {key: goods_description, label: Goods, type: text, max_length: 100, group: Goods, required: true,
-     role: goods.description, hint: "The desk's own name for these goods, as its past orders for this customer write it. A general word in the mail names the kind of goods, not the desk's name for them."}
+     role: goods.description, hint: "The desk's own name for these goods, as this customer's past orders on the same lane write it, the newest name when it changed. A general word in the mail names the kind of goods, not the desk's name for them."}
   - {key: product_group, label: Product group, type: enum, group: Goods, origin: habit, role: goods.product_group,
      values: [FOOD, CHEMICALS, PAPER/PACK, STEEL, CONSTRUCT, RETAIL, AGRI, AUTOMOTIVE],
      hint: "The desk's product group for these goods."}
