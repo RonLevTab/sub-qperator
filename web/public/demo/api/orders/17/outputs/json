@@ -4,155 +4,157 @@
     "name": "road-freight",
     "version": 1
   },
-  "created_at": "2026-12-12T20:18:42+00:00",
+  "created_at": "2026-12-14T10:13:52+00:00",
   "values": {
-    "customer_code": "DOMOICONRBX01",
-    "invoice_party_code": "DOMOICONRBX01",
-    "customer_reference": "99829720",
-    "office_code": "GNT",
-    "department_code": "XTR",
+    "customer_code": "ADANICHENVR01",
+    "invoice_party_code": "ADANICHENVR01",
+    "customer_reference": "76971597",
+    "office_code": "ANR",
+    "department_code": "IMP",
     "load_indicator": "FTL",
     "equipment_type": "13.6 TAUTLINER",
-    "load_site_code": "FRRBX012",
-    "load_date": "2026-12-07",
-    "load_time": "07:00",
-    "load_reference": "99829720",
-    "unload_site_code": "PLPOZ005",
-    "unload_date": "2026-12-09",
-    "unload_time": "08:30",
+    "load_site_code": "ITNVR015",
+    "load_date": "2026-12-11",
+    "load_time": "08:30",
+    "load_reference": null,
+    "unload_site_code": "BEANR045",
+    "unload_date": null,
+    "unload_time": null,
     "unload_reference": null,
-    "goods_description": "PORCELAIN STONEWARE TILES HQ",
-    "product_group": "CONSTRUCT",
+    "goods_description": "IRON OXIDE PIGMENT",
+    "product_group": "CHEMICALS",
     "package_type": "PLT",
-    "package_count": 24,
-    "gross_weight_kg": 26000,
+    "package_count": 20,
+    "gross_weight_kg": 20770,
     "loading_meters": 13.6
   },
   "master": {
     "customer_code": {
-      "name": "Domois Matériaux SAS",
-      "street": "154 Rue de la Gare",
-      "postcode": "59100",
-      "city": "Roubaix",
-      "country": "FR"
+      "name": "Adani Polimeri S.p.A.",
+      "street": "Via del Lavoro 203",
+      "postcode": "28100",
+      "city": "Novara",
+      "country": "IT"
     },
     "invoice_party_code": {
-      "name": "Domois Matériaux SAS",
-      "street": "154 Rue de la Gare",
-      "postcode": "59100",
-      "city": "Roubaix",
-      "country": "FR"
+      "name": "Adani Polimeri S.p.A.",
+      "street": "Via del Lavoro 203",
+      "postcode": "28100",
+      "city": "Novara",
+      "country": "IT"
     },
     "load_site_code": {
-      "name": "Domois Matériaux",
-      "street": "154 Rue de la Gare",
-      "postcode": "59100",
-      "city": "Roubaix",
-      "country": "FR"
+      "name": "Adani Polimeri",
+      "street": "Via del Lavoro 203",
+      "postcode": "28100",
+      "city": "Novara",
+      "country": "IT"
     },
     "unload_site_code": {
-      "name": "Sobmax Hurtownia",
-      "street": "ul. Kolejowa 78",
-      "postcode": "62-080",
-      "city": "Poznań",
-      "country": "PL"
+      "name": "Zwalmere Bouwcenter",
+      "street": "Westkaai 184",
+      "postcode": "2018",
+      "city": "Antwerpen",
+      "country": "BE"
     }
   },
   "provenance": {
     "customer_code": {
       "source": "directory",
-      "quote": "domois.example",
+      "quote": "adani-polimeri.example",
       "past_orders": []
     },
     "invoice_party_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419211",
-        "SF418487",
-        "SF417455"
+        "SF419424",
+        "SF419102",
+        "SF419025"
       ]
     },
     "customer_reference": {
       "source": "mail",
-      "quote": "99829720",
+      "quote": "76971597",
       "past_orders": []
     },
     "office_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419211",
-        "SF418487",
-        "SF417455"
+        "SF419424",
+        "SF419102",
+        "SF419025"
       ]
     },
     "department_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF410156",
-        "SF417455",
-        "SF414954"
+        "SF419102",
+        "SF413530",
+        "SF413308"
       ]
     },
     "load_indicator": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419211",
-        "SF418487",
-        "SF417455"
+        "SF419424",
+        "SF419102",
+        "SF419025"
       ]
     },
     "equipment_type": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419211",
-        "SF418487",
-        "SF417455"
+        "SF419102",
+        "SF413530",
+        "SF413308"
       ]
     },
     "load_site_code": {
       "source": "directory",
-      "quote": "Domois Matériaux (Roubaix)",
+      "quote": "Via del Lavoro 203, 28100 Novara",
       "past_orders": []
     },
     "load_date": {
       "source": "mail",
-      "quote": "2026-12-07",
+      "quote": "11/12/2026",
       "past_orders": []
     },
     "load_time": {
+      "source": "mail",
+      "quote": "08:30",
+      "past_orders": []
+    },
+    "load_reference": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417455",
-        "SF417215",
-        "SF416975"
+        "SF419102",
+        "SF413530",
+        "SF413308"
       ]
-    },
-    "load_reference": {
-      "source": "mail",
-      "quote": "99829720",
-      "past_orders": []
     },
     "unload_site_code": {
       "source": "directory",
-      "quote": "Sobmax Hurtownia, ul. Kolejowa 78, 62-080 Poznań",
+      "quote": "Zwalmere Bouwcenter, Westkaai 184",
       "past_orders": []
     },
     "unload_date": {
-      "source": "mail",
-      "quote": "2026-12-09",
+      "source": "empty",
+      "quote": "",
       "past_orders": []
     },
     "unload_time": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF410156"
+        "SF419102",
+        "SF413530",
+        "SF413308"
       ]
     },
     "unload_reference": {
@@ -164,53 +166,45 @@
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419211",
-        "SF418487",
-        "SF417455"
+        "SF419102",
+        "SF413530",
+        "SF413308"
       ]
     },
     "product_group": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419211",
-        "SF418487",
-        "SF417455"
+        "SF419102",
+        "SF413530",
+        "SF413308"
       ]
     },
     "package_type": {
       "source": "mail",
-      "quote": "europalettes",
+      "quote": "pallet",
       "past_orders": []
     },
     "package_count": {
       "source": "mail",
-      "quote": "24",
+      "quote": "20",
       "past_orders": []
     },
     "gross_weight_kg": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF417455",
-        "SF416975",
-        "SF414860"
-      ]
+      "source": "mail",
+      "quote": "20.770 kg",
+      "past_orders": []
     },
     "loading_meters": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF419211",
-        "SF418487",
-        "SF417455"
-      ]
+      "source": "mail",
+      "quote": "13,6 lm",
+      "past_orders": []
     }
   },
   "mail": {
-    "sender": "Claire Lefèvre <claire.lefevre@domois.example>",
-    "subject": "Planning semaine 49",
-    "received_at": "2026-12-01T13:22:58+01:00",
-    "message_id": "<86d5f787474f5adff2e5@domois.example>"
+    "sender": "Elena Costa <elena.costa@adani-polimeri.example>",
+    "subject": "Carichi settimana 50",
+    "received_at": "2026-12-04T14:53:14+01:00",
+    "message_id": "<6be1dcd864d20f45cd26@adani-polimeri.example>"
   }
 }

@@ -2,34 +2,32 @@
  "id": 10,
  "order_index": 0,
  "order_count": 1,
- "label": "",
- "mail_summary": "",
+ "label": "Transport order 4600852560",
+ "mail_summary": "One FTL load for Dorkafoogent: Ghent plant to VLC (Valencia), loading 10-12-26 at 10:00; delivery date to be agreed.",
  "siblings": [
   {
    "id": 10,
    "order_index": 0,
    "status": "review",
-   "label": ""
+   "label": "Transport order 4600852560"
   }
  ],
  "status": "review",
  "status_reason": null,
  "order_no": null,
- "summary": "",
- "customer_name": "Walvaart Bouwmaterialen BV",
+ "summary": "One FTL load for Dorkafoogent: Ghent plant to VLC (Valencia), loading 10-12-26 at 10:00; delivery date to be agreed.",
+ "customer_name": "Dorkamp Voeding BV",
  "error": null,
  "mail": {
-  "id": "004866389c96a690",
-  "sender": "Peter Peeters <peter.peeters@walvaart-bouwmaterialen.example>",
+  "id": "4d0525a3ba190155",
+  "sender": "Lies De Smet <lies.desmet@scheldt-forwarding.example>",
   "to": [
    "Scheldt Forwarding <orders@scheldt-forwarding.example>"
   ],
-  "cc": [
-   "Jan Bakker <jan.bakker@walvaart-bouwmaterialen.example>"
-  ],
-  "subject": "Re: Prijsaanvraag Venlo - Brussel",
-  "received_at": "2026-12-03T10:02:55+01:00",
-  "text": "From: Peter Peeters <peter.peeters@walvaart-bouwmaterialen.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nCc: Jan Bakker <jan.bakker@walvaart-bouwmaterialen.example>\nDate: 2026-12-03T10:02:55+01:00\nSubject: Re: Prijsaanvraag Venlo - Brussel\n\nOK, graag boeken:\n\n- Laadplaats: Molenweg 199, 5928 PH Venlo\n- Ophaaldatum: 08-12-26\n- Ophaalnummer: RLS-594621\n- Leverdatum: 09-12-2026\n- Lossen vanaf: 13u00\n- Leveringsbon: BL608208\n- Type wagen: tautliner\n- Bestelnummer: PO-821517\n\nBedankt voor de opvolging.\n\nVriendelijke groet,\nPeter Peeters\nExpeditie\nWalvaart Bouwmaterialen BV\nMolenweg 199\n5928 PH Venlo\nNederland\nTel. +31 77 227 1319\nwww.walvaart-bouwmaterialen.example\n\n-----Oorspronkelijk bericht-----\nVan: Peter Verstraeten <peter.verstraeten@scheldt-forwarding.example>\nVerzonden: dinsdag 1 december 2026 12:28\nOnderwerp: Re: Prijsaanvraag Venlo - Brussel\n> Goedemorgen,\n>\n> Bedankt voor uw aanvraag. Ons tarief is EUR 1590 per wagen, all-in.\n>\n> Vriendelijke groet,\n> Peter Verstraeten\n> Scheldt Forwarding NV\n>\n> Op dinsdag 1 december 2026 06:46 schreef Peter Peeters <peter.peeters@walvaart-bouwmaterialen.example>:\n> > Hoi,\n> >\n> > Wat kost een wagen voor deze lading?\n> > Graag laden bij Venlo.\n> > Bestemming: Brussel.\n> > Het gaat om tegels.\n> >\n> > Groeten,\n> > Peter",
+  "cc": [],
+  "subject": "Doorst: Transport order 4600852560",
+  "received_at": "2026-12-08T14:50:57+01:00",
+  "text": "From: Lies De Smet <lies.desmet@scheldt-forwarding.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-08T14:50:57+01:00\nSubject: Doorst: Transport order 4600852560\n\nKlantorder hieronder, graag verwerken.\n\nLies\n\n---------- Doorgestuurd bericht ---------\nVan: Inge Janssens <inge.janssens@dorkamp.example>\nDatum: dinsdag 8 december 2026 06:11\nOnderwerp: Transport order 4600852560\nAan: Lies De Smet <lies.desmet@scheldt-forwarding.example>\n\nCan you collect at our plant in Ghent on 10-12-26 from 10:00?\nTo be delivered at VLC.\nGoods: groceries.\nDelivery note: DN2131169\nOrder no. 4600852560\nDelivery date to be agreed.\n\nInge Janssens",
   "attachments": []
  },
  "fields": [
@@ -46,30 +44,30 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "WALVACONVEN01",
-   "model_value": "WALVACONVEN01",
+   "value": "DORKAFOOGNT01",
+   "model_value": "DORKAFOOGNT01",
    "source": "directory",
-   "quote": "walvaart-bouwmaterialen.example",
+   "quote": "dorkamp.example",
    "quote_span": [
-    35,
-    66
+    318,
+    333
    ],
    "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "WALVACONVEN01",
-    "name": "Walvaart Bouwmaterialen BV",
-    "email_domain": "walvaart-bouwmaterialen.example",
-    "street": "Molenweg 199",
-    "postcode": "5928 PH",
-    "city": "Venlo",
-    "country": "NL"
+    "code": "DORKAFOOGNT01",
+    "name": "Dorkamp Voeding BV",
+    "email_domain": "dorkamp.example",
+    "street": "Logistiekweg 8",
+    "postcode": "9041",
+    "city": "Gent",
+    "country": "BE"
    },
    "habit": [
     {
-     "value": "WALVACONVEN01",
+     "value": "DORKAFOOGNT01",
      "count": 20
     }
    ]
@@ -87,31 +85,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "WALVACONVEN01",
-   "model_value": "WALVACONVEN01",
+   "value": "DORKAFOOGNT01",
+   "model_value": "DORKAFOOGNT01",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419420",
-    "SF419022",
-    "SF418284"
+    "SF419130",
+    "SF419129",
+    "SF418071"
    ],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "WALVACONVEN01",
-    "name": "Walvaart Bouwmaterialen BV",
-    "email_domain": "walvaart-bouwmaterialen.example",
-    "street": "Molenweg 199",
-    "postcode": "5928 PH",
-    "city": "Venlo",
-    "country": "NL"
+    "code": "DORKAFOOGNT01",
+    "name": "Dorkamp Voeding BV",
+    "email_domain": "dorkamp.example",
+    "street": "Logistiekweg 8",
+    "postcode": "9041",
+    "city": "Gent",
+    "country": "BE"
    },
    "habit": [
     {
-     "value": "WALVACONVEN01",
+     "value": "DORKAFOOGNT01",
      "count": 20
     }
    ]
@@ -129,13 +127,13 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "PO-821517",
-   "model_value": "PO-821517",
+   "value": "4600852560",
+   "model_value": "4600852560",
    "source": "mail",
-   "quote": "PO-821517",
+   "quote": "4600852560",
    "quote_span": [
-    487,
-    496
+    184,
+    194
    ],
    "past_orders": [],
    "note": "",
@@ -144,15 +142,15 @@
    "master": null,
    "habit": [
     {
-     "value": "PO-565914",
+     "value": "4600980642",
      "count": 1
     },
     {
-     "value": "PO-294703",
+     "value": "4600795005",
      "count": 1
     },
     {
-     "value": "PO-856464",
+     "value": "4600435634",
      "count": 1
     }
    ]
@@ -170,15 +168,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "GNK",
-   "model_value": "GNK",
+   "value": "GNT",
+   "model_value": "GNT",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419420",
-    "SF419022",
-    "SF418284"
+    "SF419130",
+    "SF419129",
+    "SF418071"
    ],
    "note": "",
    "flags": [],
@@ -186,7 +184,7 @@
    "master": null,
    "habit": [
     {
-     "value": "GNK",
+     "value": "GNT",
      "count": 20
     }
    ]
@@ -204,15 +202,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "KA1",
-   "model_value": "KA1",
+   "value": "EXP",
+   "model_value": "EXP",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419420",
-    "SF419022",
-    "SF418284"
+    "SF418071",
+    "SF417893",
+    "SF417122"
    ],
    "note": "",
    "flags": [],
@@ -220,8 +218,16 @@
    "master": null,
    "habit": [
     {
-     "value": "KA1",
-     "count": 20
+     "value": "EXP",
+     "count": 12
+    },
+    {
+     "value": "IMP",
+     "count": 4
+    },
+    {
+     "value": "XTR",
+     "count": 2
     }
    ]
   },
@@ -247,9 +253,9 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419420",
-    "SF419022",
-    "SF418284"
+    "SF419130",
+    "SF419129",
+    "SF418071"
    ],
    "note": "",
    "flags": [],
@@ -286,25 +292,30 @@
    "max_length": null,
    "value": "13.6 TAUTLINER",
    "model_value": "13.6 TAUTLINER",
-   "source": "mail",
-   "quote": "tautliner",
-   "quote_span": [
-    461,
-    470
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419130",
+    "SF419129",
+    "SF418071"
    ],
-   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "13.6 MEGA",
-     "count": 11
+     "value": "13.6 TAUTLINER",
+     "count": 17
     },
     {
-     "value": "13.6 TAUTLINER",
-     "count": 9
+     "value": "45FT BOX",
+     "count": 2
+    },
+    {
+     "value": "13.6 REEFER",
+     "count": 1
     }
    ]
   },
@@ -321,39 +332,39 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "NLVEN028",
-   "model_value": "NLVEN028",
+   "value": "BEGNT039",
+   "model_value": "BEGNT039",
    "source": "directory",
-   "quote": "Molenweg 199, 5928 PH Venlo",
+   "quote": "our plant in Ghent",
    "quote_span": [
-    296,
-    323
+    489,
+    507
    ],
    "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "NLVEN028",
-    "name": "Walvaart Bouwmaterialen Site Venlo",
-    "street": "Molenweg 199",
-    "postcode": "5928 PH",
-    "city": "Venlo",
-    "country": "NL",
+    "code": "BEGNT039",
+    "name": "Dorkamp Voeding",
+    "street": "Logistiekweg 8",
+    "postcode": "9041",
+    "city": "Gent",
+    "country": "BE",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "NLVEN028",
-     "count": 9
+     "value": "BEGNT039",
+     "count": 14
     },
     {
-     "value": "BEANR036",
-     "count": 6
+     "value": "GBLBA001",
+     "count": 3
     },
     {
-     "value": "BELGG010",
-     "count": 2
+     "value": "PLPOZ004",
+     "count": 1
     }
    ]
   },
@@ -370,13 +381,13 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-08",
-   "model_value": "2026-12-08",
+   "value": "2026-12-10",
+   "model_value": "2026-12-10",
    "source": "mail",
-   "quote": "08-12-26",
+   "quote": "10-12-26",
    "quote_span": [
-    339,
-    347
+    511,
+    519
    ],
    "past_orders": [],
    "note": "",
@@ -385,16 +396,16 @@
    "master": null,
    "habit": [
     {
-     "value": "2026-11-20",
-     "count": 3
-    },
-    {
-     "value": "2026-11-23",
+     "value": "2026-11-10",
      "count": 2
     },
     {
-     "value": "2026-11-16",
-     "count": 2
+     "value": "2026-11-30",
+     "count": 1
+    },
+    {
+     "value": "2026-11-25",
+     "count": 1
     }
    ]
   },
@@ -411,28 +422,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
-   "quote": "",
-   "quote_span": null,
+   "value": "10:00",
+   "model_value": "10:00",
+   "source": "mail",
+   "quote": "10:00",
+   "quote_span": [
+    525,
+    530
+   ],
    "past_orders": [],
-   "note": "The mail gives no load time and the customer's NLVEN028 loads have no consistent load time.",
+   "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
      "value": "10:00",
-     "count": 2
+     "count": 12
     },
     {
-     "value": "07:00",
-     "count": 2
+     "value": "13:00",
+     "count": 3
     },
     {
-     "value": "12:00",
-     "count": 2
+     "value": "09:00",
+     "count": 3
     }
    ]
   },
@@ -449,30 +463,31 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "RLS-594621",
-   "model_value": "RLS-594621",
-   "source": "mail",
-   "quote": "RLS-594621",
-   "quote_span": [
-    364,
-    374
+   "value": "DOR-4600852560",
+   "model_value": "DOR-4600852560",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419130",
+    "SF419129",
+    "SF418071"
    ],
-   "past_orders": [],
-   "note": "",
+   "note": "Desk writes this customer's outbound load reference as DOR- plus the order number.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "RLS-378567",
+     "value": "DOR-4600980642",
      "count": 1
     },
     {
-     "value": "RLS-371698",
+     "value": "DOR-4600795005",
      "count": 1
     },
     {
-     "value": "RLS-616542",
+     "value": "DOR-4600314088",
      "count": 1
     }
    ]
@@ -490,34 +505,39 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [],
-   "note": "The mail gives only the city Brussel; the sites directory has many Brussels sites and no street, site name or other identifier is given, so no single site code can be chosen.",
-   "flags": [
-    {
-     "code": "required_empty",
-     "message": "A mandatory field is empty.",
-     "level": "warn"
-    }
+   "value": "ESVLC009",
+   "model_value": "ESVLC009",
+   "source": "directory",
+   "quote": "VLC",
+   "quote_span": [
+    551,
+    554
    ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
    "edited": false,
-   "master": null,
+   "master": {
+    "code": "ESVLC009",
+    "name": "Mirar Almacenes",
+    "street": "Avenida de Europa 148",
+    "postcode": "46024",
+    "city": "Valencia",
+    "country": "ES",
+    "active": "Y"
+   },
    "habit": [
     {
-     "value": "NLVEN001",
-     "count": 6
+     "value": "FRURO013",
+     "count": 5
     },
     {
-     "value": "PLWRO014",
-     "count": 3
+     "value": "BEGNT039",
+     "count": 4
     },
     {
-     "value": "BECRL005",
-     "count": 2
+     "value": "ESBCN005",
+     "count": 4
     }
    ]
   },
@@ -534,30 +554,33 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-09",
-   "model_value": "2026-12-09",
-   "source": "mail",
-   "quote": "09-12-2026",
-   "quote_span": [
-    389,
-    399
-   ],
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
    "past_orders": [],
-   "note": "",
-   "flags": [],
+   "note": "Mail says delivery date to be agreed; no single delivery day is given.",
+   "flags": [
+    {
+     "code": "required_empty",
+     "message": "A mandatory field is empty.",
+     "level": "warn"
+    }
+   ],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "2026-11-23",
-     "count": 4
+     "value": "2026-10-14",
+     "count": 2
     },
     {
-     "value": "2026-11-25",
-     "count": 3
+     "value": "2026-09-23",
+     "count": 2
     },
     {
-     "value": "2026-12-01",
+     "value": "2026-09-18",
      "count": 2
     }
    ]
@@ -575,31 +598,32 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "13:00",
-   "model_value": "13:00",
-   "source": "mail",
-   "quote": "13u00",
-   "quote_span": [
-    416,
-    421
+   "value": "08:00",
+   "model_value": "08:00",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418071",
+    "SF417893",
+    "SF417122"
    ],
-   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "08:00",
+     "value": "07:00",
      "count": 5
     },
     {
-     "value": "06:00",
-     "count": 3
+     "value": "10:00",
+     "count": 5
     },
     {
-     "value": "09:00",
-     "count": 1
+     "value": "08:00",
+     "count": 4
     }
    ]
   },
@@ -616,13 +640,13 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "BL608208",
-   "model_value": "BL608208",
+   "value": "DN2131169",
+   "model_value": "DN2131169",
    "source": "mail",
-   "quote": "BL608208",
+   "quote": "DN2131169",
    "quote_span": [
-    438,
-    446
+    589,
+    598
    ],
    "past_orders": [],
    "note": "",
@@ -631,15 +655,15 @@
    "master": null,
    "habit": [
     {
-     "value": "PO-565914",
+     "value": "4600980642",
      "count": 1
     },
     {
-     "value": "PO-294703",
+     "value": "4600795005",
      "count": 1
     },
     {
-     "value": "BL116896",
+     "value": "4600435634",
      "count": 1
     }
    ]
@@ -651,35 +675,30 @@
    "group": "Goods",
    "required": true,
    "origin": "either",
-   "hint": "The goods, in the desk's own words for them.",
+   "hint": "The desk's own name for these goods, as this customer's past orders on the same lane write it, the newest name when it changed. A general word in the mail names the kind of goods, not the desk's name for them.",
    "values": [],
    "table": null,
    "min": null,
    "max": null,
    "max_length": 100,
-   "value": "PORCELAIN STONEWARE TILES",
-   "model_value": "PORCELAIN STONEWARE TILES",
+   "value": "CANNED TOMATOES",
+   "model_value": "CANNED TOMATOES",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF416306",
-    "SF409695",
-    "SF409547",
-    "SF417577"
+    "SF419130",
+    "SF419129",
+    "SF418071"
    ],
-   "note": "",
+   "note": "Mail's 'groceries' is general; the desk's name for this customer's goods is from history.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "MINERAL WOOL PANELS",
-     "count": 12
-    },
-    {
-     "value": "GYPSUM PLASTERBOARD",
-     "count": 8
+     "value": "CANNED TOMATOES",
+     "count": 20
     }
    ]
   },
@@ -705,16 +724,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "CONSTRUCT",
-   "model_value": "CONSTRUCT",
+   "value": "FOOD",
+   "model_value": "FOOD",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF416306",
-    "SF409695",
-    "SF409547",
-    "SF417577"
+    "SF419130",
+    "SF419129",
+    "SF418071"
    ],
    "note": "",
    "flags": [],
@@ -722,7 +740,7 @@
    "master": null,
    "habit": [
     {
-     "value": "CONSTRUCT",
+     "value": "FOOD",
      "count": 20
     }
    ]
@@ -757,9 +775,9 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF416306",
-    "SF409695",
-    "SF409547"
+    "SF419130",
+    "SF419129",
+    "SF418071"
    ],
    "note": "",
    "flags": [],
@@ -785,15 +803,15 @@
    "min": 1.0,
    "max": 999.0,
    "max_length": null,
-   "value": 24,
-   "model_value": 24,
+   "value": 26,
+   "model_value": 26,
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF416306",
-    "SF409695",
-    "SF409547"
+    "SF418071",
+    "SF417893",
+    "SF417122"
    ],
    "note": "",
    "flags": [],
@@ -801,15 +819,15 @@
    "master": null,
    "habit": [
     {
-     "value": "30",
-     "count": 7
+     "value": "26",
+     "count": 12
     },
     {
-     "value": "18",
-     "count": 5
+     "value": "20",
+     "count": 2
     },
     {
-     "value": "16",
+     "value": "25",
      "count": 2
     }
    ]
@@ -827,15 +845,15 @@
    "min": 1.0,
    "max": 40000.0,
    "max_length": null,
-   "value": 26000,
-   "model_value": 26000,
+   "value": 24720,
+   "model_value": 24720,
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF416306",
-    "SF409695",
-    "SF409547"
+    "SF418071",
+    "SF417893",
+    "SF417122"
    ],
    "note": "",
    "flags": [],
@@ -843,16 +861,16 @@
    "master": null,
    "habit": [
     {
-     "value": "6000",
-     "count": 8
-    },
-    {
-     "value": "20000",
-     "count": 3
-    },
-    {
      "value": "24000",
+     "count": 4
+    },
+    {
+     "value": "18000",
      "count": 2
+    },
+    {
+     "value": "24680",
+     "count": 1
     }
    ]
   },
@@ -875,9 +893,9 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF416306",
-    "SF409695",
-    "SF409547"
+    "SF419130",
+    "SF419129",
+    "SF418071"
    ],
    "note": "",
    "flags": [],
@@ -892,196 +910,147 @@
   }
  ],
  "evidence": {
-  "SF409547": {
-   "order_no": "SF409547",
-   "order_date": "2026-06-01",
-   "customer_code": "WALVACONVEN01",
-   "invoice_party_code": "WALVACONVEN01",
-   "customer_reference": "TR555233",
-   "office_code": "GNK",
-   "department_code": "KA1",
+  "SF417122": {
+   "order_no": "SF417122",
+   "order_date": "2026-10-20",
+   "customer_code": "DORKAFOOGNT01",
+   "invoice_party_code": "DORKAFOOGNT01",
+   "customer_reference": "4600184262",
+   "office_code": "GNT",
+   "department_code": "EXP",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "BEANR004",
-   "load_date": "2026-06-02",
-   "load_time": "13:00",
-   "load_reference": "PU448204",
-   "unload_site_code": "NLRTM025",
-   "unload_date": "2026-06-03",
-   "unload_time": "08:00",
-   "unload_reference": "TR555233",
-   "goods_description": "PORCELAIN STONEWARE TILES",
-   "product_group": "CONSTRUCT",
-   "package_type": "PLT",
-   "package_count": 24,
-   "gross_weight_kg": 26000,
-   "loading_meters": 13.6
-  },
-  "SF409695": {
-   "order_no": "SF409695",
-   "order_date": "2026-06-03",
-   "customer_code": "WALVACONVEN01",
-   "invoice_party_code": "WALVACONVEN01",
-   "customer_reference": "TR755284",
-   "office_code": "GNK",
-   "department_code": "KA1",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "BETOU005",
-   "load_date": "2026-06-05",
+   "load_site_code": "BEGNT039",
+   "load_date": "2026-10-26",
    "load_time": "10:00",
-   "load_reference": "RLS-813759",
-   "unload_site_code": "BEGEE006",
-   "unload_date": "2026-06-05",
+   "load_reference": "DOR-4600184262",
+   "unload_site_code": "ESBCN005",
+   "unload_date": "2026-10-29",
    "unload_time": "08:00",
-   "unload_reference": "TR755284",
-   "goods_description": "PORCELAIN STONEWARE TILES",
-   "product_group": "CONSTRUCT",
+   "unload_reference": "DN9882936",
+   "goods_description": "CANNED TOMATOES",
+   "product_group": "FOOD",
    "package_type": "PLT",
-   "package_count": 24,
-   "gross_weight_kg": 26000,
+   "package_count": 26,
+   "gross_weight_kg": 22570,
    "loading_meters": 13.6
   },
-  "SF416306": {
-   "order_no": "SF416306",
-   "order_date": "2026-10-05",
-   "customer_code": "WALVACONVEN01",
-   "invoice_party_code": "WALVACONVEN01",
-   "customer_reference": "TR454021",
-   "office_code": "GNK",
-   "department_code": "KA1",
+  "SF417893": {
+   "order_no": "SF417893",
+   "order_date": "2026-11-03",
+   "customer_code": "DORKAFOOGNT01",
+   "invoice_party_code": "DORKAFOOGNT01",
+   "customer_reference": "4600779979",
+   "office_code": "GNT",
+   "department_code": "EXP",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "NLVEN001",
-   "load_date": "2026-10-16",
-   "load_time": "13:00",
-   "load_reference": null,
-   "unload_site_code": "BELGG015",
-   "unload_date": "2026-10-19",
+   "load_site_code": "BEGNT039",
+   "load_date": "2026-11-11",
+   "load_time": "09:00",
+   "load_reference": "DOR-4600779979",
+   "unload_site_code": "ESBCN005",
+   "unload_date": "2026-11-16",
    "unload_time": "08:00",
-   "unload_reference": "BL485619",
-   "goods_description": "PORCELAIN STONEWARE TILES",
-   "product_group": "CONSTRUCT",
+   "unload_reference": "DN9628885",
+   "goods_description": "CANNED TOMATOES",
+   "product_group": "FOOD",
    "package_type": "PLT",
-   "package_count": 24,
-   "gross_weight_kg": 26000,
-   "loading_meters": 13.6
-  },
-  "SF417577": {
-   "order_no": "SF417577",
-   "order_date": "2026-10-27",
-   "customer_code": "WALVACONVEN01",
-   "invoice_party_code": "WALVACONVEN01",
-   "customer_reference": "TR192315",
-   "office_code": "GNK",
-   "department_code": "KA1",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "BEANR004",
-   "load_date": "2026-10-29",
-   "load_time": "13:00",
-   "load_reference": "PU390882",
-   "unload_site_code": "NLRTM025",
-   "unload_date": "2026-10-30",
-   "unload_time": "09:00",
-   "unload_reference": "TR192315",
-   "goods_description": "PORCELAIN STONEWARE TILES",
-   "product_group": "CONSTRUCT",
-   "package_type": "PLT",
-   "package_count": 24,
-   "gross_weight_kg": 26000,
-   "loading_meters": 13.6
-  },
-  "SF418284": {
-   "order_no": "SF418284",
-   "order_date": "2026-11-09",
-   "customer_code": "WALVACONVEN01",
-   "invoice_party_code": "WALVACONVEN01",
-   "customer_reference": "PO-881882",
-   "office_code": "GNK",
-   "department_code": "KA1",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "NLVEN028",
-   "load_date": "2026-11-09",
-   "load_time": "09:30",
-   "load_reference": "RLS-985412",
-   "unload_site_code": "PLWRO014",
-   "unload_date": "2026-11-11",
-   "unload_time": "08:00",
-   "unload_reference": "PO-881882",
-   "goods_description": "GYPSUM PLASTERBOARD",
-   "product_group": "CONSTRUCT",
-   "package_type": "PLT",
-   "package_count": 18,
-   "gross_weight_kg": 20000,
-   "loading_meters": 13.6
-  },
-  "SF419022": {
-   "order_no": "SF419022",
-   "order_date": "2026-11-20",
-   "customer_code": "WALVACONVEN01",
-   "invoice_party_code": "WALVACONVEN01",
-   "customer_reference": "PO-819872",
-   "office_code": "GNK",
-   "department_code": "KA1",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "NLVEN028",
-   "load_date": "2026-11-23",
-   "load_time": "07:00",
-   "load_reference": "RLS-719462",
-   "unload_site_code": "PLWRO014",
-   "unload_date": "2026-11-25",
-   "unload_time": "08:00",
-   "unload_reference": "PO-819872",
-   "goods_description": "GYPSUM PLASTERBOARD",
-   "product_group": "CONSTRUCT",
-   "package_type": "PLT",
-   "package_count": 16,
-   "gross_weight_kg": 20000,
-   "loading_meters": 13.6
-  },
-  "SF419420": {
-   "order_no": "SF419420",
-   "order_date": "2026-11-27",
-   "customer_code": "WALVACONVEN01",
-   "invoice_party_code": "WALVACONVEN01",
-   "customer_reference": "PO-565914",
-   "office_code": "GNK",
-   "department_code": "KA1",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "NLVEN028",
-   "load_date": "2026-12-02",
-   "load_time": "11:00",
-   "load_reference": "RLS-371698",
-   "unload_site_code": "DESTR005",
-   "unload_date": "2026-12-03",
-   "unload_time": "06:00",
-   "unload_reference": "PO-565914",
-   "goods_description": "GYPSUM PLASTERBOARD",
-   "product_group": "CONSTRUCT",
-   "package_type": "PLT",
-   "package_count": 18,
+   "package_count": 26,
    "gross_weight_kg": 24000,
+   "loading_meters": 13.6
+  },
+  "SF418071": {
+   "order_no": "SF418071",
+   "order_date": "2026-11-05",
+   "customer_code": "DORKAFOOGNT01",
+   "invoice_party_code": "DORKAFOOGNT01",
+   "customer_reference": "4600502826",
+   "office_code": "GNT",
+   "department_code": "EXP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "BEGNT039",
+   "load_date": "2026-11-10",
+   "load_time": "12:00",
+   "load_reference": "DOR-4600502826",
+   "unload_site_code": "ESBCN005",
+   "unload_date": "2026-11-13",
+   "unload_time": "08:00",
+   "unload_reference": "DN9065146",
+   "goods_description": "CANNED TOMATOES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 26,
+   "gross_weight_kg": 24720,
+   "loading_meters": 13.6
+  },
+  "SF419129": {
+   "order_no": "SF419129",
+   "order_date": "2026-11-24",
+   "customer_code": "DORKAFOOGNT01",
+   "invoice_party_code": "DORKAFOOGNT01",
+   "customer_reference": "4600795005",
+   "office_code": "GNT",
+   "department_code": "EXP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "BEGNT039",
+   "load_date": "2026-11-25",
+   "load_time": "10:00",
+   "load_reference": "DOR-4600795005",
+   "unload_site_code": "FRVAL004",
+   "unload_date": "2026-11-26",
+   "unload_time": null,
+   "unload_reference": "4600795005",
+   "goods_description": "CANNED TOMATOES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 22,
+   "gross_weight_kg": 20310,
+   "loading_meters": 13.6
+  },
+  "SF419130": {
+   "order_no": "SF419130",
+   "order_date": "2026-11-24",
+   "customer_code": "DORKAFOOGNT01",
+   "invoice_party_code": "DORKAFOOGNT01",
+   "customer_reference": "4600980642",
+   "office_code": "GNT",
+   "department_code": "EXP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "BEGNT039",
+   "load_date": "2026-11-30",
+   "load_time": "10:00",
+   "load_reference": "DOR-4600980642",
+   "unload_site_code": "FRURO013",
+   "unload_date": "2026-12-01",
+   "unload_time": "07:00",
+   "unload_reference": "4600980642",
+   "goods_description": "CANNED TOMATOES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 26,
+   "gross_weight_kg": 24680,
    "loading_meters": 13.6
   }
  },
  "usage": {
-  "prompt_tokens": 2094987,
-  "cached_tokens": 2094976,
-  "completion_tokens": 11517,
-  "reasoning_tokens": 10268,
-  "latency_ms": 229798,
-  "latency_s": 229.8,
-  "cost_usd": 0.026709,
-  "attempts": 2,
+  "prompt_tokens": 30620,
+  "cached_tokens": 12928,
+  "completion_tokens": 8801,
+  "reasoning_tokens": 7517,
+  "latency_ms": 67365,
+  "latency_s": 67.4,
+  "cost_usd": 0.006299,
+  "attempts": 1,
   "model": "subq-savant-1.4",
   "effort": "low",
-  "cache_key": "cd-d6c7ace792f75eee11441ec1839fa26b",
+  "cache_key": "cd-26343bf1d0959ae8787b2ea312a40e2a",
   "replayed": true,
-  "shared_by": 1
+  "shared_by": 1,
+  "history_rows": 316
  },
  "outputs": [
   "json",
@@ -1089,17 +1058,11 @@
   "tms-xml",
   "iftmin"
  ],
- "started_at": "2026-12-12T20:18:40.894756Z",
+ "started_at": "2026-12-14T10:13:47.533156Z",
  "approved_at": null,
  "rerun_note": null,
- "triage": {
-  "decision": "order",
-  "category": "transport_order",
-  "confidence": 0.9986697236696879,
-  "order_probability": 0.9991455775452778,
-  "reason": "Asks the forwarder to transport goods: a new order, a booking or a transport order, also when the details are in an attachment.",
-  "model": "subq-snap-1.3",
-  "latency_ms": 1198
- },
- "deliveries": []
+ "triage": null,
+ "deliveries": [],
+ "rule_alert": null,
+ "rulebook_id": 1
 }

@@ -1,0 +1,194 @@
+{
+  "order_no": "CD-DRAFT-36",
+  "profile": {
+    "name": "road-freight",
+    "version": 1
+  },
+  "created_at": "2026-12-14T10:13:50+00:00",
+  "values": {
+    "customer_code": "FONRIAUTCRL01",
+    "invoice_party_code": "FONRIAUTCRL01",
+    "customer_reference": "VK042269",
+    "office_code": "GNT",
+    "department_code": "KA1",
+    "load_indicator": "FTL",
+    "equipment_type": "13.6 TAUTLINER",
+    "load_site_code": "BEHSL002",
+    "load_date": "2026-12-15",
+    "load_time": "09:00",
+    "load_reference": "PK90558716",
+    "unload_site_code": "BELOM007",
+    "unload_date": "2026-12-15",
+    "unload_time": "07:00",
+    "unload_reference": null,
+    "goods_description": "PASSENGER CAR TYRES BIO",
+    "product_group": "AUTOMOTIVE",
+    "package_type": "PCS",
+    "package_count": 570,
+    "gross_weight_kg": 4750,
+    "loading_meters": 13.6
+  },
+  "master": {
+    "customer_code": {
+      "name": "Fonrive Automobile NV",
+      "street": "179 Avenue de la Logistique",
+      "postcode": "6041",
+      "city": "Charleroi",
+      "country": "BE"
+    },
+    "invoice_party_code": {
+      "name": "Fonrive Automobile NV",
+      "street": "179 Avenue de la Logistique",
+      "postcode": "6041",
+      "city": "Charleroi",
+      "country": "BE"
+    },
+    "load_site_code": {
+      "name": "Rijmans Warehousing",
+      "street": "Molenweg 229",
+      "postcode": "3500",
+      "city": "Hasselt",
+      "country": "BE"
+    },
+    "unload_site_code": {
+      "name": "Brenvliet Handelshuis",
+      "street": "Transportweg 99",
+      "postcode": "3920",
+      "city": "Lommel",
+      "country": "BE"
+    }
+  },
+  "provenance": {
+    "customer_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF415192"
+      ]
+    },
+    "invoice_party_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF415192"
+      ]
+    },
+    "customer_reference": {
+      "source": "mail",
+      "quote": "VK042269",
+      "past_orders": []
+    },
+    "office_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF415192"
+      ]
+    },
+    "department_code": {
+      "source": "notice",
+      "quote": "From 1 December 2026 Fonrive Automobile NV (Charleroi) and Kemlaar Coatings BV (Lommel) are key accounts. All their orders go to the Key accounts department from that day, whatever the direction.",
+      "past_orders": []
+    },
+    "load_indicator": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF415192"
+      ]
+    },
+    "equipment_type": {
+      "source": "mail",
+      "quote": "tautliner",
+      "past_orders": []
+    },
+    "load_site_code": {
+      "source": "directory",
+      "quote": "Molenweg 229",
+      "past_orders": []
+    },
+    "load_date": {
+      "source": "mail",
+      "quote": "15/12",
+      "past_orders": []
+    },
+    "load_time": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF415192"
+      ]
+    },
+    "load_reference": {
+      "source": "mail",
+      "quote": "PK90558716",
+      "past_orders": []
+    },
+    "unload_site_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF415192"
+      ]
+    },
+    "unload_date": {
+      "source": "mail",
+      "quote": "15/12",
+      "past_orders": []
+    },
+    "unload_time": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF415192"
+      ]
+    },
+    "unload_reference": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "goods_description": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF415192"
+      ]
+    },
+    "product_group": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF415192"
+      ]
+    },
+    "package_type": {
+      "source": "mail",
+      "quote": "stuks",
+      "past_orders": []
+    },
+    "package_count": {
+      "source": "mail",
+      "quote": "570",
+      "past_orders": []
+    },
+    "gross_weight_kg": {
+      "source": "mail",
+      "quote": "4.750 kg",
+      "past_orders": []
+    },
+    "loading_meters": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF415192"
+      ]
+    }
+  },
+  "mail": {
+    "sender": "Koen Verstraeten <koen.verstraeten@rijmans-warehousing.example>",
+    "subject": "Ladingen week 50",
+    "received_at": "2026-12-08T12:44:07+01:00",
+    "message_id": "<55a5dbb87bf939dc5ff3@rijmans-warehousing.example>"
+  }
+}

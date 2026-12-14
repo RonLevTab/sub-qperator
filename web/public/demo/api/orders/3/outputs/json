@@ -1,269 +1,203 @@
 {
-  "order_no": "CD-1001",
+  "order_no": "CD-DRAFT-3",
   "profile": {
     "name": "road-freight",
     "version": 1
   },
-  "created_at": "2026-12-12T20:18:41+00:00",
+  "created_at": "2026-12-14T10:13:52+00:00",
   "values": {
-    "customer_code": "DEKMECHEWAA01",
-    "invoice_party_code": "DEKMECHEWAA01",
-    "customer_reference": "2026666397",
-    "office_code": "ANR",
+    "customer_code": "DUINRFOOTIL01",
+    "invoice_party_code": "DUINRFOOTIL01",
+    "customer_reference": "TR684403",
+    "office_code": "GNK",
     "department_code": "XTR",
     "load_indicator": "FTL",
     "equipment_type": "13.6 TAUTLINER",
-    "load_site_code": "NLWAA010",
-    "load_date": "2026-12-03",
+    "load_site_code": "NLTIL009",
+    "load_date": "2026-12-07",
     "load_time": "07:00",
-    "load_reference": "RLS-943022",
-    "unload_site_code": "DEBRM003",
-    "unload_date": "2026-12-04",
-    "unload_time": "08:00",
-    "unload_reference": null,
-    "goods_description": "POWDER",
-    "product_group": "CHEMICALS",
-    "package_type": "BAG",
-    "package_count": 800,
-    "gross_weight_kg": 17540,
+    "load_reference": "TR684403",
+    "unload_site_code": "ESVLC009",
+    "unload_date": "2026-12-08",
+    "unload_time": null,
+    "unload_reference": "BL306194",
+    "goods_description": "CANNED TOMATOES",
+    "product_group": "FOOD",
+    "package_type": "PLT",
+    "package_count": 26,
+    "gross_weight_kg": 24000,
     "loading_meters": 13.6
   },
   "master": {
     "customer_code": {
-      "name": "Dekmere Coatings BV",
-      "street": "Industrieweg 63",
-      "postcode": "5145 PZ",
-      "city": "Waalwijk",
+      "name": "Duinrode Foods BV",
+      "street": "Kanaaldijk 163",
+      "postcode": "5048 AB",
+      "city": "Tilburg",
       "country": "NL"
     },
     "invoice_party_code": {
-      "name": "Dekmere Coatings BV",
-      "street": "Industrieweg 63",
-      "postcode": "5145 PZ",
-      "city": "Waalwijk",
+      "name": "Duinrode Foods BV",
+      "street": "Kanaaldijk 163",
+      "postcode": "5048 AB",
+      "city": "Tilburg",
       "country": "NL"
     },
     "load_site_code": {
-      "name": "Dekmere Coatings Fabriek Waalwijk",
-      "street": "Industrieweg 63",
-      "postcode": "5145 PZ",
-      "city": "Waalwijk",
+      "name": "Duinrode Foods",
+      "street": "Kanaaldijk 163",
+      "postcode": "5048 AB",
+      "city": "Tilburg",
       "country": "NL"
     },
     "unload_site_code": {
-      "name": "Lahnkamp Handels GmbH",
-      "street": "Hansestraße 114",
-      "postcode": "28197",
-      "city": "Bremen",
-      "country": "DE"
+      "name": "Mirar Almacenes",
+      "street": "Avenida de Europa 148",
+      "postcode": "46024",
+      "city": "Valencia",
+      "country": "ES"
     }
   },
   "provenance": {
     "customer_code": {
       "source": "directory",
-      "quote": "Dekmere Coatings BV",
+      "quote": "duinrode.example",
       "past_orders": []
     },
     "invoice_party_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418897",
-        "SF418660",
-        "SF416808",
-        "SF415690",
-        "SF413713",
-        "SF412301",
-        "SF411593",
-        "SF411175",
-        "SF410778",
-        "SF410705"
+        "SF418489",
+        "SF417291",
+        "SF416662"
       ]
     },
     "customer_reference": {
       "source": "mail",
-      "quote": "2026666397",
+      "quote": "TR684403",
       "past_orders": []
     },
     "office_code": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF418897",
-        "SF418660",
-        "SF416808",
-        "SF415690",
-        "SF413713",
-        "SF412301",
-        "SF411593",
-        "SF411175",
-        "SF410778",
-        "SF410705"
-      ]
+      "source": "notice",
+      "quote": "vanaf maandag 7 december 2026 neemt het kantoor in Genk alle klanten met zetel in Nederland over van Antwerpen.",
+      "past_orders": []
     },
     "department_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418897",
-        "SF418660",
-        "SF416808",
-        "SF415690",
-        "SF413713",
-        "SF412301",
-        "SF411593",
-        "SF411175",
-        "SF410778",
-        "SF410705"
+        "SF413174",
+        "SF403390"
       ]
     },
     "load_indicator": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418897",
-        "SF418660",
-        "SF416808",
-        "SF415690",
-        "SF413713",
-        "SF412301",
-        "SF411593",
-        "SF411175",
-        "SF410778",
-        "SF410705"
+        "SF413174",
+        "SF403390"
       ]
     },
     "equipment_type": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418897",
-        "SF418660",
-        "SF416808",
-        "SF415690",
-        "SF413713",
-        "SF412301",
-        "SF411593",
-        "SF411175",
-        "SF410778",
-        "SF410705"
+        "SF413174",
+        "SF403390"
       ]
     },
     "load_site_code": {
       "source": "directory",
-      "quote": "Industrieweg 63, 5145 PZ Waalwijk",
+      "quote": "Duinrode",
       "past_orders": []
     },
     "load_date": {
       "source": "mail",
-      "quote": "Thu 3 Dec",
+      "quote": "07-12-2026",
       "past_orders": []
     },
     "load_time": {
-      "source": "mail",
-      "quote": "07:00",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF403390",
+        "SF418489",
+        "SF415522"
+      ]
     },
     "load_reference": {
       "source": "mail",
-      "quote": "RLS-943022",
+      "quote": "TR684403",
       "past_orders": []
     },
     "unload_site_code": {
       "source": "directory",
-      "quote": "Lahnkamp Handels GmbH, Hansestraße 114, 28197 Bremen",
+      "quote": "VLC",
       "past_orders": []
     },
     "unload_date": {
       "source": "mail",
-      "quote": "04.12.2026",
+      "quote": "08-12-26",
       "past_orders": []
     },
     "unload_time": {
-      "source": "history",
+      "source": "empty",
       "quote": "",
-      "past_orders": [
-        "SF418660",
-        "SF416808",
-        "SF415690",
-        "SF413713",
-        "SF412301",
-        "SF411175",
-        "SF410778",
-        "SF410705"
-      ]
+      "past_orders": []
     },
     "unload_reference": {
+      "source": "mail",
+      "quote": "BL306194",
+      "past_orders": []
+    },
+    "goods_description": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418660",
-        "SF416808",
-        "SF415690",
-        "SF413713",
-        "SF412301",
-        "SF411175",
-        "SF410778",
-        "SF410705"
+        "SF413174",
+        "SF403390"
       ]
-    },
-    "goods_description": {
-      "source": "mail",
-      "quote": "powder",
-      "past_orders": []
     },
     "product_group": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418897",
-        "SF418660",
-        "SF416808",
-        "SF415690",
-        "SF413713",
-        "SF412301",
-        "SF411593",
-        "SF411175",
-        "SF410778",
-        "SF410705"
+        "SF413174",
+        "SF403390"
       ]
     },
     "package_type": {
       "source": "mail",
-      "quote": "sacks",
+      "quote": "pallets",
       "past_orders": []
     },
     "package_count": {
       "source": "mail",
-      "quote": "800",
+      "quote": "26",
       "past_orders": []
     },
     "gross_weight_kg": {
-      "source": "mail",
-      "quote": "17.540 kg",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF413174",
+        "SF403390"
+      ]
     },
     "loading_meters": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418897",
-        "SF418660",
-        "SF416808",
-        "SF415690",
-        "SF413713",
-        "SF412301",
-        "SF411593",
-        "SF411175",
-        "SF410778",
-        "SF410705"
+        "SF413174",
+        "SF403390"
       ]
     }
   },
   "mail": {
-    "sender": "Pieter Aerts <pieter.aerts@dekmere.example>",
-    "subject": "Booking 2026666397",
-    "received_at": "2026-12-01T11:04:11+01:00",
-    "message_id": "<0ab33653cdaafba12d1b@dekmere.example>"
+    "sender": "Inge Bakker <inge.bakker@duinrode.example>",
+    "subject": "Boeking TR684403",
+    "received_at": "2026-12-04T12:41:39+01:00",
+    "message_id": "<fc34e48a85907dfe8d57@duinrode.example>"
   }
 }

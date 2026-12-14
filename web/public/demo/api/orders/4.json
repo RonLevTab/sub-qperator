@@ -1,33 +1,57 @@
 {
  "id": 4,
  "order_index": 0,
- "order_count": 1,
- "label": "",
- "mail_summary": "",
+ "order_count": 5,
+ "label": "Order 1: 95356812",
+ "mail_summary": "5 transport orders from Adani Polimeri S.p.A., loading at Novara on 08-11 December 2026.",
  "siblings": [
   {
    "id": 4,
    "order_index": 0,
    "status": "review",
-   "label": ""
+   "label": "Order 1: 95356812"
+  },
+  {
+   "id": 15,
+   "order_index": 1,
+   "status": "review",
+   "label": "Order 2: VK171830"
+  },
+  {
+   "id": 16,
+   "order_index": 2,
+   "status": "review",
+   "label": "Order 3: 36611927"
+  },
+  {
+   "id": 17,
+   "order_index": 3,
+   "status": "review",
+   "label": "Order 4: 76971597"
+  },
+  {
+   "id": 18,
+   "order_index": 4,
+   "status": "review",
+   "label": "Order 5: VK949288"
   }
  ],
  "status": "review",
  "status_reason": null,
  "order_no": null,
- "summary": "",
- "customer_name": "Ederhagen Keramik GmbH",
+ "summary": "5 transport orders from Adani Polimeri S.p.A., loading at Novara on 08-11 December 2026.",
+ "customer_name": "Adani Polimeri S.p.A.",
  "error": null,
  "mail": {
-  "id": "7e2593d4f1767187",
-  "sender": "Katrin Klein <katrin.klein@ederhagen.example>",
+  "id": "4942377141f5be53",
+  "sender": "Elena Costa <elena.costa@adani-polimeri.example>",
   "to": [
    "Scheldt Forwarding <orders@scheldt-forwarding.example>"
   ],
   "cc": [],
-  "subject": "Re: LKW benötigt",
-  "received_at": "2026-12-01T11:50:42+01:00",
-  "text": "From: Katrin Klein <katrin.klein@ederhagen.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-01T11:50:42+01:00\nSubject: Re: LKW benötigt\n\nNoch eine Ladung für euch:\n\nBuchungsanfrage\n\nBeladeort:      MEL\nLadedatum:      02.12.2026\nBeladung ab:    07:00 Uhr\nEntladestelle:  Steinfeld Großhandel, Zum Güterbahnhof 44, 20457 Hamburg\nEntladedatum:   03.12.2026\nAnlieferung ab: 13 Uhr\nLieferschein:   LS728262\nProdukt:        Baustoffe\nPackstücke:     26 Europaletten\nGewicht:        26 t\nFTL/LTL:        FTL\nBestellnummer:  PO-119709\n\nGruß\nKatrin Klein\n\nAm Montag, 30. November 2026 17:36 schrieb Katrin Klein <katrin.klein@ederhagen.example>:\n> Hallo,\n>\n> Beladung bei Duisburg am 01.12.2026. Lieferung an Lille.\n> Es handelt sich um 5.890 kg.\n> Bitte unsere Bestellnummer PO-984411 angeben.\n> Besten Dank für die Unterstützung.\n>\n> Katrin",
+  "subject": "Carichi settimana 50",
+  "received_at": "2026-12-04T14:53:14+01:00",
+  "text": "From: Elena Costa <elena.costa@adani-polimeri.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-04T14:53:14+01:00\nSubject: Carichi settimana 50\n\nSalve,\n\nDi seguito il nostro piano carichi per la settimana 50:\n\nN. ordine | Data di ritiro | Carico dalle | Luogo di carico                  | Destinatario                                          | Rif. consegna | Imballo    | Peso lordo | Metri di carico\n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n95356812  | 08/12/2026     | 10:00        | Via del Lavoro 203, 28100 Novara | DLC                                                   | DN4121681     | 800 sacchi | 19.730 kg  | 13,6 lm\nVK171830  | 10/12/2026     | 07:30        | Via del Lavoro 203, 28100 Novara | Zwalmere Bouwcenter, Westkaai 184, 2018 Anversa       |               | 20 pallet  | 21.210 kg  | 13,6 lm\n36611927  | 10/12/2026     | 08:00        | Via del Lavoro 203, 28100 Novara | Heirbaut Handelshuis NV, Distributieweg 71, 9042 Gent | DN7252668     | 800 sacchi | 19.850 kg  | 13,6 lm\n76971597  | 11/12/2026     | 08:30        | Via del Lavoro 203, 28100 Novara | Zwalmere Bouwcenter, Westkaai 184, 2018 Anversa       |               | 20 pallet  | 20.770 kg  | 13,6 lm\nVK949288  | 11/12/2026     | 10:30        | Via del Lavoro 203, 28100 Novara | Heirbaut Handelshuis NV, Distributieweg 71, 9042 Gent | DN9841281     | 800 sacchi | 19.310 kg  | 13,6 lm\n\nGrazie per la programmazione.\n\nCordiali saluti,\nElena Costa\nResponsabile supply chain\nAdani Polimeri S.p.A.\nVia del Lavoro 203\n28100 Novara\nItalia\nTelefono +39 0321 5421946",
   "attachments": []
  },
  "fields": [
@@ -44,30 +68,30 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "EDERHCONHAM01",
-   "model_value": "EDERHCONHAM01",
+   "value": "ADANICHENVR01",
+   "model_value": "ADANICHENVR01",
    "source": "directory",
-   "quote": "ederhagen.example",
+   "quote": "adani-polimeri.example",
    "quote_span": [
-    33,
-    50
+    31,
+    53
    ],
    "past_orders": [],
-   "note": "",
+   "note": "Sender domain matches Adani Polimeri S.p.A.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "EDERHCONHAM01",
-    "name": "Ederhagen Keramik GmbH",
-    "email_domain": "ederhagen.example",
-    "street": "Am Kanal 153",
-    "postcode": "20457",
-    "city": "Hamburg",
-    "country": "DE"
+    "code": "ADANICHENVR01",
+    "name": "Adani Polimeri S.p.A.",
+    "email_domain": "adani-polimeri.example",
+    "street": "Via del Lavoro 203",
+    "postcode": "28100",
+    "city": "Novara",
+    "country": "IT"
    },
    "habit": [
     {
-     "value": "EDERHCONHAM01",
+     "value": "ADANICHENVR01",
      "count": 20
     }
    ]
@@ -85,30 +109,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "EDERHCONHAM01",
-   "model_value": "EDERHCONHAM01",
+   "value": "ADANICHENVR01",
+   "model_value": "ADANICHENVR01",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419451",
-    "SF419450"
+    "SF419424",
+    "SF419102",
+    "SF419025"
    ],
-   "note": "",
+   "note": "Adani Polimeri orders are invoiced to the customer itself; the holding-company notice starts only on 2027-01-01.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "EDERHCONHAM01",
-    "name": "Ederhagen Keramik GmbH",
-    "email_domain": "ederhagen.example",
-    "street": "Am Kanal 153",
-    "postcode": "20457",
-    "city": "Hamburg",
-    "country": "DE"
+    "code": "ADANICHENVR01",
+    "name": "Adani Polimeri S.p.A.",
+    "email_domain": "adani-polimeri.example",
+    "street": "Via del Lavoro 203",
+    "postcode": "28100",
+    "city": "Novara",
+    "country": "IT"
    },
    "habit": [
     {
-     "value": "EDERHCONHAM01",
+     "value": "ADANICHENVR01",
      "count": 20
     }
    ]
@@ -126,13 +151,13 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "PO-119709",
-   "model_value": "PO-119709",
+   "value": "95356812",
+   "model_value": "95356812",
    "source": "mail",
-   "quote": "PO-119709",
+   "quote": "95356812",
    "quote_span": [
-    551,
-    560
+    628,
+    636
    ],
    "past_orders": [],
    "note": "",
@@ -141,15 +166,15 @@
    "master": null,
    "habit": [
     {
-     "value": "PO-984411",
+     "value": "70139922",
      "count": 1
     },
     {
-     "value": "PO-917833",
+     "value": "00259777",
      "count": 1
     },
     {
-     "value": "PO-956590",
+     "value": "VK690413",
      "count": 1
     }
    ]
@@ -167,14 +192,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "GNK",
-   "model_value": "GNK",
+   "value": "ANR",
+   "model_value": "ANR",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419451",
-    "SF419450"
+    "SF419424",
+    "SF419102",
+    "SF419025"
    ],
    "note": "",
    "flags": [],
@@ -182,7 +208,7 @@
    "master": null,
    "habit": [
     {
-     "value": "GNK",
+     "value": "ANR",
      "count": 20
     }
    ]
@@ -200,23 +226,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "KA1",
-   "model_value": "KA1",
+   "value": "XTR",
+   "model_value": "XTR",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419451",
-    "SF419450"
+    "SF419025",
+    "SF402382"
    ],
-   "note": "",
+   "note": "Load in Italy, unload in the Netherlands: cross-trade.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "KA1",
-     "count": 20
+     "value": "IMP",
+     "count": 11
+    },
+    {
+     "value": "XTR",
+     "count": 8
+    },
+    {
+     "value": "EXP",
+     "count": 1
     }
    ]
   },
@@ -238,13 +272,14 @@
    "max_length": null,
    "value": "FTL",
    "model_value": "FTL",
-   "source": "mail",
-   "quote": "FTL",
-   "quote_span": [
-    515,
-    518
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419424",
+    "SF419102",
+    "SF419025"
    ],
-   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
@@ -252,11 +287,7 @@
    "habit": [
     {
      "value": "FTL",
-     "count": 18
-    },
-    {
-     "value": "LTL",
-     "count": 2
+     "count": 20
     }
    ]
   },
@@ -288,21 +319,18 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419450",
-    "SF419374"
+    "SF419025",
+    "SF402382",
+    "SF419424"
    ],
-   "note": "",
+   "note": "No equipment notice applies to these sites on the load day.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
      "value": "13.6 TAUTLINER",
-     "count": 16
-    },
-    {
-     "value": "13.6 MEGA",
-     "count": 4
+     "count": 20
     }
    ]
   },
@@ -319,34 +347,35 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [],
-   "note": "The mail's loading place 'MEL' is not a site code or site name in the sites directory, and the history does not settle a single load site for this customer and goods.",
-   "flags": [
-    {
-     "code": "required_empty",
-     "message": "A mandatory field is empty.",
-     "level": "warn"
-    }
+   "value": "ITNVR015",
+   "model_value": "ITNVR015",
+   "source": "directory",
+   "quote": "Via del Lavoro 203, 28100 Novara",
+   "quote_span": [
+    672,
+    704
    ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
    "edited": false,
-   "master": null,
+   "master": {
+    "code": "ITNVR015",
+    "name": "Adani Polimeri",
+    "street": "Via del Lavoro 203",
+    "postcode": "28100",
+    "city": "Novara",
+    "country": "IT",
+    "active": "Y"
+   },
    "habit": [
     {
-     "value": "DEHAM027",
-     "count": 7
+     "value": "ITNVR015",
+     "count": 19
     },
     {
-     "value": "DEDUI032",
-     "count": 5
-    },
-    {
-     "value": "DEKRE012",
-     "count": 4
+     "value": "BEANR015",
+     "count": 1
     }
    ]
   },
@@ -363,13 +392,13 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-02",
-   "model_value": "2026-12-02",
+   "value": "2026-12-08",
+   "model_value": "2026-12-08",
    "source": "mail",
-   "quote": "02.12.2026",
+   "quote": "08/12/2026",
    "quote_span": [
-    251,
-    261
+    640,
+    650
    ],
    "past_orders": [],
    "note": "",
@@ -378,16 +407,16 @@
    "master": null,
    "habit": [
     {
-     "value": "2026-11-27",
-     "count": 6
+     "value": "2026-10-01",
+     "count": 2
+    },
+    {
+     "value": "2026-06-19",
+     "count": 2
     },
     {
      "value": "2026-12-01",
-     "count": 4
-    },
-    {
-     "value": "2026-11-30",
-     "count": 4
+     "count": 1
     }
    ]
   },
@@ -404,13 +433,13 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "07:00",
-   "model_value": "07:00",
+   "value": "10:00",
+   "model_value": "10:00",
    "source": "mail",
-   "quote": "07:00 Uhr",
+   "quote": "10:00",
    "quote_span": [
-    278,
-    287
+    657,
+    662
    ],
    "past_orders": [],
    "note": "",
@@ -419,16 +448,16 @@
    "master": null,
    "habit": [
     {
+     "value": "10:00",
+     "count": 2
+    },
+    {
      "value": "13:00",
-     "count": 6
+     "count": 2
     },
     {
      "value": "07:30",
-     "count": 4
-    },
-    {
-     "value": "12:00",
-     "count": 2
+     "count": 1
     }
    ]
   },
@@ -445,33 +474,32 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "PO-119709",
-   "model_value": "PO-119709",
-   "source": "mail",
-   "quote": "PO-119709",
-   "quote_span": [
-    551,
-    560
+   "value": null,
+   "model_value": null,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419025",
+    "SF419102",
+    "SF419424"
    ],
-   "past_orders": [],
-   "note": "",
-   "flags": [],
+   "note": "Adani orders are keyed without a load reference.",
+   "flags": [
+    {
+     "code": "empty_with_source",
+     "message": "Empty, though the source says history.",
+     "level": "info"
+    },
+    {
+     "code": "required_empty",
+     "message": "A mandatory field is empty.",
+     "level": "warn"
+    }
+   ],
    "edited": false,
    "master": null,
-   "habit": [
-    {
-     "value": "PO-984411",
-     "count": 1
-    },
-    {
-     "value": "PO-917833",
-     "count": 1
-    },
-    {
-     "value": "PK93530265",
-     "count": 1
-    }
-   ]
+   "habit": []
   },
   {
    "key": "unload_site_code",
@@ -486,39 +514,39 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "DEHAM011",
-   "model_value": "DEHAM011",
+   "value": "NLTIL007",
+   "model_value": "NLTIL007",
    "source": "directory",
-   "quote": "Steinfeld Großhandel",
+   "quote": "DLC",
    "quote_span": [
-    304,
-    324
+    707,
+    710
    ],
    "past_orders": [],
-   "note": "",
+   "note": "DLC = Demerbrug Logistiek Centrum, Tilburg.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "DEHAM011",
-    "name": "Steinfeld Großhandel",
-    "street": "Zum Güterbahnhof 44",
-    "postcode": "20457",
-    "city": "Hamburg",
-    "country": "DE",
+    "code": "NLTIL007",
+    "name": "Demerbrug Logistiek Centrum",
+    "street": "Noorderlaan 190",
+    "postcode": "5048 AB",
+    "city": "Tilburg",
+    "country": "NL",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "BEKAL007",
+     "value": "GBFXT008",
      "count": 4
     },
     {
-     "value": "FRLIL014",
-     "count": 3
+     "value": "BEZWD004",
+     "count": 4
     },
     {
-     "value": "DEFRA001",
-     "count": 2
+     "value": "BEANR045",
+     "count": 3
     }
    ]
   },
@@ -535,31 +563,34 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-03",
-   "model_value": "2026-12-03",
-   "source": "mail",
-   "quote": "03.12.2026",
-   "quote_span": [
-    377,
-    387
-   ],
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
    "past_orders": [],
-   "note": "",
-   "flags": [],
+   "note": "The mail gives no delivery date.",
+   "flags": [
+    {
+     "code": "required_empty",
+     "message": "A mandatory field is empty.",
+     "level": "warn"
+    }
+   ],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "2026-11-30",
-     "count": 6
+     "value": "2026-10-05",
+     "count": 2
     },
     {
-     "value": "2026-12-02",
-     "count": 4
+     "value": "2026-06-22",
+     "count": 2
     },
     {
-     "value": "2026-12-03",
-     "count": 3
+     "value": "2026-12-04",
+     "count": 1
     }
    ]
   },
@@ -576,30 +607,30 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "13:00",
-   "model_value": "13:00",
-   "source": "mail",
-   "quote": "13 Uhr",
-   "quote_span": [
-    404,
-    410
+   "value": "07:00",
+   "model_value": "07:00",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419025",
+    "SF402382"
    ],
-   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "08:00",
-     "count": 7
-    },
-    {
      "value": "09:00",
-     "count": 3
+     "count": 2
     },
     {
      "value": "07:00",
+     "count": 2
+    },
+    {
+     "value": "08:30",
      "count": 2
     }
    ]
@@ -617,13 +648,13 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "LS728262",
-   "model_value": "LS728262",
+   "value": "DN4121681",
+   "model_value": "DN4121681",
    "source": "mail",
-   "quote": "LS728262",
+   "quote": "DN4121681",
    "quote_span": [
-    427,
-    435
+    763,
+    772
    ],
    "past_orders": [],
    "note": "",
@@ -632,15 +663,15 @@
    "master": null,
    "habit": [
     {
-     "value": "LS135024",
+     "value": "70139922",
      "count": 1
     },
     {
-     "value": "LS715859",
+     "value": "00259777",
      "count": 1
     },
     {
-     "value": "LS577046",
+     "value": "DN2023710",
      "count": 1
     }
    ]
@@ -652,37 +683,34 @@
    "group": "Goods",
    "required": true,
    "origin": "either",
-   "hint": "The goods, in the desk's own words for them.",
+   "hint": "The desk's own name for these goods, as this customer's past orders on the same lane write it, the newest name when it changed. A general word in the mail names the kind of goods, not the desk's name for them.",
    "values": [],
    "table": null,
    "min": null,
    "max": null,
    "max_length": 100,
-   "value": "BUILDING MATERIALS",
-   "model_value": "BUILDING MATERIALS",
-   "source": "mail",
-   "quote": "Baustoffe",
-   "quote_span": [
-    452,
-    461
+   "value": "IRON OXIDE PIGMENT",
+   "model_value": "IRON OXIDE PIGMENT",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419025",
+    "SF402382",
+    "SF419424"
    ],
-   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "CEMENT CEM II IN BAGS",
-     "count": 8
+     "value": "IRON OXIDE PIGMENT",
+     "count": 19
     },
     {
-     "value": "PORCELAIN STONEWARE TILES",
-     "count": 6
-    },
-    {
-     "value": "MINERAL WOOL PANELS",
-     "count": 4
+     "value": "CAUSTIC SODA 50%",
+     "count": 1
     }
    ]
   },
@@ -708,22 +736,23 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "CONSTRUCT",
-   "model_value": "CONSTRUCT",
-   "source": "mail",
-   "quote": "Baustoffe",
-   "quote_span": [
-    452,
-    461
+   "value": "CHEMICALS",
+   "model_value": "CHEMICALS",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419025",
+    "SF402382",
+    "SF419424"
    ],
-   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "CONSTRUCT",
+     "value": "CHEMICALS",
      "count": 20
     }
    ]
@@ -752,13 +781,13 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "PLT",
-   "model_value": "PLT",
+   "value": "BAG",
+   "model_value": "BAG",
    "source": "mail",
-   "quote": "Europaletten",
+   "quote": "sacchi",
    "quote_span": [
-    481,
-    493
+    783,
+    789
    ],
    "past_orders": [],
    "note": "",
@@ -767,8 +796,16 @@
    "master": null,
    "habit": [
     {
+     "value": "BAG",
+     "count": 16
+    },
+    {
      "value": "PLT",
-     "count": 20
+     "count": 3
+    },
+    {
+     "value": "IBC",
+     "count": 1
     }
    ]
   },
@@ -785,13 +822,13 @@
    "min": 1.0,
    "max": 999.0,
    "max_length": null,
-   "value": 26,
-   "model_value": 26,
+   "value": 800,
+   "model_value": 800,
    "source": "mail",
-   "quote": "26",
+   "quote": "800",
    "quote_span": [
-    119,
-    121
+    779,
+    782
    ],
    "past_orders": [],
    "note": "",
@@ -800,16 +837,16 @@
    "master": null,
    "habit": [
     {
-     "value": "26",
-     "count": 7
+     "value": "800",
+     "count": 14
     },
     {
-     "value": "24",
-     "count": 5
-    },
-    {
-     "value": "30",
+     "value": "20",
      "count": 3
+    },
+    {
+     "value": "377",
+     "count": 1
     }
    ]
   },
@@ -826,13 +863,13 @@
    "min": 1.0,
    "max": 40000.0,
    "max_length": null,
-   "value": 26000,
-   "model_value": 26000,
+   "value": 19730,
+   "model_value": 19730,
    "source": "mail",
-   "quote": "26 t",
+   "quote": "19.730 kg",
    "quote_span": [
-    510,
-    514
+    792,
+    801
    ],
    "past_orders": [],
    "note": "",
@@ -841,16 +878,16 @@
    "master": null,
    "habit": [
     {
-     "value": "26000",
-     "count": 7
+     "value": "20000",
+     "count": 12
     },
     {
-     "value": "6000",
-     "count": 3
+     "value": "9420",
+     "count": 1
     },
     {
-     "value": "23000",
-     "count": 2
+     "value": "19300",
+     "count": 1
     }
    ]
   },
@@ -869,13 +906,13 @@
    "max_length": null,
    "value": 13.6,
    "model_value": 13.6,
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF419450",
-    "SF419374"
+   "source": "mail",
+   "quote": "13,6 lm",
+   "quote_span": [
+    805,
+    812
    ],
+   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
@@ -889,96 +926,122 @@
   }
  ],
  "evidence": {
-  "SF419374": {
-   "order_no": "SF419374",
-   "order_date": "2026-11-27",
-   "customer_code": "EDERHCONHAM01",
-   "invoice_party_code": "EDERHCONHAM01",
-   "customer_reference": "PO-956590",
-   "office_code": "GNK",
-   "department_code": "KA1",
+  "SF402382": {
+   "order_no": "SF402382",
+   "order_date": "2026-01-23",
+   "customer_code": "ADANICHENVR01",
+   "invoice_party_code": "ADANICHENVR01",
+   "customer_reference": "07450579",
+   "office_code": "ANR",
+   "department_code": "XTR",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "BEBRU003",
-   "load_date": "2026-11-27",
+   "load_site_code": "ITNVR015",
+   "load_date": "2026-01-23",
    "load_time": null,
-   "load_reference": "PK93530265",
-   "unload_site_code": "DEFRA001",
-   "unload_date": "2026-11-30",
-   "unload_time": null,
-   "unload_reference": null,
-   "goods_description": "CEMENT CEM II IN BAGS",
-   "product_group": "CONSTRUCT",
-   "package_type": "PLT",
-   "package_count": 26,
-   "gross_weight_kg": 26000,
-   "loading_meters": 13.6
-  },
-  "SF419450": {
-   "order_no": "SF419450",
-   "order_date": "2026-11-30",
-   "customer_code": "EDERHCONHAM01",
-   "invoice_party_code": "EDERHCONHAM01",
-   "customer_reference": "PO-917833",
-   "office_code": "GNK",
-   "department_code": "KA1",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "DEKRE012",
-   "load_date": "2026-12-04",
-   "load_time": null,
-   "load_reference": "PO-917833",
-   "unload_site_code": "BEKAL007",
-   "unload_date": "2026-12-07",
-   "unload_time": "08:00",
-   "unload_reference": null,
-   "goods_description": "PORCELAIN STONEWARE TILES",
-   "product_group": "CONSTRUCT",
-   "package_type": "PLT",
-   "package_count": 24,
-   "gross_weight_kg": 21870,
-   "loading_meters": 13.6
-  },
-  "SF419451": {
-   "order_no": "SF419451",
-   "order_date": "2026-11-30",
-   "customer_code": "EDERHCONHAM01",
-   "invoice_party_code": "EDERHCONHAM01",
-   "customer_reference": "PO-984411",
-   "office_code": "GNK",
-   "department_code": "KA1",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 MEGA",
-   "load_site_code": "DEDUI032",
-   "load_date": "2026-12-01",
-   "load_time": "07:30",
-   "load_reference": "PO-984411",
-   "unload_site_code": "FRLIL014",
-   "unload_date": "2026-12-02",
+   "load_reference": null,
+   "unload_site_code": "NLTIL007",
+   "unload_date": "2026-01-26",
    "unload_time": "07:00",
-   "unload_reference": "LS135024",
-   "goods_description": "MINERAL WOOL PANELS",
-   "product_group": "CONSTRUCT",
+   "unload_reference": "07450579",
+   "goods_description": "IRON OXIDE PIGMENT",
+   "product_group": "CHEMICALS",
+   "package_type": "BAG",
+   "package_count": 800,
+   "gross_weight_kg": 20000,
+   "loading_meters": 13.6
+  },
+  "SF419025": {
+   "order_no": "SF419025",
+   "order_date": "2026-11-23",
+   "customer_code": "ADANICHENVR01",
+   "invoice_party_code": "ADANICHENVR01",
+   "customer_reference": "00259777",
+   "office_code": "ANR",
+   "department_code": "XTR",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITNVR015",
+   "load_date": "2026-11-26",
+   "load_time": null,
+   "load_reference": null,
+   "unload_site_code": "NLTIL007",
+   "unload_date": "2026-11-30",
+   "unload_time": "07:00",
+   "unload_reference": "00259777",
+   "goods_description": "IRON OXIDE PIGMENT",
+   "product_group": "CHEMICALS",
+   "package_type": "BAG",
+   "package_count": 377,
+   "gross_weight_kg": 9420,
+   "loading_meters": 13.6
+  },
+  "SF419102": {
+   "order_no": "SF419102",
+   "order_date": "2026-11-24",
+   "customer_code": "ADANICHENVR01",
+   "invoice_party_code": "ADANICHENVR01",
+   "customer_reference": "70139922",
+   "office_code": "ANR",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITNVR015",
+   "load_date": "2026-11-24",
+   "load_time": null,
+   "load_reference": null,
+   "unload_site_code": "BEANR045",
+   "unload_date": "2026-11-27",
+   "unload_time": null,
+   "unload_reference": "70139922",
+   "goods_description": "IRON OXIDE PIGMENT",
+   "product_group": "CHEMICALS",
    "package_type": "PLT",
-   "package_count": 30,
-   "gross_weight_kg": 5890,
+   "package_count": 20,
+   "gross_weight_kg": 20000,
+   "loading_meters": 13.6
+  },
+  "SF419424": {
+   "order_no": "SF419424",
+   "order_date": "2026-11-30",
+   "customer_code": "ADANICHENVR01",
+   "invoice_party_code": "ADANICHENVR01",
+   "customer_reference": null,
+   "office_code": "ANR",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITNVR015",
+   "load_date": "2026-12-01",
+   "load_time": "10:00",
+   "load_reference": null,
+   "unload_site_code": "BEANR016",
+   "unload_date": "2026-12-04",
+   "unload_time": "09:00",
+   "unload_reference": null,
+   "goods_description": "IRON OXIDE PIGMENT",
+   "product_group": "CHEMICALS",
+   "package_type": "BAG",
+   "package_count": 800,
+   "gross_weight_kg": 20000,
    "loading_meters": 13.6
   }
  },
  "usage": {
-  "prompt_tokens": 2094478,
-  "cached_tokens": 2068096,
-  "completion_tokens": 10707,
-  "reasoning_tokens": 9612,
-  "latency_ms": 143704,
-  "latency_s": 143.7,
-  "cost_usd": 0.028673,
-  "attempts": 1,
+  "prompt_tokens": 61932,
+  "cached_tokens": 61696,
+  "completion_tokens": 32870,
+  "reasoning_tokens": 23079,
+  "latency_ms": 1839555,
+  "latency_s": 1839.6,
+  "cost_usd": 0.017076,
+  "attempts": 3,
   "model": "subq-savant-1.4",
   "effort": "low",
-  "cache_key": "cd-d6c7ace792f75eee11441ec1839fa26b",
+  "cache_key": "cd-e60113328f8c1651627c5059b5f225f6",
   "replayed": true,
-  "shared_by": 1
+  "shared_by": 5,
+  "history_rows": 311
  },
  "outputs": [
   "json",
@@ -986,17 +1049,11 @@
   "tms-xml",
   "iftmin"
  ],
- "started_at": "2026-12-12T20:18:40.029654Z",
+ "started_at": "2026-12-14T10:13:42.849122Z",
  "approved_at": null,
  "rerun_note": null,
- "triage": {
-  "decision": "order",
-  "category": "transport_order",
-  "confidence": 0.9970915416876475,
-  "order_probability": 0.997901139606256,
-  "reason": "Asks the forwarder to transport goods: a new order, a booking or a transport order, also when the details are in an attachment.",
-  "model": "subq-snap-1.3",
-  "latency_ms": 620
- },
- "deliveries": []
+ "triage": null,
+ "deliveries": [],
+ "rule_alert": null,
+ "rulebook_id": 1
 }

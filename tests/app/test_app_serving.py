@@ -14,9 +14,9 @@ from fastapi.testclient import TestClient
 from qperator.app.main import build_services, create_app
 from qperator.app.replay import import_replays
 from qperator.app.services.export import export_static
-from qperator.app.services.seed import DEMO_MAILS, demo_mails
+from qperator.app.services.seed import DEMO_MAILS, demo_mails, demo_notices
 from qperator.app.shared.config import ROOT, Config
-from qperator.types import Profile
+from qperator.types import Profile, Rule, Rulebook
 
 
 def test_a_demo_start_copies_the_desk_and_queues_its_mails_once(tmp_path: Path, fake: FakeClient):
@@ -37,8 +37,8 @@ def test_a_demo_start_copies_the_desk_and_queues_its_mails_once(tmp_path: Path, 
     assert again.queue.search(status=None, q=None, limit=10, offset=0).total == 2
 
 
-def test_the_demo_desk_is_desk_v2_unless_the_environment_names_another(tmp_path: Path, monkeypatch):
-    assert Config.from_env(tmp_path).demo_folder == ROOT / "data" / "desk-v2"
+def test_the_demo_desk_is_desk_v2r_unless_the_environment_names_another(tmp_path: Path, monkeypatch):
+    assert Config.from_env(tmp_path).demo_folder == ROOT / "data" / "desk-v2r"
     monkeypatch.setenv("QPERATOR_DEMO_DESK", "desk-v1")
     assert Config.from_env(tmp_path).demo_folder == ROOT / "data" / "desk-v1"
 
@@ -65,6 +65,7 @@ def test_the_static_demo_of_desk_v2_reads_from_recordings_with_no_key(tmp_path: 
         record = {"mail_id": name, "reading": {"raw": json.dumps(answer(profile)), "error": None}}
         (run / f"{name}.json").write_text(json.dumps(record), encoding="utf-8")
     assert import_replays(run, dev, config.replays).written == 2
+    write_notices(root)
 
     out = tmp_path / "demo"
     index = export_static(build_services(config), out, process=True)
@@ -80,6 +81,8 @@ def test_the_static_demo_of_desk_v2_reads_from_recordings_with_no_key(tmp_path: 
         values = {f["key"]: f["value"] for f in detail["fields"]}
         assert detail["usage"]["replayed"] is True and values["customer_code"] == "ACME01"
     assert yaml.safe_load(page("/api/profile.yaml"))["name"] == profile.name
+    notices = json.loads(page("/api/notices"))["current"]
+    assert notices["method"] == "chunked" and [r["id"] for r in notices["rules"]] == ["N1", "N2"]
     assert export_problems(out) == []
 
 
@@ -107,3 +110,57 @@ def test_the_background_worker_reads_a_pasted_mail(data_dir: Path, fake: FakeCli
         assert api.get(f"/api/orders/{order_id}").json()["status"] == "review"
     from qperator.engine.rulebook import SYSTEM as NOTICES  # the desk's first notices may build beside it
     assert len([c for c in fake.calls if c.messages[0]["content"] != NOTICES]) == 2  # keyed_rules: two calls
+
+
+# --- the demo's recorded notices ------------------------------------------------------------------
+
+
+def notice(rule_id: str) -> Rule:
+    return Rule(id=rule_id, field="equipment_type", covers="sites", codes=["S001"], value="13.6 MEGA",
+                mail="[r00649] 2026-09-05T09:16 | From: Site <a@genk.example> | Subject: Mega only",
+                quote="mega trailers only")
+
+
+def write_notices(root: Path) -> None:
+    path = root / "data" / "demo" / "notices.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    book = Rulebook(rules=[notice("N1"), notice("N2")], summary="Two notices.", method="chunked", mails=80)
+    path.write_text(book.model_dump_json(), encoding="utf-8")
+
+
+def demo_config(tmp_path: Path) -> Config:
+    root = tmp_path / "repo"
+    shutil.copytree(ROOT / "profiles", root / "profiles")
+    (root / "data" / "demo" / "mails").mkdir(parents=True)  # no demo mails to queue
+    return Config(data=tmp_path / "data", root=root, demo=True, replays=tmp_path / "none")
+
+
+def test_a_demo_start_imports_the_recorded_notices_as_the_build_in_use(tmp_path: Path, fake: FakeClient, monkeypatch):
+    config = demo_config(tmp_path)
+    write_notices(config.root)
+    monkeypatch.setattr(Config, "from_env", lambda *_: config)
+    with TestClient(create_app(config.data, client=fake, start_threads=False, classifier=FakeClassifier())) as api:
+        current = api.get("/api/notices").json()["current"]
+    assert current["status"] == "ready" and current["method"] == "chunked" and len(current["rules"]) == 2
+
+
+def test_a_restart_over_the_same_data_imports_the_notices_once(tmp_path: Path, fake: FakeClient):
+    config = demo_config(tmp_path)
+    write_notices(config.root)
+    first = build_services(config, fake, FakeClassifier())
+    book = first.rules.rules.current()
+    again = build_services(config, fake, FakeClassifier())
+    assert again.rules.rules.newest().id == book.id
+    assert demo_notices(config, again.rules.rules) is False
+
+
+def test_with_no_recorded_notices_the_demo_has_no_build(tmp_path: Path, fake: FakeClient):
+    config = demo_config(tmp_path)
+    services = build_services(config, fake, FakeClassifier())
+    assert services.rules.rules.newest() is None
+    assert demo_notices(config, services.rules.rules) is False
+
+
+def test_the_repos_recorded_notices_read_as_a_rulebook():
+    book = Rulebook.model_validate_json((ROOT / "data" / "demo" / "notices.json").read_text(encoding="utf-8"))
+    assert book.rules and all(r.mail.startswith(f"[{r.mail_id}] ") for r in book.rules)

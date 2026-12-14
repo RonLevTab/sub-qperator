@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TransportOrder xmlns="urn:qperator:transport-order:1" schemaVersion="1">
+  <Header>
+    <OrderNumber>CD-DRAFT-37</OrderNumber>
+    <CreatedAt>2026-12-14T10:13:49+00:00</CreatedAt>
+    <CustomerReference>2026858065</CustomerReference>
+    <Office code="GNT"/>
+    <Department code="XTR"/>
+    <LoadIndicator>FTL</LoadIndicator>
+    <Equipment>13.6 TAUTLINER</Equipment>
+    <TransportMode>ROAD</TransportMode>
+  </Header>
+  <Customer code="HALMEFOOBHX01">
+    <Name>Halmere Food Group Ltd</Name>
+    <Address>
+      <Street>188 Trade Street</Street>
+      <PostalCode>B6 7JU</PostalCode>
+      <City>Birmingham</City>
+      <CountryCode>GB</CountryCode>
+    </Address>
+  </Customer>
+  <InvoiceParty code="HALMEFOOBHX01">
+    <Name>Halmere Food Group Ltd</Name>
+    <Address>
+      <Street>188 Trade Street</Street>
+      <PostalCode>B6 7JU</PostalCode>
+      <City>Birmingham</City>
+      <CountryCode>GB</CountryCode>
+    </Address>
+  </InvoiceParty>
+  <Stops>
+    <Stop sequence="1" type="PICKUP">
+      <Location code="GBBHX019">
+        <Name>Halmere Food Group</Name>
+        <Address>
+          <Street>188 Trade Street</Street>
+          <PostalCode>B6 7JU</PostalCode>
+          <City>Birmingham</City>
+          <CountryCode>GB</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-14</Date>
+      <Reference>HAL-2026858065</Reference>
+    </Stop>
+    <Stop sequence="2" type="DELIVERY">
+      <Location code="DEKOE006">
+        <Name>Werrawerth Distribution</Name>
+        <Address>
+          <Street>Logistikring 72</Street>
+          <PostalCode>50829</PostalCode>
+          <City>Köln</City>
+          <CountryCode>DE</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-16</Date>
+    </Stop>
+  </Stops>
+  <Goods>
+    <Item line="1">
+      <Description>CANNED TOMATOES</Description>
+      <ProductGroup>FOOD</ProductGroup>
+      <PackageType>PLT</PackageType>
+      <PackageCount>26</PackageCount>
+      <GrossWeight unit="KGM">24270</GrossWeight>
+      <LoadingMeters unit="MTR">13.6</LoadingMeters>
+    </Item>
+  </Goods>
+</TransportOrder>

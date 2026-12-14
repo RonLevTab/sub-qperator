@@ -2,32 +2,32 @@
  "id": 13,
  "order_index": 0,
  "order_count": 1,
- "label": null,
- "mail_summary": null,
+ "label": "",
+ "mail_summary": "N/A",
  "siblings": [
   {
    "id": 13,
    "order_index": 0,
-   "status": "not_order",
-   "label": null
+   "status": "review",
+   "label": ""
   }
  ],
- "status": "not_order",
+ "status": "review",
  "status_reason": null,
  "order_no": null,
- "summary": "",
- "customer_name": null,
+ "summary": "N/A",
+ "customer_name": "Alcoz Química S.L.",
  "error": null,
  "mail": {
-  "id": "d2a8c2349b45b5ac",
-  "sender": "Anke Velden <anke@veldenplastics.example>",
+  "id": "ca8e29c98195d769",
+  "sender": "Sergio López <sergio.lopez@alcoz.example>",
   "to": [
-   "orders@desk.example"
+   "Scheldt Forwarding <orders@scheldt-forwarding.example>"
   ],
   "cc": [],
-  "subject": "Where is our truck?",
-  "received_at": "2026-12-07T14:28:00Z",
-  "text": "From: Anke Velden <anke@veldenplastics.example>\nTo: orders@desk.example\nDate: 2026-12-07T14:28:00+00:00\nSubject: Where is our truck?\n\nHello,\n\nOur load from yesterday has not arrived in Krefeld yet. Can you tell us where the truck is?\n\nThanks,\nAnke Velden",
+  "subject": "New load Zaragoza > Barcelona",
+  "received_at": "2026-12-11T13:20:58+01:00",
+  "text": "From: Sergio López <sergio.lopez@alcoz.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-11T13:20:58+01:00\nSubject: New load Zaragoza > Barcelona\n\nOrder form\n\nPick-up address:  Alcoz Química Planta 2 (Saragossa)\nPick-up date:     on Monday\nDelivery address: Guaar Comercial (Barcelona)\nDelivery date:    15 December 2026\nPackages:         26 euro pallets\nGross weight:     15.440 kg\nPO number:        71546070\n\nBest regards,\nSergio López",
   "attachments": []
  },
  "fields": [
@@ -44,23 +44,33 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
-   "quote": "",
-   "quote_span": null,
+   "value": "ALCOZCHEZAZ01",
+   "model_value": "ALCOZCHEZAZ01",
+   "source": "directory",
+   "quote": "alcoz.example",
+   "quote_span": [
+    33,
+    46
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "required_empty",
-     "message": "A mandatory field is empty.",
-     "level": "warn"
-    }
-   ],
+   "flags": [],
    "edited": false,
-   "master": null,
-   "habit": []
+   "master": {
+    "code": "ALCOZCHEZAZ01",
+    "name": "Alcoz Química S.L.",
+    "email_domain": "alcoz.example",
+    "street": "Calle del Comercio 57",
+    "postcode": "50197",
+    "city": "Zaragoza",
+    "country": "ES"
+   },
+   "habit": [
+    {
+     "value": "ALCOZCHEZAZ01",
+     "count": 20
+    }
+   ]
   },
   {
    "key": "invoice_party_code",
@@ -75,23 +85,36 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
+   "value": "ALCOZCHEZAZ01",
+   "model_value": "ALCOZCHEZAZ01",
+   "source": "history",
    "quote": "",
    "quote_span": null,
-   "past_orders": [],
-   "note": "",
-   "flags": [
-    {
-     "code": "required_empty",
-     "message": "A mandatory field is empty.",
-     "level": "warn"
-    }
+   "past_orders": [
+    "SF416878",
+    "SF412865",
+    "SF412516",
+    "SF411492",
+    "SF408557"
    ],
+   "note": "",
+   "flags": [],
    "edited": false,
-   "master": null,
-   "habit": []
+   "master": {
+    "code": "ALCOZCHEZAZ01",
+    "name": "Alcoz Química S.L.",
+    "email_domain": "alcoz.example",
+    "street": "Calle del Comercio 57",
+    "postcode": "50197",
+    "city": "Zaragoza",
+    "country": "ES"
+   },
+   "habit": [
+    {
+     "value": "ALCOZCHEZAZ01",
+     "count": 20
+    }
+   ]
   },
   {
    "key": "customer_reference",
@@ -106,23 +129,33 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
-   "quote": "",
-   "quote_span": null,
+   "value": "71546070",
+   "model_value": "71546070",
+   "source": "mail",
+   "quote": "71546070",
+   "quote_span": [
+    433,
+    441
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "required_empty",
-     "message": "A mandatory field is empty.",
-     "level": "warn"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": null,
-   "habit": []
+   "habit": [
+    {
+     "value": "94250512",
+     "count": 1
+    },
+    {
+     "value": "81524761",
+     "count": 1
+    },
+    {
+     "value": "39606072",
+     "count": 1
+    }
+   ]
   },
   {
    "key": "office_code",
@@ -137,23 +170,28 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
+   "value": "ANR",
+   "model_value": "ANR",
+   "source": "history",
    "quote": "",
    "quote_span": null,
-   "past_orders": [],
-   "note": "",
-   "flags": [
-    {
-     "code": "required_empty",
-     "message": "A mandatory field is empty.",
-     "level": "warn"
-    }
+   "past_orders": [
+    "SF416878",
+    "SF412865",
+    "SF412516",
+    "SF411492",
+    "SF408557"
    ],
+   "note": "",
+   "flags": [],
    "edited": false,
    "master": null,
-   "habit": []
+   "habit": [
+    {
+     "value": "ANR",
+     "count": 20
+    }
+   ]
   },
   {
    "key": "department_code",
@@ -168,23 +206,28 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
+   "value": "KA1",
+   "model_value": "KA1",
+   "source": "history",
    "quote": "",
    "quote_span": null,
-   "past_orders": [],
-   "note": "",
-   "flags": [
-    {
-     "code": "required_empty",
-     "message": "A mandatory field is empty.",
-     "level": "warn"
-    }
+   "past_orders": [
+    "SF416878",
+    "SF412865",
+    "SF412516",
+    "SF411492",
+    "SF408557"
    ],
+   "note": "",
+   "flags": [],
    "edited": false,
    "master": null,
-   "habit": []
+   "habit": [
+    {
+     "value": "KA1",
+     "count": 20
+    }
+   ]
   },
   {
    "key": "load_indicator",
@@ -202,23 +245,28 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
+   "value": "FTL",
+   "model_value": "FTL",
+   "source": "history",
    "quote": "",
    "quote_span": null,
-   "past_orders": [],
-   "note": "",
-   "flags": [
-    {
-     "code": "required_empty",
-     "message": "A mandatory field is empty.",
-     "level": "warn"
-    }
+   "past_orders": [
+    "SF416878",
+    "SF412865",
+    "SF412516",
+    "SF411492",
+    "SF408557"
    ],
+   "note": "",
+   "flags": [],
    "edited": false,
    "master": null,
-   "habit": []
+   "habit": [
+    {
+     "value": "FTL",
+     "count": 20
+    }
+   ]
   },
   {
    "key": "equipment_type",
@@ -242,23 +290,28 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
+   "value": "13.6 TAUTLINER",
+   "model_value": "13.6 TAUTLINER",
+   "source": "history",
    "quote": "",
    "quote_span": null,
-   "past_orders": [],
-   "note": "",
-   "flags": [
-    {
-     "code": "required_empty",
-     "message": "A mandatory field is empty.",
-     "level": "warn"
-    }
+   "past_orders": [
+    "SF416878",
+    "SF412865",
+    "SF412516",
+    "SF411492",
+    "SF408557"
    ],
+   "note": "",
+   "flags": [],
    "edited": false,
    "master": null,
-   "habit": []
+   "habit": [
+    {
+     "value": "13.6 TAUTLINER",
+     "count": 20
+    }
+   ]
   },
   {
    "key": "load_site_code",
@@ -273,23 +326,41 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
-   "quote": "",
-   "quote_span": null,
+   "value": "ESZAZ011",
+   "model_value": "ESZAZ011",
+   "source": "directory",
+   "quote": "Alcoz Química Planta 2 (Saragossa)",
+   "quote_span": [
+    209,
+    243
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "required_empty",
-     "message": "A mandatory field is empty.",
-     "level": "warn"
-    }
-   ],
+   "flags": [],
    "edited": false,
-   "master": null,
-   "habit": []
+   "master": {
+    "code": "ESZAZ011",
+    "name": "Alcoz Química Planta 2",
+    "street": "Calle del Comercio 212",
+    "postcode": "50197",
+    "city": "Zaragoza",
+    "country": "ES",
+    "active": "Y"
+   },
+   "habit": [
+    {
+     "value": "ESZAZ010",
+     "count": 16
+    },
+    {
+     "value": "ESZAZ011",
+     "count": 2
+    },
+    {
+     "value": "BEBRG002",
+     "count": 1
+    }
+   ]
   },
   {
    "key": "load_date",
@@ -304,23 +375,33 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
-   "quote": "",
-   "quote_span": null,
+   "value": "2026-12-14",
+   "model_value": "2026-12-14",
+   "source": "mail",
+   "quote": "on Monday",
+   "quote_span": [
+    262,
+    271
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "required_empty",
-     "message": "A mandatory field is empty.",
-     "level": "warn"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": null,
-   "habit": []
+   "habit": [
+    {
+     "value": "2026-11-27",
+     "count": 3
+    },
+    {
+     "value": "2026-11-12",
+     "count": 3
+    },
+    {
+     "value": "2026-12-01",
+     "count": 2
+    }
+   ]
   },
   {
    "key": "load_time",
@@ -335,17 +416,36 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
+   "value": "13:00",
+   "model_value": "13:00",
+   "source": "history",
    "quote": "",
    "quote_span": null,
-   "past_orders": [],
+   "past_orders": [
+    "SF416878",
+    "SF412865",
+    "SF412516",
+    "SF411492",
+    "SF408557"
+   ],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
-   "habit": []
+   "habit": [
+    {
+     "value": "11:00",
+     "count": 3
+    },
+    {
+     "value": "13:00",
+     "count": 2
+    },
+    {
+     "value": "12:00",
+     "count": 1
+    }
+   ]
   },
   {
    "key": "load_reference",
@@ -360,23 +460,33 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
-   "quote": "",
-   "quote_span": null,
+   "value": "71546070",
+   "model_value": "71546070",
+   "source": "mail",
+   "quote": "71546070",
+   "quote_span": [
+    433,
+    441
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "required_empty",
-     "message": "A mandatory field is empty.",
-     "level": "warn"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": null,
-   "habit": []
+   "habit": [
+    {
+     "value": "94250512",
+     "count": 1
+    },
+    {
+     "value": "81524761",
+     "count": 1
+    },
+    {
+     "value": "39606072",
+     "count": 1
+    }
+   ]
   },
   {
    "key": "unload_site_code",
@@ -391,23 +501,41 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
-   "quote": "",
-   "quote_span": null,
+   "value": "ESBCN011",
+   "model_value": "ESBCN011",
+   "source": "directory",
+   "quote": "Guaar Comercial (Barcelona)",
+   "quote_span": [
+    290,
+    317
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "required_empty",
-     "message": "A mandatory field is empty.",
-     "level": "warn"
-    }
-   ],
+   "flags": [],
    "edited": false,
-   "master": null,
-   "habit": []
+   "master": {
+    "code": "ESBCN011",
+    "name": "Guaar Comercial",
+    "street": "Calle Logística 106",
+    "postcode": "08040",
+    "city": "Barcelona",
+    "country": "ES",
+    "active": "Y"
+   },
+   "habit": [
+    {
+     "value": "BEMEC013",
+     "count": 4
+    },
+    {
+     "value": "BEZWD004",
+     "count": 4
+    },
+    {
+     "value": "BEANR032",
+     "count": 2
+    }
+   ]
   },
   {
    "key": "unload_date",
@@ -422,23 +550,33 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
-   "quote": "",
-   "quote_span": null,
+   "value": "2026-12-15",
+   "model_value": "2026-12-15",
+   "source": "mail",
+   "quote": "15 December 2026",
+   "quote_span": [
+    336,
+    352
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "required_empty",
-     "message": "A mandatory field is empty.",
-     "level": "warn"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": null,
-   "habit": []
+   "habit": [
+    {
+     "value": "2026-11-23",
+     "count": 4
+    },
+    {
+     "value": "2026-11-16",
+     "count": 4
+    },
+    {
+     "value": "2026-11-30",
+     "count": 3
+    }
+   ]
   },
   {
    "key": "unload_time",
@@ -453,17 +591,36 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
+   "value": "07:00",
+   "model_value": "07:00",
+   "source": "history",
    "quote": "",
    "quote_span": null,
-   "past_orders": [],
+   "past_orders": [
+    "SF416878",
+    "SF412865",
+    "SF412516",
+    "SF411492",
+    "SF408557"
+   ],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
-   "habit": []
+   "habit": [
+    {
+     "value": "07:00",
+     "count": 3
+    },
+    {
+     "value": "10:00",
+     "count": 2
+    },
+    {
+     "value": "08:00",
+     "count": 2
+    }
+   ]
   },
   {
    "key": "unload_reference",
@@ -478,17 +635,33 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
-   "quote": "",
-   "quote_span": null,
+   "value": "71546070",
+   "model_value": "71546070",
+   "source": "mail",
+   "quote": "71546070",
+   "quote_span": [
+    433,
+    441
+   ],
    "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
-   "habit": []
+   "habit": [
+    {
+     "value": "94250512",
+     "count": 1
+    },
+    {
+     "value": "81524761",
+     "count": 1
+    },
+    {
+     "value": "39606072",
+     "count": 1
+    }
+   ]
   },
   {
    "key": "goods_description",
@@ -497,29 +670,38 @@
    "group": "Goods",
    "required": true,
    "origin": "either",
-   "hint": "The goods, in the desk's own words for them.",
+   "hint": "The desk's own name for these goods, as this customer's past orders on the same lane write it, the newest name when it changed. A general word in the mail names the kind of goods, not the desk's name for them.",
    "values": [],
    "table": null,
    "min": null,
    "max": null,
    "max_length": 100,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
+   "value": "WATER-BASED ADHESIVES",
+   "model_value": "WATER-BASED ADHESIVES",
+   "source": "history",
    "quote": "",
    "quote_span": null,
-   "past_orders": [],
-   "note": "",
-   "flags": [
-    {
-     "code": "required_empty",
-     "message": "A mandatory field is empty.",
-     "level": "warn"
-    }
+   "past_orders": [
+    "SF416878",
+    "SF412865",
+    "SF412516",
+    "SF411492",
+    "SF408557"
    ],
+   "note": "",
+   "flags": [],
    "edited": false,
    "master": null,
-   "habit": []
+   "habit": [
+    {
+     "value": "WATER-BASED ADHESIVES",
+     "count": 15
+    },
+    {
+     "value": "CAUSTIC SODA 50%",
+     "count": 5
+    }
+   ]
   },
   {
    "key": "product_group",
@@ -543,17 +725,28 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
+   "value": "CHEMICALS",
+   "model_value": "CHEMICALS",
+   "source": "history",
    "quote": "",
    "quote_span": null,
-   "past_orders": [],
+   "past_orders": [
+    "SF416878",
+    "SF412865",
+    "SF412516",
+    "SF411492",
+    "SF408557"
+   ],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
-   "habit": []
+   "habit": [
+    {
+     "value": "CHEMICALS",
+     "count": 20
+    }
+   ]
   },
   {
    "key": "package_type",
@@ -579,17 +772,29 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
-   "quote": "",
-   "quote_span": null,
+   "value": "PLT",
+   "model_value": "PLT",
+   "source": "mail",
+   "quote": "euro pallets",
+   "quote_span": [
+    374,
+    386
+   ],
    "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
-   "habit": []
+   "habit": [
+    {
+     "value": "IBC",
+     "count": 10
+    },
+    {
+     "value": "PLT",
+     "count": 10
+    }
+   ]
   },
   {
    "key": "package_count",
@@ -604,17 +809,33 @@
    "min": 1.0,
    "max": 999.0,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
-   "quote": "",
-   "quote_span": null,
+   "value": 26,
+   "model_value": 26,
+   "source": "mail",
+   "quote": "26",
+   "quote_span": [
+    115,
+    117
+   ],
    "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
-   "habit": []
+   "habit": [
+    {
+     "value": "26",
+     "count": 10
+    },
+    {
+     "value": "20",
+     "count": 5
+    },
+    {
+     "value": "11",
+     "count": 3
+    }
+   ]
   },
   {
    "key": "gross_weight_kg",
@@ -629,23 +850,33 @@
    "min": 1.0,
    "max": 40000.0,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
-   "quote": "",
-   "quote_span": null,
+   "value": 15440,
+   "model_value": 15440,
+   "source": "mail",
+   "quote": "15.440 kg",
+   "quote_span": [
+    405,
+    414
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "required_empty",
-     "message": "A mandatory field is empty.",
-     "level": "warn"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": null,
-   "habit": []
+   "habit": [
+    {
+     "value": "16500",
+     "count": 2
+    },
+    {
+     "value": "20000",
+     "count": 2
+    },
+    {
+     "value": "15500",
+     "count": 2
+    }
+   ]
   },
   {
    "key": "loading_meters",
@@ -660,38 +891,184 @@
    "min": 0.4,
    "max": 13.6,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
+   "value": 13.6,
+   "model_value": 13.6,
+   "source": "history",
    "quote": "",
    "quote_span": null,
-   "past_orders": [],
+   "past_orders": [
+    "SF416878",
+    "SF412865",
+    "SF412516",
+    "SF411492",
+    "SF408557"
+   ],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
-   "habit": []
+   "habit": [
+    {
+     "value": "13.6",
+     "count": 20
+    }
+   ]
   }
  ],
- "evidence": {},
- "usage": null,
+ "evidence": {
+  "SF408557": {
+   "order_no": "SF408557",
+   "order_date": "2026-05-15",
+   "customer_code": "ALCOZCHEZAZ01",
+   "invoice_party_code": "ALCOZCHEZAZ01",
+   "customer_reference": "23678476",
+   "office_code": "ANR",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ESZAZ011",
+   "load_date": "2026-05-19",
+   "load_time": "13:00",
+   "load_reference": "23678476",
+   "unload_site_code": "ESBCN011",
+   "unload_date": "2026-05-20",
+   "unload_time": "07:00",
+   "unload_reference": "23678476",
+   "goods_description": "WATER-BASED ADHESIVES",
+   "product_group": "CHEMICALS",
+   "package_type": "PLT",
+   "package_count": 26,
+   "gross_weight_kg": 17540,
+   "loading_meters": 13.6
+  },
+  "SF411492": {
+   "order_no": "SF411492",
+   "order_date": "2026-07-06",
+   "customer_code": "ALCOZCHEZAZ01",
+   "invoice_party_code": "ALCOZCHEZAZ01",
+   "customer_reference": null,
+   "office_code": "ANR",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ESZAZ011",
+   "load_date": "2026-07-08",
+   "load_time": "13:00",
+   "load_reference": null,
+   "unload_site_code": "ESBCN011",
+   "unload_date": "2026-07-09",
+   "unload_time": "07:00",
+   "unload_reference": null,
+   "goods_description": "WATER-BASED ADHESIVES",
+   "product_group": "CHEMICALS",
+   "package_type": "PLT",
+   "package_count": 26,
+   "gross_weight_kg": 17720,
+   "loading_meters": 13.6
+  },
+  "SF412516": {
+   "order_no": "SF412516",
+   "order_date": "2026-07-23",
+   "customer_code": "ALCOZCHEZAZ01",
+   "invoice_party_code": "ALCOZCHEZAZ01",
+   "customer_reference": "03345831",
+   "office_code": "ANR",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ESZAZ011",
+   "load_date": "2026-07-27",
+   "load_time": "13:00",
+   "load_reference": "03345831",
+   "unload_site_code": "ESBCN011",
+   "unload_date": "2026-07-28",
+   "unload_time": "07:00",
+   "unload_reference": "03345831",
+   "goods_description": "WATER-BASED ADHESIVES",
+   "product_group": "CHEMICALS",
+   "package_type": "PLT",
+   "package_count": 26,
+   "gross_weight_kg": 17320,
+   "loading_meters": 13.6
+  },
+  "SF412865": {
+   "order_no": "SF412865",
+   "order_date": "2026-07-29",
+   "customer_code": "ALCOZCHEZAZ01",
+   "invoice_party_code": "ALCOZCHEZAZ01",
+   "customer_reference": null,
+   "office_code": "ANR",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ESZAZ011",
+   "load_date": "2026-07-31",
+   "load_time": "13:00",
+   "load_reference": null,
+   "unload_site_code": "ESBCN011",
+   "unload_date": "2026-08-03",
+   "unload_time": "08:30",
+   "unload_reference": null,
+   "goods_description": "WATER-BASED ADHESIVES",
+   "product_group": "CHEMICALS",
+   "package_type": "PLT",
+   "package_count": 23,
+   "gross_weight_kg": 15920,
+   "loading_meters": 13.6
+  },
+  "SF416878": {
+   "order_no": "SF416878",
+   "order_date": "2026-10-15",
+   "customer_code": "ALCOZCHEZAZ01",
+   "invoice_party_code": "ALCOZCHEZAZ01",
+   "customer_reference": "99278431",
+   "office_code": "ANR",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ESZAZ011",
+   "load_date": "2026-10-19",
+   "load_time": "13:00",
+   "load_reference": "99278431",
+   "unload_site_code": "ESBCN011",
+   "unload_date": "2026-10-20",
+   "unload_time": "07:00",
+   "unload_reference": "99278431",
+   "goods_description": "WATER-BASED ADHESIVES",
+   "product_group": "CHEMICALS",
+   "package_type": "PLT",
+   "package_count": 26,
+   "gross_weight_kg": 15500,
+   "loading_meters": 13.6
+  }
+ },
+ "usage": {
+  "prompt_tokens": 58740,
+  "cached_tokens": 42240,
+  "completion_tokens": 18429,
+  "reasoning_tokens": 16030,
+  "latency_ms": 308104,
+  "latency_s": 308.1,
+  "cost_usd": 0.011287,
+  "attempts": 2,
+  "model": "subq-savant-1.4",
+  "effort": "low",
+  "cache_key": "cd-4c1fb3f6f0ec02e705818aaae1160be3",
+  "replayed": true,
+  "shared_by": 1,
+  "history_rows": 318
+ },
  "outputs": [
   "json",
   "csv",
   "tms-xml",
   "iftmin"
  ],
- "started_at": null,
+ "started_at": "2026-12-14T10:13:49.012656Z",
  "approved_at": null,
  "rerun_note": null,
- "triage": {
-  "decision": "not_order",
-  "category": "status_question",
-  "confidence": 0.9996619721253713,
-  "order_probability": 0.00016865598809090443,
-  "reason": "Asks where a shipment is or when it arrives.",
-  "model": "subq-snap-1.3",
-  "latency_ms": 937
- },
- "deliveries": []
+ "triage": null,
+ "deliveries": [],
+ "rule_alert": null,
+ "rulebook_id": 1
 }

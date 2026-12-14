@@ -63,7 +63,9 @@ notices, each needing two mails that fall in different 128k parts ([`bench/linke
   with their right values; it invented none. The parts also wrote changes of postal address as invoice notices
   that change no code.
 - **Collapses.** Three builds returned no notice that passed the checks, until asked again as registered: a whole read, the
-  high-effort whole read, and a merge. SubQ's answers vary from run to run.
+  high-effort whole read, and a merge. SubQ's answers vary from run to run. The high-effort read, asked again,
+  was refused after 28 minutes by SubQ's limit of 5M input tokens in flight, shared by the account, and not asked a
+  third time; so there is no high-effort result.
 
 ### Reading the orders
 
@@ -81,6 +83,10 @@ orders the same way; only the notice evidence differs. 95% intervals from a pair
   search +16.9 [-2.2, +41.0]: no difference beyond the noise of 30 mails.
 - **Orders ready on all 80 mails:** 97 against 79 for the search, McNemar p = 0.006; habit fields +13.4
   [+2.9, +25.3]. Much of the gap is orders the search left out: a long context of mail made it skip loads.
+- **What the mail states is read right** on all 80 mails: 98.6% of stated values, every one of 89 stated
+  weights, 21 of 21 stated unload times, 18 of 18 stated equipment types. The misses are values no mail gives: a
+  lane's usual weight when the mail names none (all 23 wrong or missing weights, mostly close, such as
+  17,430 for the desk's 17,600), habit clocks, and 10 orders under the two notices the build missed.
 - **The guard holds:** the notices cost the habit nothing (94.8% against 93.0% with no mail, +1.9 [+0.7, +3.0]).
 - **Wrong fills per 100 orders:** 51.3 for whole-read notices against 42.8 for the search, which made fewer
   fills because it left orders out.

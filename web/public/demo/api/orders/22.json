@@ -1,84 +1,76 @@
 {
  "id": 22,
- "order_index": 2,
+ "order_index": 3,
  "order_count": 8,
- "label": "JSON",
- "mail_summary": "8 orders read from the mail.",
+ "label": "Order 4",
+ "mail_summary": "8 transport orders read from the mail.",
  "siblings": [
   {
-   "id": 9,
+   "id": 6,
    "order_index": 0,
    "status": "review",
-   "label": "JSON"
+   "label": "Order 1"
+  },
+  {
+   "id": 20,
+   "order_index": 1,
+   "status": "review",
+   "label": "Order 2"
   },
   {
    "id": 21,
-   "order_index": 1,
+   "order_index": 2,
    "status": "review",
-   "label": "JSON"
+   "label": "Order 3"
   },
   {
    "id": 22,
-   "order_index": 2,
+   "order_index": 3,
    "status": "review",
-   "label": "JSON"
+   "label": "Order 4"
   },
   {
    "id": 23,
-   "order_index": 3,
+   "order_index": 4,
    "status": "review",
-   "label": "JSON"
+   "label": "Order 5"
   },
   {
    "id": 24,
-   "order_index": 4,
+   "order_index": 5,
    "status": "review",
-   "label": "JSON"
+   "label": "Order 6"
   },
   {
    "id": 25,
-   "order_index": 5,
+   "order_index": 6,
    "status": "review",
-   "label": "JSON"
+   "label": "Order 7"
   },
   {
    "id": 26,
-   "order_index": 6,
-   "status": "review",
-   "label": "JSON"
-  },
-  {
-   "id": 27,
    "order_index": 7,
    "status": "review",
-   "label": "JSON"
+   "label": "Order 8"
   }
  ],
  "status": "review",
  "status_reason": null,
  "order_no": null,
- "summary": "8 orders read from the mail.",
- "customer_name": "Luanti Chimica S.p.A.",
+ "summary": "8 transport orders read from the mail.",
+ "customer_name": "Torani Chimica S.p.A.",
  "error": null,
  "mail": {
-  "id": "0f321400dd787f59",
-  "sender": "Silvia Russo <silvia.russo@luanti-chimica.example>",
+  "id": "03034933f12b4f09",
+  "sender": "Chiara Gallo <chiara.gallo@torani-chimica.example>",
   "to": [
    "Scheldt Forwarding <orders@scheldt-forwarding.example>"
   ],
   "cc": [],
-  "subject": "Carichi settimana 50",
-  "received_at": "2026-12-03T09:32:03+01:00",
-  "text": "From: Silvia Russo <silvia.russo@luanti-chimica.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-03T09:32:03+01:00\nSubject: Carichi settimana 50\n\nBuongiorno a tutti,\n\nIn allegato la programmazione della prossima settimana, attendiamo conferma.\n\nGrazie per la programmazione.\n\nCordiali saluti,\nSilvia Russo\nPianificazione trasporti\nLuanti Chimica S.p.A.\nVia dell'Industria 218\n20151 Milano\nItalia\nTelefono +39 02 3433569\n\n=== Attachment: programmazione_50.xlsx ===\n--- sheet Piano carichi settimana 50 ---\nRif. ordine,Data di ritiro,Carico,Indirizzo di consegna,DDT,Merce\nORD-21177,2026-12-07 00:00:00,Milano,\"Brieière Distribution, 210 Quai des Usines, 6000 Charleroi\",,granulo\nORD-05342,2026-12-07 00:00:00,Milano,Düsseldorf,80987839,granulo\nORD-68052,2026-12-08 00:00:00,Milano,Düsseldorf,80490093,granulo\nORD-71850,2026-12-09 00:00:00,Milano,Düsseldorf,80805064,granulo\nORD-33469,2026-12-10 00:00:00,Milano,Düsseldorf,80662268,granulo\nORD-69313,2026-12-10 00:00:00,Milano,Lipphof Handels GmbH (Mannheim),80316420,granulo\nORD-03185,2026-12-11 00:00:00,Milano,\"Feldloh Logistikzentrum GmbH, Logistikring 202, 67063 Ludwigshafen\",,granulo\nORD-25386,2026-12-11 00:00:00,Milano,\"ul. Kolejowa 201, 54-614 Wrocław\",,granulo",
-  "attachments": [
-   {
-    "n": 0,
-    "filename": "programmazione_50.xlsx",
-    "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-    "size": 5433,
-    "to_model": false
-   }
-  ]
+  "subject": "Piano trasporti settimana 51",
+  "received_at": "2026-12-08T10:50:25+01:00",
+  "text": "From: Chiara Gallo <chiara.gallo@torani-chimica.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-08T10:50:25+01:00\nSubject: Piano trasporti settimana 51\n\nBuongiorno a tutti,\n\nProgrammazione settimana 51:\n\n1) N. ordine: 4545100483 | Data di ritiro: 14/12/2026 | Carico: Padova | Indirizzo di consegna: Schelrode Distributie, Nijverheidsstraat 11, 2800 Mechelen | DDT: BL956761 | Descrizione merce: granulo | Imballo: 22 big bag | Metri di carico: 13,6 lm\n2) N. ordine: 4542251379 | Data di ritiro: 14/12/2026 | Carico: Torani Chimica Stabilimento Venezia, Venezia | Indirizzo di consegna: Altstedt Zentrallager, Rheinuferstraße 143, 52068 Aquisgrana, Germania | Descrizione merce: prodotti chimici | Imballo: 80 fusti | Metri di carico: 13,6 lm\n3) N. ordine: 4547068569 | Data di ritiro: 14/12/2026 | Carico: Torani Chimica Stabilimento Venezia, Venezia | Indirizzo di consegna: Niddheim Zentrallager, Hafenstraße 239, 30179 Hannover, Germania | DDT: BL914627 | Descrizione merce: granulo | Imballo: 22 big bag | Metri di carico: 13,6 lm\n4) N. ordine: 4502330422 | Data di ritiro: 15/12/2026 | Carico: Milano | Indirizzo di consegna: Brenvliet Handelshuis, Lommel | N. di ritiro: PU396944 | DDT: BL141554 | Descrizione merce: prodotti chimici | Imballo: 18 IBC | Metri di carico: 13,6 lm\n5) N. ordine: 4558934198 | Data di ritiro: 15/12/2026 | Carico: Torani Chimica Stabilimento Padova, Padova | Indirizzo di consegna: KRD | Descrizione merce: granulo | Imballo: 22 big bag | Metri di carico: 13,6 lm\n6) N. ordine: 4552202791 | Data di ritiro: 16/12/2026 | Carico: Torani Chimica Stabilimento Venezia, Venezia | Indirizzo di consegna: Charleroi | Descrizione merce: granulo | Imballo: 18 big bag | Metri di carico: 13,6 lm\n7) N. ordine: 4519654767 | Data di ritiro: 16/12/2026 | Carico: Torani Chimica Stabilimento Venezia, Venezia | Indirizzo di consegna: Niddheim Zentrallager, Hafenstraße 239, 30179 Hannover, Germania | DDT: BL836074 | Descrizione merce: granulo | Imballo: 21 big bag | Metri di carico: 13,6 lm\n8) N. ordine: 4539387580 | Data di ritiro: 18/12/2026 | Carico: Torani Chimica Stabilimento Venezia, Venezia | Indirizzo di consegna: Altstedt Zentrallager, Rheinuferstraße 143, 52068 Aquisgrana, Germania | Descrizione merce: prodotti chimici | Imballo: 80 fusti | Metri di carico: 13,6 lm\n\nVi preghiamo di confermare i mezzi.\n\nDistinti saluti,\nChiara Gallo\nResponsabile supply chain\nTorani Chimica S.p.A.\nVia del Porto 52\n35127 Padova\nItalia\nTel. +39 049 6948887\nP.IVA IT68664941629",
+  "attachments": []
  },
  "fields": [
   {
@@ -94,10 +86,10 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "LUANTCHEMIL01",
-   "model_value": "LUANTCHEMIL01",
+   "value": "TORANCHEPDV01",
+   "model_value": "TORANCHEPDV01",
    "source": "directory",
-   "quote": "luanti-chimica.example",
+   "quote": "torani-chimica.example",
    "quote_span": [
     33,
     55
@@ -107,17 +99,17 @@
    "flags": [],
    "edited": false,
    "master": {
-    "code": "LUANTCHEMIL01",
-    "name": "Luanti Chimica S.p.A.",
-    "email_domain": "luanti-chimica.example",
-    "street": "Via dell'Industria 218",
-    "postcode": "20151",
-    "city": "Milano",
+    "code": "TORANCHEPDV01",
+    "name": "Torani Chimica S.p.A.",
+    "email_domain": "torani-chimica.example",
+    "street": "Via del Porto 52",
+    "postcode": "35127",
+    "city": "Padova",
     "country": "IT"
    },
    "habit": [
     {
-     "value": "LUANTCHEMIL01",
+     "value": "TORANCHEPDV01",
      "count": 20
     }
    ]
@@ -135,31 +127,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "LUANTCHEMIL01",
-   "model_value": "LUANTCHEMIL01",
+   "value": "TORANCHEPDV01",
+   "model_value": "TORANCHEPDV01",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+    "SF419489",
+    "SF419488",
+    "SF419416"
    ],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "LUANTCHEMIL01",
-    "name": "Luanti Chimica S.p.A.",
-    "email_domain": "luanti-chimica.example",
-    "street": "Via dell'Industria 218",
-    "postcode": "20151",
-    "city": "Milano",
+    "code": "TORANCHEPDV01",
+    "name": "Torani Chimica S.p.A.",
+    "email_domain": "torani-chimica.example",
+    "street": "Via del Porto 52",
+    "postcode": "35127",
+    "city": "Padova",
     "country": "IT"
    },
    "habit": [
     {
-     "value": "LUANTCHEMIL01",
+     "value": "TORANCHEPDV01",
      "count": 20
     }
    ]
@@ -177,13 +169,13 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "ORD-68052",
-   "model_value": "ORD-68052",
+   "value": "4502330422",
+   "model_value": "4502330422",
    "source": "mail",
-   "quote": "ORD-68052",
+   "quote": "4502330422",
    "quote_span": [
-    776,
-    785
+    1084,
+    1094
    ],
    "past_orders": [],
    "note": "",
@@ -192,15 +184,15 @@
    "master": null,
    "habit": [
     {
-     "value": "ORD-10858",
+     "value": "4580391466",
      "count": 1
     },
     {
-     "value": "ORD-87395",
+     "value": "4594495028",
      "count": 1
     },
     {
-     "value": "ORD-22328",
+     "value": "4543881550",
      "count": 1
     }
    ]
@@ -224,9 +216,9 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+    "SF419489",
+    "SF419488",
+    "SF419416"
    ],
    "note": "",
    "flags": [],
@@ -252,14 +244,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "XTR",
-   "model_value": "XTR",
+   "value": "KA1",
+   "model_value": "KA1",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF415946",
-    "SF408226"
+    "SF419489",
+    "SF419488",
+    "SF419416"
    ],
    "note": "",
    "flags": [],
@@ -267,16 +260,8 @@
    "master": null,
    "habit": [
     {
-     "value": "XTR",
-     "count": 14
-    },
-    {
-     "value": "EXP",
-     "count": 3
-    },
-    {
-     "value": "DOM",
-     "count": 2
+     "value": "KA1",
+     "count": 20
     }
    ]
   },
@@ -302,9 +287,9 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+    "SF419489",
+    "SF419488",
+    "SF419416"
    ],
    "note": "",
    "flags": [],
@@ -313,7 +298,11 @@
    "habit": [
     {
      "value": "FTL",
-     "count": 20
+     "count": 19
+    },
+    {
+     "value": "LTL",
+     "count": 1
     }
    ]
   },
@@ -339,17 +328,13 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "13.6 TAUTLINER",
-   "model_value": "13.6 TAUTLINER",
-   "source": "history",
-   "quote": "",
+   "value": "13.6 MEGA",
+   "model_value": "13.6 MEGA",
+   "source": "notice",
+   "quote": "From 14 December 2026 we will only be able to receive and load mega trailers at all doors.",
    "quote_span": null,
-   "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
-   ],
-   "note": "",
+   "past_orders": [],
+   "note": "N8; 2026-10-22; Griet Vermeulen <griet.vermeulen@schelveld-logistiek.example>.",
    "flags": [],
    "edited": false,
    "master": null,
@@ -373,23 +358,26 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "ITMIL029",
-   "model_value": "ITMIL029",
+   "value": "ITMIL001",
+   "model_value": "ITMIL001",
    "source": "history",
-   "quote": "",
-   "quote_span": null,
+   "quote": "Milano",
+   "quote_span": [
+    1134,
+    1140
+   ],
    "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+    "SF414018",
+    "SF413153",
+    "SF412358"
    ],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "ITMIL029",
-    "name": "Luanti Chimica Stabilimento 1",
-    "street": "Via dell'Industria 218",
+    "code": "ITMIL001",
+    "name": "Marese Magazzini Generali",
+    "street": "Via del Porto 116",
     "postcode": "20151",
     "city": "Milano",
     "country": "IT",
@@ -397,16 +385,16 @@
    },
    "habit": [
     {
-     "value": "ITMIL029",
-     "count": 11
+     "value": "ITVCE005",
+     "count": 13
     },
     {
-     "value": "ITMIL023",
-     "count": 4
+     "value": "ITMIL001",
+     "count": 3
     },
     {
-     "value": "BEGNT027",
-     "count": 2
+     "value": "ITPDV010",
+     "count": 3
     }
    ]
   },
@@ -423,13 +411,13 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-08",
-   "model_value": "2026-12-08",
+   "value": "2026-12-15",
+   "model_value": "2026-12-15",
    "source": "mail",
-   "quote": "2026-12-08",
+   "quote": "15/12/2026",
    "quote_span": [
-    786,
-    796
+    1113,
+    1123
    ],
    "past_orders": [],
    "note": "",
@@ -438,16 +426,16 @@
    "master": null,
    "habit": [
     {
-     "value": "2026-10-27",
-     "count": 2
+     "value": "2026-12-01",
+     "count": 3
     },
     {
      "value": "2026-11-30",
-     "count": 1
+     "count": 3
     },
     {
-     "value": "2026-10-23",
-     "count": 1
+     "value": "2026-11-23",
+     "count": 3
     }
    ]
   },
@@ -464,15 +452,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "13:00",
-   "model_value": "13:00",
+   "value": "08:00",
+   "model_value": "08:00",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+    "SF414018",
+    "SF413153",
+    "SF412358"
    ],
    "note": "",
    "flags": [],
@@ -480,16 +468,16 @@
    "master": null,
    "habit": [
     {
-     "value": "13:00",
-     "count": 11
+     "value": "08:00",
+     "count": 8
     },
     {
-     "value": "16:00",
-     "count": 1
+     "value": "09:30",
+     "count": 2
     },
     {
-     "value": "14:00",
-     "count": 1
+     "value": "12:00",
+     "count": 2
     }
    ]
   },
@@ -506,13 +494,13 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "ORD-68052",
-   "model_value": "ORD-68052",
+   "value": "PU396944",
+   "model_value": "PU396944",
    "source": "mail",
-   "quote": "ORD-68052",
+   "quote": "PU396944",
    "quote_span": [
-    776,
-    785
+    1212,
+    1220
    ],
    "past_orders": [],
    "note": "",
@@ -521,15 +509,15 @@
    "master": null,
    "habit": [
     {
-     "value": "ORD-10858",
+     "value": "4580391466",
      "count": 1
     },
     {
-     "value": "ORD-87395",
+     "value": "4594495028",
      "count": 1
     },
     {
-     "value": "ORD-22328",
+     "value": "4543881550",
      "count": 1
     }
    ]
@@ -547,39 +535,38 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "DEDUS011",
-   "model_value": "DEDUS011",
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF415946",
-    "SF408226",
-    "SF404083"
+   "value": "BELOM007",
+   "model_value": "BELOM007",
+   "source": "directory",
+   "quote": "Brenvliet Handelshuis",
+   "quote_span": [
+    1166,
+    1187
    ],
+   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "DEDUS011",
-    "name": "Lahnhorst Großhandel",
-    "street": "Werkstraße 219",
-    "postcode": "40221",
-    "city": "Düsseldorf",
-    "country": "DE",
+    "code": "BELOM007",
+    "name": "Brenvliet Handelshuis",
+    "street": "Transportweg 99",
+    "postcode": "3920",
+    "city": "Lommel",
+    "country": "BE",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "DEMHG004",
-     "count": 4
+     "value": "DEAAH002",
+     "count": 6
     },
     {
-     "value": "DEDUS011",
-     "count": 3
+     "value": "BECRL009",
+     "count": 5
     },
     {
-     "value": "ITMOD002",
+     "value": "BEZWD011",
      "count": 3
     }
    ]
@@ -603,7 +590,7 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [],
-   "note": "The mail gives no delivery date.",
+   "note": "The mail gives only the pickup date; no delivery date is printed.",
    "flags": [
     {
      "code": "required_empty",
@@ -615,16 +602,16 @@
    "master": null,
    "habit": [
     {
-     "value": "2026-08-10",
-     "count": 2
+     "value": "2026-11-30",
+     "count": 4
+    },
+    {
+     "value": "2026-12-04",
+     "count": 3
     },
     {
      "value": "2026-12-03",
-     "count": 1
-    },
-    {
-     "value": "2026-10-30",
-     "count": 1
+     "count": 3
     }
    ]
   },
@@ -641,14 +628,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "06:30",
-   "model_value": "06:30",
+   "value": "07:00",
+   "model_value": "07:00",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF415946",
-    "SF408226"
+    "SF414018",
+    "SF413153",
+    "SF412358"
    ],
    "note": "",
    "flags": [],
@@ -657,15 +645,15 @@
    "habit": [
     {
      "value": "06:00",
+     "count": 5
+    },
+    {
+     "value": "09:00",
      "count": 4
     },
     {
-     "value": "06:30",
-     "count": 3
-    },
-    {
      "value": "08:00",
-     "count": 3
+     "count": 4
     }
    ]
   },
@@ -682,13 +670,13 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "80490093",
-   "model_value": "80490093",
+   "value": "BL141554",
+   "model_value": "BL141554",
    "source": "mail",
-   "quote": "80490093",
+   "quote": "BL141554",
    "quote_span": [
-    824,
-    832
+    1228,
+    1236
    ],
    "past_orders": [],
    "note": "",
@@ -697,15 +685,15 @@
    "master": null,
    "habit": [
     {
-     "value": "80502417",
+     "value": "4580391466",
      "count": 1
     },
     {
-     "value": "80105205",
+     "value": "4594495028",
      "count": 1
     },
     {
-     "value": "80194787",
+     "value": "4543881550",
      "count": 1
     }
    ]
@@ -717,21 +705,21 @@
    "group": "Goods",
    "required": true,
    "origin": "either",
-   "hint": "The goods, in the desk's own words for them.",
+   "hint": "The desk's own name for these goods, as this customer's past orders on the same lane write it, the newest name when it changed. A general word in the mail names the kind of goods, not the desk's name for them.",
    "values": [],
    "table": null,
    "min": null,
    "max": null,
    "max_length": 100,
-   "value": "PVC COMPOUND K67",
-   "model_value": "PVC COMPOUND K67",
+   "value": "EPOXY RESIN LIQUID",
+   "model_value": "EPOXY RESIN LIQUID",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+    "SF414018",
+    "SF413153",
+    "SF412358"
    ],
    "note": "",
    "flags": [],
@@ -739,8 +727,16 @@
    "master": null,
    "habit": [
     {
-     "value": "PVC COMPOUND K67",
-     "count": 20
+     "value": "PET RESIN BOTTLE GRADE",
+     "count": 13
+    },
+    {
+     "value": "PE GRANULATE LD 2420",
+     "count": 4
+    },
+    {
+     "value": "EPOXY RESIN LIQUID",
+     "count": 3
     }
    ]
   },
@@ -772,9 +768,9 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+    "SF419489",
+    "SF419488",
+    "SF419416"
    ],
    "note": "",
    "flags": [],
@@ -811,16 +807,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "BIGBAG",
-   "model_value": "BIGBAG",
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+   "value": "IBC",
+   "model_value": "IBC",
+   "source": "mail",
+   "quote": "IBC",
+   "quote_span": [
+    1289,
+    1292
    ],
+   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
@@ -828,10 +823,14 @@
    "habit": [
     {
      "value": "BIGBAG",
-     "count": 18
+     "count": 15
     },
     {
-     "value": "PLT",
+     "value": "DRUM",
+     "count": 3
+    },
+    {
+     "value": "BAG",
      "count": 2
     }
    ]
@@ -849,32 +848,31 @@
    "min": 1.0,
    "max": 999.0,
    "max_length": null,
-   "value": 20,
-   "model_value": 20,
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF417558",
-    "SF417482",
-    "SF417326"
+   "value": 18,
+   "model_value": 18,
+   "source": "mail",
+   "quote": "18 IBC",
+   "quote_span": [
+    1286,
+    1292
    ],
+   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "20",
-     "count": 14
+     "value": "22",
+     "count": 9
     },
     {
-     "value": "17",
+     "value": "80",
      "count": 2
     },
     {
-     "value": "15",
-     "count": 1
+     "value": "16",
+     "count": 2
     }
    ]
   },
@@ -891,15 +889,15 @@
    "min": 1.0,
    "max": 40000.0,
    "max_length": null,
-   "value": 20000,
-   "model_value": 20000,
+   "value": 19800,
+   "model_value": 19800,
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF417558",
-    "SF417482",
-    "SF417326"
+    "SF414018",
+    "SF413153",
+    "SF412358"
    ],
    "note": "",
    "flags": [],
@@ -907,15 +905,15 @@
    "master": null,
    "habit": [
     {
-     "value": "20000",
-     "count": 8
+     "value": "22000",
+     "count": 5
     },
     {
-     "value": "17000",
-     "count": 2
+     "value": "24000",
+     "count": 3
     },
     {
-     "value": "19000",
+     "value": "16500",
      "count": 2
     }
    ]
@@ -935,14 +933,13 @@
    "max_length": null,
    "value": 13.6,
    "model_value": 13.6,
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+   "source": "mail",
+   "quote": "13,6 lm",
+   "quote_span": [
+    479,
+    486
    ],
+   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
@@ -956,221 +953,172 @@
   }
  ],
  "evidence": {
-  "SF404083": {
-   "order_no": "SF404083",
-   "order_date": "2026-02-24",
-   "customer_code": "LUANTCHEMIL01",
-   "invoice_party_code": "LUANTCHEMIL01",
-   "customer_reference": null,
+  "SF412358": {
+   "order_no": "SF412358",
+   "order_date": "2026-07-20",
+   "customer_code": "TORANCHEPDV01",
+   "invoice_party_code": "TORANCHEPDV01",
+   "customer_reference": "TR138646",
    "office_code": "ANR",
-   "department_code": "XTR",
+   "department_code": "KA1",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "ITMIL023",
-   "load_date": "2026-02-25",
-   "load_time": "13:00",
+   "load_site_code": "ITMIL001",
+   "load_date": "2026-07-22",
+   "load_time": "08:00",
    "load_reference": null,
-   "unload_site_code": "DEDUS011",
-   "unload_date": "2026-03-02",
-   "unload_time": null,
-   "unload_reference": "80462668",
-   "goods_description": "PVC COMPOUND K67",
-   "product_group": "CHEMICALS",
-   "package_type": "PLT",
-   "package_count": 20,
-   "gross_weight_kg": 20000,
-   "loading_meters": 13.6
-  },
-  "SF408226": {
-   "order_no": "SF408226",
-   "order_date": "2026-05-08",
-   "customer_code": "LUANTCHEMIL01",
-   "invoice_party_code": "LUANTCHEMIL01",
-   "customer_reference": "ORD-62477",
-   "office_code": "ANR",
-   "department_code": "XTR",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "ITMIL023",
-   "load_date": "2026-05-12",
-   "load_time": "12:30",
-   "load_reference": "ORD-62477",
-   "unload_site_code": "DEDUS011",
-   "unload_date": "2026-05-15",
+   "unload_site_code": "BELOM007",
+   "unload_date": "2026-07-27",
    "unload_time": "07:00",
-   "unload_reference": "80892674",
-   "goods_description": "PVC COMPOUND K67",
+   "unload_reference": "BL665327",
+   "goods_description": "EPOXY RESIN LIQUID",
    "product_group": "CHEMICALS",
-   "package_type": "BIGBAG",
-   "package_count": 13,
-   "gross_weight_kg": 13500,
+   "package_type": "IBC",
+   "package_count": 18,
+   "gross_weight_kg": 19800,
    "loading_meters": 13.6
   },
-  "SF415946": {
-   "order_no": "SF415946",
-   "order_date": "2026-09-29",
-   "customer_code": "LUANTCHEMIL01",
-   "invoice_party_code": "LUANTCHEMIL01",
-   "customer_reference": null,
+  "SF413153": {
+   "order_no": "SF413153",
+   "order_date": "2026-07-31",
+   "customer_code": "TORANCHEPDV01",
+   "invoice_party_code": "TORANCHEPDV01",
+   "customer_reference": "4565490562",
    "office_code": "ANR",
-   "department_code": "XTR",
+   "department_code": "KA1",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "ITMIL029",
-   "load_date": "2026-09-30",
-   "load_time": "13:00",
-   "load_reference": null,
-   "unload_site_code": "DEDUS011",
-   "unload_date": "2026-10-05",
-   "unload_time": "06:30",
-   "unload_reference": "80300743",
-   "goods_description": "PVC COMPOUND K67",
+   "load_site_code": "ITMIL001",
+   "load_date": "2026-08-03",
+   "load_time": "08:00",
+   "load_reference": "PU150265",
+   "unload_site_code": "BELOM007",
+   "unload_date": "2026-08-06",
+   "unload_time": "07:00",
+   "unload_reference": "BL544265",
+   "goods_description": "EPOXY RESIN LIQUID",
    "product_group": "CHEMICALS",
-   "package_type": "PLT",
-   "package_count": 20,
-   "gross_weight_kg": 20890,
+   "package_type": "IBC",
+   "package_count": 18,
+   "gross_weight_kg": 19800,
    "loading_meters": 13.6
   },
-  "SF417245": {
-   "order_no": "SF417245",
-   "order_date": "2026-10-21",
-   "customer_code": "LUANTCHEMIL01",
-   "invoice_party_code": "LUANTCHEMIL01",
-   "customer_reference": "ORD-22328",
+  "SF414018": {
+   "order_no": "SF414018",
+   "order_date": "2026-08-24",
+   "customer_code": "TORANCHEPDV01",
+   "invoice_party_code": "TORANCHEPDV01",
+   "customer_reference": "4588887385",
    "office_code": "ANR",
-   "department_code": "XTR",
+   "department_code": "KA1",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "ITMIL029",
-   "load_date": "2026-10-29",
-   "load_time": "13:00",
-   "load_reference": "ORD-22328",
-   "unload_site_code": "DEHAJ005",
-   "unload_date": "2026-11-02",
-   "unload_time": "10:00",
-   "unload_reference": null,
-   "goods_description": "PVC COMPOUND K67",
+   "load_site_code": "ITMIL001",
+   "load_date": "2026-08-25",
+   "load_time": "08:00",
+   "load_reference": "PU864744",
+   "unload_site_code": "BELOM007",
+   "unload_date": "2026-08-28",
+   "unload_time": "07:00",
+   "unload_reference": "BL393520",
+   "goods_description": "EPOXY RESIN LIQUID",
    "product_group": "CHEMICALS",
-   "package_type": "BIGBAG",
-   "package_count": 20,
-   "gross_weight_kg": 19000,
+   "package_type": "IBC",
+   "package_count": 18,
+   "gross_weight_kg": 19800,
    "loading_meters": 13.6
   },
-  "SF417326": {
-   "order_no": "SF417326",
-   "order_date": "2026-10-22",
-   "customer_code": "LUANTCHEMIL01",
-   "invoice_party_code": "LUANTCHEMIL01",
-   "customer_reference": null,
+  "SF419416": {
+   "order_no": "SF419416",
+   "order_date": "2026-11-27",
+   "customer_code": "TORANCHEPDV01",
+   "invoice_party_code": "TORANCHEPDV01",
+   "customer_reference": "4594495028",
    "office_code": "ANR",
-   "department_code": "DOM",
+   "department_code": "KA1",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "BEGNT027",
-   "load_date": "2026-10-23",
-   "load_time": null,
-   "load_reference": null,
-   "unload_site_code": "BEANR056",
-   "unload_date": "2026-10-23",
-   "unload_time": "06:00",
-   "unload_reference": "80913139",
-   "goods_description": "PVC COMPOUND K67",
-   "product_group": "CHEMICALS",
-   "package_type": "BIGBAG",
-   "package_count": 20,
-   "gross_weight_kg": 20000,
-   "loading_meters": 13.6
-  },
-  "SF417482": {
-   "order_no": "SF417482",
-   "order_date": "2026-10-26",
-   "customer_code": "LUANTCHEMIL01",
-   "invoice_party_code": "LUANTCHEMIL01",
-   "customer_reference": "ORD-87395",
-   "office_code": "ANR",
-   "department_code": "DOM",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "BEGNT027",
-   "load_date": "2026-10-27",
-   "load_time": null,
-   "load_reference": "ORD-87395",
-   "unload_site_code": "BEANR056",
-   "unload_date": "2026-10-27",
-   "unload_time": "06:00",
-   "unload_reference": "80194787",
-   "goods_description": "PVC COMPOUND K67",
-   "product_group": "CHEMICALS",
-   "package_type": "BIGBAG",
-   "package_count": 20,
-   "gross_weight_kg": 20000,
-   "loading_meters": 13.6
-  },
-  "SF417558": {
-   "order_no": "SF417558",
-   "order_date": "2026-10-27",
-   "customer_code": "LUANTCHEMIL01",
-   "invoice_party_code": "LUANTCHEMIL01",
-   "customer_reference": null,
-   "office_code": "ANR",
-   "department_code": "XTR",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "ITMIL029",
-   "load_date": "2026-10-27",
-   "load_time": "13:00",
-   "load_reference": null,
-   "unload_site_code": "DEMHG004",
-   "unload_date": "2026-10-30",
-   "unload_time": null,
-   "unload_reference": "80105205",
-   "goods_description": "PVC COMPOUND K67",
-   "product_group": "CHEMICALS",
-   "package_type": "BIGBAG",
-   "package_count": 20,
-   "gross_weight_kg": 20000,
-   "loading_meters": 13.6
-  },
-  "SF418991": {
-   "order_no": "SF418991",
-   "order_date": "2026-11-20",
-   "customer_code": "LUANTCHEMIL01",
-   "invoice_party_code": "LUANTCHEMIL01",
-   "customer_reference": "ORD-10858",
-   "office_code": "ANR",
-   "department_code": "XTR",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "ITMIL029",
+   "load_site_code": "ITVCE005",
    "load_date": "2026-11-30",
-   "load_time": "13:00",
-   "load_reference": "ORD-10858",
-   "unload_site_code": "NLWAA005",
+   "load_time": "09:30",
+   "load_reference": "4594495028",
+   "unload_site_code": "BECRL009",
    "unload_date": "2026-12-03",
-   "unload_time": "06:00",
-   "unload_reference": "80502417",
-   "goods_description": "PVC COMPOUND K67",
+   "unload_time": "09:00",
+   "unload_reference": "4594495028",
+   "goods_description": "PET RESIN BOTTLE GRADE",
    "product_group": "CHEMICALS",
    "package_type": "BIGBAG",
-   "package_count": 17,
-   "gross_weight_kg": 17000,
+   "package_count": 16,
+   "gross_weight_kg": 16500,
+   "loading_meters": 13.6
+  },
+  "SF419488": {
+   "order_no": "SF419488",
+   "order_date": "2026-11-30",
+   "customer_code": "TORANCHEPDV01",
+   "invoice_party_code": "TORANCHEPDV01",
+   "customer_reference": null,
+   "office_code": "ANR",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITVCE005",
+   "load_date": "2026-12-07",
+   "load_time": "08:30",
+   "load_reference": null,
+   "unload_site_code": "BECRL009",
+   "unload_date": "2026-12-10",
+   "unload_time": "09:00",
+   "unload_reference": null,
+   "goods_description": "PET RESIN BOTTLE GRADE",
+   "product_group": "CHEMICALS",
+   "package_type": "BIGBAG",
+   "package_count": 22,
+   "gross_weight_kg": 22900,
+   "loading_meters": 13.6
+  },
+  "SF419489": {
+   "order_no": "SF419489",
+   "order_date": "2026-11-30",
+   "customer_code": "TORANCHEPDV01",
+   "invoice_party_code": "TORANCHEPDV01",
+   "customer_reference": "4580391466",
+   "office_code": "ANR",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITVCE005",
+   "load_date": "2026-12-01",
+   "load_time": null,
+   "load_reference": "4580391466",
+   "unload_site_code": "DEAAH002",
+   "unload_date": "2026-12-04",
+   "unload_time": "06:00",
+   "unload_reference": "4580391466",
+   "goods_description": "EPOXY RESIN LIQUID",
+   "product_group": "CHEMICALS",
+   "package_type": "DRUM",
+   "package_count": 80,
+   "gross_weight_kg": 17430,
    "loading_meters": 13.6
   }
  },
  "usage": {
-  "prompt_tokens": 2095090,
-  "cached_tokens": 2068096,
-  "completion_tokens": 15936,
-  "reasoning_tokens": 8119,
-  "latency_ms": 1487713,
-  "latency_s": 1487.7,
-  "cost_usd": 0.031348,
-  "attempts": 2,
+  "prompt_tokens": 31313,
+  "cached_tokens": 0,
+  "completion_tokens": 23836,
+  "reasoning_tokens": 17009,
+  "latency_ms": 184017,
+  "latency_s": 184.0,
+  "cost_usd": 0.015049,
+  "attempts": 1,
   "model": "subq-savant-1.4",
   "effort": "low",
-  "cache_key": "cd-d6c7ace792f75eee11441ec1839fa26b",
+  "cache_key": "cd-69572ea892a386e2a31958346771521a",
   "replayed": true,
-  "shared_by": 8
+  "shared_by": 8,
+  "history_rows": 294
  },
  "outputs": [
   "json",
@@ -1182,5 +1130,7 @@
  "approved_at": null,
  "rerun_note": null,
  "triage": null,
- "deliveries": []
+ "deliveries": [],
+ "rule_alert": null,
+ "rulebook_id": 1
 }

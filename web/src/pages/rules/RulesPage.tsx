@@ -120,7 +120,8 @@ function RuleTable({ rules, label }: { rules: Rule[]; label: (key: string) => st
 
 function RuleRow({ rule: r, label }: { rule: Rule; label: (key: string) => string }) {
   const warnings = (r.flags ?? []).filter((f) => f.level === "warn");
-  const [when, from] = r.mail.split(" | ");
+  const [head, from] = r.mail.split(" | ");
+  const when = (head ?? "").replace(/^\[[^\]]+\]\s*/, "");
   return (
     <tr id={r.id} className={warnings.length || r.state !== "in_force" ? "rules__row--off" : undefined}>
       <td className="rules__id">{r.id}</td>

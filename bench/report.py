@@ -173,8 +173,35 @@ def changes_table(data: dict[str, Any]) -> dict[str, Any]:
                         "Cost at list price"], "rows": rows}
 
 
+SHORT = {"keyed_nomail": "No mail", "keyed_search": "Mail search, 128k", "keyed_rules_chunked": "Notices, 128k parts",
+         "keyed_rules_whole": "Notices, whole mailbox"}
+
+
+def notice_mails(desk: str, split: str, rep: int, fmt: str, effort: str, version: str) -> dict[str, dict[str, Any]]:
+    """Each notices arm scored on the same 30 notice mails: an arm run on all 80 has a copy of its 30 (``-n30``)."""
+    found = {}
+    for arm in SHORT:
+        for name in (f"{arm}-n30", arm):
+            path = ROOT / "results" / "runs" / f"{desk_prefix(desk)}{name}-{split}-{fmt}-{effort}-r{rep}-p{version}.json"
+            if path.exists():
+                found[arm] = json.loads(path.read_text(encoding="utf-8"))
+                break
+    return found if len({r["mails"] for r in found.values()}) == 1 else {}
+
+
+def notice_charts(runs: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    arms = [a for a in SHORT if a in runs]
+    one = runs[arms[0]]
+    def bar(key: str, title: str) -> dict[str, Any]:
+        values = [runs[a]["ready"]["rate"] if key == "ready" else runs[a][key]["value"] for a in arms]
+        return {"id": key, "kind": "bar", "title": title, "y_format": "percent", "categories": [SHORT[a] for a in arms],
+                "series": [{"name": key, "values": values}]}
+    return [bar("ready", f"Orders ready as they are, on the {one['mails']} notice mails ({one['orders']} orders)"),
+            bar("habit_accuracy", "Fields the mail leaves out, filled right, on the same mails")]
+
+
 def summary(runs: dict[str, dict[str, Any]], tokens: dict[str, float], method: str,
-            post_hoc: tuple[str, dict[str, Any]] | None = None) -> dict[str, Any]:
+            post_hoc: tuple[str, dict[str, Any]] | None = None, focus: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
     names = dict(ARMS)
     present = [arm for arm, _ in ARMS if arm in runs]
     line = [{"name": "Fields the mail leaves out, right", "points": [[tokens[a], runs[a]["habit_accuracy"]["value"]] for a in present if tokens.get(a)]}]
@@ -224,7 +251,7 @@ def summary(runs: dict[str, dict[str, Any]], tokens: dict[str, float], method: s
         headline.insert(0, notices_tile(builds))
     return {
         "headline": headline,
-        "charts": [
+        "charts": notice_charts(focus) if focus else [
             {"id": "depth", "kind": "line", "title": "Accuracy on the fields the mail leaves out, by how much history Savant sees",
              "y_format": "percent", "x_scale": "log", "series": line},
             {"id": "ready", "kind": "bar", "title": "Orders ready as they are", "y_format": "percent",
@@ -248,7 +275,9 @@ def main(argv: list[str] | None = None) -> None:
     if not runs:
         raise SystemExit("no scored runs: run bench.score first")
     tokens = {arm: s.get("mean_prompt_tokens", 0) for arm, s in runs.items()}
-    out = summary(runs, tokens, args.method, later(args.desk, args.split, args.rep, args.format, args.effort, args.version, args.method))
+    focus = notice_mails(args.desk, args.split, args.rep, args.format, args.effort, args.version) if args.method.startswith("keyed_rules") else {}
+    out = summary(runs, tokens, args.method, later(args.desk, args.split, args.rep, args.format, args.effort, args.version, args.method),
+                  focus=focus)
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results" / "summary.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     charts = ROOT / "docs" / "bench"

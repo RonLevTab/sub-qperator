@@ -1,0 +1,1058 @@
+{
+ "id": 29,
+ "order_index": 3,
+ "order_count": 7,
+ "label": "B2026-1461",
+ "mail_summary": "Fonignac planning week 51 – 7 loads; Reims to Mechelen, Antwerpen and Verona; rates and data per desk habit; invoice party Fonignac Holding per notice N18 from 1 December 2026.",
+ "siblings": [
+  {
+   "id": 7,
+   "order_index": 0,
+   "status": "review",
+   "label": "B2026-9988"
+  },
+  {
+   "id": 27,
+   "order_index": 1,
+   "status": "review",
+   "label": "B2026-7090"
+  },
+  {
+   "id": 28,
+   "order_index": 2,
+   "status": "review",
+   "label": "B2026-4959"
+  },
+  {
+   "id": 29,
+   "order_index": 3,
+   "status": "review",
+   "label": "B2026-1461"
+  },
+  {
+   "id": 30,
+   "order_index": 4,
+   "status": "review",
+   "label": "B2026-1593"
+  },
+  {
+   "id": 31,
+   "order_index": 5,
+   "status": "review",
+   "label": "B2026-9860"
+  },
+  {
+   "id": 32,
+   "order_index": 6,
+   "status": "review",
+   "label": "B2026-7783"
+  }
+ ],
+ "status": "review",
+ "status_reason": null,
+ "order_no": null,
+ "summary": "Fonignac planning week 51 – 7 loads; Reims to Mechelen, Antwerpen and Verona; rates and data per desk habit; invoice party Fonignac Holding per notice N18 from 1 December 2026.",
+ "customer_name": "Fonignac Engrais SAS",
+ "error": null,
+ "mail": {
+  "id": "b4b51155f1b60d7b",
+  "sender": "Camille Dubois <camille.dubois@fonignac.example>",
+  "to": [
+   "Scheldt Forwarding <orders@scheldt-forwarding.example>"
+  ],
+  "cc": [],
+  "subject": "Planning transport semaine 51",
+  "received_at": "2026-12-08T11:44:00+01:00",
+  "text": "From: Camille Dubois <camille.dubois@fonignac.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-08T11:44:00+01:00\nSubject: Planning transport semaine 51\n\nBonjour,\n\nPlanning semaine 51 :\n\n1) N° de commande: B2026-9988 | Date d'enlèvement: 14/12 | Lieu de chargement: notre site de Reims | Destinataire: Lomvliet Handelshuis, Mechelen | Bon de livraison: 80868027 | Marchandise: engrais\n2) N° de commande: B2026-7090 | Date d'enlèvement: 15/12 | Lieu de chargement: notre site de Reims | Destinataire: Verrode Groothandel, Logistiekweg 38, 2018 Antwerpen | Marchandise: engrais\n3) N° de commande: B2026-4959 | Date d'enlèvement: 16/12 | Lieu de chargement: notre site de Reims | Destinataire: Lomvliet Handelshuis, Mechelen | Bon de livraison: 80541694 | Marchandise: engrais\n4) N° de commande: B2026-1461 | Date d'enlèvement: 16/12 | Lieu de chargement: notre site de Reims | Destinataire: Verona | Marchandise: engrais\n5) N° de commande: B2026-1593 | Date d'enlèvement: 17/12 | Lieu de chargement: notre site de Reims | Destinataire: Lomvliet Handelshuis, Mechelen | Bon de livraison: 80225092 | Marchandise: engrais\n6) N° de commande: B2026-9860 | Date d'enlèvement: 17/12 | Lieu de chargement: notre site de Reims | Destinataire: Verona | Marchandise: engrais\n7) N° de commande: B2026-7783 | Date d'enlèvement: 18/12 | Lieu de chargement: notre site de Reims | Destinataire: Verona | Marchandise: engrais\n\nMerci de nous prévenir si quelque chose n'est pas possible.\n\nCordialement,\nCamille Dubois\nService client\nFonignac Engrais SAS\n44 Rue de l'Industrie\n51100 Reims\nFrance\nTél. +33 3 26 50 80\nN° TVA FR28 583242311",
+  "attachments": []
+ },
+ "fields": [
+  {
+   "key": "customer_code",
+   "label": "Customer",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "either",
+   "hint": "The company the transport is for, as its code. Usually the sender's company; a warehouse, a carrier or a colleague may write on its behalf, and the history shows whose orders those are.",
+   "values": [],
+   "table": "customers",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "FONIGAGRRHE01",
+   "model_value": "FONIGAGRRHE01",
+   "source": "mail",
+   "quote": "Fonignac Engrais SAS",
+   "quote_span": [
+    1545,
+    1565
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "FONIGAGRRHE01",
+    "name": "Fonignac Engrais SAS",
+    "email_domain": "fonignac.example",
+    "street": "44 Rue de l'Industrie",
+    "postcode": "51100",
+    "city": "Reims",
+    "country": "FR"
+   },
+   "habit": [
+    {
+     "value": "FONIGAGRRHE01",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "invoice_party_code",
+   "label": "Invoice to",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "Who is invoiced. Usually the customer itself; some customers are invoiced to their group's head office.",
+   "values": [],
+   "table": "customers",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "FONIGAGRRHE02",
+   "model_value": "FONIGAGRRHE02",
+   "source": "notice",
+   "quote": "adresser toutes les factures de transport à partir du 1er décembre 2026 à : Fonignac Holding SAS, 12 Boulevard de la Paix, 51100 Reims",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "Notice N18, 2026-11-12, Claire Dubois <claire.dubois@fonignac.example>.",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "FONIGAGRRHE02",
+    "name": "Fonignac Holding SAS",
+    "email_domain": "fonignac-holding.example",
+    "street": "12 Boulevard de la Paix",
+    "postcode": "51100",
+    "city": "Reims",
+    "country": "FR"
+   },
+   "habit": [
+    {
+     "value": "FONIGAGRRHE01",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "customer_reference",
+   "label": "Customer reference",
+   "type": "reference",
+   "group": "Order",
+   "required": true,
+   "origin": "mail",
+   "hint": "The customer's own order or PO number for this transport, as the mail prints it.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": "B2026-1461",
+   "model_value": "B2026-1461",
+   "source": "mail",
+   "quote": "N° de commande: B2026-1461",
+   "quote_span": [
+    809,
+    835
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "B2026-2119",
+     "count": 1
+    },
+    {
+     "value": "B2026-1829",
+     "count": 1
+    },
+    {
+     "value": "B2026-7296",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "office_code",
+   "label": "Office",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "The branch that handles this customer.",
+   "values": [],
+   "table": "offices",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "GNT",
+   "model_value": "GNT",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419063",
+    "SF418676"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "GNT",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "department_code",
+   "label": "Department",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "The department that handles this movement.",
+   "values": [],
+   "table": "departments",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "XTR",
+   "model_value": "XTR",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418676",
+    "SF418326",
+    "SF418084"
+   ],
+   "note": "Neither loading nor unloading in Belgium.",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "XTR",
+     "count": 9
+    },
+    {
+     "value": "IMP",
+     "count": 8
+    },
+    {
+     "value": "EXP",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "key": "load_indicator",
+   "label": "FTL / LTL",
+   "type": "enum",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "Full or part load.",
+   "values": [
+    "FTL",
+    "LTL"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "FTL",
+   "model_value": "FTL",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418676",
+    "SF418326"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "FTL",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "equipment_type",
+   "label": "Equipment",
+   "type": "enum",
+   "group": "Order",
+   "required": true,
+   "origin": "either",
+   "hint": "The truck or trailer type the desk books.",
+   "values": [
+    "13.6 TAUTLINER",
+    "13.6 MEGA",
+    "13.6 REEFER",
+    "45FT BOX",
+    "COIL TRAILER",
+    "WALKING FLOOR",
+    "BULK TIPPER",
+    "7.7 BOX"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "13.6 TAUTLINER",
+   "model_value": "13.6 TAUTLINER",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418676",
+    "SF418326"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "13.6 TAUTLINER",
+     "count": 19
+    },
+    {
+     "value": "BULK TIPPER",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "load_site_code",
+   "label": "Load site",
+   "type": "code",
+   "group": "Load",
+   "required": true,
+   "origin": "either",
+   "hint": "Where the truck loads, as its site code.",
+   "values": [],
+   "table": "sites",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "FRRHE007",
+   "model_value": "FRRHE007",
+   "source": "directory",
+   "quote": "notre site de Reims",
+   "quote_span": [
+    298,
+    317
+   ],
+   "past_orders": [],
+   "note": "Fonignac Engrais, 44 Rue de l'Industrie, 51100 Reims.",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "FRRHE007",
+    "name": "Fonignac Engrais",
+    "street": "44 Rue de l'Industrie",
+    "postcode": "51100",
+    "city": "Reims",
+    "country": "FR",
+    "active": "Y"
+   },
+   "habit": [
+    {
+     "value": "FRRHE007",
+     "count": 17
+    },
+    {
+     "value": "BEBRU014",
+     "count": 2
+    },
+    {
+     "value": "BETES004",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "load_date",
+   "label": "Load date",
+   "type": "date",
+   "group": "Load",
+   "required": true,
+   "origin": "mail",
+   "hint": "The day of loading the mail gives.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "2026-12-16",
+   "model_value": "2026-12-16",
+   "source": "mail",
+   "quote": "Date d'enlèvement: 16/12",
+   "quote_span": [
+    640,
+    664
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "2026-11-25",
+     "count": 2
+    },
+    {
+     "value": "2026-11-24",
+     "count": 2
+    },
+    {
+     "value": "2026-11-06",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "load_time",
+   "label": "Load from",
+   "type": "time",
+   "group": "Load",
+   "required": false,
+   "origin": "either",
+   "hint": "The time loading can start.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "No clear habitual load time for XTR to Verona.",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "11:00",
+     "count": 4
+    },
+    {
+     "value": "10:00",
+     "count": 2
+    },
+    {
+     "value": "07:30",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "load_reference",
+   "label": "Load reference",
+   "type": "reference",
+   "group": "Load",
+   "required": true,
+   "origin": "either",
+   "hint": "The reference the driver gives at loading.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": "B2026-1461",
+   "model_value": "B2026-1461",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418676",
+    "SF418326"
+   ],
+   "note": "XTR habit: customer reference as load reference.",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "FON-B2026-2119",
+     "count": 1
+    },
+    {
+     "value": "FON-B2026-1829",
+     "count": 1
+    },
+    {
+     "value": "FON-B2026-7296",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "unload_site_code",
+   "label": "Unload site",
+   "type": "code",
+   "group": "Unload",
+   "required": true,
+   "origin": "either",
+   "hint": "Where the truck unloads, as its site code.",
+   "values": [],
+   "table": "sites",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "ITVRN008",
+   "model_value": "ITVRN008",
+   "source": "directory",
+   "quote": "Verona",
+   "quote_span": [
+    921,
+    927
+   ],
+   "past_orders": [],
+   "note": "Rosiano Supermercati DC, Via del Lavoro 164, 37135 Verona.",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "ITVRN008",
+    "name": "Rosiano Supermercati DC",
+    "street": "Via del Lavoro 164",
+    "postcode": "37135",
+    "city": "Verona",
+    "country": "IT",
+    "active": "Y"
+   },
+   "habit": [
+    {
+     "value": "ITVRN008",
+     "count": 5
+    },
+    {
+     "value": "BEKRT008",
+     "count": 4
+    },
+    {
+     "value": "FRRHE007",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "unload_date",
+   "label": "Unload date",
+   "type": "date",
+   "group": "Unload",
+   "required": true,
+   "origin": "mail",
+   "hint": "The day of delivery the mail gives.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "Mail gives no delivery date; unload_date is mail only.",
+   "flags": [
+    {
+     "code": "required_empty",
+     "message": "A mandatory field is empty.",
+     "level": "warn"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "2026-11-25",
+     "count": 2
+    },
+    {
+     "value": "2026-11-20",
+     "count": 2
+    },
+    {
+     "value": "2026-11-09",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "unload_time",
+   "label": "Unload from",
+   "type": "time",
+   "group": "Unload",
+   "required": false,
+   "origin": "either",
+   "hint": "The time unloading can start.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "No clear habitual unload time for XTR to Verona.",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "07:00",
+     "count": 7
+    },
+    {
+     "value": "09:00",
+     "count": 2
+    },
+    {
+     "value": "06:30",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "unload_reference",
+   "label": "Unload reference",
+   "type": "reference",
+   "group": "Unload",
+   "required": false,
+   "origin": "either",
+   "hint": "The reference the driver gives at delivery.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": "B2026-1461",
+   "model_value": "B2026-1461",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418676",
+    "SF418326"
+   ],
+   "note": "XTR habit: customer reference as unload reference.",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "B2026-2119",
+     "count": 1
+    },
+    {
+     "value": "B2026-1829",
+     "count": 1
+    },
+    {
+     "value": "80613538",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "goods_description",
+   "label": "Goods",
+   "type": "text",
+   "group": "Goods",
+   "required": true,
+   "origin": "either",
+   "hint": "The desk's own name for these goods, as this customer's past orders on the same lane write it, the newest name when it changed. A general word in the mail names the kind of goods, not the desk's name for them.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 100,
+   "value": "NPK FERTILIZER 15-15-15",
+   "model_value": "NPK FERTILIZER 15-15-15",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418676",
+    "SF418326"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "NPK FERTILIZER 15-15-15",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "product_group",
+   "label": "Product group",
+   "type": "enum",
+   "group": "Goods",
+   "required": false,
+   "origin": "habit",
+   "hint": "The desk's product group for these goods.",
+   "values": [
+    "FOOD",
+    "CHEMICALS",
+    "PAPER/PACK",
+    "STEEL",
+    "CONSTRUCT",
+    "RETAIL",
+    "AGRI",
+    "AUTOMOTIVE"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "AGRI",
+   "model_value": "AGRI",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418676",
+    "SF418326"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "AGRI",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "package_type",
+   "label": "Package",
+   "type": "enum",
+   "group": "Goods",
+   "required": false,
+   "origin": "either",
+   "hint": "How the goods are packed, as the desk's package code.",
+   "values": [
+    "PLT",
+    "LOAD",
+    "BAG",
+    "BIGBAG",
+    "IBC",
+    "DRUM",
+    "COIL",
+    "ROLL",
+    "CRATE",
+    "PCS"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "BIGBAG",
+   "model_value": "BIGBAG",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418676",
+    "SF418326"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "BIGBAG",
+     "count": 19
+    },
+    {
+     "value": "LOAD",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "package_count",
+   "label": "Count",
+   "type": "integer",
+   "group": "Goods",
+   "required": false,
+   "origin": "either",
+   "hint": "How many packages.",
+   "values": [],
+   "table": null,
+   "min": 1.0,
+   "max": 999.0,
+   "max_length": null,
+   "value": 24,
+   "model_value": 24,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418676",
+    "SF418326"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "24",
+     "count": 16
+    },
+    {
+     "value": "22",
+     "count": 1
+    },
+    {
+     "value": "23",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "gross_weight_kg",
+   "label": "Gross weight",
+   "type": "weight",
+   "group": "Goods",
+   "required": true,
+   "origin": "either",
+   "hint": "The gross weight of the load in kilograms.",
+   "values": [],
+   "table": null,
+   "min": 1.0,
+   "max": 40000.0,
+   "max_length": null,
+   "value": 24000,
+   "model_value": 24000,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418676",
+    "SF418326"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "24000",
+     "count": 11
+    },
+    {
+     "value": "23920",
+     "count": 1
+    },
+    {
+     "value": "20000",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "loading_meters",
+   "label": "Loading metres",
+   "type": "decimal",
+   "group": "Goods",
+   "required": false,
+   "origin": "habit",
+   "hint": "The trailer length the load takes.",
+   "values": [],
+   "table": null,
+   "min": 0.4,
+   "max": 13.6,
+   "max_length": null,
+   "value": 13.6,
+   "model_value": 13.6,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418676",
+    "SF418326"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "13.6",
+     "count": 20
+    }
+   ]
+  }
+ ],
+ "evidence": {
+  "SF418084": {
+   "order_no": "SF418084",
+   "order_date": "2026-11-05",
+   "customer_code": "FONIGAGRRHE01",
+   "invoice_party_code": "FONIGAGRRHE01",
+   "customer_reference": "B2026-7069",
+   "office_code": "GNT",
+   "department_code": "XTR",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "FRRHE007",
+   "load_date": "2026-11-06",
+   "load_time": null,
+   "load_reference": "B2026-7069",
+   "unload_site_code": "ITVRN008",
+   "unload_date": "2026-11-09",
+   "unload_time": "06:30",
+   "unload_reference": "B2026-7069",
+   "goods_description": "NPK FERTILIZER 15-15-15",
+   "product_group": "AGRI",
+   "package_type": "BIGBAG",
+   "package_count": 24,
+   "gross_weight_kg": 24000,
+   "loading_meters": 13.6
+  },
+  "SF418326": {
+   "order_no": "SF418326",
+   "order_date": "2026-11-10",
+   "customer_code": "FONIGAGRRHE01",
+   "invoice_party_code": "FONIGAGRRHE01",
+   "customer_reference": "B2026-8017",
+   "office_code": "GNT",
+   "department_code": "XTR",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "FRRHE007",
+   "load_date": "2026-11-11",
+   "load_time": null,
+   "load_reference": "B2026-8017",
+   "unload_site_code": "ITVRN008",
+   "unload_date": "2026-11-16",
+   "unload_time": null,
+   "unload_reference": "B2026-8017",
+   "goods_description": "NPK FERTILIZER 15-15-15",
+   "product_group": "AGRI",
+   "package_type": "BIGBAG",
+   "package_count": 24,
+   "gross_weight_kg": 24000,
+   "loading_meters": 13.6
+  },
+  "SF418676": {
+   "order_no": "SF418676",
+   "order_date": "2026-11-16",
+   "customer_code": "FONIGAGRRHE01",
+   "invoice_party_code": "FONIGAGRRHE01",
+   "customer_reference": "B2026-0489",
+   "office_code": "GNT",
+   "department_code": "XTR",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "FRRHE007",
+   "load_date": "2026-11-17",
+   "load_time": null,
+   "load_reference": "B2026-0489",
+   "unload_site_code": "ITVRN008",
+   "unload_date": "2026-11-20",
+   "unload_time": null,
+   "unload_reference": "B2026-0489",
+   "goods_description": "NPK FERTILIZER 15-15-15",
+   "product_group": "AGRI",
+   "package_type": "BIGBAG",
+   "package_count": 24,
+   "gross_weight_kg": 14000,
+   "loading_meters": 13.6
+  },
+  "SF419063": {
+   "order_no": "SF419063",
+   "order_date": "2026-11-23",
+   "customer_code": "FONIGAGRRHE01",
+   "invoice_party_code": "FONIGAGRRHE01",
+   "customer_reference": "B2026-2119",
+   "office_code": "GNT",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "FRRHE007",
+   "load_date": "2026-11-25",
+   "load_time": "11:00",
+   "load_reference": "FON-B2026-2119",
+   "unload_site_code": "BEKRT008",
+   "unload_date": "2026-11-26",
+   "unload_time": "07:00",
+   "unload_reference": "B2026-2119",
+   "goods_description": "NPK FERTILIZER 15-15-15",
+   "product_group": "AGRI",
+   "package_type": "BIGBAG",
+   "package_count": 24,
+   "gross_weight_kg": 23920,
+   "loading_meters": 13.6
+  }
+ },
+ "usage": {
+  "prompt_tokens": 31208,
+  "cached_tokens": 12928,
+  "completion_tokens": 12355,
+  "reasoning_tokens": 5720,
+  "latency_ms": 92873,
+  "latency_s": 92.9,
+  "cost_usd": 0.008135,
+  "attempts": 1,
+  "model": "subq-savant-1.4",
+  "effort": "low",
+  "cache_key": "cd-0bf71c358459663a6c01781d599ee5d0",
+  "replayed": true,
+  "shared_by": 7,
+  "history_rows": 315
+ },
+ "outputs": [
+  "json",
+  "csv",
+  "tms-xml",
+  "iftmin"
+ ],
+ "started_at": null,
+ "approved_at": null,
+ "rerun_note": null,
+ "triage": null,
+ "deliveries": [],
+ "rule_alert": null,
+ "rulebook_id": 1
+}

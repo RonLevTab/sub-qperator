@@ -1,9 +1,0 @@
-{
- "decision": "not_order",
- "category": "status_question",
- "confidence": 0.9996619721253713,
- "order_probability": 0.00016865598809090443,
- "reason": "Asks where a shipment is or when it arrives.",
- "model": "subq-snap-1.3",
- "latency_ms": 937
-}

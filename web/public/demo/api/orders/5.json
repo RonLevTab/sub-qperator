@@ -2,47 +2,39 @@
  "id": 5,
  "order_index": 0,
  "order_count": 2,
- "label": "",
- "mail_summary": "",
+ "label": "1",
+ "mail_summary": "Two loads booked for Ederhagen Keramik from Duisburg: to Waalwijk (tiles) and to Lille (building materials).",
  "siblings": [
   {
    "id": 5,
    "order_index": 0,
    "status": "review",
-   "label": ""
+   "label": "1"
   },
   {
-   "id": 17,
+   "id": 19,
    "order_index": 1,
    "status": "review",
-   "label": ""
+   "label": "2"
   }
  ],
  "status": "review",
  "status_reason": null,
  "order_no": null,
- "summary": "",
- "customer_name": "Domois Matériaux SAS",
+ "summary": "Two loads booked for Ederhagen Keramik from Duisburg: to Waalwijk (tiles) and to Lille (building materials).",
+ "customer_name": "Ederhagen Keramik GmbH",
  "error": null,
  "mail": {
-  "id": "e15c380e075b06f2",
-  "sender": "Claire Lefèvre <claire.lefevre@domois.example>",
+  "id": "9e5c3f1ddd9f1a3d",
+  "sender": "Petra Neumann <petra.neumann@ederhagen.example>",
   "to": [
    "Scheldt Forwarding <orders@scheldt-forwarding.example>"
   ],
   "cc": [],
-  "subject": "Planning semaine 49",
-  "received_at": "2026-12-01T13:22:58+01:00",
-  "text": "From: Claire Lefèvre <claire.lefevre@domois.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-01T13:22:58+01:00\nSubject: Planning semaine 49\n\nSalut,\n\nVoir la liste des chargements en pièce jointe.\n\nMerci pour la planification.\n\nCordialement,\nClaire Lefèvre\nExpéditions\nDomois Matériaux SAS\n154 Rue de la Gare\n59100 Roubaix\nFrance\nTéléphone +33 3 20 88 51\nN° TVA FR96 922850389\n\n=== Attachment: planning_chargements_49.xlsx ===\n--- sheet Planning chargements semaine 49 ---\nNotre référence,Date d'enlèvement,Adresse d'enlèvement,Adresse de livraison,Date de livraison,Bon de livraison,Désignation,Colis\nPO-545460,2026-12-02 00:00:00,Domois Matériaux (Roubaix),\"Transportweg 95, 2040 Antwerpen\",2026-12-03 00:00:00,80757428,carrelage,23 europalettes\n99829720,2026-12-07 00:00:00,Domois Matériaux (Roubaix),\"Sobmax Hurtownia, ul. Kolejowa 78, 62-080 Poznań, Pologne\",2026-12-09 00:00:00,,carrelage,24 europalettes",
-  "attachments": [
-   {
-    "n": 0,
-    "filename": "planning_chargements_49.xlsx",
-    "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-    "size": 5230,
-    "to_model": false
-   }
-  ]
+  "subject": "Planung KW 50",
+  "received_at": "2026-12-07T09:34:18+01:00",
+  "text": "From: Petra Neumann <petra.neumann@ederhagen.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-07T09:34:18+01:00\nSubject: Planung KW 50\n\nMoin,\n\nHier die Ladungen für nächste Woche:\n\n1) Bestellnummer: PO-027930 | Abholdatum: 10.12.2026 | Beladeort: Duisburg | Empfänger: Leiehout Bouwcenter (Waalwijk) | Liefertermin: 11.12.2026 | Produkt: Fliesen | Bruttogewicht: 20.120 kg\n2) Bestellnummer: PO-295895 | Abholdatum: 14.12.2026 | Beladeort: Duisburg | Empfänger: 202 Rue du Commerce, 59000 Lille | Liefertermin: 15.12.2026 | Lieferreferenz: LS569938 | Produkt: Baustoffe | Bruttogewicht: 6.240 kg\n\nDanke für die Planung.\n\nBeste Grüße\nPetra Neumann\nSupply Chain Management\nEderhagen Keramik GmbH\nAm Kanal 153\n20457 Hamburg\nDeutschland\nTelefon +49 40 68246-76\nFax +49 40 69669-74",
+  "attachments": []
  },
  "fields": [
   {
@@ -58,30 +50,30 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "DOMOICONRBX01",
-   "model_value": "DOMOICONRBX01",
+   "value": "EDERHCONHAM01",
+   "model_value": "EDERHCONHAM01",
    "source": "directory",
-   "quote": "domois.example",
+   "quote": "ederhagen.example",
    "quote_span": [
-    37,
-    51
+    35,
+    52
    ],
    "past_orders": [],
-   "note": "",
+   "note": "Sender domain: Ederhagen Keramik GmbH.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "DOMOICONRBX01",
-    "name": "Domois Matériaux SAS",
-    "email_domain": "domois.example",
-    "street": "154 Rue de la Gare",
-    "postcode": "59100",
-    "city": "Roubaix",
-    "country": "FR"
+    "code": "EDERHCONHAM01",
+    "name": "Ederhagen Keramik GmbH",
+    "email_domain": "ederhagen.example",
+    "street": "Am Kanal 153",
+    "postcode": "20457",
+    "city": "Hamburg",
+    "country": "DE"
    },
    "habit": [
     {
-     "value": "DOMOICONRBX01",
+     "value": "EDERHCONHAM01",
      "count": 20
     }
    ]
@@ -99,31 +91,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "DOMOICONRBX01",
-   "model_value": "DOMOICONRBX01",
+   "value": "EDERHCONHAM01",
+   "model_value": "EDERHCONHAM01",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419211",
-    "SF418487",
-    "SF417455"
+    "SF419451",
+    "SF419450",
+    "SF419374"
    ],
-   "note": "",
+   "note": "Desk habit: invoices go to the customer itself.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "DOMOICONRBX01",
-    "name": "Domois Matériaux SAS",
-    "email_domain": "domois.example",
-    "street": "154 Rue de la Gare",
-    "postcode": "59100",
-    "city": "Roubaix",
-    "country": "FR"
+    "code": "EDERHCONHAM01",
+    "name": "Ederhagen Keramik GmbH",
+    "email_domain": "ederhagen.example",
+    "street": "Am Kanal 153",
+    "postcode": "20457",
+    "city": "Hamburg",
+    "country": "DE"
    },
    "habit": [
     {
-     "value": "DOMOICONRBX01",
+     "value": "EDERHCONHAM01",
      "count": 20
     }
    ]
@@ -141,30 +133,30 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "PO-545460",
-   "model_value": "PO-545460",
+   "value": "PO-027930",
+   "model_value": "PO-027930",
    "source": "mail",
-   "quote": "PO-545460",
+   "quote": "PO-027930",
    "quote_span": [
-    634,
-    643
+    232,
+    241
    ],
    "past_orders": [],
-   "note": "",
+   "note": "Bestellnummer.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "21810479",
+     "value": "PO-984411",
      "count": 1
     },
     {
-     "value": "02409346",
+     "value": "PO-917833",
      "count": 1
     },
     {
-     "value": "84316144",
+     "value": "PO-956590",
      "count": 1
     }
    ]
@@ -182,23 +174,22 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "GNT",
-   "model_value": "GNT",
+   "value": "GNK",
+   "model_value": "GNK",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419211",
-    "SF418487",
-    "SF417455"
+    "SF419451",
+    "SF419450"
    ],
-   "note": "",
+   "note": "Ederhagen's orders are handled by Genk.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "GNT",
+     "value": "GNK",
      "count": 20
     }
    ]
@@ -216,32 +207,23 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "IMP",
-   "model_value": "IMP",
+   "value": "KA1",
+   "model_value": "KA1",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF417369",
-    "SF416975",
-    "SF416420"
+    "SF419451",
+    "SF419450"
    ],
-   "note": "",
+   "note": "Key account.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "IMP",
-     "count": 9
-    },
-    {
-     "value": "EXP",
-     "count": 6
-    },
-    {
-     "value": "XTR",
-     "count": 5
+     "value": "KA1",
+     "count": 20
     }
    ]
   },
@@ -267,18 +249,21 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419211",
-    "SF418487",
-    "SF417455"
+    "SF418962",
+    "SF415844"
    ],
-   "note": "",
+   "note": "Full load on this lane.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
      "value": "FTL",
-     "count": 20
+     "count": 18
+    },
+    {
+     "value": "LTL",
+     "count": 2
     }
    ]
   },
@@ -310,22 +295,22 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419211",
-    "SF418487",
-    "SF417455"
+    "SF418962",
+    "SF415844",
+    "SF415431"
    ],
-   "note": "",
+   "note": "Tautliner is the desk's habit for tiles Duisburg-Waalwijk.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
      "value": "13.6 TAUTLINER",
-     "count": 19
+     "count": 16
     },
     {
      "value": "13.6 MEGA",
-     "count": 1
+     "count": 4
     }
    ]
   },
@@ -342,39 +327,39 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "FRRBX012",
-   "model_value": "FRRBX012",
+   "value": "DEDUI032",
+   "model_value": "DEDUI032",
    "source": "directory",
-   "quote": "Domois Matériaux (Roubaix)",
+   "quote": "Duisburg",
    "quote_span": [
-    664,
-    690
+    280,
+    288
    ],
    "past_orders": [],
-   "note": "",
+   "note": "DEDUI032 Ederhagen Keramik Werk Duisburg.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "FRRBX012",
-    "name": "Domois Matériaux",
-    "street": "154 Rue de la Gare",
-    "postcode": "59100",
-    "city": "Roubaix",
-    "country": "FR",
+    "code": "DEDUI032",
+    "name": "Ederhagen Keramik Werk Duisburg",
+    "street": "Am Kanal 150",
+    "postcode": "47138",
+    "city": "Duisburg",
+    "country": "DE",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "FRRBX012",
-     "count": 14
+     "value": "DEHAM027",
+     "count": 7
     },
     {
-     "value": "BEBER001",
+     "value": "DEDUI032",
      "count": 5
     },
     {
-     "value": "BEGNK003",
-     "count": 1
+     "value": "DEKRE012",
+     "count": 4
     }
    ]
   },
@@ -391,31 +376,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-02",
-   "model_value": "2026-12-02",
+   "value": "2026-12-10",
+   "model_value": "2026-12-10",
    "source": "mail",
-   "quote": "2026-12-02",
+   "quote": "10.12.2026",
    "quote_span": [
-    644,
-    654
+    256,
+    266
    ],
    "past_orders": [],
-   "note": "",
+   "note": "Abholdatum.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
      "value": "2026-11-27",
-     "count": 1
+     "count": 6
     },
     {
-     "value": "2026-11-13",
-     "count": 1
+     "value": "2026-12-01",
+     "count": 4
     },
     {
-     "value": "2026-10-30",
-     "count": 1
+     "value": "2026-11-30",
+     "count": 4
     }
    ]
   },
@@ -432,32 +417,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "07:00",
-   "model_value": "07:00",
+   "value": "07:30",
+   "model_value": "07:30",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF417455",
-    "SF417215",
-    "SF416975"
+    "SF418962",
+    "SF415844"
    ],
-   "note": "",
+   "note": "Desk's usual loading time at DEDUI032.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "07:00",
-     "count": 12
+     "value": "13:00",
+     "count": 6
     },
     {
-     "value": "08:00",
+     "value": "07:30",
      "count": 4
     },
     {
-     "value": "09:30",
-     "count": 1
+     "value": "12:00",
+     "count": 2
     }
    ]
   },
@@ -474,30 +458,30 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "PO-545460",
-   "model_value": "PO-545460",
+   "value": "PO-027930",
+   "model_value": "PO-027930",
    "source": "mail",
-   "quote": "PO-545460",
+   "quote": "PO-027930",
    "quote_span": [
-    634,
-    643
+    232,
+    241
    ],
    "past_orders": [],
-   "note": "",
+   "note": "Desk writes the PO number as load reference.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "02409346",
+     "value": "PO-984411",
      "count": 1
     },
     {
-     "value": "84316144",
+     "value": "PO-917833",
      "count": 1
     },
     {
-     "value": "PO-553683",
+     "value": "PK93530265",
      "count": 1
     }
    ]
@@ -515,39 +499,39 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "BEANR018",
-   "model_value": "BEANR018",
+   "value": "NLWAA003",
+   "model_value": "NLWAA003",
    "source": "directory",
-   "quote": "Transportweg 95, 2040 Antwerpen",
+   "quote": "Leiehout Bouwcenter",
    "quote_span": [
-    692,
-    723
+    302,
+    321
    ],
    "past_orders": [],
-   "note": "",
+   "note": "NLWAA003 Leiehout Bouwcenter, Waalwijk.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "BEANR018",
-    "name": "Schelvliet Handelshuis BV",
-    "street": "Transportweg 95",
-    "postcode": "2040",
-    "city": "Antwerpen",
-    "country": "BE",
+    "code": "NLWAA003",
+    "name": "Leiehout Bouwcenter",
+    "street": "Fabrieksstraat 58",
+    "postcode": "5145 PZ",
+    "city": "Waalwijk",
+    "country": "NL",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "FRDKK008",
-     "count": 6
+     "value": "BEKAL007",
+     "count": 4
     },
     {
-     "value": "BEPUU008",
+     "value": "FRLIL014",
      "count": 3
     },
     {
-     "value": "BEANR025",
-     "count": 3
+     "value": "DEFRA001",
+     "count": 2
     }
    ]
   },
@@ -564,31 +548,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-03",
-   "model_value": "2026-12-03",
+   "value": "2026-12-11",
+   "model_value": "2026-12-11",
    "source": "mail",
-   "quote": "2026-12-03",
+   "quote": "11.12.2026",
    "quote_span": [
-    725,
-    735
+    349,
+    359
    ],
    "past_orders": [],
-   "note": "",
+   "note": "Liefertermin.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
      "value": "2026-11-30",
-     "count": 1
+     "count": 6
     },
     {
-     "value": "2026-11-16",
-     "count": 1
+     "value": "2026-12-02",
+     "count": 4
     },
     {
-     "value": "2026-11-02",
-     "count": 1
+     "value": "2026-12-03",
+     "count": 3
     }
    ]
   },
@@ -605,32 +589,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "08:00",
-   "model_value": "08:00",
+   "value": "07:00",
+   "model_value": "07:00",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF414778",
-    "SF413487",
-    "SF404865"
+    "SF418962",
+    "SF415431"
    ],
-   "note": "",
+   "note": "Newest order on this lane unloads from 07:00.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
      "value": "08:00",
-     "count": 4
+     "count": 7
     },
     {
      "value": "09:00",
      "count": 3
     },
     {
-     "value": "11:00",
-     "count": 3
+     "value": "07:00",
+     "count": 2
     }
    ]
   },
@@ -647,30 +630,27 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "80757428",
-   "model_value": "80757428",
-   "source": "mail",
-   "quote": "80757428",
-   "quote_span": [
-    745,
-    753
-   ],
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
    "past_orders": [],
-   "note": "",
+   "note": "No delivery reference in the mail; the desk leaves it empty on this lane.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "80963729",
+     "value": "LS135024",
      "count": 1
     },
     {
-     "value": "80747203",
+     "value": "LS715859",
      "count": 1
     },
     {
-     "value": "84316144",
+     "value": "LS577046",
      "count": 1
     }
    ]
@@ -682,34 +662,38 @@
    "group": "Goods",
    "required": true,
    "origin": "either",
-   "hint": "The goods, in the desk's own words for them.",
+   "hint": "The desk's own name for these goods, as this customer's past orders on the same lane write it, the newest name when it changed. A general word in the mail names the kind of goods, not the desk's name for them.",
    "values": [],
    "table": null,
    "min": null,
    "max": null,
    "max_length": 100,
-   "value": "PORCELAIN STONEWARE TILES HQ",
-   "model_value": "PORCELAIN STONEWARE TILES HQ",
+   "value": "PORCELAIN STONEWARE TILES",
+   "model_value": "PORCELAIN STONEWARE TILES",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419211",
-    "SF418487",
-    "SF417455"
+    "SF418962",
+    "SF415844",
+    "SF415431"
    ],
-   "note": "",
+   "note": "Fliesen: the desk's name for tiles on this lane.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "PORCELAIN STONEWARE TILES HQ",
-     "count": 15
+     "value": "CEMENT CEM II IN BAGS",
+     "count": 8
     },
     {
      "value": "PORCELAIN STONEWARE TILES",
-     "count": 5
+     "count": 6
+    },
+    {
+     "value": "MINERAL WOOL PANELS",
+     "count": 4
     }
    ]
   },
@@ -741,11 +725,10 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419211",
-    "SF418487",
-    "SF417455"
+    "SF418962",
+    "SF415844"
    ],
-   "note": "",
+   "note": "Construction materials.",
    "flags": [],
    "edited": false,
    "master": null,
@@ -782,14 +765,14 @@
    "max_length": null,
    "value": "PLT",
    "model_value": "PLT",
-   "source": "mail",
-   "quote": "europalettes",
-   "quote_span": [
-    767,
-    779
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418962",
+    "SF415844"
    ],
-   "past_orders": [],
-   "note": "",
+   "note": "Tiles travel on pallets.",
    "flags": [],
    "edited": false,
    "master": null,
@@ -813,31 +796,37 @@
    "min": 1.0,
    "max": 999.0,
    "max_length": null,
-   "value": 23,
-   "model_value": 23,
-   "source": "mail",
-   "quote": "23",
-   "quote_span": [
-    764,
-    766
+   "value": 24,
+   "model_value": 24,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418962",
+    "SF415844"
    ],
-   "past_orders": [],
-   "note": "",
-   "flags": [],
+   "note": "Usual pallet count for a full tautliner of tiles.",
+   "flags": [
+    {
+     "code": "orders_disagree",
+     "message": "None of the cited orders carries this value.",
+     "level": "warn"
+    }
+   ],
    "edited": false,
    "master": null,
    "habit": [
     {
+     "value": "26",
+     "count": 7
+    },
+    {
      "value": "24",
-     "count": 17
+     "count": 5
     },
     {
-     "value": "20",
-     "count": 1
-    },
-    {
-     "value": "18",
-     "count": 1
+     "value": "30",
+     "count": 3
     }
    ]
   },
@@ -854,32 +843,31 @@
    "min": 1.0,
    "max": 40000.0,
    "max_length": null,
-   "value": 26000,
-   "model_value": 26000,
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF417455",
-    "SF416975",
-    "SF414860"
+   "value": 20120,
+   "model_value": 20120,
+   "source": "mail",
+   "quote": "20.120 kg",
+   "quote_span": [
+    396,
+    405
    ],
-   "note": "",
+   "past_orders": [],
+   "note": "Bruttogewicht.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
      "value": "26000",
-     "count": 5
+     "count": 7
     },
     {
-     "value": "25000",
+     "value": "6000",
      "count": 3
     },
     {
-     "value": "24000",
-     "count": 3
+     "value": "23000",
+     "count": 2
     }
    ]
   },
@@ -902,11 +890,10 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419211",
-    "SF418487",
-    "SF417455"
+    "SF418962",
+    "SF415844"
    ],
-   "note": "",
+   "note": "Full trailer length.",
    "flags": [],
    "edited": false,
    "master": null,
@@ -919,296 +906,172 @@
   }
  ],
  "evidence": {
-  "SF404865": {
-   "order_no": "SF404865",
-   "order_date": "2026-03-10",
-   "customer_code": "DOMOICONRBX01",
-   "invoice_party_code": "DOMOICONRBX01",
-   "customer_reference": "83825671",
-   "office_code": "GNT",
-   "department_code": "IMP",
+  "SF415431": {
+   "order_no": "SF415431",
+   "order_date": "2026-09-21",
+   "customer_code": "EDERHCONHAM01",
+   "invoice_party_code": "EDERHCONHAM01",
+   "customer_reference": "PO-684180",
+   "office_code": "GNK",
+   "department_code": "KA1",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRRBX012",
-   "load_date": "2026-03-27",
-   "load_time": "07:00",
-   "load_reference": "83825671",
-   "unload_site_code": "BEANR025",
-   "unload_date": "2026-03-30",
-   "unload_time": "08:00",
-   "unload_reference": "80652010",
+   "load_site_code": "DEDUI032",
+   "load_date": "2026-09-23",
+   "load_time": "07:30",
+   "load_reference": "PO-684180",
+   "unload_site_code": "NLWAA003",
+   "unload_date": "2026-09-24",
+   "unload_time": "07:00",
+   "unload_reference": null,
    "goods_description": "PORCELAIN STONEWARE TILES",
    "product_group": "CONSTRUCT",
    "package_type": "PLT",
    "package_count": 24,
-   "gross_weight_kg": 24000,
+   "gross_weight_kg": 21080,
    "loading_meters": 13.6
   },
-  "SF413487": {
-   "order_no": "SF413487",
-   "order_date": "2026-08-11",
-   "customer_code": "DOMOICONRBX01",
-   "invoice_party_code": "DOMOICONRBX01",
-   "customer_reference": "PO-909059",
-   "office_code": "GNT",
-   "department_code": "IMP",
+  "SF415844": {
+   "order_no": "SF415844",
+   "order_date": "2026-09-28",
+   "customer_code": "EDERHCONHAM01",
+   "invoice_party_code": "EDERHCONHAM01",
+   "customer_reference": "PO-109162",
+   "office_code": "GNK",
+   "department_code": "KA1",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRRBX012",
-   "load_date": "2026-08-21",
-   "load_time": "07:00",
-   "load_reference": "PO-909059",
-   "unload_site_code": "BEANR025",
-   "unload_date": "2026-08-24",
-   "unload_time": "08:00",
-   "unload_reference": "80394839",
-   "goods_description": "PORCELAIN STONEWARE TILES HQ",
-   "product_group": "CONSTRUCT",
-   "package_type": "PLT",
-   "package_count": 24,
-   "gross_weight_kg": 23170,
-   "loading_meters": 13.6
-  },
-  "SF414778": {
-   "order_no": "SF414778",
-   "order_date": "2026-09-09",
-   "customer_code": "DOMOICONRBX01",
-   "invoice_party_code": "DOMOICONRBX01",
-   "customer_reference": "05975807",
-   "office_code": "GNT",
-   "department_code": "IMP",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRRBX012",
-   "load_date": "2026-09-10",
-   "load_time": "07:00",
-   "load_reference": "05975807",
-   "unload_site_code": "BEANR025",
-   "unload_date": "2026-09-11",
-   "unload_time": "08:00",
-   "unload_reference": null,
-   "goods_description": "PORCELAIN STONEWARE TILES HQ",
-   "product_group": "CONSTRUCT",
-   "package_type": "PLT",
-   "package_count": 24,
-   "gross_weight_kg": 24000,
-   "loading_meters": 13.6
-  },
-  "SF414860": {
-   "order_no": "SF414860",
-   "order_date": "2026-09-10",
-   "customer_code": "DOMOICONRBX01",
-   "invoice_party_code": "DOMOICONRBX01",
-   "customer_reference": "90415485",
-   "office_code": "GNT",
-   "department_code": "IMP",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRRBX012",
-   "load_date": "2026-09-15",
-   "load_time": "07:00",
-   "load_reference": "90415485",
-   "unload_site_code": "BEANR025",
-   "unload_date": "2026-09-16",
-   "unload_time": "11:00",
-   "unload_reference": "80389814",
-   "goods_description": "PORCELAIN STONEWARE TILES HQ",
-   "product_group": "CONSTRUCT",
-   "package_type": "PLT",
-   "package_count": 24,
-   "gross_weight_kg": 24000,
-   "loading_meters": 13.6
-  },
-  "SF416420": {
-   "order_no": "SF416420",
-   "order_date": "2026-10-07",
-   "customer_code": "DOMOICONRBX01",
-   "invoice_party_code": "DOMOICONRBX01",
-   "customer_reference": "39279176",
-   "office_code": "GNT",
-   "department_code": "IMP",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRRBX012",
-   "load_date": "2026-10-12",
-   "load_time": "07:00",
-   "load_reference": "39279176",
-   "unload_site_code": "BEZEE013",
-   "unload_date": "2026-10-13",
-   "unload_time": "10:00",
-   "unload_reference": "80871551",
-   "goods_description": "PORCELAIN STONEWARE TILES HQ",
-   "product_group": "CONSTRUCT",
-   "package_type": "PLT",
-   "package_count": 24,
-   "gross_weight_kg": 26000,
-   "loading_meters": 13.6
-  },
-  "SF416975": {
-   "order_no": "SF416975",
-   "order_date": "2026-10-16",
-   "customer_code": "DOMOICONRBX01",
-   "invoice_party_code": "DOMOICONRBX01",
-   "customer_reference": "55477213",
-   "office_code": "GNT",
-   "department_code": "IMP",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRRBX012",
-   "load_date": "2026-10-16",
-   "load_time": "07:00",
-   "load_reference": "55477213",
-   "unload_site_code": "BEBRU014",
-   "unload_date": "2026-10-19",
-   "unload_time": "09:00",
-   "unload_reference": "55477213",
-   "goods_description": "PORCELAIN STONEWARE TILES HQ",
-   "product_group": "CONSTRUCT",
-   "package_type": "PLT",
-   "package_count": 24,
-   "gross_weight_kg": 24000,
-   "loading_meters": 13.6
-  },
-  "SF417215": {
-   "order_no": "SF417215",
-   "order_date": "2026-10-21",
-   "customer_code": "DOMOICONRBX01",
-   "invoice_party_code": "DOMOICONRBX01",
-   "customer_reference": "PO-553683",
-   "office_code": "GNT",
-   "department_code": "XTR",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRRBX012",
-   "load_date": "2026-10-22",
-   "load_time": "07:00",
-   "load_reference": "PO-553683",
-   "unload_site_code": "DEHAM014",
-   "unload_date": "2026-10-23",
-   "unload_time": "08:00",
-   "unload_reference": "PO-553683",
-   "goods_description": "PORCELAIN STONEWARE TILES HQ",
-   "product_group": "CONSTRUCT",
-   "package_type": "PLT",
-   "package_count": 24,
-   "gross_weight_kg": 26160,
-   "loading_meters": 13.6
-  },
-  "SF417369": {
-   "order_no": "SF417369",
-   "order_date": "2026-10-23",
-   "customer_code": "DOMOICONRBX01",
-   "invoice_party_code": "DOMOICONRBX01",
-   "customer_reference": "84316144",
-   "office_code": "GNT",
-   "department_code": "IMP",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRRBX012",
-   "load_date": "2026-10-26",
-   "load_time": "11:00",
-   "load_reference": "84316144",
-   "unload_site_code": "BELGG012",
-   "unload_date": "2026-10-27",
+   "load_site_code": "DEDUI032",
+   "load_date": "2026-09-29",
+   "load_time": "07:30",
+   "load_reference": "PO-109162",
+   "unload_site_code": "NLWAA003",
+   "unload_date": "2026-09-30",
    "unload_time": "06:00",
-   "unload_reference": "84316144",
-   "goods_description": "PORCELAIN STONEWARE TILES HQ",
-   "product_group": "CONSTRUCT",
-   "package_type": "PLT",
-   "package_count": 24,
-   "gross_weight_kg": 21670,
-   "loading_meters": 13.6
-  },
-  "SF417455": {
-   "order_no": "SF417455",
-   "order_date": "2026-10-26",
-   "customer_code": "DOMOICONRBX01",
-   "invoice_party_code": "DOMOICONRBX01",
-   "customer_reference": "02409346",
-   "office_code": "GNT",
-   "department_code": "XTR",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRRBX012",
-   "load_date": "2026-10-30",
-   "load_time": "07:00",
-   "load_reference": "02409346",
-   "unload_site_code": "NLAMS012",
-   "unload_date": "2026-11-02",
-   "unload_time": null,
-   "unload_reference": "80747203",
-   "goods_description": "PORCELAIN STONEWARE TILES HQ",
-   "product_group": "CONSTRUCT",
-   "package_type": "PLT",
-   "package_count": 24,
-   "gross_weight_kg": 26000,
-   "loading_meters": 13.6
-  },
-  "SF418487": {
-   "order_no": "SF418487",
-   "order_date": "2026-11-12",
-   "customer_code": "DOMOICONRBX01",
-   "invoice_party_code": "DOMOICONRBX01",
-   "customer_reference": "21810479",
-   "office_code": "GNT",
-   "department_code": "EXP",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "BEBER001",
-   "load_date": "2026-11-13",
-   "load_time": "09:30",
-   "load_reference": null,
-   "unload_site_code": "FRDKK008",
-   "unload_date": "2026-11-16",
-   "unload_time": "11:00",
-   "unload_reference": "80963729",
-   "goods_description": "PORCELAIN STONEWARE TILES HQ",
+   "unload_reference": null,
+   "goods_description": "PORCELAIN STONEWARE TILES",
    "product_group": "CONSTRUCT",
    "package_type": "PLT",
    "package_count": 20,
-   "gross_weight_kg": 20830,
+   "gross_weight_kg": 23000,
    "loading_meters": 13.6
   },
-  "SF419211": {
-   "order_no": "SF419211",
-   "order_date": "2026-11-25",
-   "customer_code": "DOMOICONRBX01",
-   "invoice_party_code": "DOMOICONRBX01",
-   "customer_reference": null,
-   "office_code": "GNT",
-   "department_code": "IMP",
+  "SF418962": {
+   "order_no": "SF418962",
+   "order_date": "2026-11-20",
+   "customer_code": "EDERHCONHAM01",
+   "invoice_party_code": "EDERHCONHAM01",
+   "customer_reference": "PO-393452",
+   "office_code": "GNK",
+   "department_code": "KA1",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRRBX012",
-   "load_date": "2026-11-27",
-   "load_time": "08:00",
-   "load_reference": null,
-   "unload_site_code": "BEPUU008",
-   "unload_date": "2026-11-30",
-   "unload_time": "09:00",
+   "load_site_code": "DEDUI032",
+   "load_date": "2026-11-23",
+   "load_time": "07:30",
+   "load_reference": "PO-393452",
+   "unload_site_code": "NLWAA003",
+   "unload_date": "2026-11-24",
+   "unload_time": "07:00",
    "unload_reference": null,
-   "goods_description": "PORCELAIN STONEWARE TILES HQ",
+   "goods_description": "PORCELAIN STONEWARE TILES",
+   "product_group": "CONSTRUCT",
+   "package_type": "PLT",
+   "package_count": 21,
+   "gross_weight_kg": 20120,
+   "loading_meters": 13.6
+  },
+  "SF419374": {
+   "order_no": "SF419374",
+   "order_date": "2026-11-27",
+   "customer_code": "EDERHCONHAM01",
+   "invoice_party_code": "EDERHCONHAM01",
+   "customer_reference": "PO-956590",
+   "office_code": "GNK",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "BEBRU003",
+   "load_date": "2026-11-27",
+   "load_time": null,
+   "load_reference": "PK93530265",
+   "unload_site_code": "DEFRA001",
+   "unload_date": "2026-11-30",
+   "unload_time": null,
+   "unload_reference": null,
+   "goods_description": "CEMENT CEM II IN BAGS",
+   "product_group": "CONSTRUCT",
+   "package_type": "PLT",
+   "package_count": 26,
+   "gross_weight_kg": 26000,
+   "loading_meters": 13.6
+  },
+  "SF419450": {
+   "order_no": "SF419450",
+   "order_date": "2026-11-30",
+   "customer_code": "EDERHCONHAM01",
+   "invoice_party_code": "EDERHCONHAM01",
+   "customer_reference": "PO-917833",
+   "office_code": "GNK",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "DEKRE012",
+   "load_date": "2026-12-04",
+   "load_time": null,
+   "load_reference": "PO-917833",
+   "unload_site_code": "BEKAL007",
+   "unload_date": "2026-12-07",
+   "unload_time": "08:00",
+   "unload_reference": null,
+   "goods_description": "PORCELAIN STONEWARE TILES",
    "product_group": "CONSTRUCT",
    "package_type": "PLT",
    "package_count": 24,
-   "gross_weight_kg": 26810,
+   "gross_weight_kg": 21870,
+   "loading_meters": 13.6
+  },
+  "SF419451": {
+   "order_no": "SF419451",
+   "order_date": "2026-11-30",
+   "customer_code": "EDERHCONHAM01",
+   "invoice_party_code": "EDERHCONHAM01",
+   "customer_reference": "PO-984411",
+   "office_code": "GNK",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 MEGA",
+   "load_site_code": "DEDUI032",
+   "load_date": "2026-12-01",
+   "load_time": "07:30",
+   "load_reference": "PO-984411",
+   "unload_site_code": "FRLIL014",
+   "unload_date": "2026-12-02",
+   "unload_time": "07:00",
+   "unload_reference": "LS135024",
+   "goods_description": "MINERAL WOOL PANELS",
+   "product_group": "CONSTRUCT",
+   "package_type": "PLT",
+   "package_count": 30,
+   "gross_weight_kg": 5890,
    "loading_meters": 13.6
   }
  },
  "usage": {
-  "prompt_tokens": 2094729,
-  "cached_tokens": 2068096,
-  "completion_tokens": 12761,
-  "reasoning_tokens": 10345,
-  "latency_ms": 159871,
-  "latency_s": 159.9,
-  "cost_usd": 0.029725,
+  "prompt_tokens": 30231,
+  "cached_tokens": 26752,
+  "completion_tokens": 8342,
+  "reasoning_tokens": 5971,
+  "latency_ms": 143617,
+  "latency_s": 143.6,
+  "cost_usd": 0.004786,
   "attempts": 1,
   "model": "subq-savant-1.4",
   "effort": "low",
-  "cache_key": "cd-d6c7ace792f75eee11441ec1839fa26b",
+  "cache_key": "cd-32f24a7e4f5159c5dc5b1896e3dd2162",
   "replayed": true,
-  "shared_by": 2
+  "shared_by": 2,
+  "history_rows": 311
  },
  "outputs": [
   "json",
@@ -1216,17 +1079,11 @@
   "tms-xml",
   "iftmin"
  ],
- "started_at": "2026-12-12T20:18:40.173527Z",
+ "started_at": "2026-12-14T10:13:43.731639Z",
  "approved_at": null,
  "rerun_note": null,
- "triage": {
-  "decision": "order",
-  "category": "transport_order",
-  "confidence": 0.9956583480040232,
-  "order_probability": 0.9970342997694388,
-  "reason": "Asks the forwarder to transport goods: a new order, a booking or a transport order, also when the details are in an attachment.",
-  "model": "subq-snap-1.3",
-  "latency_ms": 552
- },
- "deliveries": []
+ "triage": null,
+ "deliveries": [],
+ "rule_alert": null,
+ "rulebook_id": 1
 }

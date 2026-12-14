@@ -1,54 +1,34 @@
 {
  "id": 2,
  "order_index": 0,
- "order_count": 3,
- "label": "",
- "mail_summary": "Filled 3 orders from the planning PDF.",
+ "order_count": 1,
+ "label": "Order 4600669895",
+ "mail_summary": "One transport order keyed from the mail: Gortrans Steel, load at Velkamp Logistics Antwerp on 2026-12-07, unload at Gortrans Warsaw.",
  "siblings": [
   {
    "id": 2,
    "order_index": 0,
    "status": "review",
-   "label": ""
-  },
-  {
-   "id": 15,
-   "order_index": 1,
-   "status": "review",
-   "label": ""
-  },
-  {
-   "id": 16,
-   "order_index": 2,
-   "status": "review",
-   "label": ""
+   "label": "Order 4600669895"
   }
  ],
  "status": "review",
  "status_reason": null,
  "order_no": null,
- "summary": "Filled 3 orders from the planning PDF.",
- "customer_name": "Velbrug Components BV",
+ "summary": "One transport order keyed from the mail: Gortrans Steel, load at Velkamp Logistics Antwerp on 2026-12-07, unload at Gortrans Warsaw.",
+ "customer_name": "Gortrans Steel Sp. z o.o.",
  "error": null,
  "mail": {
-  "id": "f4f21346e2c60c42",
-  "sender": "Dirk Verstraeten <dirk.verstraeten@velbrug.example>",
+  "id": "474ae2614938f2cf",
+  "sender": "Agnieszka Nowak <agnieszka.nowak@gortrans-steel.example>",
   "to": [
    "Scheldt Forwarding <orders@scheldt-forwarding.example>"
   ],
   "cc": [],
-  "subject": "Transport plan week 49",
-  "received_at": "2026-12-01T10:03:42+01:00",
-  "text": "From: Dirk Verstraeten <dirk.verstraeten@velbrug.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-01T10:03:42+01:00\nSubject: Transport plan week 49\n\nHi team,\n\nAttached the planning for next week, please confirm.\n\nThanks for planning.\n\nThanks,\nDirk Verstraeten\nCustomer Service\nVelbrug Components BV\nZuidkaai 103\n2870 Puurs\nTel. +32 3 300 63 35\nVAT BE 0229.761.700",
-  "attachments": [
-   {
-    "n": 0,
-    "filename": "planning_49.pdf",
-    "content_type": "application/pdf",
-    "size": 3795,
-    "to_model": true
-   }
-  ]
+  "subject": "Pick-up request 4600669895",
+  "received_at": "2026-12-04T10:41:38+01:00",
+  "text": "From: Agnieszka Nowak <agnieszka.nowak@gortrans-steel.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-04T10:41:38+01:00\nSubject: Pick-up request 4600669895\n\nDear Sir or Madam,\n\nKindly organise the following transport.\n\n* Pick-up address: Velkamp Logistics, Fabrieksstraat 63, 2060 Antwerp\n* Loading date: Mon 7 Dec\n* Pickup no.: RLS-731524\n* Delivery address: Gortrans\n* Commodity: steel coils\n* Gross weight: 24.780 kg\n* Order no.: 4600669895\n\nMany thanks for your help.\n\nThanks,\nAgnieszka Nowak\nShipping Department\nGortrans Steel Sp. z o.o.\nul. Magazynowa 98\n02-285 Warszawa\nPoland\nPhone +48 22 297 25 54\nwww.gortrans-steel.example\n\nAll our services are carried out under our general terms and conditions. This message may contain confidential information.",
+  "attachments": []
  },
  "fields": [
   {
@@ -64,30 +44,30 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "VELBRAUTPUU01",
-   "model_value": "VELBRAUTPUU01",
+   "value": "GORTRSTEWAW01",
+   "model_value": "GORTRSTEWAW01",
    "source": "directory",
-   "quote": "dirk.verstraeten@velbrug.example",
+   "quote": "gortrans-steel.example",
    "quote_span": [
-    24,
-    56
+    39,
+    61
    ],
    "past_orders": [],
-   "note": "Sender domain matches the customer directory.",
+   "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "VELBRAUTPUU01",
-    "name": "Velbrug Components BV",
-    "email_domain": "velbrug.example",
-    "street": "Zuidkaai 103",
-    "postcode": "2870",
-    "city": "Puurs",
-    "country": "BE"
+    "code": "GORTRSTEWAW01",
+    "name": "Gortrans Steel Sp. z o.o.",
+    "email_domain": "gortrans-steel.example",
+    "street": "ul. Magazynowa 98",
+    "postcode": "02-285",
+    "city": "Warszawa",
+    "country": "PL"
    },
    "habit": [
     {
-     "value": "VELBRAUTPUU01",
+     "value": "GORTRSTEWAW01",
      "count": 20
     }
    ]
@@ -105,30 +85,33 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "VELBRAUTPUU01",
-   "model_value": "VELBRAUTPUU01",
+   "value": "GORTRSTEWAW01",
+   "model_value": "GORTRSTEWAW01",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419492",
-    "SF419491"
+    "SF419459",
+    "SF419458",
+    "SF419310",
+    "SF419309",
+    "SF418414"
    ],
-   "note": "",
+   "note": "Invoiced to the customer itself, as in its recent orders.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "VELBRAUTPUU01",
-    "name": "Velbrug Components BV",
-    "email_domain": "velbrug.example",
-    "street": "Zuidkaai 103",
-    "postcode": "2870",
-    "city": "Puurs",
-    "country": "BE"
+    "code": "GORTRSTEWAW01",
+    "name": "Gortrans Steel Sp. z o.o.",
+    "email_domain": "gortrans-steel.example",
+    "street": "ul. Magazynowa 98",
+    "postcode": "02-285",
+    "city": "Warszawa",
+    "country": "PL"
    },
    "habit": [
     {
-     "value": "VELBRAUTPUU01",
+     "value": "GORTRSTEWAW01",
      "count": 20
     }
    ]
@@ -146,33 +129,30 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "PO-037752",
-   "model_value": "PO-037752",
+   "value": "4600669895",
+   "model_value": "4600669895",
    "source": "mail",
-   "quote": "PO-037752",
-   "quote_span": null,
+   "quote": "4600669895",
+   "quote_span": [
+    179,
+    189
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "PO-232805",
+     "value": "26-98550",
      "count": 1
     },
     {
-     "value": "PO-135870",
+     "value": "26-04422",
      "count": 1
     },
     {
-     "value": "PO-013234",
+     "value": "4600640183",
      "count": 1
     }
    ]
@@ -196,10 +176,13 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419492",
-    "SF419491"
+    "SF419459",
+    "SF419458",
+    "SF419310",
+    "SF419309",
+    "SF418414"
    ],
-   "note": "",
+   "note": "No office notice applies to this Polish customer on this day.",
    "flags": [],
    "edited": false,
    "master": null,
@@ -223,23 +206,34 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "KA1",
-   "model_value": "KA1",
+   "value": "EXP",
+   "model_value": "EXP",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419492",
-    "SF419491"
+    "SF419459",
+    "SF419458",
+    "SF419310",
+    "SF419309",
+    "SF418414"
    ],
-   "note": "",
+   "note": "Loading in Belgium, unloading in Poland: export.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "KA1",
-     "count": 20
+     "value": "EXP",
+     "count": 10
+    },
+    {
+     "value": "IMP",
+     "count": 6
+    },
+    {
+     "value": "XTR",
+     "count": 4
     }
    ]
   },
@@ -265,8 +259,11 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419492",
-    "SF419491"
+    "SF419459",
+    "SF419458",
+    "SF419310",
+    "SF419309",
+    "SF418414"
    ],
    "note": "",
    "flags": [],
@@ -301,14 +298,17 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "13.6 MEGA",
-   "model_value": "13.6 MEGA",
+   "value": "COIL TRAILER",
+   "model_value": "COIL TRAILER",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419491",
-    "SF419094"
+    "SF419459",
+    "SF419458",
+    "SF419310",
+    "SF419309",
+    "SF418414"
    ],
    "note": "",
    "flags": [],
@@ -316,7 +316,7 @@
    "master": null,
    "habit": [
     {
-     "value": "13.6 MEGA",
+     "value": "COIL TRAILER",
      "count": 20
     }
    ]
@@ -334,42 +334,39 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "BEGNT010",
-   "model_value": "BEGNT010",
+   "value": "BEANR012",
+   "model_value": "BEANR012",
    "source": "directory",
-   "quote": "Lomveld Opslag, Distributieweg 157, 9000 Gent",
-   "quote_span": null,
+   "quote": "Velkamp Logistics",
+   "quote_span": [
+    272,
+    289
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": {
-    "code": "BEGNT010",
-    "name": "Lomveld Opslag",
-    "street": "Distributieweg 157",
-    "postcode": "9000",
-    "city": "Gent",
+    "code": "BEANR012",
+    "name": "Velkamp Logistics",
+    "street": "Fabrieksstraat 63",
+    "postcode": "2060",
+    "city": "Antwerpen",
     "country": "BE",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "BEPUU009",
+     "value": "BEANR012",
      "count": 10
     },
     {
-     "value": "BEGNK018",
-     "count": 3
+     "value": "PLWAW004",
+     "count": 7
     },
     {
-     "value": "FRGNV008",
-     "count": 2
+     "value": "PLWRO001",
+     "count": 3
     }
    ]
   },
@@ -386,33 +383,30 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-03",
-   "model_value": "2026-12-03",
+   "value": "2026-12-07",
+   "model_value": "2026-12-07",
    "source": "mail",
-   "quote": "03.12.2026",
-   "quote_span": null,
+   "quote": "Mon 7 Dec",
+   "quote_span": [
+    339,
+    348
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
+    {
+     "value": "2026-12-01",
+     "count": 2
+    },
     {
      "value": "2026-11-30",
      "count": 2
     },
     {
-     "value": "2026-12-03",
-     "count": 2
-    },
-    {
-     "value": "2026-11-26",
+     "value": "2026-11-27",
      "count": 2
     }
    ]
@@ -430,28 +424,34 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
+   "value": "06:00",
+   "model_value": "06:00",
+   "source": "history",
    "quote": "",
    "quote_span": null,
-   "past_orders": [],
-   "note": "Mail gives no loading time; VELBRAUT history for this lane has no consistent time.",
+   "past_orders": [
+    "SF419459",
+    "SF419458",
+    "SF419309",
+    "SF418414",
+    "SF418001"
+   ],
+   "note": "Same-lane export orders usually start loading at 06:00.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
+     "value": "06:00",
+     "count": 7
+    },
+    {
      "value": "13:00",
-     "count": 2
+     "count": 3
     },
     {
-     "value": "08:30",
-     "count": 2
-    },
-    {
-     "value": "08:00",
-     "count": 2
+     "value": "10:30",
+     "count": 1
     }
    ]
   },
@@ -468,33 +468,30 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "FR9523390",
-   "model_value": "FR9523390",
+   "value": "RLS-731524",
+   "model_value": "RLS-731524",
    "source": "mail",
-   "quote": "FR9523390",
-   "quote_span": null,
+   "quote": "RLS-731524",
+   "quote_span": [
+    363,
+    373
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "FR5691382",
+     "value": "RLS-565622",
      "count": 1
     },
     {
-     "value": "FR4578703",
+     "value": "RLS-880130",
      "count": 1
     },
     {
-     "value": "FR0895279",
+     "value": "RLS-738502",
      "count": 1
     }
    ]
@@ -512,42 +509,39 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "BEHSL007",
-   "model_value": "BEHSL007",
+   "value": "PLWAW004",
+   "model_value": "PLWAW004",
    "source": "directory",
-   "quote": "Bradonk Handelshuis, Westkaai 95, 3500 Hasselt",
-   "quote_span": null,
+   "quote": "Gortrans",
+   "quote_span": [
+    39,
+    47
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": {
-    "code": "BEHSL007",
-    "name": "Bradonk Handelshuis",
-    "street": "Westkaai 95",
-    "postcode": "3500",
-    "city": "Hasselt",
-    "country": "BE",
+    "code": "PLWAW004",
+    "name": "Gortrans Steel",
+    "street": "ul. Magazynowa 98",
+    "postcode": "02-285",
+    "city": "Warszawa",
+    "country": "PL",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "NLVEN005",
-     "count": 5
+     "value": "PLWAW004",
+     "count": 7
     },
     {
-     "value": "BEANR039",
-     "count": 4
-    },
-    {
-     "value": "BEGNT010",
+     "value": "PLWRO008",
      "count": 3
+    },
+    {
+     "value": "BEGNT024",
+     "count": 1
     }
    ]
   },
@@ -564,33 +558,33 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-03",
-   "model_value": "2026-12-03",
-   "source": "mail",
-   "quote": "03.12.2026",
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
    "quote_span": null,
    "past_orders": [],
-   "note": "",
+   "note": "The mail gives no delivery date; unload date is mail only.",
    "flags": [
     {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
-     "level": "info"
+     "code": "required_empty",
+     "message": "A mandatory field is empty.",
+     "level": "warn"
     }
    ],
    "edited": false,
    "master": null,
    "habit": [
     {
+     "value": "2026-12-03",
+     "count": 2
+    },
+    {
+     "value": "2026-12-02",
+     "count": 2
+    },
+    {
      "value": "2026-11-30",
-     "count": 3
-    },
-    {
-     "value": "2026-11-18",
-     "count": 3
-    },
-    {
-     "value": "2026-12-04",
      "count": 2
     }
    ]
@@ -614,21 +608,21 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [],
-   "note": "Mail gives no unloading time; VELBRAUT history has no consistent time.",
+   "note": "The mail gives no unload time, and same-lane history is not consistent.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "07:00",
+     "value": "08:00",
+     "count": 5
+    },
+    {
+     "value": "09:00",
      "count": 3
     },
     {
      "value": "06:00",
-     "count": 2
-    },
-    {
-     "value": "08:00",
      "count": 1
     }
    ]
@@ -648,25 +642,37 @@
    "max_length": 50,
    "value": null,
    "model_value": null,
-   "source": "empty",
+   "source": "history",
    "quote": "",
    "quote_span": null,
-   "past_orders": [],
-   "note": "Mail leaves the delivery reference blank and VELBRAUT history does not settle it.",
-   "flags": [],
+   "past_orders": [
+    "SF419459",
+    "SF419458",
+    "SF419310",
+    "SF419309",
+    "SF418414"
+   ],
+   "note": "Same-lane export orders leave the unload reference empty.",
+   "flags": [
+    {
+     "code": "empty_with_source",
+     "message": "Empty, though the source says history.",
+     "level": "info"
+    }
+   ],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "PO-232805",
+     "value": "DN1505237",
      "count": 1
     },
     {
-     "value": "PO-135870",
+     "value": "DN3534978",
      "count": 1
     },
     {
-     "value": "PO-013234",
+     "value": "DN8828341",
      "count": 1
     }
    ]
@@ -678,40 +684,32 @@
    "group": "Goods",
    "required": true,
    "origin": "either",
-   "hint": "The goods, in the desk's own words for them.",
+   "hint": "The desk's own name for these goods, as this customer's past orders on the same lane write it, the newest name when it changed. A general word in the mail names the kind of goods, not the desk's name for them.",
    "values": [],
    "table": null,
    "min": null,
    "max": null,
    "max_length": 100,
-   "value": "PASSENGER CAR TYRES",
-   "model_value": "PASSENGER CAR TYRES",
-   "source": "mail",
-   "quote": "tyres",
+   "value": "COLD ROLLED COILS BIO",
+   "model_value": "COLD ROLLED COILS BIO",
+   "source": "history",
+   "quote": "",
    "quote_span": null,
-   "past_orders": [],
-   "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
+   "past_orders": [
+    "SF419459",
+    "SF419458",
+    "SF419310",
+    "SF419309",
+    "SF418414"
    ],
+   "note": "The mail says only 'steel coils'; the newest same-lane name is COLD ROLLED COILS BIO.",
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "PASSENGER CAR TYRES",
-     "count": 12
-    },
-    {
-     "value": "EXHAUST SYSTEMS",
-     "count": 5
-    },
-    {
-     "value": "CAR SEATS",
-     "count": 3
+     "value": "COLD ROLLED COILS BIO",
+     "count": 20
     }
    ]
   },
@@ -737,14 +735,17 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "AUTOMOTIVE",
-   "model_value": "AUTOMOTIVE",
+   "value": "STEEL",
+   "model_value": "STEEL",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419491",
-    "SF419094"
+    "SF419459",
+    "SF419458",
+    "SF419310",
+    "SF419309",
+    "SF418414"
    ],
    "note": "",
    "flags": [],
@@ -752,7 +753,7 @@
    "master": null,
    "habit": [
     {
-     "value": "AUTOMOTIVE",
+     "value": "STEEL",
      "count": 20
     }
    ]
@@ -781,30 +782,26 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "PCS",
-   "model_value": "PCS",
-   "source": "mail",
-   "quote": "600 pieces",
+   "value": "COIL",
+   "model_value": "COIL",
+   "source": "history",
+   "quote": "",
    "quote_span": null,
-   "past_orders": [],
-   "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
+   "past_orders": [
+    "SF419459",
+    "SF419458",
+    "SF419310",
+    "SF419309",
+    "SF418414"
    ],
+   "note": "",
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "PCS",
-     "count": 12
-    },
-    {
-     "value": "CRATE",
-     "count": 8
+     "value": "COIL",
+     "count": 20
     }
    ]
   },
@@ -821,34 +818,26 @@
    "min": 1.0,
    "max": 999.0,
    "max_length": null,
-   "value": 600,
-   "model_value": 600,
-   "source": "mail",
-   "quote": "600",
+   "value": 2,
+   "model_value": 2,
+   "source": "history",
+   "quote": "",
    "quote_span": null,
-   "past_orders": [],
-   "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
+   "past_orders": [
+    "SF419459",
+    "SF419458",
+    "SF419310",
+    "SF419309",
+    "SF418414"
    ],
+   "note": "",
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "600",
-     "count": 9
-    },
-    {
-     "value": "30",
-     "count": 4
-    },
-    {
-     "value": "36",
-     "count": 3
+     "value": "2",
+     "count": 20
     }
    ]
   },
@@ -865,31 +854,30 @@
    "min": 1.0,
    "max": 40000.0,
    "max_length": null,
-   "value": 5000,
-   "model_value": 5000,
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF419094",
-    "SF418862",
-    "SF400227"
+   "value": 24780,
+   "model_value": 24780,
+   "source": "mail",
+   "quote": "24.780 kg",
+   "quote_span": [
+    444,
+    453
    ],
+   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "5000",
-     "count": 8
+     "value": "24000",
+     "count": 9
     },
     {
-     "value": "6000",
-     "count": 3
+     "value": "25140",
+     "count": 1
     },
     {
-     "value": "3970",
+     "value": "20200",
      "count": 1
     }
    ]
@@ -913,8 +901,11 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419491",
-    "SF419094"
+    "SF419459",
+    "SF419458",
+    "SF419310",
+    "SF419309",
+    "SF418414"
    ],
    "note": "",
    "flags": [],
@@ -929,146 +920,172 @@
   }
  ],
  "evidence": {
-  "SF400227": {
-   "order_no": "SF400227",
-   "order_date": "2025-12-03",
-   "customer_code": "VELBRAUTPUU01",
-   "invoice_party_code": "VELBRAUTPUU01",
-   "customer_reference": "PO-073783",
+  "SF418001": {
+   "order_no": "SF418001",
+   "order_date": "2026-11-04",
+   "customer_code": "GORTRSTEWAW01",
+   "invoice_party_code": "GORTRSTEWAW01",
+   "customer_reference": "4600751063",
    "office_code": "ANR",
-   "department_code": "KA1",
+   "department_code": "EXP",
    "load_indicator": "FTL",
-   "equipment_type": "13.6 MEGA",
-   "load_site_code": "BEPUU009",
-   "load_date": "2025-12-09",
-   "load_time": "07:00",
-   "load_reference": "FR7049157",
-   "unload_site_code": "NLVEN005",
-   "unload_date": "2025-12-10",
+   "equipment_type": "COIL TRAILER",
+   "load_site_code": "BEANR012",
+   "load_date": "2026-11-12",
+   "load_time": "06:00",
+   "load_reference": "RLS-808885",
+   "unload_site_code": "PLWAW004",
+   "unload_date": "2026-11-16",
    "unload_time": null,
-   "unload_reference": "PO-073783",
-   "goods_description": "PASSENGER CAR TYRES",
-   "product_group": "AUTOMOTIVE",
-   "package_type": "PCS",
-   "package_count": 600,
-   "gross_weight_kg": 5000,
+   "unload_reference": null,
+   "goods_description": "COLD ROLLED COILS BIO",
+   "product_group": "STEEL",
+   "package_type": "COIL",
+   "package_count": 2,
+   "gross_weight_kg": 23650,
    "loading_meters": 13.6
   },
-  "SF418862": {
-   "order_no": "SF418862",
-   "order_date": "2026-11-18",
-   "customer_code": "VELBRAUTPUU01",
-   "invoice_party_code": "VELBRAUTPUU01",
-   "customer_reference": "PO-293838",
+  "SF418414": {
+   "order_no": "SF418414",
+   "order_date": "2026-11-11",
+   "customer_code": "GORTRSTEWAW01",
+   "invoice_party_code": "GORTRSTEWAW01",
+   "customer_reference": "26-16122",
    "office_code": "ANR",
-   "department_code": "KA1",
+   "department_code": "EXP",
    "load_indicator": "FTL",
-   "equipment_type": "13.6 MEGA",
-   "load_site_code": "BEPUU009",
-   "load_date": "2026-11-19",
-   "load_time": null,
-   "load_reference": "FR1984615",
-   "unload_site_code": "NLVEN005",
-   "unload_date": "2026-11-20",
+   "equipment_type": "COIL TRAILER",
+   "load_site_code": "BEANR012",
+   "load_date": "2026-11-13",
+   "load_time": "06:00",
+   "load_reference": "RLS-693697",
+   "unload_site_code": "PLWAW004",
+   "unload_date": "2026-11-16",
    "unload_time": null,
-   "unload_reference": "PO-293838",
-   "goods_description": "PASSENGER CAR TYRES",
-   "product_group": "AUTOMOTIVE",
-   "package_type": "PCS",
-   "package_count": 600,
-   "gross_weight_kg": 5000,
+   "unload_reference": null,
+   "goods_description": "COLD ROLLED COILS BIO",
+   "product_group": "STEEL",
+   "package_type": "COIL",
+   "package_count": 2,
+   "gross_weight_kg": 24000,
    "loading_meters": 13.6
   },
-  "SF419094": {
-   "order_no": "SF419094",
-   "order_date": "2026-11-23",
-   "customer_code": "VELBRAUTPUU01",
-   "invoice_party_code": "VELBRAUTPUU01",
-   "customer_reference": "PO-604802",
+  "SF419309": {
+   "order_no": "SF419309",
+   "order_date": "2026-11-26",
+   "customer_code": "GORTRSTEWAW01",
+   "invoice_party_code": "GORTRSTEWAW01",
+   "customer_reference": "26-55019",
    "office_code": "ANR",
-   "department_code": "KA1",
+   "department_code": "EXP",
    "load_indicator": "FTL",
-   "equipment_type": "13.6 MEGA",
-   "load_site_code": "BEPUU009",
-   "load_date": "2026-11-24",
-   "load_time": "08:30",
-   "load_reference": "FR1956965",
-   "unload_site_code": "NLVEN005",
-   "unload_date": "2026-11-25",
-   "unload_time": null,
-   "unload_reference": "PO-604802",
-   "goods_description": "PASSENGER CAR TYRES",
-   "product_group": "AUTOMOTIVE",
-   "package_type": "PCS",
-   "package_count": 600,
-   "gross_weight_kg": 5000,
-   "loading_meters": 13.6
-  },
-  "SF419491": {
-   "order_no": "SF419491",
-   "order_date": "2026-11-30",
-   "customer_code": "VELBRAUTPUU01",
-   "invoice_party_code": "VELBRAUTPUU01",
-   "customer_reference": "PO-135870",
-   "office_code": "ANR",
-   "department_code": "KA1",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 MEGA",
-   "load_site_code": "BEPUU009",
-   "load_date": "2026-12-03",
-   "load_time": null,
-   "load_reference": "FR4578703",
-   "unload_site_code": "NLVEN005",
-   "unload_date": "2026-12-04",
-   "unload_time": null,
-   "unload_reference": "PO-135870",
-   "goods_description": "PASSENGER CAR TYRES",
-   "product_group": "AUTOMOTIVE",
-   "package_type": "PCS",
-   "package_count": 450,
-   "gross_weight_kg": 3970,
-   "loading_meters": 13.6
-  },
-  "SF419492": {
-   "order_no": "SF419492",
-   "order_date": "2026-11-30",
-   "customer_code": "VELBRAUTPUU01",
-   "invoice_party_code": "VELBRAUTPUU01",
-   "customer_reference": "PO-232805",
-   "office_code": "ANR",
-   "department_code": "KA1",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 MEGA",
-   "load_site_code": "BEPUU009",
+   "equipment_type": "COIL TRAILER",
+   "load_site_code": "BEANR012",
    "load_date": "2026-11-30",
-   "load_time": "07:00",
-   "load_reference": "FR5691382",
-   "unload_site_code": "BEANR039",
+   "load_time": "06:00",
+   "load_reference": "RLS-029182",
+   "unload_site_code": "PLWAW004",
+   "unload_date": "2026-12-02",
+   "unload_time": null,
+   "unload_reference": null,
+   "goods_description": "COLD ROLLED COILS BIO",
+   "product_group": "STEEL",
+   "package_type": "COIL",
+   "package_count": 2,
+   "gross_weight_kg": 24000,
+   "loading_meters": 13.6
+  },
+  "SF419310": {
+   "order_no": "SF419310",
+   "order_date": "2026-11-26",
+   "customer_code": "GORTRSTEWAW01",
+   "invoice_party_code": "GORTRSTEWAW01",
+   "customer_reference": "26-56365",
+   "office_code": "ANR",
+   "department_code": "EXP",
+   "load_indicator": "FTL",
+   "equipment_type": "COIL TRAILER",
+   "load_site_code": "BEANR012",
+   "load_date": "2026-11-27",
+   "load_time": "06:30",
+   "load_reference": "RLS-738502",
+   "unload_site_code": "PLWAW004",
    "unload_date": "2026-11-30",
    "unload_time": null,
-   "unload_reference": "PO-232805",
-   "goods_description": "EXHAUST SYSTEMS",
-   "product_group": "AUTOMOTIVE",
-   "package_type": "CRATE",
-   "package_count": 30,
-   "gross_weight_kg": 6000,
+   "unload_reference": null,
+   "goods_description": "COLD ROLLED COILS BIO",
+   "product_group": "STEEL",
+   "package_type": "COIL",
+   "package_count": 2,
+   "gross_weight_kg": 24000,
+   "loading_meters": 13.6
+  },
+  "SF419458": {
+   "order_no": "SF419458",
+   "order_date": "2026-11-30",
+   "customer_code": "GORTRSTEWAW01",
+   "invoice_party_code": "GORTRSTEWAW01",
+   "customer_reference": "26-04422",
+   "office_code": "ANR",
+   "department_code": "EXP",
+   "load_indicator": "FTL",
+   "equipment_type": "COIL TRAILER",
+   "load_site_code": "BEANR012",
+   "load_date": "2026-12-01",
+   "load_time": "06:00",
+   "load_reference": null,
+   "unload_site_code": "PLWAW004",
+   "unload_date": "2026-12-03",
+   "unload_time": "09:00",
+   "unload_reference": null,
+   "goods_description": "COLD ROLLED COILS BIO",
+   "product_group": "STEEL",
+   "package_type": "COIL",
+   "package_count": 2,
+   "gross_weight_kg": 24000,
+   "loading_meters": 13.6
+  },
+  "SF419459": {
+   "order_no": "SF419459",
+   "order_date": "2026-11-30",
+   "customer_code": "GORTRSTEWAW01",
+   "invoice_party_code": "GORTRSTEWAW01",
+   "customer_reference": "26-98550",
+   "office_code": "ANR",
+   "department_code": "EXP",
+   "load_indicator": "FTL",
+   "equipment_type": "COIL TRAILER",
+   "load_site_code": "BEANR012",
+   "load_date": "2026-12-01",
+   "load_time": "06:00",
+   "load_reference": "RLS-565622",
+   "unload_site_code": "PLWAW004",
+   "unload_date": "2026-12-03",
+   "unload_time": null,
+   "unload_reference": null,
+   "goods_description": "COLD ROLLED COILS BIO",
+   "product_group": "STEEL",
+   "package_type": "COIL",
+   "package_count": 2,
+   "gross_weight_kg": 25140,
    "loading_meters": 13.6
   }
  },
  "usage": {
-  "prompt_tokens": 2095474,
-  "cached_tokens": 2068096,
-  "completion_tokens": 11244,
-  "reasoning_tokens": 8881,
-  "latency_ms": 238812,
-  "latency_s": 238.8,
-  "cost_usd": 0.029041,
+  "prompt_tokens": 30787,
+  "cached_tokens": 12928,
+  "completion_tokens": 5817,
+  "reasoning_tokens": 4383,
+  "latency_ms": 120918,
+  "latency_s": 120.9,
+  "cost_usd": 0.004824,
   "attempts": 1,
   "model": "subq-savant-1.4",
   "effort": "low",
-  "cache_key": "cd-d6c7ace792f75eee11441ec1839fa26b",
+  "cache_key": "cd-56848c63bdba74d9f042fb7a022c051d",
   "replayed": true,
-  "shared_by": 3
+  "shared_by": 1,
+  "history_rows": 329
  },
  "outputs": [
   "json",
@@ -1076,17 +1093,11 @@
   "tms-xml",
   "iftmin"
  ],
- "started_at": "2026-12-12T20:18:39.782721Z",
+ "started_at": "2026-12-14T10:13:41.963873Z",
  "approved_at": null,
  "rerun_note": null,
- "triage": {
-  "decision": "order",
-  "category": "transport_order",
-  "confidence": 0.9962403873602549,
-  "order_probability": 0.9975470044300891,
-  "reason": "Asks the forwarder to transport goods: a new order, a booking or a transport order, also when the details are in an attachment.",
-  "model": "subq-snap-1.3",
-  "latency_ms": 574
- },
- "deliveries": []
+ "triage": null,
+ "deliveries": [],
+ "rule_alert": null,
+ "rulebook_id": 1
 }

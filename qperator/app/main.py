@@ -40,7 +40,7 @@ from qperator.app.services.reading import Reader
 from qperator.app.services.results import Results
 from qperator.app.services.review import Review
 from qperator.app.services.rulebook import DeskRules
-from qperator.app.services.seed import prepare, queue_demo
+from qperator.app.services.seed import demo_notices, prepare, queue_demo
 from qperator.app.services.setup import Setup
 from qperator.app.services.tables import Tables
 from qperator.app.services.triage import Triager
@@ -128,6 +128,7 @@ def build_services(config: Config, client: LLMClient | None = None, classifier: 
         worker=Worker(triage=triage, reader=reader, ingest=ingest, settings=settings, nudge=nudge, rules=rules.tick),
     )
     if config.demo:
+        demo_notices(config, rules.rules)
         queue_demo(config, ingest)
     return services
 

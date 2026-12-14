@@ -4,222 +4,225 @@
     "name": "road-freight",
     "version": 1
   },
-  "created_at": "2026-12-12T20:18:41+00:00",
+  "created_at": "2026-12-14T10:13:50+00:00",
   "values": {
-    "customer_code": "LUANTCHEMIL01",
-    "invoice_party_code": "LUANTCHEMIL01",
-    "customer_reference": "ORD-21177",
-    "office_code": "ANR",
-    "department_code": "IMP",
+    "customer_code": "MERSTPAPAAL01",
+    "invoice_party_code": "MERSTPAPAAL01",
+    "customer_reference": "TR753017",
+    "office_code": "GNT",
+    "department_code": "EXP",
     "load_indicator": "FTL",
     "equipment_type": "13.6 TAUTLINER",
-    "load_site_code": "ITMIL029",
-    "load_date": "2026-12-07",
-    "load_time": "13:00",
-    "load_reference": "ORD-21177",
-    "unload_site_code": "BECRL012",
-    "unload_date": null,
-    "unload_time": null,
+    "load_site_code": "BEAAL008",
+    "load_date": "2026-12-14",
+    "load_time": "09:00",
+    "load_reference": "ABH-41206",
+    "unload_site_code": "FRETZ003",
+    "unload_date": "2026-12-15",
+    "unload_time": "07:00",
     "unload_reference": null,
-    "goods_description": "PVC COMPOUND K67",
-    "product_group": "CHEMICALS",
-    "package_type": "BIGBAG",
-    "package_count": 20,
-    "gross_weight_kg": 20000,
+    "goods_description": "STRETCH FILM ECO 23MU",
+    "product_group": "PAPER/PACK",
+    "package_type": "PLT",
+    "package_count": 24,
+    "gross_weight_kg": 18000,
     "loading_meters": 13.6
   },
   "master": {
     "customer_code": {
-      "name": "Luanti Chimica S.p.A.",
-      "street": "Via dell'Industria 218",
-      "postcode": "20151",
-      "city": "Milano",
-      "country": "IT"
+      "name": "Merstede Paper BV",
+      "street": "Havenstraat 15",
+      "postcode": "9300",
+      "city": "Aalst",
+      "country": "BE"
     },
     "invoice_party_code": {
-      "name": "Luanti Chimica S.p.A.",
-      "street": "Via dell'Industria 218",
-      "postcode": "20151",
-      "city": "Milano",
-      "country": "IT"
+      "name": "Merstede Paper BV",
+      "street": "Havenstraat 15",
+      "postcode": "9300",
+      "city": "Aalst",
+      "country": "BE"
     },
     "load_site_code": {
-      "name": "Luanti Chimica Stabilimento 1",
-      "street": "Via dell'Industria 218",
-      "postcode": "20151",
-      "city": "Milano",
-      "country": "IT"
+      "name": "Merstede Paper",
+      "street": "Havenstraat 15",
+      "postcode": "9300",
+      "city": "Aalst",
+      "country": "BE"
     },
     "unload_site_code": {
-      "name": "Brieière Distribution",
-      "street": "210 Quai des Usines",
-      "postcode": "6000",
-      "city": "Charleroi",
-      "country": "BE"
+      "name": "Rosery Distribution",
+      "street": "239 Rue de l'Industrie",
+      "postcode": "57050",
+      "city": "Metz",
+      "country": "FR"
     }
   },
   "provenance": {
     "customer_code": {
       "source": "directory",
-      "quote": "luanti-chimica.example",
+      "quote": "merstede-paper.example",
       "past_orders": []
     },
     "invoice_party_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
+        "SF419477",
+        "SF419476",
+        "SF419475",
+        "SF419323"
       ]
     },
     "customer_reference": {
       "source": "mail",
-      "quote": "ORD-21177",
+      "quote": "TR753017",
       "past_orders": []
     },
     "office_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
+        "SF419477",
+        "SF419476",
+        "SF419475",
+        "SF419323"
       ]
     },
     "department_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF406655",
-        "SF404967"
+        "SF419477",
+        "SF419323",
+        "SF418997"
       ]
     },
     "load_indicator": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
-      ]
+      "source": "mail",
+      "quote": "complete lading",
+      "past_orders": []
     },
     "equipment_type": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
+        "SF419323",
+        "SF418997",
+        "SF418780",
+        "SF418778"
       ]
     },
     "load_site_code": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
-      ]
+      "source": "directory",
+      "quote": "Merstede Paper, Havenstraat 15, 9300 Aalst",
+      "past_orders": []
     },
     "load_date": {
       "source": "mail",
-      "quote": "2026-12-07",
+      "quote": "14-12-2026",
       "past_orders": []
     },
     "load_time": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
-      ]
+      "source": "mail",
+      "quote": "9u00",
+      "past_orders": []
     },
     "load_reference": {
       "source": "mail",
-      "quote": "ORD-21177",
+      "quote": "ABH-41206",
       "past_orders": []
     },
     "unload_site_code": {
       "source": "directory",
-      "quote": "Brieière Distribution, 210 Quai des Usines, 6000 Charleroi",
+      "quote": "Rosery Distribution, Metz",
       "past_orders": []
     },
     "unload_date": {
-      "source": "empty",
-      "quote": "",
+      "source": "mail",
+      "quote": "15-12-2026",
       "past_orders": []
     },
     "unload_time": {
-      "source": "empty",
-      "quote": "",
-      "past_orders": []
-    },
-    "unload_reference": {
-      "source": "empty",
-      "quote": "",
-      "past_orders": []
-    },
-    "goods_description": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
+        "SF419323",
+        "SF418997",
+        "SF418780",
+        "SF418778"
       ]
+    },
+    "unload_reference": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419323",
+        "SF418997",
+        "SF418780",
+        "SF418778"
+      ]
+    },
+    "goods_description": {
+      "source": "notice",
+      "quote": "Onze STRETCH FILM EU wordt vanaf 1 december 2026 vervangen door STRETCH FILM ECO 23MU (dunnere, gerecycleerde folie).",
+      "past_orders": []
     },
     "product_group": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
+        "SF419323",
+        "SF418997",
+        "SF418780",
+        "SF418778"
       ]
     },
     "package_type": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
+        "SF419323",
+        "SF418997",
+        "SF418780",
+        "SF418778"
       ]
     },
     "package_count": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417558",
-        "SF417482",
-        "SF417326"
+        "SF419323",
+        "SF418997",
+        "SF418780",
+        "SF418778"
       ]
     },
     "gross_weight_kg": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417558",
-        "SF417482",
-        "SF417326"
+        "SF419323",
+        "SF418997",
+        "SF418780",
+        "SF418778"
       ]
     },
     "loading_meters": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
+        "SF419323",
+        "SF418997",
+        "SF418780",
+        "SF418778"
       ]
     }
   },
   "mail": {
-    "sender": "Silvia Russo <silvia.russo@luanti-chimica.example>",
-    "subject": "Carichi settimana 50",
-    "received_at": "2026-12-03T09:32:03+01:00",
-    "message_id": "<5d5d1f77e635315b4b6b@luanti-chimica.example>"
+    "sender": "Dirk Hermans <dirk.hermans@scheldt-forwarding.example>",
+    "subject": "FW: Ophaling TR753017",
+    "received_at": "2026-12-08T13:17:11+01:00",
+    "message_id": "<4fb81ba72814d8e48507@scheldt-forwarding.example>"
   }
 }

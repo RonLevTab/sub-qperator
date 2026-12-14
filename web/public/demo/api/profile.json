@@ -2,7 +2,7 @@
  "profile": {
   "name": "road-freight",
   "version": 1,
-  "description": "Road transport orders. One order per mail, one cargo line.",
+  "description": "Road transport orders, one per load, one cargo line each.",
   "order_no_prefix": "CD-",
   "tables": [
    {
@@ -13,7 +13,8 @@
     "customer": "customer_code",
     "date": "order_date",
     "domain": null,
-    "description": "Every order the desk keyed, one row each, in the same fields and forms as the answer."
+    "description": "Every order the desk keyed, one row each, in the same fields and forms as the answer.",
+    "source": null
    },
    {
     "name": "customers",
@@ -23,7 +24,8 @@
     "customer": null,
     "date": null,
     "domain": "email_domain",
-    "description": "The desk's customers and who invoices whom. email_domain is the domain their staff write from."
+    "description": "The desk's customers and who invoices whom. email_domain is the domain their staff write from.",
+    "source": null
    },
    {
     "name": "sites",
@@ -33,7 +35,8 @@
     "customer": null,
     "date": null,
     "domain": null,
-    "description": "Loading and unloading places. A site may have an old and a new code; active says which is current."
+    "description": "Loading and unloading places. A site may have an old and a new code; active says which is current.",
+    "source": null
    },
    {
     "name": "offices",
@@ -43,7 +46,8 @@
     "customer": null,
     "date": null,
     "domain": null,
-    "description": "The desk's own branches."
+    "description": "The desk's own branches.",
+    "source": null
    },
    {
     "name": "departments",
@@ -53,7 +57,8 @@
     "customer": null,
     "date": null,
     "domain": null,
-    "description": "The desk's departments and what each handles."
+    "description": "The desk's departments and what each handles.",
+    "source": null
    }
   ],
   "fields": [
@@ -347,7 +352,7 @@
     "max": null,
     "max_length": 100,
     "role": "goods.description",
-    "hint": "The goods, in the desk's own words for them."
+    "hint": "The desk's own name for these goods, as this customer's past orders on the same lane write it, the newest name when it changed. A general word in the mail names the kind of goods, not the desk's name for them."
    },
    {
     "key": "product_group",
@@ -482,12 +487,21 @@
     "filename": "{order_no}.edi",
     "enabled": true,
     "options": {
-     "sender": "CONTEXTDESK",
+     "sender": "QPERATOR",
      "recipient": "TMS"
     }
    }
+  ],
+  "watch": [
+   "goods_description",
+   "equipment_type",
+   "gross_weight_kg",
+   "load_site_code",
+   "unload_site_code",
+   "customer_reference",
+   "department_code"
   ]
  },
- "hash": "debb326b218b21f3",
+ "hash": "d6738c91f74af015",
  "warnings": []
 }

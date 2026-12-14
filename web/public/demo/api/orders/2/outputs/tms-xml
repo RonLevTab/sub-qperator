@@ -1,67 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+<TransportOrder xmlns="urn:qperator:transport-order:1" schemaVersion="1">
   <Header>
     <OrderNumber>CD-DRAFT-2</OrderNumber>
-    <CreatedAt>2026-12-12T20:18:42+00:00</CreatedAt>
-    <CustomerReference>PO-037752</CustomerReference>
+    <CreatedAt>2026-12-14T10:13:52+00:00</CreatedAt>
+    <CustomerReference>4600669895</CustomerReference>
     <Office code="ANR"/>
-    <Department code="KA1"/>
+    <Department code="EXP"/>
     <LoadIndicator>FTL</LoadIndicator>
-    <Equipment>13.6 MEGA</Equipment>
+    <Equipment>COIL TRAILER</Equipment>
     <TransportMode>ROAD</TransportMode>
   </Header>
-  <Customer code="VELBRAUTPUU01">
-    <Name>Velbrug Components BV</Name>
+  <Customer code="GORTRSTEWAW01">
+    <Name>Gortrans Steel Sp. z o.o.</Name>
     <Address>
-      <Street>Zuidkaai 103</Street>
-      <PostalCode>2870</PostalCode>
-      <City>Puurs</City>
-      <CountryCode>BE</CountryCode>
+      <Street>ul. Magazynowa 98</Street>
+      <PostalCode>02-285</PostalCode>
+      <City>Warszawa</City>
+      <CountryCode>PL</CountryCode>
     </Address>
   </Customer>
-  <InvoiceParty code="VELBRAUTPUU01">
-    <Name>Velbrug Components BV</Name>
+  <InvoiceParty code="GORTRSTEWAW01">
+    <Name>Gortrans Steel Sp. z o.o.</Name>
     <Address>
-      <Street>Zuidkaai 103</Street>
-      <PostalCode>2870</PostalCode>
-      <City>Puurs</City>
-      <CountryCode>BE</CountryCode>
+      <Street>ul. Magazynowa 98</Street>
+      <PostalCode>02-285</PostalCode>
+      <City>Warszawa</City>
+      <CountryCode>PL</CountryCode>
     </Address>
   </InvoiceParty>
   <Stops>
     <Stop sequence="1" type="PICKUP">
-      <Location code="BEGNT010">
-        <Name>Lomveld Opslag</Name>
+      <Location code="BEANR012">
+        <Name>Velkamp Logistics</Name>
         <Address>
-          <Street>Distributieweg 157</Street>
-          <PostalCode>9000</PostalCode>
-          <City>Gent</City>
+          <Street>Fabrieksstraat 63</Street>
+          <PostalCode>2060</PostalCode>
+          <City>Antwerpen</City>
           <CountryCode>BE</CountryCode>
         </Address>
       </Location>
-      <Date>2026-12-03</Date>
-      <Reference>FR9523390</Reference>
+      <Date>2026-12-07</Date>
+      <Time>06:00</Time>
+      <Reference>RLS-731524</Reference>
     </Stop>
     <Stop sequence="2" type="DELIVERY">
-      <Location code="BEHSL007">
-        <Name>Bradonk Handelshuis</Name>
+      <Location code="PLWAW004">
+        <Name>Gortrans Steel</Name>
         <Address>
-          <Street>Westkaai 95</Street>
-          <PostalCode>3500</PostalCode>
-          <City>Hasselt</City>
-          <CountryCode>BE</CountryCode>
+          <Street>ul. Magazynowa 98</Street>
+          <PostalCode>02-285</PostalCode>
+          <City>Warszawa</City>
+          <CountryCode>PL</CountryCode>
         </Address>
       </Location>
-      <Date>2026-12-03</Date>
     </Stop>
   </Stops>
   <Goods>
     <Item line="1">
-      <Description>PASSENGER CAR TYRES</Description>
-      <ProductGroup>AUTOMOTIVE</ProductGroup>
-      <PackageType>PCS</PackageType>
-      <PackageCount>600</PackageCount>
-      <GrossWeight unit="KGM">5000</GrossWeight>
+      <Description>COLD ROLLED COILS BIO</Description>
+      <ProductGroup>STEEL</ProductGroup>
+      <PackageType>COIL</PackageType>
+      <PackageCount>2</PackageCount>
+      <GrossWeight unit="KGM">24780</GrossWeight>
       <LoadingMeters unit="MTR">13.6</LoadingMeters>
     </Item>
   </Goods>

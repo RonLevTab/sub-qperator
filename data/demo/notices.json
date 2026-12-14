@@ -1,0 +1,553 @@
+{
+ "rules": [
+  {
+   "id": "N1",
+   "field": "equipment_type",
+   "covers": "sites",
+   "codes": [
+    "NLVEN019"
+   ],
+   "replaces": "",
+   "value": "45FT BOX",
+   "starts": "2026-10-09",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r00649] 2026-09-05T09:16 | From: Nadia El Amrani <nadia.amrani@brabroek-voeding.example> | Subject: Equipment at our docks from 09 October 2026",
+   "mail_id": "r00649",
+   "quote": "From 09 October 2026 Brabroek Voeding Plant 1 (Kanaaldijk 120, 5928 PH Venlo) can only handle box trailers at its docks.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N2",
+   "field": "equipment_type",
+   "covers": "sites",
+   "codes": [
+    "GBLBA004"
+   ],
+   "replaces": "",
+   "value": "13.6 MEGA",
+   "starts": "2026-10-16",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r00811] 2026-09-09T14:52 | From: Sara Rossi <sara.rossi@lyncombe-trading.example> | Subject: Equipment at our docks from 16 October 2026",
+   "mail_id": "r00811",
+   "quote": "From 16 October 2026 Lyncombe Trading Ltd (30 Enterprise Way, LS9 0PS Leeds) can only handle mega trailers at its docks.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N3",
+   "field": "equipment_type",
+   "covers": "sites",
+   "codes": [
+    "DELUD001"
+   ],
+   "replaces": "",
+   "value": "13.6 REEFER",
+   "starts": "2026-10-30",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r01230] 2026-09-19T17:16 | From: Emma Willems <emma.willems@halford-warehousing.example> | Subject: Equipment at our docks from 30 October 2026",
+   "mail_id": "r01230",
+   "quote": "From 30 October 2026 Halford Warehousing Warehouse 9 (Werkstraße 64, 67063 Ludwigshafen) can only handle reefers for chilled goods at its docks.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N4",
+   "field": "equipment_type",
+   "covers": "sites",
+   "codes": [
+    "DELUD014"
+   ],
+   "replaces": "",
+   "value": "13.6 REEFER",
+   "starts": "2026-11-21",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r01782] 2026-10-04T09:36 | From: Julia Fischer <julia.fischer@siegstedt-distribution.example> | Subject: Equipment at our docks from 21 November 2026",
+   "mail_id": "r01782",
+   "quote": "From 21 November 2026 Siegstedt Distribution (Bahnhofstraße 154, 67063 Ludwigshafen) can only handle reefers for chilled goods at its docks.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N5",
+   "field": "equipment_type",
+   "covers": "sites",
+   "codes": [
+    "PLPOZ004"
+   ],
+   "replaces": "",
+   "value": "13.6 MEGA",
+   "starts": "2026-11-15",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r02027] 2026-10-11T08:48 | From: Koen Maes <koen.maes@wartrans-hurtownia.example> | Subject: Equipment at our docks from 15 November 2026",
+   "mail_id": "r02027",
+   "quote": "From 15 November 2026 Wartrans Hurtownia (ul. Przemysłowa 109, 61-016 Poznań) can only handle mega trailers at its docks.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N6",
+   "field": "equipment_type",
+   "covers": "sites",
+   "codes": [
+    "BELGG024"
+   ],
+   "replaces": "",
+   "value": "13.6 REEFER",
+   "starts": "2026-11-11",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r02060] 2026-10-11T15:34 | From: Lisa Wouters <lisa.wouters@domange-plateforme.example> | Subject: Equipment at our docks from 11 November 2026",
+   "mail_id": "r02060",
+   "quote": "From 11 November 2026 Domange Plateforme Logistique (163 Chemin de Halage, 4020 Liège) can only handle reefers for chilled goods at its docks.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N7",
+   "field": "equipment_type",
+   "covers": "sites",
+   "codes": [
+    "ITBGY001"
+   ],
+   "replaces": "",
+   "value": "13.6 REEFER",
+   "starts": "2026-11-04",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r02292] 2026-10-17T17:40 | From: Peter Janssens <peter.janssens@luone-logistica.example> | Subject: Equipment at our docks from 04 November 2026",
+   "mail_id": "r02292",
+   "quote": "From 04 November 2026 Luone Logistica (Via del Porto 31, 24126 Bergamo) can only handle reefers for chilled goods at its docks.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N8",
+   "field": "equipment_type",
+   "covers": "sites",
+   "codes": [
+    "BELOM007"
+   ],
+   "replaces": "",
+   "value": "13.6 MEGA",
+   "starts": "2026-12-14",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r02451] 2026-10-22T11:18 | From: Griet Vermeulen <griet.vermeulen@schelveld-logistiek.example> | Subject: Nieuwe docks vanaf 1 december",
+   "mail_id": "r02451",
+   "quote": "From 14 December 2026 we will only be able to receive and load mega trailers at all doors.",
+   "later": "",
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_not_found",
+     "message": "The words are not in the mail as written.",
+     "level": "info"
+    }
+   ]
+  },
+  {
+   "id": "N9",
+   "field": "equipment_type",
+   "covers": "sites",
+   "codes": [
+    "DELUD015"
+   ],
+   "replaces": "",
+   "value": "45FT BOX",
+   "starts": "2026-12-17",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r02577] 2026-10-25T11:27 | From: Ruben Smet <ruben.smet@wuppwald-logistikzentrum.example> | Subject: Equipment at our docks from 17 December 2026",
+   "mail_id": "r02577",
+   "quote": "From 17 December 2026 Wuppwald Logistikzentrum (Werkstraße 116, 67063 Ludwigshafen) can only handle box trailers at its docks.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N10",
+   "field": "equipment_type",
+   "covers": "sites",
+   "codes": [
+    "BENAM002"
+   ],
+   "replaces": "",
+   "value": "13.6 REEFER",
+   "starts": "2026-12-03",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r02760] 2026-10-30T07:14 | From: Anna Smit <anna.smit@garelle-centrale.example> | Subject: Equipment at our docks from 03 December 2026",
+   "mail_id": "r02760",
+   "quote": "From 03 December 2026 Garelle Centrale d'Achat (173 Rue de l'Industrie, 5000 Namur) can only handle reefers for chilled goods at its docks.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N11",
+   "field": "equipment_type",
+   "covers": "sites",
+   "codes": [
+    "ITGOA001"
+   ],
+   "replaces": "",
+   "value": "45FT BOX",
+   "starts": "2026-12-17",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r02878] 2026-11-02T10:44 | From: Marc Dupont <marc.dupont@rosello-grossisti.example> | Subject: Equipment at our docks from 17 December 2026",
+   "mail_id": "r02878",
+   "quote": "From 17 December 2026 Rosello Grossisti (Via dell'Artigianato 26, 16149 Genova) can only handle box trailers at its docks.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N12",
+   "field": "equipment_type",
+   "covers": "sites",
+   "codes": [
+    "FRLEH016"
+   ],
+   "replaces": "",
+   "value": "45FT BOX",
+   "starts": "2026-12-16",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r03031] 2026-11-06T11:51 | From: Marc Dupont <marc.dupont@belcourt-automobile.example> | Subject: Equipment at our docks from 16 December 2026",
+   "mail_id": "r03031",
+   "quote": "From 16 December 2026 Belcourt Automobile Usine de Le Havre (173 Rue des Entrepôts, 76600 Le Havre) can only handle box trailers at its docks.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N13",
+   "field": "equipment_type",
+   "covers": "sites",
+   "codes": [
+    "BEPUU012"
+   ],
+   "replaces": "",
+   "value": "45FT BOX",
+   "starts": "2027-01-21",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r03670] 2026-11-26T11:12 | From: Koen Maes <koen.maes@duinlaar-paper.example> | Subject: Equipment at our docks from 21 January 2027",
+   "mail_id": "r03670",
+   "quote": "From 21 January 2027 Duinlaar Paper Fabriek Puurs (Europalaan 92, 2870 Puurs) can only handle box trailers at its docks.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N14",
+   "field": "equipment_type",
+   "covers": "sites",
+   "codes": [
+    "ITBRS003"
+   ],
+   "replaces": "",
+   "value": "45FT BOX",
+   "starts": "2026-12-10",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r03401] 2026-11-15T16:18 | From: Paolo Greco <paolo.greco@narone-magazzini.example> | Subject: Equipment at our docks from 10 December 2026",
+   "mail_id": "r03401",
+   "quote": "From 10 December 2026 Narone Magazzini Generali (Via dell'Industria 51, 25125 Brescia) can only handle box trailers at its docks.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N15",
+   "field": "equipment_type",
+   "covers": "sites",
+   "codes": [
+    "BEHSL002"
+   ],
+   "replaces": "",
+   "value": "13.6 MEGA",
+   "starts": "2027-01-11",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r03709] 2026-11-27T17:38 | From: Wim Claes <wim.claes@rijmans-warehousing.example> | Subject: Mega trailers only from 11 January 2027",
+   "mail_id": "r03709",
+   "quote": "After the renovation of our loading bays, Rijmans Warehousing (Molenweg 229, 3500 Hasselt) will accept mega trailers only, from 11 January 2027.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N16",
+   "field": "equipment_type",
+   "covers": "sites",
+   "codes": [
+    "DEKOE002"
+   ],
+   "replaces": "",
+   "value": "45FT BOX",
+   "starts": "2027-01-19",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r03753] 2026-11-30T16:15 | From: Paolo Greco <paolo.greco@tannstedt-lagerhaus.example> | Subject: Equipment at our docks from 19 January 2027",
+   "mail_id": "r03753",
+   "quote": "From 19 January 2027 Tannstedt Lagerhaus (Logistikring 10, 51149 Köln) can only handle box trailers at its docks.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N17",
+   "field": "equipment_type",
+   "covers": "sites",
+   "codes": [
+    "BEANR022"
+   ],
+   "replaces": "",
+   "value": "13.6 MEGA",
+   "starts": "2026-12-01",
+   "ends": null,
+   "state": "postponed",
+   "mail": "[r02193] 2026-10-15T11:01 | From: Bart Jacobs <bart.jacobs@velvliet-logistiek.example> | Subject: Vanaf 1 december enkel mega trailers",
+   "mail_id": "r02193",
+   "quote": "Vanaf 1 december 2026 ontvangen wij in Velvliet Logistiek Centrum (Handelsweg 200, 2060 Antwerpen) enkel nog mega trailers.",
+   "later": "r03633",
+   "note": "r03633: works delayed; the mega-only restriction does NOT start on 1 December; tautliners remain welcome until further notice.",
+   "flags": []
+  },
+  {
+   "id": "N18",
+   "field": "invoice_party_code",
+   "covers": "customers",
+   "codes": [
+    "FONIGAGRRHE01"
+   ],
+   "replaces": "FONIGAGRRHE01",
+   "value": "FONIGAGRRHE02",
+   "starts": "2026-12-01",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r03273] 2026-11-12T09:55 | From: Claire Dubois <claire.dubois@fonignac.example> | Subject: Nouvelle adresse de facturation",
+   "mail_id": "r03273",
+   "quote": "Suite à la réorganisation de notre groupe, merci d'adresser toutes les factures de transport à partir du 1er décembre 2026 à : Fonignac Holding SAS, 12 Boulevard de la Paix, 51100 Reims.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N19",
+   "field": "invoice_party_code",
+   "covers": "customers",
+   "codes": [
+    "EDERHCONHAM01"
+   ],
+   "replaces": "EDERHCONHAM01",
+   "value": "EDERHCONHAM02",
+   "starts": "2026-12-14",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r03669] 2026-11-26T10:41 | From: Jonas Weber <jonas.weber@ederhagen.example> | Subject: Rechnungsempfänger ab 14.12.",
+   "mail_id": "r03669",
+   "quote": "für alle Transporte mit Ladedatum ab dem 14.12.2026 stellen Sie bitte die Rechnung an unsere Vertriebsgesellschaft: Ederhagen Keramik Vertrieb GmbH, Speicherstadt 8, 20457 Hamburg.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N20",
+   "field": "invoice_party_code",
+   "covers": "customers",
+   "codes": [
+    "ADANICHENVR01"
+   ],
+   "replaces": "ADANICHENVR01",
+   "value": "ADANICHENVR02",
+   "starts": "2027-01-01",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r03746] 2026-11-30T07:17 | From: Luca Ferrari <luca.ferrari@adani-polimeri.example> | Subject: Fatturazione dal 1 gennaio 2027",
+   "mail_id": "r03746",
+   "quote": "dal 1 gennaio 2027 vi preghiamo di intestare tutte le fatture di trasporto a Adani Polimeri Holding S.p.A., Corso Italia 3, 28100 Novara.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N21",
+   "field": "goods_description",
+   "covers": "customers",
+   "codes": [
+    "MERSTPAPAAL01"
+   ],
+   "replaces": "STRETCH FILM EU",
+   "value": "STRETCH FILM ECO 23MU",
+   "starts": "2026-12-01",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r02765] 2026-10-30T08:34 | From: Els Claes <els.claes@merstede-paper.example> | Subject: Nieuwe productnaam stretchfolie",
+   "mail_id": "r02765",
+   "quote": "Onze STRETCH FILM EU wordt vanaf 1 december 2026 vervangen door STRETCH FILM ECO 23MU (dunnere, gerecycleerde folie).",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N22",
+   "field": "goods_description",
+   "covers": "customers",
+   "codes": [
+    "TORANCHEPDV01"
+   ],
+   "replaces": "PET RESIN BOTTLE GRADE",
+   "value": "PET RESIN BG-80",
+   "starts": "2026-12-01",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r02972] 2026-11-05T09:08 | From: Marco Bianchi <marco.bianchi@torani-chimica.example> | Subject: New product name on transport documents",
+   "mail_id": "r02972",
+   "quote": "please note that from 1 December 2026 our product PET RESIN BOTTLE GRADE is sold under its new name PET RESIN BG-80.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N23",
+   "field": "office_code",
+   "covers": "countries",
+   "codes": [
+    "GB"
+   ],
+   "replaces": "ANR",
+   "value": "GNT",
+   "starts": "2026-12-01",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r03443] 2026-11-17T09:41 | From: Scheldt Forwarding, Operations <operations@scheldt-forwarding.example> | Subject: Organisation: UK and Spain accounts move to Gent",
+   "mail_id": "r03443",
+   "quote": "Customers based in the United Kingdom: Gent handles all their orders from 1 December 2026.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N24",
+   "field": "office_code",
+   "covers": "countries",
+   "codes": [
+    "ES"
+   ],
+   "replaces": "ANR",
+   "value": "GNT",
+   "starts": "2027-02-01",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r03443] 2026-11-17T09:41 | From: Scheldt Forwarding, Operations <operations@scheldt-forwarding.example> | Subject: Organisation: UK and Spain accounts move to Gent",
+   "mail_id": "r03443",
+   "quote": "Customers based in Spain: Gent takes them over from 1 February 2027. Until then they stay with Antwerp.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N25",
+   "field": "office_code",
+   "covers": "countries",
+   "codes": [
+    "NL"
+   ],
+   "replaces": "ANR",
+   "value": "GNK",
+   "starts": "2026-12-07",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r03625] 2026-11-24T10:42 | From: Kristof Aerts <kristof.aerts@scheldt-forwarding.example> | Subject: Dutch customers to Genk",
+   "mail_id": "r03625",
+   "quote": "vanaf maandag 7 december 2026 neemt het kantoor in Genk alle klanten met zetel in Nederland over van Antwerpen.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N26",
+   "field": "department_code",
+   "covers": "customers",
+   "codes": [
+    "FONRIAUTCRL01"
+   ],
+   "replaces": "",
+   "value": "KA1",
+   "starts": "2026-12-01",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r03525] 2026-11-20T10:47 | From: Scheldt Forwarding, Operations <operations@scheldt-forwarding.example> | Subject: Two new key accounts from 1 December",
+   "mail_id": "r03525",
+   "quote": "From 1 December 2026 Fonrive Automobile NV (Charleroi) and Kemlaar Coatings BV (Lommel) are key accounts. All their orders go to the Key accounts department from that day, whatever the direction.",
+   "later": "",
+   "note": "",
+   "flags": []
+  },
+  {
+   "id": "N27",
+   "field": "department_code",
+   "covers": "customers",
+   "codes": [
+    "KEMLACHELOM01"
+   ],
+   "replaces": "",
+   "value": "KA1",
+   "starts": "2026-12-01",
+   "ends": null,
+   "state": "in_force",
+   "mail": "[r03525] 2026-11-20T10:47 | From: Scheldt Forwarding, Operations <operations@scheldt-forwarding.example> | Subject: Two new key accounts from 1 December",
+   "mail_id": "r03525",
+   "quote": "From 1 December 2026 Fonrive Automobile NV (Charleroi) and Kemlaar Coatings BV (Lommel) are key accounts. All their orders go to the Key accounts department from that day, whatever the direction.",
+   "later": "",
+   "note": "",
+   "flags": []
+  }
+ ],
+ "summary": "I wrote only the notices that change order keying: site dock equipment restrictions that map to an allowed equipment_type, invoice party changes to another customer code, the two product-name changes, and office/department takeovers. I left out contact, delay, WMS, holiday-hours, stocktaking, portal and fuel-surcharge mails, and dock rules about tail lifts because no allowed equipment_type value represents them. The Velvliet mega-only rule is marked postponed by r03633.",
+ "method": "whole",
+ "mails": 3804,
+ "through": "2026-12-03T18:13:00",
+ "calls": 1,
+ "request": {
+  "model": "subq-savant-1.4",
+  "effort": "low",
+  "history_format": "csv",
+  "cache_key": "qrb-a2525315ca5a859394a9f7b1d7e15a03",
+  "prompt_version": "rulebook-3-whole",
+  "block_chars": {
+   "system": 1298,
+   "stable": 4336812,
+   "question": 673
+  },
+  "history_rows": 0
+ },
+ "usage": {
+  "prompt_tokens": 1335897,
+  "cached_tokens": 0,
+  "completion_tokens": 18669,
+  "reasoning_tokens": 14579,
+  "latency_ms": 255987,
+  "attempts": 1,
+  "finish_reason": "stop",
+  "cost_usd": 0.142924
+ },
+ "raw": "{\n  \"rules\": [\n    {\"a_mail\": \"r00649\", \"b_quote\": \"From 09 October 2026 Brabroek Voeding Plant 1 (Kanaaldijk 120, 5928 PH Venlo) can only handle box trailers at its docks.\", \"c_field\": \"equipment_type\", \"d_covers\": \"sites\", \"e_codes\": [\"NLVEN019\"], \"f_replaces\": \"\", \"g_value\": \"45FT BOX\", \"h_starts\": \"2026-10-09\", \"i_ends\": \"\", \"j_later\": \"\" , \"k_state\": \"in_force\" , \"l_note\": \"\"},\n    {\"a_mail\": \"r00811\", \"b_quote\": \"From 16 October 2026 Lyncombe Trading Ltd (30 Enterprise Way, LS9 0PS Leeds) can only handle mega trailers at its docks.\", \"c_field\": \"equipment_type\", \"d_covers\": \"sites\", \"e_codes\": [\"GBLBA004\"], \"f_replaces\": \"\", \"g_value\": \"13.6 MEGA\", \"h_starts\": \"2026-10-16\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n    {\"a_mail\": \"r01230\", \"b_quote\": \"From 30 October 2026 Halford Warehousing Warehouse 9 (Werkstraße 64, 67063 Ludwigshafen) can only handle reefers for chilled goods at its docks.\", \"c_field\": \"equipment_type\", \"d_covers\": \"sites\", \"e_codes\": [\"DELUD001\"], \"f_replaces\": \"\", \"g_value\": \"13.6 REEFER\", \"h_starts\": \"2026-10-30\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n    {\"a_mail\": \"r01782\", \"b_quote\": \"From 21 November 2026 Siegstedt Distribution (Bahnhofstraße 154, 67063 Ludwigshafen) can only handle reefers for chilled goods at its docks.\", \"c_field\": \"equipment_type\", \"d_covers\": \"sites\", \"e_codes\": [\"DELUD014\"], \"f_replaces\": \"\", \"g_value\": \"13.6 REEFER\", \"h_starts\": \"2026-11-21\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n    {\"a_mail\": \"r02027\", \"b_quote\": \"From 15 November 2026 Wartrans Hurtownia (ul. Przemysłowa 109, 61-016 Poznań) can only handle mega trailers at its docks.\", \"c_field\": \"equipment_type\", \"d_covers\": \"sites\", \"e_codes\": [\"PLPOZ004\"], \"f_replaces\": \"\", \"g_value\": \"13.6 MEGA\", \"h_starts\": \"2026-11-15\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n    {\"a_mail\": \"r02060\", \"b_quote\": \"From 11 November 2026 Domange Plateforme Logistique (163 Chemin de Halage, 4020 Liège) can only handle reefers for chilled goods at its docks.\", \"c_field\": \"equipment_type\", \"d_covers\": \"sites\", \"e_codes\": [\"BELGG024\"], \"f_replaces\": \"\", \"g_value\": \"13.6 REEFER\", \"h_starts\": \"2026-11-11\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n    {\"a_mail\": \"r02292\", \"b_quote\": \"From 04 November 2026 Luone Logistica (Via del Porto 31, 24126 Bergamo) can only handle reefers for chilled goods at its docks.\", \"c_field\": \"equipment_type\", \"d_covers\": \"sites\", \"e_codes\": [\"ITBGY001\"], \"f_replaces\": \"\", \"g_value\": \"13.6 REEFER\", \"h_starts\": \"2026-11-04\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n    {\"a_mail\": \"r02451\", \"b_quote\": \"From 14 December 2026 we will only be able to receive and load mega trailers at all doors.\", \"c_field\": \"equipment_type\", \"d_covers\": \"sites\", \"e_codes\": [\"BELOM007\"], \"f_replaces\": \"\", \"g_value\": \"13.6 MEGA\", \"h_starts\": \"2026-12-14\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n    {\"a_mail\": \"r02577\", \"b_quote\": \"From 17 December 2026 Wuppwald Logistikzentrum (Werkstraße 116, 67063 Ludwigshafen) can only handle box trailers at its docks.\", \"c_field\": \"equipment_type\", \"d_covers\": \"sites\", \"e_codes\": [\"DELUD015\"], \"f_replaces\": \"\", \"g_value\": \"45FT BOX\", \"h_starts\": \"2026-12-17\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n    {\"a_mail\": \"r02760\", \"b_quote\": \"From 03 December 2026 Garelle Centrale d'Achat (173 Rue de l'Industrie, 5000 Namur) can only handle reefers for chilled goods at its docks.\", \"c_field\": \"equipment_type\", \"d_covers\": \"sites\", \"e_codes\": [\"BENAM002\"], \"f_replaces\": \"\", \"g_value\": \"13.6 REEFER\", \"h_starts\": \"2026-12-03\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n    {\"a_mail\": \"r02878\", \"b_quote\": \"From 17 December 2026 Rosello Grossisti (Via dell'Artigianato 26, 16149 Genova) can only handle box trailers at its docks.\", \"c_field\": \"equipment_type\", \"d_covers\": \"sites\", \"e_codes\": [\"ITGOA001\"], \"f_replaces\": \"\", \"g_value\": \"45FT BOX\", \"h_starts\": \"2026-12-17\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n    {\"a_mail\": \"r03031\", \"b_quote\": \"From 16 December 2026 Belcourt Automobile Usine de Le Havre (173 Rue des Entrepôts, 76600 Le Havre) can only handle box trailers at its docks.\", \"c_field\": \"equipment_type\", \"d_covers\": \"sites\", \"e_codes\": [\"FRLEH016\"], \"f_replaces\": \"\", \"g_value\": \"45FT BOX\", \"h_starts\": \"2026-12-16\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n    {\"a_mail\": \"r03670\", \"b_quote\": \"From 21 January 2027 Duinlaar Paper Fabriek Puurs (Europalaan 92, 2870 Puurs) can only handle box trailers at its docks.\", \"c_field\": \"equipment_type\", \"d_covers\": \"sites\", \"e_codes\": [\"BEPUU012\"], \"f_replaces\": \"\", \"g_value\": \"45FT BOX\", \"h_starts\": \"2027-01-21\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n    {\"a_mail\": \"r03401\", \"b_quote\": \"From 10 December 2026 Narone Magazzini Generali (Via dell'Industria 51, 25125 Brescia) can only handle box trailers at its docks.\", \"c_field\": \"equipment_type\", \"d_covers\": \"sites\", \"e_codes\": [\"ITBRS003\"], \"f_replaces\": \"\", \"g_value\": \"45FT BOX\", \"h_starts\": \"2026-12-10\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n    {\"a_mail\": \"r03709\", \"b_quote\": \"After the renovation of our loading bays, Rijmans Warehousing (Molenweg 229, 3500 Hasselt) will accept mega trailers only, from 11 January 2027.\", \"c_field\": \"equipment_type\", \"d_covers\": \"sites\", \"e_codes\": [\"BEHSL002\"], \"f_replaces\": \"\", \"g_value\": \"13.6 MEGA\", \"h_starts\": \"2027-01-11\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n    {\"a_mail\": \"r03753\", \"b_quote\": \"From 19 January 2027 Tannstedt Lagerhaus (Logistikring 10, 51149 Köln) can only handle box trailers at its docks.\", \"c_field\": \"equipment_type\", \"d_covers\": \"sites\", \"e_codes\": [\"DEKOE002\"], \"f_replaces\": \"\", \"g_value\": \"45FT BOX\", \"h_starts\": \"2027-01-19\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n    {\"a_mail\": \"r02193\", \"b_quote\": \"Vanaf 1 december 2026 ontvangen wij in Velvliet Logistiek Centrum (Handelsweg 200, 2060 Antwerpen) enkel nog mega trailers.\", \"c_field\": \"equipment_type\", \"d_covers\": \"sites\", \"e_codes\": [\"BEANR022\"], \"f_replaces\": \"\", \"g_value\": \"13.6 MEGA\", \"h_starts\": \"2026-12-01\", \"i_ends\": \"\", \"j_later\": \"r03633\", \"k_state\": \"postponed\", \"l_note\": \"r03633: works delayed; the mega-only restriction does NOT start on 1 December; tautliners remain welcome until further notice.\"},\n\n    {\"a_mail\": \"r03273\", \"b_quote\": \"Suite à la réorganisation de notre groupe, merci d'adresser toutes les factures de transport à partir du 1er décembre 2026 à : Fonignac Holding SAS, 12 Boulevard de la Paix, 51100 Reims.\", \"c_field\": \"invoice_party_code\", \"d_covers\": \"customers\", \"e_codes\": [\"FONIGAGRRHE01\"], \"f_replaces\": \"FONIGAGRRHE01\", \"g_value\": \"FONIGAGRRHE02\", \"h_starts\": \"2026-12-01\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n    {\"a_mail\": \"r03669\", \"b_quote\": \"für alle Transporte mit Ladedatum ab dem 14.12.2026 stellen Sie bitte die Rechnung an unsere Vertriebsgesellschaft: Ederhagen Keramik Vertrieb GmbH, Speicherstadt 8, 20457 Hamburg.\", \"c_field\": \"invoice_party_code\", \"d_covers\": \"customers\", \"e_codes\": [\"EDERHCONHAM01\"], \"f_replaces\": \"EDERHCONHAM01\", \"g_value\": \"EDERHCONHAM02\", \"h_starts\": \"2026-12-14\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n    {\"a_mail\": \"r03746\", \"b_quote\": \"dal 1 gennaio 2027 vi preghiamo di intestare tutte le fatture di trasporto a Adani Polimeri Holding S.p.A., Corso Italia 3, 28100 Novara.\", \"c_field\": \"invoice_party_code\", \"d_covers\": \"customers\", \"e_codes\": [\"ADANICHENVR01\"], \"f_replaces\": \"ADANICHENVR01\", \"g_value\": \"ADANICHENVR02\", \"h_starts\": \"2027-01-01\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n\n    {\"a_mail\": \"r02765\", \"b_quote\": \"Onze STRETCH FILM EU wordt vanaf 1 december 2026 vervangen door STRETCH FILM ECO 23MU (dunnere, gerecycleerde folie).\", \"c_field\": \"goods_description\", \"d_covers\": \"customers\", \"e_codes\": [\"MERSTPAPAAL01\"], \"f_replaces\": \"STRETCH FILM EU\", \"g_value\": \"STRETCH FILM ECO 23MU\", \"h_starts\": \"2026-12-01\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n    {\"a_mail\": \"r02972\", \"b_quote\": \"please note that from 1 December 2026 our product PET RESIN BOTTLE GRADE is sold under its new name PET RESIN BG-80.\", \"c_field\": \"goods_description\", \"d_covers\": \"customers\", \"e_codes\": [\"TORANCHEPDV01\"], \"f_replaces\": \"PET RESIN BOTTLE GRADE\", \"g_value\": \"PET RESIN BG-80\", \"h_starts\": \"2026-12-01\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n\n    {\"a_mail\": \"r03443\", \"b_quote\": \"Customers based in the United Kingdom: Gent handles all their orders from 1 December 2026.\", \"c_field\": \"office_code\", \"d_covers\": \"countries\", \"e_codes\": [\"GB\"], \"f_replaces\": \"ANR\", \"g_value\": \"GNT\", \"h_starts\": \"2026-12-01\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n    {\"a_mail\": \"r03443\", \"b_quote\": \"Customers based in Spain: Gent takes them over from 1 February 2027. Until then they stay with Antwerp.\", \"c_field\": \"office_code\", \"d_covers\": \"countries\", \"e_codes\": [\"ES\"], \"f_replaces\": \"ANR\", \"g_value\": \"GNT\", \"h_starts\": \"2027-02-01\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n    {\"a_mail\": \"r03625\", \"b_quote\": \"vanaf maandag 7 december 2026 neemt het kantoor in Genk alle klanten met zetel in Nederland over van Antwerpen.\", \"c_field\": \"office_code\", \"d_covers\": \"countries\", \"e_codes\": [\"NL\"], \"f_replaces\": \"ANR\", \"g_value\": \"GNK\", \"h_starts\": \"2026-12-07\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n    {\"a_mail\": \"r03525\", \"b_quote\": \"From 1 December 2026 Fonrive Automobile NV (Charleroi) and Kemlaar Coatings BV (Lommel) are key accounts. All their orders go to the Key accounts department from that day, whatever the direction.\", \"c_field\": \"department_code\", \"d_covers\": \"customers\", \"e_codes\": [\"FONRIAUTCRL01\"], \"f_replaces\": \"\", \"g_value\": \"KA1\", \"h_starts\": \"2026-12-01\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"},\n    {\"a_mail\": \"r03525\", \"b_quote\": \"From 1 December 2026 Fonrive Automobile NV (Charleroi) and Kemlaar Coatings BV (Lommel) are key accounts. All their orders go to the Key accounts department from that day, whatever the direction.\", \"c_field\": \"department_code\", \"d_covers\": \"customers\", \"e_codes\": [\"KEMLACHELOM01\"], \"f_replaces\": \"\", \"g_value\": \"KA1\", \"h_starts\": \"2026-12-01\", \"i_ends\": \"\", \"j_later\": \"\", \"k_state\": \"in_force\", \"l_note\": \"\"}\n  ]\n  ,\n  \"summary\": \"I wrote only the notices that change order keying: site dock equipment restrictions that map to an allowed equipment_type, invoice party changes to another customer code, the two product-name changes, and office/department takeovers. I left out contact, delay, WMS, holiday-hours, stocktaking, portal and fuel-surcharge mails, and dock rules about tail lifts because no allowed equipment_type value represents them. The Velvliet mega-only rule is marked postponed by r03633.\"\n}",
+ "error": null
+}

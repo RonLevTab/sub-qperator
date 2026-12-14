@@ -1,84 +1,70 @@
 {
  "id": 27,
- "order_index": 7,
- "order_count": 8,
- "label": "JSON",
- "mail_summary": "8 orders read from the mail.",
+ "order_index": 1,
+ "order_count": 7,
+ "label": "B2026-7090",
+ "mail_summary": "Fonignac planning week 51 – 7 loads; Reims to Mechelen, Antwerpen and Verona; rates and data per desk habit; invoice party Fonignac Holding per notice N18 from 1 December 2026.",
  "siblings": [
   {
-   "id": 9,
+   "id": 7,
    "order_index": 0,
    "status": "review",
-   "label": "JSON"
-  },
-  {
-   "id": 21,
-   "order_index": 1,
-   "status": "review",
-   "label": "JSON"
-  },
-  {
-   "id": 22,
-   "order_index": 2,
-   "status": "review",
-   "label": "JSON"
-  },
-  {
-   "id": 23,
-   "order_index": 3,
-   "status": "review",
-   "label": "JSON"
-  },
-  {
-   "id": 24,
-   "order_index": 4,
-   "status": "review",
-   "label": "JSON"
-  },
-  {
-   "id": 25,
-   "order_index": 5,
-   "status": "review",
-   "label": "JSON"
-  },
-  {
-   "id": 26,
-   "order_index": 6,
-   "status": "review",
-   "label": "JSON"
+   "label": "B2026-9988"
   },
   {
    "id": 27,
-   "order_index": 7,
+   "order_index": 1,
    "status": "review",
-   "label": "JSON"
+   "label": "B2026-7090"
+  },
+  {
+   "id": 28,
+   "order_index": 2,
+   "status": "review",
+   "label": "B2026-4959"
+  },
+  {
+   "id": 29,
+   "order_index": 3,
+   "status": "review",
+   "label": "B2026-1461"
+  },
+  {
+   "id": 30,
+   "order_index": 4,
+   "status": "review",
+   "label": "B2026-1593"
+  },
+  {
+   "id": 31,
+   "order_index": 5,
+   "status": "review",
+   "label": "B2026-9860"
+  },
+  {
+   "id": 32,
+   "order_index": 6,
+   "status": "review",
+   "label": "B2026-7783"
   }
  ],
  "status": "review",
  "status_reason": null,
  "order_no": null,
- "summary": "8 orders read from the mail.",
- "customer_name": "Luanti Chimica S.p.A.",
+ "summary": "Fonignac planning week 51 – 7 loads; Reims to Mechelen, Antwerpen and Verona; rates and data per desk habit; invoice party Fonignac Holding per notice N18 from 1 December 2026.",
+ "customer_name": "Fonignac Engrais SAS",
  "error": null,
  "mail": {
-  "id": "0f321400dd787f59",
-  "sender": "Silvia Russo <silvia.russo@luanti-chimica.example>",
+  "id": "b4b51155f1b60d7b",
+  "sender": "Camille Dubois <camille.dubois@fonignac.example>",
   "to": [
    "Scheldt Forwarding <orders@scheldt-forwarding.example>"
   ],
   "cc": [],
-  "subject": "Carichi settimana 50",
-  "received_at": "2026-12-03T09:32:03+01:00",
-  "text": "From: Silvia Russo <silvia.russo@luanti-chimica.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-03T09:32:03+01:00\nSubject: Carichi settimana 50\n\nBuongiorno a tutti,\n\nIn allegato la programmazione della prossima settimana, attendiamo conferma.\n\nGrazie per la programmazione.\n\nCordiali saluti,\nSilvia Russo\nPianificazione trasporti\nLuanti Chimica S.p.A.\nVia dell'Industria 218\n20151 Milano\nItalia\nTelefono +39 02 3433569\n\n=== Attachment: programmazione_50.xlsx ===\n--- sheet Piano carichi settimana 50 ---\nRif. ordine,Data di ritiro,Carico,Indirizzo di consegna,DDT,Merce\nORD-21177,2026-12-07 00:00:00,Milano,\"Brieière Distribution, 210 Quai des Usines, 6000 Charleroi\",,granulo\nORD-05342,2026-12-07 00:00:00,Milano,Düsseldorf,80987839,granulo\nORD-68052,2026-12-08 00:00:00,Milano,Düsseldorf,80490093,granulo\nORD-71850,2026-12-09 00:00:00,Milano,Düsseldorf,80805064,granulo\nORD-33469,2026-12-10 00:00:00,Milano,Düsseldorf,80662268,granulo\nORD-69313,2026-12-10 00:00:00,Milano,Lipphof Handels GmbH (Mannheim),80316420,granulo\nORD-03185,2026-12-11 00:00:00,Milano,\"Feldloh Logistikzentrum GmbH, Logistikring 202, 67063 Ludwigshafen\",,granulo\nORD-25386,2026-12-11 00:00:00,Milano,\"ul. Kolejowa 201, 54-614 Wrocław\",,granulo",
-  "attachments": [
-   {
-    "n": 0,
-    "filename": "programmazione_50.xlsx",
-    "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-    "size": 5433,
-    "to_model": false
-   }
-  ]
+  "subject": "Planning transport semaine 51",
+  "received_at": "2026-12-08T11:44:00+01:00",
+  "text": "From: Camille Dubois <camille.dubois@fonignac.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-08T11:44:00+01:00\nSubject: Planning transport semaine 51\n\nBonjour,\n\nPlanning semaine 51 :\n\n1) N° de commande: B2026-9988 | Date d'enlèvement: 14/12 | Lieu de chargement: notre site de Reims | Destinataire: Lomvliet Handelshuis, Mechelen | Bon de livraison: 80868027 | Marchandise: engrais\n2) N° de commande: B2026-7090 | Date d'enlèvement: 15/12 | Lieu de chargement: notre site de Reims | Destinataire: Verrode Groothandel, Logistiekweg 38, 2018 Antwerpen | Marchandise: engrais\n3) N° de commande: B2026-4959 | Date d'enlèvement: 16/12 | Lieu de chargement: notre site de Reims | Destinataire: Lomvliet Handelshuis, Mechelen | Bon de livraison: 80541694 | Marchandise: engrais\n4) N° de commande: B2026-1461 | Date d'enlèvement: 16/12 | Lieu de chargement: notre site de Reims | Destinataire: Verona | Marchandise: engrais\n5) N° de commande: B2026-1593 | Date d'enlèvement: 17/12 | Lieu de chargement: notre site de Reims | Destinataire: Lomvliet Handelshuis, Mechelen | Bon de livraison: 80225092 | Marchandise: engrais\n6) N° de commande: B2026-9860 | Date d'enlèvement: 17/12 | Lieu de chargement: notre site de Reims | Destinataire: Verona | Marchandise: engrais\n7) N° de commande: B2026-7783 | Date d'enlèvement: 18/12 | Lieu de chargement: notre site de Reims | Destinataire: Verona | Marchandise: engrais\n\nMerci de nous prévenir si quelque chose n'est pas possible.\n\nCordialement,\nCamille Dubois\nService client\nFonignac Engrais SAS\n44 Rue de l'Industrie\n51100 Reims\nFrance\nTél. +33 3 26 50 80\nN° TVA FR28 583242311",
+  "attachments": []
  },
  "fields": [
   {
@@ -94,30 +80,30 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "LUANTCHEMIL01",
-   "model_value": "LUANTCHEMIL01",
-   "source": "directory",
-   "quote": "luanti-chimica.example",
+   "value": "FONIGAGRRHE01",
+   "model_value": "FONIGAGRRHE01",
+   "source": "mail",
+   "quote": "Fonignac Engrais SAS",
    "quote_span": [
-    33,
-    55
+    1545,
+    1565
    ],
    "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "LUANTCHEMIL01",
-    "name": "Luanti Chimica S.p.A.",
-    "email_domain": "luanti-chimica.example",
-    "street": "Via dell'Industria 218",
-    "postcode": "20151",
-    "city": "Milano",
-    "country": "IT"
+    "code": "FONIGAGRRHE01",
+    "name": "Fonignac Engrais SAS",
+    "email_domain": "fonignac.example",
+    "street": "44 Rue de l'Industrie",
+    "postcode": "51100",
+    "city": "Reims",
+    "country": "FR"
    },
    "habit": [
     {
-     "value": "LUANTCHEMIL01",
+     "value": "FONIGAGRRHE01",
      "count": 20
     }
    ]
@@ -135,31 +121,27 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "LUANTCHEMIL01",
-   "model_value": "LUANTCHEMIL01",
-   "source": "history",
-   "quote": "",
+   "value": "FONIGAGRRHE02",
+   "model_value": "FONIGAGRRHE02",
+   "source": "notice",
+   "quote": "adresser toutes les factures de transport à partir du 1er décembre 2026 à : Fonignac Holding SAS, 12 Boulevard de la Paix, 51100 Reims",
    "quote_span": null,
-   "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
-   ],
-   "note": "",
+   "past_orders": [],
+   "note": "Notice N18, 2026-11-12, Claire Dubois <claire.dubois@fonignac.example>.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "LUANTCHEMIL01",
-    "name": "Luanti Chimica S.p.A.",
-    "email_domain": "luanti-chimica.example",
-    "street": "Via dell'Industria 218",
-    "postcode": "20151",
-    "city": "Milano",
-    "country": "IT"
+    "code": "FONIGAGRRHE02",
+    "name": "Fonignac Holding SAS",
+    "email_domain": "fonignac-holding.example",
+    "street": "12 Boulevard de la Paix",
+    "postcode": "51100",
+    "city": "Reims",
+    "country": "FR"
    },
    "habit": [
     {
-     "value": "LUANTCHEMIL01",
+     "value": "FONIGAGRRHE01",
      "count": 20
     }
    ]
@@ -177,13 +159,13 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "ORD-25386",
-   "model_value": "ORD-25386",
+   "value": "B2026-7090",
+   "model_value": "B2026-7090",
    "source": "mail",
-   "quote": "ORD-25386",
+   "quote": "N° de commande: B2026-7090",
    "quote_span": [
-    1172,
-    1181
+    420,
+    446
    ],
    "past_orders": [],
    "note": "",
@@ -192,15 +174,15 @@
    "master": null,
    "habit": [
     {
-     "value": "ORD-10858",
+     "value": "B2026-2119",
      "count": 1
     },
     {
-     "value": "ORD-87395",
+     "value": "B2026-1829",
      "count": 1
     },
     {
-     "value": "ORD-22328",
+     "value": "B2026-7296",
      "count": 1
     }
    ]
@@ -218,15 +200,14 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "ANR",
-   "model_value": "ANR",
+   "value": "GNT",
+   "model_value": "GNT",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+    "SF419063",
+    "SF419062"
    ],
    "note": "",
    "flags": [],
@@ -234,7 +215,7 @@
    "master": null,
    "habit": [
     {
-     "value": "ANR",
+     "value": "GNT",
      "count": 20
     }
    ]
@@ -252,31 +233,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "XTR",
-   "model_value": "XTR",
+   "value": "IMP",
+   "model_value": "IMP",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418991",
-    "SF417558"
+    "SF419063",
+    "SF419062"
    ],
-   "note": "",
+   "note": "Loading France, unloading Belgium.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
      "value": "XTR",
-     "count": 14
+     "count": 9
+    },
+    {
+     "value": "IMP",
+     "count": 8
     },
     {
      "value": "EXP",
      "count": 3
-    },
-    {
-     "value": "DOM",
-     "count": 2
     }
    ]
   },
@@ -302,9 +283,8 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+    "SF419063",
+    "SF419062"
    ],
    "note": "",
    "flags": [],
@@ -345,9 +325,8 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+    "SF419063",
+    "SF419062"
    ],
    "note": "",
    "flags": [],
@@ -356,7 +335,11 @@
    "habit": [
     {
      "value": "13.6 TAUTLINER",
-     "count": 20
+     "count": 19
+    },
+    {
+     "value": "BULK TIPPER",
+     "count": 1
     }
    ]
   },
@@ -373,40 +356,39 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "ITMIL029",
-   "model_value": "ITMIL029",
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+   "value": "FRRHE007",
+   "model_value": "FRRHE007",
+   "source": "directory",
+   "quote": "notre site de Reims",
+   "quote_span": [
+    298,
+    317
    ],
-   "note": "",
+   "past_orders": [],
+   "note": "Fonignac Engrais, 44 Rue de l'Industrie, 51100 Reims.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "ITMIL029",
-    "name": "Luanti Chimica Stabilimento 1",
-    "street": "Via dell'Industria 218",
-    "postcode": "20151",
-    "city": "Milano",
-    "country": "IT",
+    "code": "FRRHE007",
+    "name": "Fonignac Engrais",
+    "street": "44 Rue de l'Industrie",
+    "postcode": "51100",
+    "city": "Reims",
+    "country": "FR",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "ITMIL029",
-     "count": 11
+     "value": "FRRHE007",
+     "count": 17
     },
     {
-     "value": "ITMIL023",
-     "count": 4
-    },
-    {
-     "value": "BEGNT027",
+     "value": "BEBRU014",
      "count": 2
+    },
+    {
+     "value": "BETES004",
+     "count": 1
     }
    ]
   },
@@ -423,13 +405,13 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-11",
-   "model_value": "2026-12-11",
+   "value": "2026-12-15",
+   "model_value": "2026-12-15",
    "source": "mail",
-   "quote": "2026-12-11",
+   "quote": "Date d'enlèvement: 15/12",
    "quote_span": [
-    1067,
-    1077
+    449,
+    473
    ],
    "past_orders": [],
    "note": "",
@@ -438,16 +420,16 @@
    "master": null,
    "habit": [
     {
-     "value": "2026-10-27",
+     "value": "2026-11-25",
      "count": 2
     },
     {
-     "value": "2026-11-30",
-     "count": 1
+     "value": "2026-11-24",
+     "count": 2
     },
     {
-     "value": "2026-10-23",
-     "count": 1
+     "value": "2026-11-06",
+     "count": 2
     }
    ]
   },
@@ -470,26 +452,25 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+    "SF413105",
+    "SF414488"
    ],
-   "note": "",
+   "note": "Usual loader time for Fonignac to Antwerpen.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "13:00",
-     "count": 11
+     "value": "11:00",
+     "count": 4
     },
     {
-     "value": "16:00",
-     "count": 1
+     "value": "10:00",
+     "count": 2
     },
     {
-     "value": "14:00",
-     "count": 1
+     "value": "07:30",
+     "count": 2
     }
    ]
   },
@@ -506,30 +487,30 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "ORD-25386",
-   "model_value": "ORD-25386",
-   "source": "mail",
-   "quote": "ORD-25386",
-   "quote_span": [
-    1172,
-    1181
+   "value": "FON-B2026-7090",
+   "model_value": "FON-B2026-7090",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419063",
+    "SF418973"
    ],
-   "past_orders": [],
-   "note": "",
+   "note": "Desk shape FON- plus customer reference.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "ORD-10858",
+     "value": "FON-B2026-2119",
      "count": 1
     },
     {
-     "value": "ORD-87395",
+     "value": "FON-B2026-1829",
      "count": 1
     },
     {
-     "value": "ORD-22328",
+     "value": "FON-B2026-7296",
      "count": 1
     }
    ]
@@ -547,39 +528,39 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "PLWRO008",
-   "model_value": "PLWRO008",
+   "value": "BEANR056",
+   "model_value": "BEANR056",
    "source": "directory",
-   "quote": "ul. Kolejowa 201, 54-614 Wrocław",
+   "quote": "Verrode Groothandel, Logistiekweg 38, 2018 Antwerpen",
    "quote_span": [
-    1210,
-    1242
+    532,
+    584
    ],
    "past_orders": [],
-   "note": "",
+   "note": "Verrode Groothandel, Logistiekweg 38, 2018 Antwerpen.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "PLWRO008",
-    "name": "Wispol Centrum Logistyczne",
-    "street": "ul. Kolejowa 201",
-    "postcode": "54-614",
-    "city": "Wrocław",
-    "country": "PL",
+    "code": "BEANR056",
+    "name": "Verrode Groothandel",
+    "street": "Logistiekweg 38",
+    "postcode": "2018",
+    "city": "Antwerpen",
+    "country": "BE",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "DEMHG004",
+     "value": "ITVRN008",
+     "count": 5
+    },
+    {
+     "value": "BEKRT008",
      "count": 4
     },
     {
-     "value": "DEDUS011",
-     "count": 3
-    },
-    {
-     "value": "ITMOD002",
-     "count": 3
+     "value": "FRRHE007",
+     "count": 2
     }
    ]
   },
@@ -602,7 +583,7 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [],
-   "note": "The mail gives no delivery date.",
+   "note": "Mail gives no delivery date; unload_date is mail only.",
    "flags": [
     {
      "code": "required_empty",
@@ -614,16 +595,16 @@
    "master": null,
    "habit": [
     {
-     "value": "2026-08-10",
+     "value": "2026-11-25",
      "count": 2
     },
     {
-     "value": "2026-12-03",
-     "count": 1
+     "value": "2026-11-20",
+     "count": 2
     },
     {
-     "value": "2026-10-30",
-     "count": 1
+     "value": "2026-11-09",
+     "count": 2
     }
    ]
   },
@@ -640,28 +621,38 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
+   "value": "06:00",
+   "model_value": "06:00",
+   "source": "history",
    "quote": "",
    "quote_span": null,
-   "past_orders": [],
-   "note": "The mail gives no unload time and the history for this lane is not settled.",
-   "flags": [],
+   "past_orders": [
+    "SF413105",
+    "SF412561",
+    "SF412842"
+   ],
+   "note": "Usual unloading time at BEANR056.",
+   "flags": [
+    {
+     "code": "unknown_order",
+     "message": "Not in the history: SF412842.",
+     "level": "warn"
+    }
+   ],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "06:00",
-     "count": 4
+     "value": "07:00",
+     "count": 7
+    },
+    {
+     "value": "09:00",
+     "count": 2
     },
     {
      "value": "06:30",
-     "count": 3
-    },
-    {
-     "value": "08:00",
-     "count": 3
+     "count": 2
     }
    ]
   },
@@ -678,27 +669,30 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
+   "value": "B2026-7090",
+   "model_value": "B2026-7090",
+   "source": "history",
    "quote": "",
    "quote_span": null,
-   "past_orders": [],
-   "note": "The mail gives no DDT for this load.",
+   "past_orders": [
+    "SF419063",
+    "SF418973"
+   ],
+   "note": "Desk habit: customer reference as unload reference.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "80502417",
+     "value": "B2026-2119",
      "count": 1
     },
     {
-     "value": "80105205",
+     "value": "B2026-1829",
      "count": 1
     },
     {
-     "value": "80194787",
+     "value": "80613538",
      "count": 1
     }
    ]
@@ -710,21 +704,20 @@
    "group": "Goods",
    "required": true,
    "origin": "either",
-   "hint": "The goods, in the desk's own words for them.",
+   "hint": "The desk's own name for these goods, as this customer's past orders on the same lane write it, the newest name when it changed. A general word in the mail names the kind of goods, not the desk's name for them.",
    "values": [],
    "table": null,
    "min": null,
    "max": null,
    "max_length": 100,
-   "value": "PVC COMPOUND K67",
-   "model_value": "PVC COMPOUND K67",
+   "value": "NPK FERTILIZER 15-15-15",
+   "model_value": "NPK FERTILIZER 15-15-15",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+    "SF419063",
+    "SF419062"
    ],
    "note": "",
    "flags": [],
@@ -732,7 +725,7 @@
    "master": null,
    "habit": [
     {
-     "value": "PVC COMPOUND K67",
+     "value": "NPK FERTILIZER 15-15-15",
      "count": 20
     }
    ]
@@ -759,15 +752,14 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "CHEMICALS",
-   "model_value": "CHEMICALS",
+   "value": "AGRI",
+   "model_value": "AGRI",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+    "SF419063",
+    "SF419062"
    ],
    "note": "",
    "flags": [],
@@ -775,7 +767,7 @@
    "master": null,
    "habit": [
     {
-     "value": "CHEMICALS",
+     "value": "AGRI",
      "count": 20
     }
    ]
@@ -810,9 +802,8 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+    "SF419063",
+    "SF419062"
    ],
    "note": "",
    "flags": [],
@@ -821,11 +812,11 @@
    "habit": [
     {
      "value": "BIGBAG",
-     "count": 18
+     "count": 19
     },
     {
-     "value": "PLT",
-     "count": 2
+     "value": "LOAD",
+     "count": 1
     }
    ]
   },
@@ -842,15 +833,14 @@
    "min": 1.0,
    "max": 999.0,
    "max_length": null,
-   "value": 20,
-   "model_value": 20,
+   "value": 24,
+   "model_value": 24,
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF417558",
-    "SF417482",
-    "SF417326"
+    "SF419063",
+    "SF419062"
    ],
    "note": "",
    "flags": [],
@@ -858,15 +848,15 @@
    "master": null,
    "habit": [
     {
-     "value": "20",
-     "count": 14
+     "value": "24",
+     "count": 16
     },
     {
-     "value": "17",
-     "count": 2
+     "value": "22",
+     "count": 1
     },
     {
-     "value": "15",
+     "value": "23",
      "count": 1
     }
    ]
@@ -884,15 +874,14 @@
    "min": 1.0,
    "max": 40000.0,
    "max_length": null,
-   "value": 20000,
-   "model_value": 20000,
+   "value": 24000,
+   "model_value": 24000,
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF417558",
-    "SF417482",
-    "SF417326"
+    "SF419063",
+    "SF419062"
    ],
    "note": "",
    "flags": [],
@@ -900,16 +889,16 @@
    "master": null,
    "habit": [
     {
+     "value": "24000",
+     "count": 11
+    },
+    {
+     "value": "23920",
+     "count": 1
+    },
+    {
      "value": "20000",
-     "count": 8
-    },
-    {
-     "value": "17000",
-     "count": 2
-    },
-    {
-     "value": "19000",
-     "count": 2
+     "count": 1
     }
    ]
   },
@@ -932,9 +921,8 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+    "SF419063",
+    "SF419062"
    ],
    "note": "",
    "flags": [],
@@ -949,146 +937,197 @@
   }
  ],
  "evidence": {
-  "SF417245": {
-   "order_no": "SF417245",
-   "order_date": "2026-10-21",
-   "customer_code": "LUANTCHEMIL01",
-   "invoice_party_code": "LUANTCHEMIL01",
-   "customer_reference": "ORD-22328",
-   "office_code": "ANR",
-   "department_code": "XTR",
+  "SF412561": {
+   "order_no": "SF412561",
+   "order_date": "2026-07-23",
+   "customer_code": "FONIGAGRRHE01",
+   "invoice_party_code": "FONIGAGRRHE01",
+   "customer_reference": "B2026-8427",
+   "office_code": "GNT",
+   "department_code": "IMP",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "ITMIL029",
-   "load_date": "2026-10-29",
-   "load_time": "13:00",
-   "load_reference": "ORD-22328",
-   "unload_site_code": "DEHAJ005",
-   "unload_date": "2026-11-02",
-   "unload_time": "10:00",
+   "load_site_code": "FRRHE007",
+   "load_date": "2026-07-23",
+   "load_time": null,
+   "load_reference": "FON-B2026-8427",
+   "unload_site_code": "BEANR056",
+   "unload_date": "2026-07-24",
+   "unload_time": "06:00",
+   "unload_reference": "B2026-8427",
+   "goods_description": "NPK FERTILIZER 15-15-15",
+   "product_group": "AGRI",
+   "package_type": "BIGBAG",
+   "package_count": 24,
+   "gross_weight_kg": 24000,
+   "loading_meters": 13.6
+  },
+  "SF412842": {
+   "order_no": "SF412842",
+   "order_date": "2026-07-28",
+   "customer_code": "MERSTPAPAAL01",
+   "invoice_party_code": "MERSTPAPAAL01",
+   "customer_reference": "TR420519",
+   "office_code": "GNT",
+   "department_code": "EXP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "BEAAL005",
+   "load_date": "2026-07-31",
+   "load_time": "07:30",
+   "load_reference": "ABH-05674",
+   "unload_site_code": "FRETZ003",
+   "unload_date": "2026-08-03",
+   "unload_time": "07:00",
    "unload_reference": null,
-   "goods_description": "PVC COMPOUND K67",
-   "product_group": "CHEMICALS",
-   "package_type": "BIGBAG",
-   "package_count": 20,
-   "gross_weight_kg": 19000,
+   "goods_description": "STRETCH FILM",
+   "product_group": "PAPER/PACK",
+   "package_type": "PLT",
+   "package_count": 18,
+   "gross_weight_kg": 13500,
    "loading_meters": 13.6
   },
-  "SF417326": {
-   "order_no": "SF417326",
-   "order_date": "2026-10-22",
-   "customer_code": "LUANTCHEMIL01",
-   "invoice_party_code": "LUANTCHEMIL01",
-   "customer_reference": null,
-   "office_code": "ANR",
-   "department_code": "DOM",
+  "SF413105": {
+   "order_no": "SF413105",
+   "order_date": "2026-07-31",
+   "customer_code": "FONIGAGRRHE01",
+   "invoice_party_code": "FONIGAGRRHE01",
+   "customer_reference": "B2026-6869",
+   "office_code": "GNT",
+   "department_code": "IMP",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "BEGNT027",
-   "load_date": "2026-10-23",
-   "load_time": null,
-   "load_reference": null,
+   "load_site_code": "FRRHE007",
+   "load_date": "2026-07-31",
+   "load_time": "13:00",
+   "load_reference": "FON-B2026-6869",
    "unload_site_code": "BEANR056",
-   "unload_date": "2026-10-23",
+   "unload_date": "2026-08-03",
    "unload_time": "06:00",
-   "unload_reference": "80913139",
-   "goods_description": "PVC COMPOUND K67",
-   "product_group": "CHEMICALS",
+   "unload_reference": "B2026-6869",
+   "goods_description": "NPK FERTILIZER 15-15-15",
+   "product_group": "AGRI",
    "package_type": "BIGBAG",
-   "package_count": 20,
-   "gross_weight_kg": 20000,
+   "package_count": 24,
+   "gross_weight_kg": 24000,
    "loading_meters": 13.6
   },
-  "SF417482": {
-   "order_no": "SF417482",
-   "order_date": "2026-10-26",
-   "customer_code": "LUANTCHEMIL01",
-   "invoice_party_code": "LUANTCHEMIL01",
-   "customer_reference": "ORD-87395",
-   "office_code": "ANR",
-   "department_code": "DOM",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "BEGNT027",
-   "load_date": "2026-10-27",
-   "load_time": null,
-   "load_reference": "ORD-87395",
-   "unload_site_code": "BEANR056",
-   "unload_date": "2026-10-27",
-   "unload_time": "06:00",
-   "unload_reference": "80194787",
-   "goods_description": "PVC COMPOUND K67",
-   "product_group": "CHEMICALS",
-   "package_type": "BIGBAG",
-   "package_count": 20,
-   "gross_weight_kg": 20000,
-   "loading_meters": 13.6
-  },
-  "SF417558": {
-   "order_no": "SF417558",
-   "order_date": "2026-10-27",
-   "customer_code": "LUANTCHEMIL01",
-   "invoice_party_code": "LUANTCHEMIL01",
-   "customer_reference": null,
-   "office_code": "ANR",
+  "SF414488": {
+   "order_no": "SF414488",
+   "order_date": "2026-09-03",
+   "customer_code": "FONIGAGRRHE01",
+   "invoice_party_code": "FONIGAGRRHE01",
+   "customer_reference": "B2026-8130",
+   "office_code": "GNT",
    "department_code": "XTR",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "ITMIL029",
-   "load_date": "2026-10-27",
+   "load_site_code": "FRRHE007",
+   "load_date": "2026-09-04",
    "load_time": "13:00",
-   "load_reference": null,
-   "unload_site_code": "DEMHG004",
-   "unload_date": "2026-10-30",
+   "load_reference": "B2026-8130",
+   "unload_site_code": "ITVRN008",
+   "unload_date": "2026-09-07",
    "unload_time": null,
-   "unload_reference": "80105205",
-   "goods_description": "PVC COMPOUND K67",
-   "product_group": "CHEMICALS",
+   "unload_reference": "B2026-8130",
+   "goods_description": "NPK FERTILIZER 15-15-15",
+   "product_group": "AGRI",
    "package_type": "BIGBAG",
-   "package_count": 20,
-   "gross_weight_kg": 20000,
+   "package_count": 24,
+   "gross_weight_kg": 21000,
    "loading_meters": 13.6
   },
-  "SF418991": {
-   "order_no": "SF418991",
+  "SF418973": {
+   "order_no": "SF418973",
    "order_date": "2026-11-20",
-   "customer_code": "LUANTCHEMIL01",
-   "invoice_party_code": "LUANTCHEMIL01",
-   "customer_reference": "ORD-10858",
-   "office_code": "ANR",
+   "customer_code": "FONIGAGRRHE01",
+   "invoice_party_code": "FONIGAGRRHE01",
+   "customer_reference": "B2026-1829",
+   "office_code": "GNT",
    "department_code": "XTR",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "ITMIL029",
-   "load_date": "2026-11-30",
-   "load_time": "13:00",
-   "load_reference": "ORD-10858",
-   "unload_site_code": "NLWAA005",
-   "unload_date": "2026-12-03",
-   "unload_time": "06:00",
-   "unload_reference": "80502417",
-   "goods_description": "PVC COMPOUND K67",
-   "product_group": "CHEMICALS",
+   "load_site_code": "FRRHE007",
+   "load_date": "2026-11-24",
+   "load_time": null,
+   "load_reference": "FON-B2026-1829",
+   "unload_site_code": "DEDUI029",
+   "unload_date": "2026-11-25",
+   "unload_time": "09:00",
+   "unload_reference": "B2026-1829",
+   "goods_description": "NPK FERTILIZER 15-15-15",
+   "product_group": "AGRI",
    "package_type": "BIGBAG",
-   "package_count": 17,
-   "gross_weight_kg": 17000,
+   "package_count": 24,
+   "gross_weight_kg": 20000,
+   "loading_meters": 13.6
+  },
+  "SF419062": {
+   "order_no": "SF419062",
+   "order_date": "2026-11-23",
+   "customer_code": "FONIGAGRRHE01",
+   "invoice_party_code": "FONIGAGRRHE01",
+   "customer_reference": null,
+   "office_code": "GNT",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "FRRHE007",
+   "load_date": "2026-11-24",
+   "load_time": "10:00",
+   "load_reference": null,
+   "unload_site_code": "BEKRT008",
+   "unload_date": "2026-11-25",
+   "unload_time": "07:00",
+   "unload_reference": null,
+   "goods_description": "NPK FERTILIZER 15-15-15",
+   "product_group": "AGRI",
+   "package_type": "BIGBAG",
+   "package_count": 24,
+   "gross_weight_kg": 24000,
+   "loading_meters": 13.6
+  },
+  "SF419063": {
+   "order_no": "SF419063",
+   "order_date": "2026-11-23",
+   "customer_code": "FONIGAGRRHE01",
+   "invoice_party_code": "FONIGAGRRHE01",
+   "customer_reference": "B2026-2119",
+   "office_code": "GNT",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "FRRHE007",
+   "load_date": "2026-11-25",
+   "load_time": "11:00",
+   "load_reference": "FON-B2026-2119",
+   "unload_site_code": "BEKRT008",
+   "unload_date": "2026-11-26",
+   "unload_time": "07:00",
+   "unload_reference": "B2026-2119",
+   "goods_description": "NPK FERTILIZER 15-15-15",
+   "product_group": "AGRI",
+   "package_type": "BIGBAG",
+   "package_count": 24,
+   "gross_weight_kg": 23920,
    "loading_meters": 13.6
   }
  },
  "usage": {
-  "prompt_tokens": 2095090,
-  "cached_tokens": 2068096,
-  "completion_tokens": 15936,
-  "reasoning_tokens": 8119,
-  "latency_ms": 1487713,
-  "latency_s": 1487.7,
-  "cost_usd": 0.031348,
-  "attempts": 2,
+  "prompt_tokens": 31208,
+  "cached_tokens": 12928,
+  "completion_tokens": 12355,
+  "reasoning_tokens": 5720,
+  "latency_ms": 92873,
+  "latency_s": 92.9,
+  "cost_usd": 0.008135,
+  "attempts": 1,
   "model": "subq-savant-1.4",
   "effort": "low",
-  "cache_key": "cd-d6c7ace792f75eee11441ec1839fa26b",
+  "cache_key": "cd-0bf71c358459663a6c01781d599ee5d0",
   "replayed": true,
-  "shared_by": 8
+  "shared_by": 7,
+  "history_rows": 315
  },
  "outputs": [
   "json",
@@ -1100,5 +1139,7 @@
  "approved_at": null,
  "rerun_note": null,
  "triage": null,
- "deliveries": []
+ "deliveries": [],
+ "rule_alert": null,
+ "rulebook_id": 1
 }

@@ -2,32 +2,32 @@
  "id": 3,
  "order_index": 0,
  "order_count": 1,
- "label": "load date",
- "mail_summary": "One transport order keyed: Dekmere Coatings BV, 800 sacks of powder, 17,540 kg, Waalwijk to Bremen, load 2026-12-03 07:00, unload 2026-12-04 08:00.",
+ "label": "BOEKING TR684403",
+ "mail_summary": "One transport order: Duinrode Foods BV from Duinrode (Tilburg) to VLC (Valencia), load 2026-12-07, unload 2026-12-08, reference TR684403, goods 26 pallets.",
  "siblings": [
   {
    "id": 3,
    "order_index": 0,
-   "status": "approved",
-   "label": "load date"
+   "status": "review",
+   "label": "BOEKING TR684403"
   }
  ],
- "status": "approved",
+ "status": "review",
  "status_reason": null,
- "order_no": "CD-1001",
- "summary": "One transport order keyed: Dekmere Coatings BV, 800 sacks of powder, 17,540 kg, Waalwijk to Bremen, load 2026-12-03 07:00, unload 2026-12-04 08:00.",
- "customer_name": "Dekmere Coatings BV",
+ "order_no": null,
+ "summary": "One transport order: Duinrode Foods BV from Duinrode (Tilburg) to VLC (Valencia), load 2026-12-07, unload 2026-12-08, reference TR684403, goods 26 pallets.",
+ "customer_name": "Duinrode Foods BV",
  "error": null,
  "mail": {
-  "id": "de954b3dfe567d72",
-  "sender": "Pieter Aerts <pieter.aerts@dekmere.example>",
+  "id": "01d3e4cece20bd32",
+  "sender": "Inge Bakker <inge.bakker@duinrode.example>",
   "to": [
    "Scheldt Forwarding <orders@scheldt-forwarding.example>"
   ],
   "cc": [],
-  "subject": "Booking 2026666397",
-  "received_at": "2026-12-01T11:04:11+01:00",
-  "text": "From: Pieter Aerts <pieter.aerts@dekmere.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-01T11:04:11+01:00\nSubject: Booking 2026666397\n\nOrder form\n\nLoading:          Industrieweg 63, 5145 PZ Waalwijk\nLoading date:     Thu 3 Dec\nPick-up from:     07:00\nPickup no.:       RLS-943022\nDelivery address: Lahnkamp Handels GmbH, Hansestraße 114, 28197 Bremen\nUnloading date:   04.12.2026\nCommodity:        powder\nPackages:         800 sacks\nGross weight:     17.540 kg\nPO number:        2026666397\n\nRegards,\nPieter Aerts\nLogistics Coordinator\nDekmere Coatings BV\nIndustrieweg 63\n5145 PZ Waalwijk\nNetherlands\nTel. +31 416 844 7116\nwww.dekmere.example",
+  "subject": "Boeking TR684403",
+  "received_at": "2026-12-04T12:41:39+01:00",
+  "text": "From: Inge Bakker <inge.bakker@duinrode.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-04T12:41:39+01:00\nSubject: Boeking TR684403\n\nGoedemorgen,\n\nKunnen jullie onderstaand transport organiseren?\n\nOphaaladres | Ophaaldatum | Leveradres | Losdatum | Leverref. | Goederen      | Verpakking | Onze referentie\n------------------------------------------------------------------------------------------------------------\nDuinrode    | 07-12-2026  | VLC        | 08-12-26 | BL306194  | voedingswaren | 26 pallets | TR684403\n\nMet vriendelijke groeten,\nInge Bakker\nExpeditie\nDuinrode Foods BV\nKanaaldijk 163\n5048 AB Tilburg\nNederland\nT +31 13 897 7466",
   "attachments": []
  },
  "fields": [
@@ -44,30 +44,30 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "DEKMECHEWAA01",
-   "model_value": "DEKMECHEWAA01",
+   "value": "DUINRFOOTIL01",
+   "model_value": "DUINRFOOTIL01",
    "source": "directory",
-   "quote": "Dekmere Coatings BV",
+   "quote": "duinrode.example",
    "quote_span": [
-    570,
-    589
+    31,
+    47
    ],
    "past_orders": [],
-   "note": "",
+   "note": "Sender domain matches Duinrode Foods BV in the customers directory.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "DEKMECHEWAA01",
-    "name": "Dekmere Coatings BV",
-    "email_domain": "dekmere.example",
-    "street": "Industrieweg 63",
-    "postcode": "5145 PZ",
-    "city": "Waalwijk",
+    "code": "DUINRFOOTIL01",
+    "name": "Duinrode Foods BV",
+    "email_domain": "duinrode.example",
+    "street": "Kanaaldijk 163",
+    "postcode": "5048 AB",
+    "city": "Tilburg",
     "country": "NL"
    },
    "habit": [
     {
-     "value": "DEKMECHEWAA01",
+     "value": "DUINRFOOTIL01",
      "count": 20
     }
    ]
@@ -85,38 +85,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "DEKMECHEWAA01",
-   "model_value": "DEKMECHEWAA01",
+   "value": "DUINRFOOTIL01",
+   "model_value": "DUINRFOOTIL01",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418897",
-    "SF418660",
-    "SF416808",
-    "SF415690",
-    "SF413713",
-    "SF412301",
-    "SF411593",
-    "SF411175",
-    "SF410778",
-    "SF410705"
+    "SF418489",
+    "SF417291",
+    "SF416662"
    ],
-   "note": "",
+   "note": "Recent Duinrode Foods orders were invoiced to Duinrode Foods itself.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "DEKMECHEWAA01",
-    "name": "Dekmere Coatings BV",
-    "email_domain": "dekmere.example",
-    "street": "Industrieweg 63",
-    "postcode": "5145 PZ",
-    "city": "Waalwijk",
+    "code": "DUINRFOOTIL01",
+    "name": "Duinrode Foods BV",
+    "email_domain": "duinrode.example",
+    "street": "Kanaaldijk 163",
+    "postcode": "5048 AB",
+    "city": "Tilburg",
     "country": "NL"
    },
    "habit": [
     {
-     "value": "DEKMECHEWAA01",
+     "value": "DUINRFOOTIL01",
      "count": 20
     }
    ]
@@ -134,13 +127,13 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "2026666397",
-   "model_value": "2026666397",
+   "value": "TR684403",
+   "model_value": "TR684403",
    "source": "mail",
-   "quote": "2026666397",
+   "quote": "TR684403",
    "quote_span": [
-    158,
-    168
+    157,
+    165
    ],
    "past_orders": [],
    "note": "",
@@ -149,15 +142,15 @@
    "master": null,
    "habit": [
     {
-     "value": "2026666397",
+     "value": "4566030298",
      "count": 1
     },
     {
-     "value": "2026800477",
+     "value": "TR628290",
      "count": 1
     },
     {
-     "value": "2026157071",
+     "value": "4580551475",
      "count": 1
     }
    ]
@@ -175,24 +168,13 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "ANR",
-   "model_value": "ANR",
-   "source": "history",
-   "quote": "",
+   "value": "GNK",
+   "model_value": "GNK",
+   "source": "notice",
+   "quote": "vanaf maandag 7 december 2026 neemt het kantoor in Genk alle klanten met zetel in Nederland over van Antwerpen.",
    "quote_span": null,
-   "past_orders": [
-    "SF418897",
-    "SF418660",
-    "SF416808",
-    "SF415690",
-    "SF413713",
-    "SF412301",
-    "SF411593",
-    "SF411175",
-    "SF410778",
-    "SF410705"
-   ],
-   "note": "",
+   "past_orders": [],
+   "note": "N25 - applies from 2026-12-07 to Dutch-based customers; order load day is 2026-12-07.",
    "flags": [],
    "edited": false,
    "master": null,
@@ -222,32 +204,24 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418897",
-    "SF418660",
-    "SF416808",
-    "SF415690",
-    "SF413713",
-    "SF412301",
-    "SF411593",
-    "SF411175",
-    "SF410778",
-    "SF410705"
+    "SF413174",
+    "SF403390"
    ],
-   "note": "",
+   "note": "Same customer and lane: loading in NL, unloading in ES, so cross-trade.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "XTR",
+     "value": "IMP",
      "count": 13
     },
     {
-     "value": "IMP",
-     "count": 5
+     "value": "XTR",
+     "count": 6
     },
     {
-     "value": "EXP",
+     "value": "DOM",
      "count": 1
     }
    ]
@@ -274,18 +248,10 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418897",
-    "SF418660",
-    "SF416808",
-    "SF415690",
-    "SF413713",
-    "SF412301",
-    "SF411593",
-    "SF411175",
-    "SF410778",
-    "SF410705"
+    "SF413174",
+    "SF403390"
    ],
-   "note": "",
+   "note": "All recent Duinrode Foods orders on this lane were full loads.",
    "flags": [],
    "edited": false,
    "master": null,
@@ -324,25 +290,21 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418897",
-    "SF418660",
-    "SF416808",
-    "SF415690",
-    "SF413713",
-    "SF412301",
-    "SF411593",
-    "SF411175",
-    "SF410778",
-    "SF410705"
+    "SF413174",
+    "SF403390"
    ],
-   "note": "",
+   "note": "Usual equipment for Duinrode Foods on this lane.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
      "value": "13.6 TAUTLINER",
-     "count": 20
+     "count": 19
+    },
+    {
+     "value": "13.6 REEFER",
+     "count": 1
     }
    ]
   },
@@ -359,38 +321,38 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "NLWAA010",
-   "model_value": "NLWAA010",
+   "value": "NLTIL009",
+   "model_value": "NLTIL009",
    "source": "directory",
-   "quote": "Industrieweg 63, 5145 PZ Waalwijk",
+   "quote": "Duinrode",
    "quote_span": [
-    200,
-    233
+    31,
+    39
    ],
    "past_orders": [],
-   "note": "",
+   "note": "NLTIL009 is Duinrode Foods, Kanaaldijk 163, Tilburg.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "NLWAA010",
-    "name": "Dekmere Coatings Fabriek Waalwijk",
-    "street": "Industrieweg 63",
-    "postcode": "5145 PZ",
-    "city": "Waalwijk",
+    "code": "NLTIL009",
+    "name": "Duinrode Foods",
+    "street": "Kanaaldijk 163",
+    "postcode": "5048 AB",
+    "city": "Tilburg",
     "country": "NL",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "NLWAA010",
-     "count": 13
+     "value": "NLTIL009",
+     "count": 14
     },
     {
-     "value": "NLWAA011",
+     "value": "NLMST015",
      "count": 5
     },
     {
-     "value": "BEANR011",
+     "value": "BEANR016",
      "count": 1
     }
    ]
@@ -408,13 +370,13 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-03",
-   "model_value": "2026-12-03",
+   "value": "2026-12-07",
+   "model_value": "2026-12-07",
    "source": "mail",
-   "quote": "Thu 3 Dec",
+   "quote": "07-12-2026",
    "quote_span": [
-    252,
-    261
+    463,
+    473
    ],
    "past_orders": [],
    "note": "",
@@ -423,16 +385,16 @@
    "master": null,
    "habit": [
     {
-     "value": "2026-11-20",
-     "count": 2
+     "value": "2026-12-01",
+     "count": 1
     },
     {
-     "value": "2026-11-06",
-     "count": 2
+     "value": "2026-10-27",
+     "count": 1
     },
     {
-     "value": "2026-10-16",
-     "count": 2
+     "value": "2026-10-13",
+     "count": 1
     }
    ]
   },
@@ -451,28 +413,29 @@
    "max_length": null,
    "value": "07:00",
    "model_value": "07:00",
-   "source": "mail",
-   "quote": "07:00",
-   "quote_span": [
-    280,
-    285
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF403390",
+    "SF418489",
+    "SF415522"
    ],
-   "past_orders": [],
-   "note": "",
+   "note": "Usual loading time at this customer/site is 07:00.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "10:30",
-     "count": 2
-    },
-    {
      "value": "07:00",
-     "count": 1
+     "count": 16
     },
     {
      "value": "07:30",
+     "count": 1
+    },
+    {
+     "value": "09:00",
      "count": 1
     }
    ]
@@ -490,30 +453,30 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "RLS-943022",
-   "model_value": "RLS-943022",
+   "value": "TR684403",
+   "model_value": "TR684403",
    "source": "mail",
-   "quote": "RLS-943022",
+   "quote": "TR684403",
    "quote_span": [
-    304,
-    314
+    157,
+    165
    ],
    "past_orders": [],
-   "note": "",
+   "note": "The mail's own reference is used as the loading reference, as this customer's history does.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "RLS-943022",
+     "value": "4566030298",
      "count": 1
     },
     {
-     "value": "RLS-644551",
+     "value": "TR628290",
      "count": 1
     },
     {
-     "value": "RLS-558385",
+     "value": "4580551475",
      "count": 1
     }
    ]
@@ -531,39 +494,39 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "DEBRM003",
-   "model_value": "DEBRM003",
+   "value": "ESVLC009",
+   "model_value": "ESVLC009",
    "source": "directory",
-   "quote": "Lahnkamp Handels GmbH, Hansestraße 114, 28197 Bremen",
+   "quote": "VLC",
    "quote_span": [
-    333,
-    385
+    477,
+    480
    ],
    "past_orders": [],
-   "note": "",
+   "note": "VLC read as Valencia; ESVLC009 is the Valencia site.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "DEBRM003",
-    "name": "Lahnkamp Handels GmbH",
-    "street": "Hansestraße 114",
-    "postcode": "28197",
-    "city": "Bremen",
-    "country": "DE",
+    "code": "ESVLC009",
+    "name": "Mirar Almacenes",
+    "street": "Avenida de Europa 148",
+    "postcode": "46024",
+    "city": "Valencia",
+    "country": "ES",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "DEBRM003",
-     "count": 6
-    },
-    {
-     "value": "NLEIN004",
-     "count": 4
-    },
-    {
-     "value": "DEMHG005",
+     "value": "BEZEE016",
      "count": 3
+    },
+    {
+     "value": "BELEU010",
+     "count": 2
+    },
+    {
+     "value": "BEANR022",
+     "count": 2
     }
    ]
   },
@@ -580,13 +543,13 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-04",
-   "model_value": "2026-12-04",
+   "value": "2026-12-08",
+   "model_value": "2026-12-08",
    "source": "mail",
-   "quote": "04.12.2026",
+   "quote": "08-12-26",
    "quote_span": [
-    404,
-    414
+    490,
+    498
    ],
    "past_orders": [],
    "note": "",
@@ -595,16 +558,16 @@
    "master": null,
    "habit": [
     {
-     "value": "2026-11-23",
-     "count": 2
+     "value": "2026-12-02",
+     "count": 1
     },
     {
-     "value": "2026-11-06",
-     "count": 2
+     "value": "2026-10-28",
+     "count": 1
     },
     {
-     "value": "2026-10-23",
-     "count": 2
+     "value": "2026-10-13",
+     "count": 1
     }
    ]
   },
@@ -621,37 +584,28 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "08:00",
-   "model_value": "08:00",
-   "source": "history",
+   "value": null,
+   "model_value": null,
+   "source": "empty",
    "quote": "",
    "quote_span": null,
-   "past_orders": [
-    "SF418660",
-    "SF416808",
-    "SF415690",
-    "SF413713",
-    "SF412301",
-    "SF411175",
-    "SF410778",
-    "SF410705"
-   ],
-   "note": "",
+   "past_orders": [],
+   "note": "The mail gives no unloading time, and same-lane history leaves it blank.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "08:00",
-     "count": 7
+     "value": "06:00",
+     "count": 4
     },
     {
      "value": "07:00",
      "count": 4
     },
     {
-     "value": "12:00",
-     "count": 1
+     "value": "09:00",
+     "count": 2
     }
    ]
   },
@@ -668,42 +622,30 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": null,
-   "model_value": null,
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF418660",
-    "SF416808",
-    "SF415690",
-    "SF413713",
-    "SF412301",
-    "SF411175",
-    "SF410778",
-    "SF410705"
+   "value": "BL306194",
+   "model_value": "BL306194",
+   "source": "mail",
+   "quote": "BL306194",
+   "quote_span": [
+    501,
+    509
    ],
+   "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "empty_with_source",
-     "message": "Empty, though the source says history.",
-     "level": "info"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "DN5516788",
+     "value": "BL389350",
      "count": 1
     },
     {
-     "value": "DN3174163",
+     "value": "BL821617",
      "count": 1
     },
     {
-     "value": "DN4634131",
+     "value": "BL226774",
      "count": 1
     }
    ]
@@ -715,33 +657,33 @@
    "group": "Goods",
    "required": true,
    "origin": "either",
-   "hint": "The goods, in the desk's own words for them.",
+   "hint": "The desk's own name for these goods, as this customer's past orders on the same lane write it, the newest name when it changed. A general word in the mail names the kind of goods, not the desk's name for them.",
    "values": [],
    "table": null,
    "min": null,
    "max": null,
    "max_length": 100,
-   "value": "POWDER",
-   "model_value": "POWDER",
-   "source": "mail",
-   "quote": "powder",
-   "quote_span": [
-    433,
-    439
+   "value": "CANNED TOMATOES",
+   "model_value": "CANNED TOMATOES",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF413174",
+    "SF403390"
    ],
-   "past_orders": [],
-   "note": "",
+   "note": "Mail says only 'voedingswaren'; same customer and lane are keyed as canned tomatoes.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "IRON OXIDE PIGMENT",
-     "count": 19
+     "value": "CANNED TOMATOES",
+     "count": 16
     },
     {
-     "value": "POWDER",
-     "count": 1
+     "value": "CANNED TOMATOES FSC",
+     "count": 4
     }
    ]
   },
@@ -767,30 +709,22 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "CHEMICALS",
-   "model_value": "CHEMICALS",
+   "value": "FOOD",
+   "model_value": "FOOD",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418897",
-    "SF418660",
-    "SF416808",
-    "SF415690",
-    "SF413713",
-    "SF412301",
-    "SF411593",
-    "SF411175",
-    "SF410778",
-    "SF410705"
+    "SF413174",
+    "SF403390"
    ],
-   "note": "",
+   "note": "Food goods for this customer.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "CHEMICALS",
+     "value": "FOOD",
      "count": 20
     }
    ]
@@ -819,13 +753,13 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "BAG",
-   "model_value": "BAG",
+   "value": "PLT",
+   "model_value": "PLT",
    "source": "mail",
-   "quote": "sacks",
+   "quote": "pallets",
    "quote_span": [
-    462,
-    467
+    532,
+    539
    ],
    "past_orders": [],
    "note": "",
@@ -834,12 +768,8 @@
    "master": null,
    "habit": [
     {
-     "value": "BAG",
-     "count": 15
-    },
-    {
      "value": "PLT",
-     "count": 5
+     "count": 20
     }
    ]
   },
@@ -856,13 +786,13 @@
    "min": 1.0,
    "max": 999.0,
    "max_length": null,
-   "value": 800,
-   "model_value": 800,
+   "value": 26,
+   "model_value": 26,
    "source": "mail",
-   "quote": "800",
+   "quote": "26",
    "quote_span": [
-    458,
-    461
+    116,
+    118
    ],
    "past_orders": [],
    "note": "",
@@ -871,12 +801,16 @@
    "master": null,
    "habit": [
     {
-     "value": "800",
+     "value": "26",
      "count": 15
     },
     {
      "value": "20",
-     "count": 5
+     "count": 2
+    },
+    {
+     "value": "25",
+     "count": 1
     }
    ]
   },
@@ -893,30 +827,30 @@
    "min": 1.0,
    "max": 40000.0,
    "max_length": null,
-   "value": 17540,
-   "model_value": 17540,
-   "source": "mail",
-   "quote": "17.540 kg",
-   "quote_span": [
-    486,
-    495
+   "value": 24000,
+   "model_value": 24000,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF413174",
+    "SF403390"
    ],
-   "past_orders": [],
-   "note": "",
+   "note": "Newest same-lane order weighed 24000 kg.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "20000",
-     "count": 9
+     "value": "24000",
+     "count": 12
     },
     {
-     "value": "18000",
-     "count": 6
+     "value": "24250",
+     "count": 2
     },
     {
-     "value": "17540",
+     "value": "18920",
      "count": 1
     }
    ]
@@ -940,18 +874,10 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418897",
-    "SF418660",
-    "SF416808",
-    "SF415690",
-    "SF413713",
-    "SF412301",
-    "SF411593",
-    "SF411175",
-    "SF410778",
-    "SF410705"
+    "SF413174",
+    "SF403390"
    ],
-   "note": "",
+   "note": "Usual trailer length for this customer and lane.",
    "flags": [],
    "edited": false,
    "master": null,
@@ -964,271 +890,172 @@
   }
  ],
  "evidence": {
-  "SF410705": {
-   "order_no": "SF410705",
-   "order_date": "2026-06-22",
-   "customer_code": "DEKMECHEWAA01",
-   "invoice_party_code": "DEKMECHEWAA01",
-   "customer_reference": "2026189577",
+  "SF403390": {
+   "order_no": "SF403390",
+   "order_date": "2026-02-11",
+   "customer_code": "DUINRFOOTIL01",
+   "invoice_party_code": "DUINRFOOTIL01",
+   "customer_reference": "4545722444",
    "office_code": "ANR",
    "department_code": "XTR",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "NLWAA010",
-   "load_date": "2026-06-24",
-   "load_time": null,
-   "load_reference": null,
-   "unload_site_code": "DEBRM003",
-   "unload_date": "2026-06-25",
+   "load_site_code": "NLTIL009",
+   "load_date": "2026-02-12",
+   "load_time": "07:00",
+   "load_reference": "4545722444",
+   "unload_site_code": "ESVLC009",
+   "unload_date": "2026-02-16",
+   "unload_time": null,
+   "unload_reference": "BL535672",
+   "goods_description": "CANNED TOMATOES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 26,
+   "gross_weight_kg": 24250,
+   "loading_meters": 13.6
+  },
+  "SF413174": {
+   "order_no": "SF413174",
+   "order_date": "2026-08-03",
+   "customer_code": "DUINRFOOTIL01",
+   "invoice_party_code": "DUINRFOOTIL01",
+   "customer_reference": "4512232807",
+   "office_code": "ANR",
+   "department_code": "XTR",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "NLTIL009",
+   "load_date": "2026-08-04",
+   "load_time": "09:00",
+   "load_reference": "4512232807",
+   "unload_site_code": "ESVLC009",
+   "unload_date": "2026-08-07",
+   "unload_time": null,
+   "unload_reference": "BL574861",
+   "goods_description": "CANNED TOMATOES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 26,
+   "gross_weight_kg": 24000,
+   "loading_meters": 13.6
+  },
+  "SF415522": {
+   "order_no": "SF415522",
+   "order_date": "2026-09-22",
+   "customer_code": "DUINRFOOTIL01",
+   "invoice_party_code": "DUINRFOOTIL01",
+   "customer_reference": "4547115094",
+   "office_code": "ANR",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "NLTIL009",
+   "load_date": "2026-09-25",
+   "load_time": "07:00",
+   "load_reference": "4547115094",
+   "unload_site_code": "BEGNT021",
+   "unload_date": "2026-09-28",
    "unload_time": "08:00",
    "unload_reference": null,
-   "goods_description": "IRON OXIDE PIGMENT",
-   "product_group": "CHEMICALS",
-   "package_type": "BAG",
-   "package_count": 720,
-   "gross_weight_kg": 16200,
+   "goods_description": "CANNED TOMATOES FSC",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 26,
+   "gross_weight_kg": 24000,
    "loading_meters": 13.6
   },
-  "SF410778": {
-   "order_no": "SF410778",
-   "order_date": "2026-06-23",
-   "customer_code": "DEKMECHEWAA01",
-   "invoice_party_code": "DEKMECHEWAA01",
-   "customer_reference": "2026374350",
+  "SF416662": {
+   "order_no": "SF416662",
+   "order_date": "2026-10-12",
+   "customer_code": "DUINRFOOTIL01",
+   "invoice_party_code": "DUINRFOOTIL01",
+   "customer_reference": "4580551475",
    "office_code": "ANR",
-   "department_code": "XTR",
+   "department_code": "DOM",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "NLWAA010",
-   "load_date": "2026-06-24",
-   "load_time": "09:30",
-   "load_reference": "RLS-151328",
-   "unload_site_code": "DEBRM003",
-   "unload_date": "2026-06-25",
-   "unload_time": "08:00",
-   "unload_reference": null,
-   "goods_description": "IRON OXIDE PIGMENT",
-   "product_group": "CHEMICALS",
-   "package_type": "BAG",
-   "package_count": 800,
-   "gross_weight_kg": 17400,
-   "loading_meters": 13.6
-  },
-  "SF411175": {
-   "order_no": "SF411175",
-   "order_date": "2026-06-30",
-   "customer_code": "DEKMECHEWAA01",
-   "invoice_party_code": "DEKMECHEWAA01",
-   "customer_reference": "2026107337",
-   "office_code": "ANR",
-   "department_code": "XTR",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "NLWAA010",
-   "load_date": "2026-07-09",
-   "load_time": null,
-   "load_reference": "RLS-377562",
-   "unload_site_code": "DEBRM003",
-   "unload_date": "2026-07-10",
-   "unload_time": "08:00",
-   "unload_reference": null,
-   "goods_description": "IRON OXIDE PIGMENT",
-   "product_group": "CHEMICALS",
-   "package_type": "BAG",
-   "package_count": 800,
-   "gross_weight_kg": 17530,
-   "loading_meters": 13.6
-  },
-  "SF411593": {
-   "order_no": "SF411593",
-   "order_date": "2026-07-07",
-   "customer_code": "DEKMECHEWAA01",
-   "invoice_party_code": "DEKMECHEWAA01",
-   "customer_reference": "2026805470",
-   "office_code": "ANR",
-   "department_code": "XTR",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "NLWAA010",
-   "load_date": "2026-07-20",
-   "load_time": null,
-   "load_reference": "RLS-068937",
-   "unload_site_code": "DEBRM003",
-   "unload_date": "2026-07-21",
-   "unload_time": "06:00",
-   "unload_reference": null,
-   "goods_description": "IRON OXIDE PIGMENT",
-   "product_group": "CHEMICALS",
-   "package_type": "BAG",
-   "package_count": 800,
-   "gross_weight_kg": 15300,
-   "loading_meters": 13.6
-  },
-  "SF412301": {
-   "order_no": "SF412301",
-   "order_date": "2026-07-20",
-   "customer_code": "DEKMECHEWAA01",
-   "invoice_party_code": "DEKMECHEWAA01",
-   "customer_reference": "2026465566",
-   "office_code": "ANR",
-   "department_code": "XTR",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "NLWAA010",
-   "load_date": "2026-07-23",
-   "load_time": null,
-   "load_reference": "RLS-005848",
-   "unload_site_code": "DEBRM003",
-   "unload_date": "2026-07-24",
-   "unload_time": "08:00",
-   "unload_reference": null,
-   "goods_description": "IRON OXIDE PIGMENT",
-   "product_group": "CHEMICALS",
-   "package_type": "BAG",
-   "package_count": 800,
-   "gross_weight_kg": 17100,
-   "loading_meters": 13.6
-  },
-  "SF413713": {
-   "order_no": "SF413713",
-   "order_date": "2026-08-17",
-   "customer_code": "DEKMECHEWAA01",
-   "invoice_party_code": "DEKMECHEWAA01",
-   "customer_reference": "2026979789",
-   "office_code": "ANR",
-   "department_code": "XTR",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "NLWAA010",
-   "load_date": "2026-08-25",
-   "load_time": "08:30",
-   "load_reference": "RLS-680722",
-   "unload_site_code": "DEBRM003",
-   "unload_date": "2026-08-26",
-   "unload_time": "08:00",
-   "unload_reference": null,
-   "goods_description": "IRON OXIDE PIGMENT",
-   "product_group": "CHEMICALS",
-   "package_type": "BAG",
-   "package_count": 800,
-   "gross_weight_kg": 18000,
-   "loading_meters": 13.6
-  },
-  "SF415690": {
-   "order_no": "SF415690",
-   "order_date": "2026-09-24",
-   "customer_code": "DEKMECHEWAA01",
-   "invoice_party_code": "DEKMECHEWAA01",
-   "customer_reference": "2026129896",
-   "office_code": "ANR",
-   "department_code": "XTR",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "NLWAA010",
-   "load_date": "2026-09-28",
-   "load_time": null,
-   "load_reference": "RLS-551835",
-   "unload_site_code": "DEBRM003",
-   "unload_date": "2026-09-29",
-   "unload_time": "08:00",
-   "unload_reference": null,
-   "goods_description": "IRON OXIDE PIGMENT",
-   "product_group": "CHEMICALS",
-   "package_type": "BAG",
-   "package_count": 800,
-   "gross_weight_kg": 18000,
-   "loading_meters": 13.6
-  },
-  "SF416808": {
-   "order_no": "SF416808",
-   "order_date": "2026-10-14",
-   "customer_code": "DEKMECHEWAA01",
-   "invoice_party_code": "DEKMECHEWAA01",
-   "customer_reference": "2026822960",
-   "office_code": "ANR",
-   "department_code": "XTR",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "NLWAA010",
-   "load_date": "2026-10-26",
-   "load_time": null,
-   "load_reference": "RLS-391862",
-   "unload_site_code": "DEBRM003",
-   "unload_date": "2026-10-27",
-   "unload_time": "08:00",
-   "unload_reference": null,
-   "goods_description": "IRON OXIDE PIGMENT",
-   "product_group": "CHEMICALS",
-   "package_type": "BAG",
-   "package_count": 800,
-   "gross_weight_kg": 18000,
-   "loading_meters": 13.6
-  },
-  "SF418660": {
-   "order_no": "SF418660",
-   "order_date": "2026-11-16",
-   "customer_code": "DEKMECHEWAA01",
-   "invoice_party_code": "DEKMECHEWAA01",
-   "customer_reference": null,
-   "office_code": "ANR",
-   "department_code": "XTR",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "NLWAA010",
-   "load_date": "2026-11-18",
+   "load_site_code": "BEANR016",
+   "load_date": "2026-10-13",
    "load_time": "07:30",
-   "load_reference": "RLS-558385",
-   "unload_site_code": "DEBRM003",
-   "unload_date": "2026-11-19",
-   "unload_time": "08:00",
+   "load_reference": "4580551475",
+   "unload_site_code": "BEGNK013",
+   "unload_date": "2026-10-13",
+   "unload_time": "09:00",
    "unload_reference": null,
-   "goods_description": "IRON OXIDE PIGMENT",
-   "product_group": "CHEMICALS",
-   "package_type": "BAG",
-   "package_count": 800,
-   "gross_weight_kg": 18000,
+   "goods_description": "CANNED TOMATOES FSC",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 25,
+   "gross_weight_kg": 23080,
    "loading_meters": 13.6
   },
-  "SF418897": {
-   "order_no": "SF418897",
-   "order_date": "2026-11-19",
-   "customer_code": "DEKMECHEWAA01",
-   "invoice_party_code": "DEKMECHEWAA01",
-   "customer_reference": "2026157071",
+  "SF417291": {
+   "order_no": "SF417291",
+   "order_date": "2026-10-22",
+   "customer_code": "DUINRFOOTIL01",
+   "invoice_party_code": "DUINRFOOTIL01",
+   "customer_reference": "TR628290",
    "office_code": "ANR",
-   "department_code": "XTR",
+   "department_code": "IMP",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "NLWAA010",
-   "load_date": "2026-11-20",
-   "load_time": null,
-   "load_reference": null,
-   "unload_site_code": "DEBRM003",
-   "unload_date": "2026-11-23",
-   "unload_time": "12:00",
-   "unload_reference": null,
-   "goods_description": "IRON OXIDE PIGMENT",
-   "product_group": "CHEMICALS",
-   "package_type": "BAG",
-   "package_count": 800,
-   "gross_weight_kg": 18000,
+   "load_site_code": "NLMST015",
+   "load_date": "2026-10-27",
+   "load_time": "07:00",
+   "load_reference": "TR628290",
+   "unload_site_code": "BELEU010",
+   "unload_date": "2026-10-28",
+   "unload_time": "06:00",
+   "unload_reference": "BL821617",
+   "goods_description": "CANNED TOMATOES FSC",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 26,
+   "gross_weight_kg": 24000,
+   "loading_meters": 13.6
+  },
+  "SF418489": {
+   "order_no": "SF418489",
+   "order_date": "2026-11-12",
+   "customer_code": "DUINRFOOTIL01",
+   "invoice_party_code": "DUINRFOOTIL01",
+   "customer_reference": "4566030298",
+   "office_code": "ANR",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "NLTIL009",
+   "load_date": "2026-12-01",
+   "load_time": "07:00",
+   "load_reference": "4566030298",
+   "unload_site_code": "BEMEC006",
+   "unload_date": "2026-12-02",
+   "unload_time": "10:00",
+   "unload_reference": "BL389350",
+   "goods_description": "CANNED TOMATOES FSC",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 20,
+   "gross_weight_kg": 18920,
    "loading_meters": 13.6
   }
  },
  "usage": {
-  "prompt_tokens": 2095191,
-  "cached_tokens": 2068096,
-  "completion_tokens": 8799,
-  "reasoning_tokens": 7200,
-  "latency_ms": 98373,
-  "latency_s": 98.4,
-  "cost_usd": 0.02779,
+  "prompt_tokens": 30774,
+  "cached_tokens": 27392,
+  "completion_tokens": 9873,
+  "reasoning_tokens": 8475,
+  "latency_ms": 120665,
+  "latency_s": 120.7,
+  "cost_usd": 0.005549,
   "attempts": 1,
   "model": "subq-savant-1.4",
   "effort": "low",
-  "cache_key": "cd-d6c7ace792f75eee11441ec1839fa26b",
+  "cache_key": "cd-ab5627a99bcb813d85ebbaeec10d6b50",
   "replayed": true,
-  "shared_by": 1
+  "shared_by": 1,
+  "history_rows": 323
  },
  "outputs": [
   "json",
@@ -1236,29 +1063,11 @@
   "tms-xml",
   "iftmin"
  ],
- "started_at": "2026-12-12T20:18:39.897459Z",
- "approved_at": "2026-12-12T20:18:41.161854Z",
+ "started_at": "2026-12-14T10:13:42.423890Z",
+ "approved_at": null,
  "rerun_note": null,
- "triage": {
-  "decision": "order",
-  "category": "transport_order",
-  "confidence": 0.9978031317392985,
-  "order_probability": 0.9988252645125613,
-  "reason": "Asks the forwarder to transport goods: a new order, a booking or a transport order, also when the details are in an attachment.",
-  "model": "subq-snap-1.3",
-  "latency_ms": 569
- },
- "deliveries": [
-  {
-   "connector": "outbox",
-   "ok": true,
-   "detail": "wrote 4 file(s)",
-   "paths": [
-    "data\\outbox\\CD-1001.json",
-    "data\\outbox\\CD-1001.csv",
-    "data\\outbox\\CD-1001.xml",
-    "data\\outbox\\CD-1001.edi"
-   ]
-  }
- ]
+ "triage": null,
+ "deliveries": [],
+ "rule_alert": null,
+ "rulebook_id": 1
 }

@@ -1,9 +1,0 @@
-{
- "decision": "not_order",
- "category": "newsletter_or_marketing",
- "confidence": 0.9986670811971029,
- "order_probability": 0.00010007534001488239,
- "reason": "A newsletter, advertising, an invitation or an automatic notification.",
- "model": "subq-snap-1.3",
- "latency_ms": 1112
-}

@@ -1,68 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+<TransportOrder xmlns="urn:qperator:transport-order:1" schemaVersion="1">
   <Header>
     <OrderNumber>CD-DRAFT-25</OrderNumber>
-    <CreatedAt>2026-12-12T20:18:41+00:00</CreatedAt>
-    <CustomerReference>ORD-69313</CustomerReference>
+    <CreatedAt>2026-12-14T10:13:51+00:00</CreatedAt>
+    <CustomerReference>4519654767</CustomerReference>
     <Office code="ANR"/>
-    <Department code="XTR"/>
+    <Department code="KA1"/>
     <LoadIndicator>FTL</LoadIndicator>
-    <Equipment>13.6 TAUTLINER</Equipment>
+    <Equipment>45FT BOX</Equipment>
     <TransportMode>ROAD</TransportMode>
   </Header>
-  <Customer code="LUANTCHEMIL01">
-    <Name>Luanti Chimica S.p.A.</Name>
+  <Customer code="TORANCHEPDV01">
+    <Name>Torani Chimica S.p.A.</Name>
     <Address>
-      <Street>Via dell&#39;Industria 218</Street>
-      <PostalCode>20151</PostalCode>
-      <City>Milano</City>
+      <Street>Via del Porto 52</Street>
+      <PostalCode>35127</PostalCode>
+      <City>Padova</City>
       <CountryCode>IT</CountryCode>
     </Address>
   </Customer>
-  <InvoiceParty code="LUANTCHEMIL01">
-    <Name>Luanti Chimica S.p.A.</Name>
+  <InvoiceParty code="TORANCHEPDV01">
+    <Name>Torani Chimica S.p.A.</Name>
     <Address>
-      <Street>Via dell&#39;Industria 218</Street>
-      <PostalCode>20151</PostalCode>
-      <City>Milano</City>
+      <Street>Via del Porto 52</Street>
+      <PostalCode>35127</PostalCode>
+      <City>Padova</City>
       <CountryCode>IT</CountryCode>
     </Address>
   </InvoiceParty>
   <Stops>
     <Stop sequence="1" type="PICKUP">
-      <Location code="ITMIL029">
-        <Name>Luanti Chimica Stabilimento 1</Name>
+      <Location code="ITVCE005">
+        <Name>Torani Chimica Stabilimento Venezia</Name>
         <Address>
-          <Street>Via dell&#39;Industria 218</Street>
-          <PostalCode>20151</PostalCode>
-          <City>Milano</City>
+          <Street>Via della Logistica 53</Street>
+          <PostalCode>30175</PostalCode>
+          <City>Venezia</City>
           <CountryCode>IT</CountryCode>
         </Address>
       </Location>
-      <Date>2026-12-10</Date>
-      <Time>13:00</Time>
-      <Reference>ORD-69313</Reference>
+      <Date>2026-12-16</Date>
+      <Time>10:30</Time>
+      <Reference>4519654767</Reference>
     </Stop>
     <Stop sequence="2" type="DELIVERY">
-      <Location code="DEMHG004">
-        <Name>Lipphof Handels GmbH</Name>
+      <Location code="DEHAJ004">
+        <Name>Niddheim Zentrallager</Name>
         <Address>
-          <Street>Industriestraße 65</Street>
-          <PostalCode>68159</PostalCode>
-          <City>Mannheim</City>
+          <Street>Hafenstraße 239</Street>
+          <PostalCode>30179</PostalCode>
+          <City>Hannover</City>
           <CountryCode>DE</CountryCode>
         </Address>
       </Location>
-      <Reference>80316420</Reference>
+      <Reference>BL836074</Reference>
     </Stop>
   </Stops>
   <Goods>
     <Item line="1">
-      <Description>PVC COMPOUND K67</Description>
+      <Description>PET RESIN BG-80</Description>
       <ProductGroup>CHEMICALS</ProductGroup>
       <PackageType>BIGBAG</PackageType>
-      <PackageCount>20</PackageCount>
-      <GrossWeight unit="KGM">20000</GrossWeight>
+      <PackageCount>21</PackageCount>
+      <GrossWeight unit="KGM">21000</GrossWeight>
       <LoadingMeters unit="MTR">13.6</LoadingMeters>
     </Item>
   </Goods>

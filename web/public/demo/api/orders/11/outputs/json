@@ -4,96 +4,92 @@
     "name": "road-freight",
     "version": 1
   },
-  "created_at": "2026-12-12T20:18:41+00:00",
+  "created_at": "2026-12-14T10:13:50+00:00",
   "values": {
-    "customer_code": "GORTRSTEWAW01",
-    "invoice_party_code": "GORTRSTEWAW01",
-    "customer_reference": null,
-    "office_code": "ANR",
-    "department_code": "EXP",
+    "customer_code": "ASHFIAUTMAN01",
+    "invoice_party_code": "ASHFIAUTMAN01",
+    "customer_reference": "TR840686",
+    "office_code": "GNT",
+    "department_code": "KA1",
     "load_indicator": "FTL",
-    "equipment_type": "COIL TRAILER",
-    "load_site_code": "BEANR012",
-    "load_date": null,
-    "load_time": "06:00",
-    "load_reference": "RLS-553549",
-    "unload_site_code": "PLWAW004",
-    "unload_date": "2026-12-07",
-    "unload_time": "06:00",
-    "unload_reference": null,
-    "goods_description": "COLD ROLLED COILS BIO",
-    "product_group": "STEEL",
-    "package_type": "COIL",
-    "package_count": 2,
-    "gross_weight_kg": 23050,
+    "equipment_type": "13.6 MEGA",
+    "load_site_code": "GBBHX012",
+    "load_date": "2026-12-10",
+    "load_time": null,
+    "load_reference": "ASH-TR840686",
+    "unload_site_code": "DEHAJ004",
+    "unload_date": null,
+    "unload_time": null,
+    "unload_reference": "80378210",
+    "goods_description": "CAR SEATS FSC",
+    "product_group": "AUTOMOTIVE",
+    "package_type": "CRATE",
+    "package_count": 36,
+    "gross_weight_kg": 5000,
     "loading_meters": 13.6
   },
   "master": {
     "customer_code": {
-      "name": "Gortrans Steel Sp. z o.o.",
-      "street": "ul. Magazynowa 98",
-      "postcode": "02-285",
-      "city": "Warszawa",
-      "country": "PL"
+      "name": "Ashfield Automotive Ltd",
+      "street": "60 Distribution Park",
+      "postcode": "M17 1DP",
+      "city": "Manchester",
+      "country": "GB"
     },
     "invoice_party_code": {
-      "name": "Gortrans Steel Sp. z o.o.",
-      "street": "ul. Magazynowa 98",
-      "postcode": "02-285",
-      "city": "Warszawa",
-      "country": "PL"
+      "name": "Ashfield Automotive Ltd",
+      "street": "60 Distribution Park",
+      "postcode": "M17 1DP",
+      "city": "Manchester",
+      "country": "GB"
     },
     "load_site_code": {
-      "name": "Velkamp Logistics",
-      "street": "Fabrieksstraat 63",
-      "postcode": "2060",
-      "city": "Antwerpen",
-      "country": "BE"
+      "name": "Ashfield Automotive Plant 4",
+      "street": "5 Distribution Park",
+      "postcode": "B6 7JU",
+      "city": "Birmingham",
+      "country": "GB"
     },
     "unload_site_code": {
-      "name": "Gortrans Steel",
-      "street": "ul. Magazynowa 98",
-      "postcode": "02-285",
-      "city": "Warszawa",
-      "country": "PL"
+      "name": "Niddheim Zentrallager",
+      "street": "Hafenstraße 239",
+      "postcode": "30179",
+      "city": "Hannover",
+      "country": "DE"
     }
   },
   "provenance": {
     "customer_code": {
       "source": "directory",
-      "quote": "gortrans-steel.example",
+      "quote": "ashfield-automotive.example (laura.evans@ashfield-automotive.example)",
       "past_orders": []
     },
     "invoice_party_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419459",
-        "SF419458",
-        "SF419382"
+        "SF419429",
+        "SF419428",
+        "SF419427"
       ]
     },
     "customer_reference": {
-      "source": "empty",
-      "quote": "",
+      "source": "mail",
+      "quote": "TR840686",
       "past_orders": []
     },
     "office_code": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF419459",
-        "SF419458",
-        "SF419382"
-      ]
+      "source": "notice",
+      "quote": "Customers based in the United Kingdom: Gent handles all their orders from 1 December 2026.",
+      "past_orders": []
     },
     "department_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419459",
-        "SF419458",
-        "SF419310"
+        "SF419429",
+        "SF419428",
+        "SF419427"
       ]
     },
     "load_indicator": {
@@ -105,110 +101,118 @@
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419459",
-        "SF419458",
-        "SF419310"
+        "SF418726",
+        "SF418467",
+        "SF418644"
       ]
     },
     "load_site_code": {
-      "source": "directory",
-      "quote": "Velkamp Logistics",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418726",
+        "SF418467",
+        "SF418644"
+      ]
     },
     "load_date": {
+      "source": "mail",
+      "quote": "10/12",
+      "past_orders": []
+    },
+    "load_time": {
       "source": "empty",
       "quote": "",
       "past_orders": []
     },
-    "load_time": {
+    "load_reference": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419459",
-        "SF419458",
-        "SF419309"
+        "SF418726",
+        "SF418467",
+        "SF418644"
       ]
-    },
-    "load_reference": {
-      "source": "mail",
-      "quote": "RLS-553549",
-      "past_orders": []
     },
     "unload_site_code": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF419459",
-        "SF419458",
-        "SF419310"
-      ]
+      "source": "directory",
+      "quote": "Niddheim Zentrallager",
+      "past_orders": []
     },
     "unload_date": {
-      "source": "mail",
-      "quote": "Mon 7 Dec",
+      "source": "empty",
+      "quote": "",
       "past_orders": []
     },
     "unload_time": {
-      "source": "mail",
-      "quote": "6:00",
+      "source": "empty",
+      "quote": "",
       "past_orders": []
     },
     "unload_reference": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF419459",
-        "SF419458",
-        "SF419310"
-      ]
+      "source": "mail",
+      "quote": "Delivery number 80378210 at the consignee",
+      "past_orders": []
     },
     "goods_description": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419459",
-        "SF419458",
-        "SF419310"
+        "SF418726",
+        "SF418644",
+        "SF418467"
       ]
     },
     "product_group": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419459",
-        "SF419458",
-        "SF419310"
+        "SF418726",
+        "SF418644",
+        "SF418467"
       ]
     },
     "package_type": {
-      "source": "mail",
-      "quote": "coils",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418726",
+        "SF418644",
+        "SF418467"
+      ]
     },
     "package_count": {
-      "source": "mail",
-      "quote": "2 coils",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418726",
+        "SF418644",
+        "SF418467"
+      ]
     },
     "gross_weight_kg": {
-      "source": "mail",
-      "quote": "23,050 kg",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418726",
+        "SF418644",
+        "SF418467"
+      ]
     },
     "loading_meters": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419459",
-        "SF419458",
-        "SF419310"
+        "SF418726",
+        "SF418644",
+        "SF418467"
       ]
     }
   },
   "mail": {
-    "sender": "Agnieszka Nowak <agnieszka.nowak@gortrans-steel.example>",
-    "subject": "New booking",
-    "received_at": "2026-12-03T11:07:27+01:00",
-    "message_id": "<3d9b15b0827db117503c@gortrans-steel.example>"
+    "sender": "Laura Evans <laura.evans@ashfield-automotive.example>",
+    "subject": "Pick-up request TR840686",
+    "received_at": "2026-12-09T11:45:43+01:00",
+    "message_id": "<1b3d29ec82f18abcf018@ashfield-automotive.example>"
   }
 }

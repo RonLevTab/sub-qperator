@@ -1,58 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+<TransportOrder xmlns="urn:qperator:transport-order:1" schemaVersion="1">
   <Header>
     <OrderNumber>CD-DRAFT-7</OrderNumber>
-    <CreatedAt>2026-12-12T20:18:41+00:00</CreatedAt>
-    <Office code="ANR"/>
+    <CreatedAt>2026-12-14T10:13:50+00:00</CreatedAt>
+    <CustomerReference>B2026-9988</CustomerReference>
+    <Office code="GNT"/>
     <Department code="IMP"/>
     <LoadIndicator>FTL</LoadIndicator>
     <Equipment>13.6 TAUTLINER</Equipment>
     <TransportMode>ROAD</TransportMode>
   </Header>
-  <Customer code="ADOZZCHEMIL01">
-    <Name>Adozzi Polimeri S.p.A.</Name>
+  <Customer code="FONIGAGRRHE01">
+    <Name>Fonignac Engrais SAS</Name>
     <Address>
-      <Street>Via Europa 190</Street>
-      <PostalCode>20151</PostalCode>
-      <City>Milano</City>
-      <CountryCode>IT</CountryCode>
+      <Street>44 Rue de l&#39;Industrie</Street>
+      <PostalCode>51100</PostalCode>
+      <City>Reims</City>
+      <CountryCode>FR</CountryCode>
     </Address>
   </Customer>
-  <InvoiceParty code="HARMACHEWAA01">
-    <Name>Harmans Coatings BV</Name>
+  <InvoiceParty code="FONIGAGRRHE02">
+    <Name>Fonignac Holding SAS</Name>
     <Address>
-      <Street>Westkaai 100</Street>
-      <PostalCode>5145 PZ</PostalCode>
-      <City>Waalwijk</City>
-      <CountryCode>NL</CountryCode>
+      <Street>12 Boulevard de la Paix</Street>
+      <PostalCode>51100</PostalCode>
+      <City>Reims</City>
+      <CountryCode>FR</CountryCode>
     </Address>
   </InvoiceParty>
   <Stops>
     <Stop sequence="1" type="PICKUP">
-      <Location code="ITMIL026">
-        <Name>Adozzi Polimeri</Name>
+      <Location code="FRRHE007">
+        <Name>Fonignac Engrais</Name>
         <Address>
-          <Street>Via Europa 190</Street>
-          <PostalCode>20151</PostalCode>
-          <City>Milano</City>
-          <CountryCode>IT</CountryCode>
+          <Street>44 Rue de l&#39;Industrie</Street>
+          <PostalCode>51100</PostalCode>
+          <City>Reims</City>
+          <CountryCode>FR</CountryCode>
         </Address>
       </Location>
-      <Date>2026-12-07</Date>
-      <Time>13:00</Time>
+      <Date>2026-12-14</Date>
+      <Time>11:00</Time>
+      <Reference>FON-B2026-9988</Reference>
     </Stop>
     <Stop sequence="2" type="DELIVERY">
-      <Location code="BELHSL008"/>
-      <Time>08:00</Time>
+      <Location code="BEMEC009">
+        <Name>Lomvliet Handelshuis</Name>
+        <Address>
+          <Street>Industrieweg 90</Street>
+          <PostalCode>2800</PostalCode>
+          <City>Mechelen</City>
+          <CountryCode>BE</CountryCode>
+        </Address>
+      </Location>
+      <Time>07:00</Time>
+      <Reference>80868027</Reference>
     </Stop>
   </Stops>
   <Goods>
     <Item line="1">
-      <Description>POLYPROPYLENE PP-H 450</Description>
-      <ProductGroup>CHEMICALS</ProductGroup>
-      <PackageType>BAG</PackageType>
-      <PackageCount>960</PackageCount>
-      <GrossWeight unit="KGM">23440</GrossWeight>
+      <Description>NPK FERTILIZER 15-15-15</Description>
+      <ProductGroup>AGRI</ProductGroup>
+      <PackageType>BIGBAG</PackageType>
+      <PackageCount>24</PackageCount>
+      <GrossWeight unit="KGM">24000</GrossWeight>
       <LoadingMeters unit="MTR">13.6</LoadingMeters>
     </Item>
   </Goods>

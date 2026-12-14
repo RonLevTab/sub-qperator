@@ -1,233 +1,226 @@
 {
-  "order_no": "CD-1002",
+  "order_no": "CD-DRAFT-1",
   "profile": {
     "name": "road-freight",
     "version": 1
   },
-  "created_at": "2026-12-12T20:18:41+00:00",
+  "created_at": "2026-12-14T10:13:52+00:00",
   "values": {
-    "customer_code": "ARDOOSTELYS01",
-    "invoice_party_code": "ARDOOSTELYS01",
-    "customer_reference": "26-87277",
-    "office_code": "GNT",
+    "customer_code": "MERMERETANR01",
+    "invoice_party_code": "MERMERETANR01",
+    "customer_reference": null,
+    "office_code": "ANR",
     "department_code": "DOM",
     "load_indicator": "FTL",
-    "equipment_type": "13.6 TAUTLINER",
-    "load_site_code": "BEKRT008",
-    "load_date": "2026-12-01",
-    "load_time": "07:30",
-    "load_reference": "PK29781952",
-    "unload_site_code": "BEANR016",
-    "unload_date": "2026-12-01",
-    "unload_time": "09:00",
-    "unload_reference": "80826179",
-    "goods_description": "STEEL SHEETS 2MM",
-    "product_group": "STEEL",
+    "equipment_type": "45FT BOX",
+    "load_site_code": "BEANR066",
+    "load_date": "2026-12-08",
+    "load_time": "07:00",
+    "load_reference": "PK47994906",
+    "unload_site_code": "BEKRT004",
+    "unload_date": "2026-12-08",
+    "unload_time": "07:00",
+    "unload_reference": "80154765",
+    "goods_description": "GARDEN FURNITURE",
+    "product_group": "RETAIL",
     "package_type": "PLT",
-    "package_count": 6,
-    "gross_weight_kg": 12000,
+    "package_count": 33,
+    "gross_weight_kg": 8000,
     "loading_meters": 13.6
   },
   "master": {
     "customer_code": {
-      "name": "Ardoois Aciers SAS",
-      "street": "121 Rue de l'Artisanat",
-      "postcode": "69120",
-      "city": "Lyon",
-      "country": "FR"
+      "name": "Mermere Retail BV",
+      "street": "Logistiekweg 6",
+      "postcode": "2060",
+      "city": "Antwerpen",
+      "country": "BE"
     },
     "invoice_party_code": {
-      "name": "Ardoois Aciers SAS",
-      "street": "121 Rue de l'Artisanat",
-      "postcode": "69120",
-      "city": "Lyon",
-      "country": "FR"
+      "name": "Mermere Retail BV",
+      "street": "Logistiekweg 6",
+      "postcode": "2060",
+      "city": "Antwerpen",
+      "country": "BE"
     },
     "load_site_code": {
-      "name": "Wesmere Bouwcenter BV",
-      "street": "Oostkaai 98",
-      "postcode": "8500",
-      "city": "Kortrijk",
+      "name": "Mermere Retail",
+      "street": "Logistiekweg 6",
+      "postcode": "2060",
+      "city": "Antwerpen",
       "country": "BE"
     },
     "unload_site_code": {
-      "name": "Demermere Retail DC BV",
-      "street": "Ambachtsweg 180",
-      "postcode": "2030",
-      "city": "Antwerpen",
+      "name": "Korthove Retail DC",
+      "street": "Westkaai 106",
+      "postcode": "8500",
+      "city": "Kortrijk",
       "country": "BE"
     }
   },
   "provenance": {
     "customer_code": {
       "source": "directory",
-      "quote": "ardoois-aciers.example",
+      "quote": "Mermere Retail BV",
       "past_orders": []
     },
     "invoice_party_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417036",
-        "SF416399",
-        "SF412025",
-        "SF408831"
+        "SF419320",
+        "SF419077",
+        "SF418697"
       ]
     },
     "customer_reference": {
-      "source": "mail",
-      "quote": "26-87277",
+      "source": "empty",
+      "quote": "",
       "past_orders": []
     },
     "office_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417036",
-        "SF416399",
-        "SF412025",
-        "SF408831"
+        "SF419320",
+        "SF419077",
+        "SF418697"
       ]
     },
     "department_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417036",
-        "SF416399",
-        "SF412025",
-        "SF408831"
+        "SF419320",
+        "SF419077",
+        "SF418697"
       ]
     },
     "load_indicator": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417036",
-        "SF416399",
-        "SF412025",
-        "SF408831"
+        "SF419320",
+        "SF419077",
+        "SF418697"
       ]
     },
     "equipment_type": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417036",
-        "SF416399",
-        "SF412025",
-        "SF408831"
+        "SF419320",
+        "SF419077",
+        "SF418697"
       ]
     },
     "load_site_code": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF417036",
-        "SF416399",
-        "SF412025",
-        "SF408831"
-      ]
+      "source": "directory",
+      "quote": "Mermere Retail, Logistiekweg 6, 2060 Antwerpen",
+      "past_orders": []
     },
     "load_date": {
       "source": "mail",
-      "quote": "01-12-26",
+      "quote": "2026-12-08",
       "past_orders": []
     },
     "load_time": {
-      "source": "mail",
-      "quote": "7:30",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419320",
+        "SF419077",
+        "SF417695"
+      ]
     },
     "load_reference": {
       "source": "mail",
-      "quote": "PK29781952",
+      "quote": "PK47994906",
       "past_orders": []
     },
     "unload_site_code": {
-      "source": "directory",
-      "quote": "Demermere Retail DC BV",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419320",
+        "SF419077",
+        "SF417695"
+      ]
     },
     "unload_date": {
       "source": "mail",
-      "quote": "1 December 2026",
+      "quote": "2026-12-08",
       "past_orders": []
     },
     "unload_time": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417036",
-        "SF416399",
-        "SF412025",
-        "SF408831"
+        "SF419320",
+        "SF419077",
+        "SF417695"
       ]
     },
     "unload_reference": {
       "source": "mail",
-      "quote": "80826179",
+      "quote": "80154765",
       "past_orders": []
     },
     "goods_description": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417036",
-        "SF416399",
-        "SF412025",
-        "SF408831"
+        "SF419320",
+        "SF419077",
+        "SF417695"
       ]
     },
     "product_group": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417036",
-        "SF416399",
-        "SF412025",
-        "SF408831"
+        "SF419320",
+        "SF419077",
+        "SF417695"
       ]
     },
     "package_type": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417036",
-        "SF416399",
-        "SF412025",
-        "SF408831"
+        "SF419320",
+        "SF419077",
+        "SF417695"
       ]
     },
     "package_count": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF409300",
-        "SF412281",
-        "SF413211"
+        "SF419320",
+        "SF419077",
+        "SF417695"
       ]
     },
     "gross_weight_kg": {
-      "source": "mail",
-      "quote": "12 tons",
-      "past_orders": []
-    },
-    "loading_meters": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417036",
-        "SF416399",
-        "SF412025",
-        "SF408831"
+        "SF419320",
+        "SF419077",
+        "SF417695"
       ]
+    },
+    "loading_meters": {
+      "source": "mail",
+      "quote": "13,6",
+      "past_orders": []
     }
   },
   "mail": {
-    "sender": "Élodie Simon <elodie.simon@ardoois-aciers.example>",
-    "subject": "Pick-up request 26-87277",
-    "received_at": "2026-12-01T07:27:08+01:00",
-    "message_id": "<f0282d67b3739e5ddb6c@ardoois-aciers.example>"
+    "sender": "Katrien Van Damme <katrien.vandamme@mermere.example>",
+    "subject": "Planning week 50",
+    "received_at": "2026-12-04T09:43:53+01:00",
+    "message_id": "<f6ceb3981e5b08123de0@mermere.example>"
   }
 }

@@ -1,68 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+<TransportOrder xmlns="urn:qperator:transport-order:1" schemaVersion="1">
   <Header>
     <OrderNumber>CD-DRAFT-26</OrderNumber>
-    <CreatedAt>2026-12-12T20:18:41+00:00</CreatedAt>
-    <CustomerReference>ORD-03185</CustomerReference>
+    <CreatedAt>2026-12-14T10:13:51+00:00</CreatedAt>
+    <CustomerReference>4539387580</CustomerReference>
     <Office code="ANR"/>
-    <Department code="XTR"/>
+    <Department code="KA1"/>
     <LoadIndicator>FTL</LoadIndicator>
     <Equipment>13.6 TAUTLINER</Equipment>
     <TransportMode>ROAD</TransportMode>
   </Header>
-  <Customer code="LUANTCHEMIL01">
-    <Name>Luanti Chimica S.p.A.</Name>
+  <Customer code="TORANCHEPDV01">
+    <Name>Torani Chimica S.p.A.</Name>
     <Address>
-      <Street>Via dell&#39;Industria 218</Street>
-      <PostalCode>20151</PostalCode>
-      <City>Milano</City>
+      <Street>Via del Porto 52</Street>
+      <PostalCode>35127</PostalCode>
+      <City>Padova</City>
       <CountryCode>IT</CountryCode>
     </Address>
   </Customer>
-  <InvoiceParty code="LUANTCHEMIL01">
-    <Name>Luanti Chimica S.p.A.</Name>
+  <InvoiceParty code="TORANCHEPDV01">
+    <Name>Torani Chimica S.p.A.</Name>
     <Address>
-      <Street>Via dell&#39;Industria 218</Street>
-      <PostalCode>20151</PostalCode>
-      <City>Milano</City>
+      <Street>Via del Porto 52</Street>
+      <PostalCode>35127</PostalCode>
+      <City>Padova</City>
       <CountryCode>IT</CountryCode>
     </Address>
   </InvoiceParty>
   <Stops>
     <Stop sequence="1" type="PICKUP">
-      <Location code="ITMIL029">
-        <Name>Luanti Chimica Stabilimento 1</Name>
+      <Location code="ITVCE005">
+        <Name>Torani Chimica Stabilimento Venezia</Name>
         <Address>
-          <Street>Via dell&#39;Industria 218</Street>
-          <PostalCode>20151</PostalCode>
-          <City>Milano</City>
+          <Street>Via della Logistica 53</Street>
+          <PostalCode>30175</PostalCode>
+          <City>Venezia</City>
           <CountryCode>IT</CountryCode>
         </Address>
       </Location>
-      <Date>2026-12-11</Date>
-      <Time>13:00</Time>
-      <Reference>ORD-03185</Reference>
+      <Date>2026-12-18</Date>
+      <Reference>4539387580</Reference>
     </Stop>
     <Stop sequence="2" type="DELIVERY">
-      <Location code="DELUD019">
-        <Name>Feldloh Logistikzentrum GmbH</Name>
+      <Location code="DEAAH002">
+        <Name>Altstedt Zentrallager</Name>
         <Address>
-          <Street>Logistikring 202</Street>
-          <PostalCode>67063</PostalCode>
-          <City>Ludwigshafen</City>
+          <Street>Rheinuferstraße 143</Street>
+          <PostalCode>52068</PostalCode>
+          <City>Aachen</City>
           <CountryCode>DE</CountryCode>
         </Address>
       </Location>
       <Time>06:00</Time>
+      <Reference>4539387580</Reference>
     </Stop>
   </Stops>
   <Goods>
     <Item line="1">
-      <Description>PVC COMPOUND K67</Description>
+      <Description>EPOXY RESIN LIQUID</Description>
       <ProductGroup>CHEMICALS</ProductGroup>
-      <PackageType>BIGBAG</PackageType>
-      <PackageCount>20</PackageCount>
-      <GrossWeight unit="KGM">20000</GrossWeight>
+      <PackageType>DRUM</PackageType>
+      <PackageCount>80</PackageCount>
+      <GrossWeight unit="KGM">17430</GrossWeight>
       <LoadingMeters unit="MTR">13.6</LoadingMeters>
     </Item>
   </Goods>

@@ -1,33 +1,75 @@
 {
  "id": 6,
  "order_index": 0,
- "order_count": 1,
- "label": "fields",
- "mail_summary": "1 order",
+ "order_count": 8,
+ "label": "Order 1",
+ "mail_summary": "8 transport orders read from the mail.",
  "siblings": [
   {
    "id": 6,
    "order_index": 0,
    "status": "review",
-   "label": "fields"
+   "label": "Order 1"
+  },
+  {
+   "id": 20,
+   "order_index": 1,
+   "status": "review",
+   "label": "Order 2"
+  },
+  {
+   "id": 21,
+   "order_index": 2,
+   "status": "review",
+   "label": "Order 3"
+  },
+  {
+   "id": 22,
+   "order_index": 3,
+   "status": "review",
+   "label": "Order 4"
+  },
+  {
+   "id": 23,
+   "order_index": 4,
+   "status": "review",
+   "label": "Order 5"
+  },
+  {
+   "id": 24,
+   "order_index": 5,
+   "status": "review",
+   "label": "Order 6"
+  },
+  {
+   "id": 25,
+   "order_index": 6,
+   "status": "review",
+   "label": "Order 7"
+  },
+  {
+   "id": 26,
+   "order_index": 7,
+   "status": "review",
+   "label": "Order 8"
   }
  ],
  "status": "review",
  "status_reason": null,
  "order_no": null,
- "summary": "1 order",
- "customer_name": "Marery Foods SAS",
+ "summary": "8 transport orders read from the mail.",
+ "customer_name": "Torani Chimica S.p.A.",
  "error": null,
  "mail": {
-  "id": "5c1ed17ed771551b",
-  "sender": "Wim Willems <wim.willems@scheldt-forwarding.example>",
+  "id": "03034933f12b4f09",
+  "sender": "Chiara Gallo <chiara.gallo@torani-chimica.example>",
   "to": [
    "Scheldt Forwarding <orders@scheldt-forwarding.example>"
   ],
   "cc": [],
-  "subject": "FW: Commande TR365212",
-  "received_at": "2026-12-02T07:51:08+01:00",
-  "text": "From: Wim Willems <wim.willems@scheldt-forwarding.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-02T07:51:08+01:00\nSubject: FW: Commande TR365212\n\nKlantorder hieronder, graag verwerken.\n\nWim\n\n---------- Doorgestuurd bericht ---------\nVan: Jean Martin <jean.martin@marery-foods.example>\nDatum: dinsdag 1 december 2026 23:33\nOnderwerp: Commande TR365212\nAan: Wim Willems <wim.willems@scheldt-forwarding.example>\n\nBonjour,\n\nChargement chez Marery Foods Site 1 (Lille) le 02/12/2026 à partir de 8h.\nMême adresse de livraison que la dernière fois le 03/12/2026.\nIl s'agit de 33 europalettes, denrées.\nLibération FR6169689 pour le chargement.\nNuméro de livraison DN6070420 chez le destinataire.\nNotre référence : TR365212\nN° de job J571441\nRéf. entrepôt K-0645/26\nNotre dossier : Q-2026-4472\n\nJean",
+  "subject": "Piano trasporti settimana 51",
+  "received_at": "2026-12-08T10:50:25+01:00",
+  "text": "From: Chiara Gallo <chiara.gallo@torani-chimica.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-08T10:50:25+01:00\nSubject: Piano trasporti settimana 51\n\nBuongiorno a tutti,\n\nProgrammazione settimana 51:\n\n1) N. ordine: 4545100483 | Data di ritiro: 14/12/2026 | Carico: Padova | Indirizzo di consegna: Schelrode Distributie, Nijverheidsstraat 11, 2800 Mechelen | DDT: BL956761 | Descrizione merce: granulo | Imballo: 22 big bag | Metri di carico: 13,6 lm\n2) N. ordine: 4542251379 | Data di ritiro: 14/12/2026 | Carico: Torani Chimica Stabilimento Venezia, Venezia | Indirizzo di consegna: Altstedt Zentrallager, Rheinuferstraße 143, 52068 Aquisgrana, Germania | Descrizione merce: prodotti chimici | Imballo: 80 fusti | Metri di carico: 13,6 lm\n3) N. ordine: 4547068569 | Data di ritiro: 14/12/2026 | Carico: Torani Chimica Stabilimento Venezia, Venezia | Indirizzo di consegna: Niddheim Zentrallager, Hafenstraße 239, 30179 Hannover, Germania | DDT: BL914627 | Descrizione merce: granulo | Imballo: 22 big bag | Metri di carico: 13,6 lm\n4) N. ordine: 4502330422 | Data di ritiro: 15/12/2026 | Carico: Milano | Indirizzo di consegna: Brenvliet Handelshuis, Lommel | N. di ritiro: PU396944 | DDT: BL141554 | Descrizione merce: prodotti chimici | Imballo: 18 IBC | Metri di carico: 13,6 lm\n5) N. ordine: 4558934198 | Data di ritiro: 15/12/2026 | Carico: Torani Chimica Stabilimento Padova, Padova | Indirizzo di consegna: KRD | Descrizione merce: granulo | Imballo: 22 big bag | Metri di carico: 13,6 lm\n6) N. ordine: 4552202791 | Data di ritiro: 16/12/2026 | Carico: Torani Chimica Stabilimento Venezia, Venezia | Indirizzo di consegna: Charleroi | Descrizione merce: granulo | Imballo: 18 big bag | Metri di carico: 13,6 lm\n7) N. ordine: 4519654767 | Data di ritiro: 16/12/2026 | Carico: Torani Chimica Stabilimento Venezia, Venezia | Indirizzo di consegna: Niddheim Zentrallager, Hafenstraße 239, 30179 Hannover, Germania | DDT: BL836074 | Descrizione merce: granulo | Imballo: 21 big bag | Metri di carico: 13,6 lm\n8) N. ordine: 4539387580 | Data di ritiro: 18/12/2026 | Carico: Torani Chimica Stabilimento Venezia, Venezia | Indirizzo di consegna: Altstedt Zentrallager, Rheinuferstraße 143, 52068 Aquisgrana, Germania | Descrizione merce: prodotti chimici | Imballo: 80 fusti | Metri di carico: 13,6 lm\n\nVi preghiamo di confermare i mezzi.\n\nDistinti saluti,\nChiara Gallo\nResponsabile supply chain\nTorani Chimica S.p.A.\nVia del Porto 52\n35127 Padova\nItalia\nTel. +39 049 6948887\nP.IVA IT68664941629",
   "attachments": []
  },
  "fields": [
@@ -44,30 +86,30 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "MARERFOOLIL01",
-   "model_value": "MARERFOOLIL01",
+   "value": "TORANCHEPDV01",
+   "model_value": "TORANCHEPDV01",
    "source": "directory",
-   "quote": "marery-foods.example",
+   "quote": "torani-chimica.example",
    "quote_span": [
-    299,
-    319
+    33,
+    55
    ],
    "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "MARERFOOLIL01",
-    "name": "Marery Foods SAS",
-    "email_domain": "marery-foods.example",
-    "street": "11 Rue de l'Industrie",
-    "postcode": "59000",
-    "city": "Lille",
-    "country": "FR"
+    "code": "TORANCHEPDV01",
+    "name": "Torani Chimica S.p.A.",
+    "email_domain": "torani-chimica.example",
+    "street": "Via del Porto 52",
+    "postcode": "35127",
+    "city": "Padova",
+    "country": "IT"
    },
    "habit": [
     {
-     "value": "MARERFOOLIL01",
+     "value": "TORANCHEPDV01",
      "count": 20
     }
    ]
@@ -85,31 +127,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "MARERFOOLIL01",
-   "model_value": "MARERFOOLIL01",
+   "value": "TORANCHEPDV01",
+   "model_value": "TORANCHEPDV01",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418918",
-    "SF417767",
-    "SF415378"
+    "SF419489",
+    "SF419488",
+    "SF419416"
    ],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "MARERFOOLIL01",
-    "name": "Marery Foods SAS",
-    "email_domain": "marery-foods.example",
-    "street": "11 Rue de l'Industrie",
-    "postcode": "59000",
-    "city": "Lille",
-    "country": "FR"
+    "code": "TORANCHEPDV01",
+    "name": "Torani Chimica S.p.A.",
+    "email_domain": "torani-chimica.example",
+    "street": "Via del Porto 52",
+    "postcode": "35127",
+    "city": "Padova",
+    "country": "IT"
    },
    "habit": [
     {
-     "value": "MARERFOOLIL01",
+     "value": "TORANCHEPDV01",
      "count": 20
     }
    ]
@@ -127,13 +169,13 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "TR365212",
-   "model_value": "TR365212",
+   "value": "4545100483",
+   "model_value": "4545100483",
    "source": "mail",
-   "quote": "TR365212",
+   "quote": "4545100483",
    "quote_span": [
-    172,
-    180
+    252,
+    262
    ],
    "past_orders": [],
    "note": "",
@@ -142,15 +184,15 @@
    "master": null,
    "habit": [
     {
-     "value": "TR708778",
+     "value": "4580391466",
      "count": 1
     },
     {
-     "value": "TR192199",
+     "value": "4594495028",
      "count": 1
     },
     {
-     "value": "TR497656",
+     "value": "4543881550",
      "count": 1
     }
    ]
@@ -174,23 +216,17 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418918",
-    "SF417767",
-    "SF415378"
+    "SF419489",
+    "SF419488",
+    "SF419416"
    ],
    "note": "",
-   "flags": [
-    {
-     "code": "orders_disagree",
-     "message": "None of the cited orders carries this value.",
-     "level": "warn"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "GNT",
+     "value": "ANR",
      "count": 20
     }
    ]
@@ -208,15 +244,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "IMP",
-   "model_value": "IMP",
+   "value": "KA1",
+   "model_value": "KA1",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418918",
-    "SF417767",
-    "SF415378"
+    "SF419489",
+    "SF419488",
+    "SF419416"
    ],
    "note": "",
    "flags": [],
@@ -224,16 +260,8 @@
    "master": null,
    "habit": [
     {
-     "value": "IMP",
-     "count": 14
-    },
-    {
-     "value": "XTR",
-     "count": 3
-    },
-    {
-     "value": "DOM",
-     "count": 3
+     "value": "KA1",
+     "count": 20
     }
    ]
   },
@@ -259,9 +287,9 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418918",
-    "SF417767",
-    "SF415378"
+    "SF419489",
+    "SF419488",
+    "SF419416"
    ],
    "note": "",
    "flags": [],
@@ -270,7 +298,11 @@
    "habit": [
     {
      "value": "FTL",
-     "count": 20
+     "count": 19
+    },
+    {
+     "value": "LTL",
+     "count": 1
     }
    ]
   },
@@ -302,9 +334,9 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418918",
-    "SF417767",
-    "SF415378"
+    "SF419181",
+    "SF417710",
+    "SF416387"
    ],
    "note": "",
    "flags": [],
@@ -313,11 +345,7 @@
    "habit": [
     {
      "value": "13.6 TAUTLINER",
-     "count": 18
-    },
-    {
-     "value": "13.6 MEGA",
-     "count": 2
+     "count": 20
     }
    ]
   },
@@ -334,34 +362,42 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "FRLIL035",
-   "model_value": "FRLIL035",
-   "source": "directory",
-   "quote": "Marery Foods Site 1",
+   "value": "ITPDV010",
+   "model_value": "ITPDV010",
+   "source": "history",
+   "quote": "Padova",
    "quote_span": [
-    472,
-    491
+    302,
+    308
    ],
-   "past_orders": [],
+   "past_orders": [
+    "SF419181",
+    "SF418860",
+    "SF417710"
+   ],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "FRLIL035",
-    "name": "Marery Foods Site 1",
-    "street": "11 Rue de l'Industrie",
-    "postcode": "59000",
-    "city": "Lille",
-    "country": "FR",
+    "code": "ITPDV010",
+    "name": "Torani Chimica Stabilimento Padova",
+    "street": "Via del Porto 52",
+    "postcode": "35127",
+    "city": "Padova",
+    "country": "IT",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "FRLIL035",
-     "count": 17
+     "value": "ITVCE005",
+     "count": 13
     },
     {
-     "value": "BEAAL001",
+     "value": "ITMIL001",
+     "count": 3
+    },
+    {
+     "value": "ITPDV010",
      "count": 3
     }
    ]
@@ -379,13 +415,13 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-02",
-   "model_value": "2026-12-02",
+   "value": "2026-12-14",
+   "model_value": "2026-12-14",
    "source": "mail",
-   "quote": "02/12/2026",
+   "quote": "14/12/2026",
    "quote_span": [
-    503,
-    513
+    281,
+    291
    ],
    "past_orders": [],
    "note": "",
@@ -394,16 +430,16 @@
    "master": null,
    "habit": [
     {
-     "value": "2026-11-03",
-     "count": 2
+     "value": "2026-12-01",
+     "count": 3
     },
     {
-     "value": "2026-10-19",
-     "count": 2
+     "value": "2026-11-30",
+     "count": 3
     },
     {
-     "value": "2026-09-21",
-     "count": 2
+     "value": "2026-11-23",
+     "count": 3
     }
    ]
   },
@@ -422,13 +458,14 @@
    "max_length": null,
    "value": "08:00",
    "model_value": "08:00",
-   "source": "mail",
-   "quote": "8h",
-   "quote_span": [
-    526,
-    528
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419181",
+    "SF418860",
+    "SF417710"
    ],
-   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
@@ -436,15 +473,15 @@
    "habit": [
     {
      "value": "08:00",
-     "count": 14
-    },
-    {
-     "value": "07:30",
-     "count": 3
+     "count": 8
     },
     {
      "value": "09:30",
-     "count": 1
+     "count": 2
+    },
+    {
+     "value": "12:00",
+     "count": 2
     }
    ]
   },
@@ -461,30 +498,30 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "FR6169689",
-   "model_value": "FR6169689",
-   "source": "mail",
-   "quote": "FR6169689",
-   "quote_span": [
-    642,
-    651
+   "value": "4545100483",
+   "model_value": "4545100483",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF417710",
+    "SF416387"
    ],
-   "past_orders": [],
-   "note": "",
+   "note": "Desk habit writes the order number as the Padova load reference.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "FR8010901",
+     "value": "4580391466",
      "count": 1
     },
     {
-     "value": "FR4464254",
+     "value": "4594495028",
      "count": 1
     },
     {
-     "value": "FR9993247",
+     "value": "4543881550",
      "count": 1
     }
    ]
@@ -502,41 +539,39 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "BEZEE017",
-   "model_value": "BEZEE017",
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF418918",
-    "SF417767",
-    "SF417933",
-    "SF415378"
+   "value": "BEMEC006",
+   "model_value": "BEMEC006",
+   "source": "directory",
+   "quote": "Schelrode Distributie",
+   "quote_span": [
+    334,
+    355
    ],
+   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "BEZEE017",
-    "name": "Brenlaar Bouwcenter",
-    "street": "Zuidkaai 181",
-    "postcode": "8380",
-    "city": "Zeebrugge",
+    "code": "BEMEC006",
+    "name": "Schelrode Distributie",
+    "street": "Nijverheidsstraat 11",
+    "postcode": "2800",
+    "city": "Mechelen",
     "country": "BE",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "BEZEE017",
-     "count": 10
+     "value": "DEAAH002",
+     "count": 6
     },
     {
-     "value": "BEGNK013",
-     "count": 2
+     "value": "BECRL009",
+     "count": 5
     },
     {
-     "value": "PLLCJ006",
-     "count": 1
+     "value": "BEZWD011",
+     "count": 3
     }
    ]
   },
@@ -553,31 +588,34 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-03",
-   "model_value": "2026-12-03",
-   "source": "mail",
-   "quote": "03/12/2026",
-   "quote_span": [
-    580,
-    590
-   ],
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
    "past_orders": [],
-   "note": "",
-   "flags": [],
+   "note": "The mail gives only the pickup date; no delivery date is printed.",
+   "flags": [
+    {
+     "code": "required_empty",
+     "message": "A mandatory field is empty.",
+     "level": "warn"
+    }
+   ],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "2026-10-20",
-     "count": 2
+     "value": "2026-11-30",
+     "count": 4
     },
     {
-     "value": "2026-10-09",
-     "count": 2
+     "value": "2026-12-04",
+     "count": 3
     },
     {
-     "value": "2026-09-22",
-     "count": 2
+     "value": "2026-12-03",
+     "count": 3
     }
    ]
   },
@@ -594,32 +632,28 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "08:00",
-   "model_value": "08:00",
-   "source": "history",
+   "value": null,
+   "model_value": null,
+   "source": "empty",
    "quote": "",
    "quote_span": null,
-   "past_orders": [
-    "SF418918",
-    "SF417767",
-    "SF415378"
-   ],
-   "note": "",
+   "past_orders": [],
+   "note": "No unload time in the mail and no sufficiently similar Mechelen order.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "08:00",
-     "count": 12
+     "value": "06:00",
+     "count": 5
     },
     {
      "value": "09:00",
-     "count": 2
+     "count": 4
     },
     {
-     "value": "06:00",
-     "count": 1
+     "value": "08:00",
+     "count": 4
     }
    ]
   },
@@ -636,13 +670,13 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "DN6070420",
-   "model_value": "DN6070420",
+   "value": "BL956761",
+   "model_value": "BL956761",
    "source": "mail",
-   "quote": "DN6070420",
+   "quote": "BL956761",
    "quote_span": [
-    692,
-    701
+    400,
+    408
    ],
    "past_orders": [],
    "note": "",
@@ -651,15 +685,15 @@
    "master": null,
    "habit": [
     {
-     "value": "DN4341273",
+     "value": "4580391466",
      "count": 1
     },
     {
-     "value": "DN3836754",
+     "value": "4594495028",
      "count": 1
     },
     {
-     "value": "DN4058067",
+     "value": "4543881550",
      "count": 1
     }
    ]
@@ -671,30 +705,34 @@
    "group": "Goods",
    "required": true,
    "origin": "either",
-   "hint": "The goods, in the desk's own words for them.",
+   "hint": "The desk's own name for these goods, as this customer's past orders on the same lane write it, the newest name when it changed. A general word in the mail names the kind of goods, not the desk's name for them.",
    "values": [],
    "table": null,
    "min": null,
    "max": null,
    "max_length": 100,
-   "value": "DRY PET FOOD",
-   "model_value": "DRY PET FOOD",
-   "source": "history",
-   "quote": "",
+   "value": "PET RESIN BG-80",
+   "model_value": "PET RESIN BG-80",
+   "source": "notice",
+   "quote": "our product PET RESIN BOTTLE GRADE is sold under its new name PET RESIN BG-80",
    "quote_span": null,
-   "past_orders": [
-    "SF418918",
-    "SF417767",
-    "SF415378"
-   ],
-   "note": "",
+   "past_orders": [],
+   "note": "N22; 2026-11-05; Marco Bianchi <marco.bianchi@torani-chimica.example>. Base from history: SF419181, SF417710.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "DRY PET FOOD",
-     "count": 20
+     "value": "PET RESIN BOTTLE GRADE",
+     "count": 13
+    },
+    {
+     "value": "PE GRANULATE LD 2420",
+     "count": 4
+    },
+    {
+     "value": "EPOXY RESIN LIQUID",
+     "count": 3
     }
    ]
   },
@@ -720,15 +758,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "FOOD",
-   "model_value": "FOOD",
+   "value": "CHEMICALS",
+   "model_value": "CHEMICALS",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418918",
-    "SF417767",
-    "SF415378"
+    "SF419489",
+    "SF419488",
+    "SF419416"
    ],
    "note": "",
    "flags": [],
@@ -736,7 +774,7 @@
    "master": null,
    "habit": [
     {
-     "value": "FOOD",
+     "value": "CHEMICALS",
      "count": 20
     }
    ]
@@ -765,13 +803,13 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "PLT",
-   "model_value": "PLT",
+   "value": "BIGBAG",
+   "model_value": "BIGBAG",
    "source": "mail",
-   "quote": "europalettes",
+   "quote": "big bag",
    "quote_span": [
-    608,
-    620
+    452,
+    459
    ],
    "past_orders": [],
    "note": "",
@@ -780,8 +818,16 @@
    "master": null,
    "habit": [
     {
-     "value": "PLT",
-     "count": 20
+     "value": "BIGBAG",
+     "count": 15
+    },
+    {
+     "value": "DRUM",
+     "count": 3
+    },
+    {
+     "value": "BAG",
+     "count": 2
     }
    ]
   },
@@ -798,13 +844,13 @@
    "min": 1.0,
    "max": 999.0,
    "max_length": null,
-   "value": 33,
-   "model_value": 33,
+   "value": 22,
+   "model_value": 22,
    "source": "mail",
-   "quote": "33",
+   "quote": "22 big bag",
    "quote_span": [
-    355,
-    357
+    449,
+    459
    ],
    "past_orders": [],
    "note": "",
@@ -813,16 +859,16 @@
    "master": null,
    "habit": [
     {
-     "value": "33",
-     "count": 17
+     "value": "22",
+     "count": 9
     },
     {
-     "value": "31",
-     "count": 1
+     "value": "80",
+     "count": 2
     },
     {
-     "value": "25",
-     "count": 1
+     "value": "16",
+     "count": 2
     }
    ]
   },
@@ -845,9 +891,9 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418918",
-    "SF417767",
-    "SF415378"
+    "SF417710",
+    "SF414587",
+    "SF414442"
    ],
    "note": "",
    "flags": [],
@@ -856,15 +902,15 @@
    "habit": [
     {
      "value": "22000",
-     "count": 10
+     "count": 5
     },
     {
-     "value": "18000",
+     "value": "24000",
+     "count": 3
+    },
+    {
+     "value": "16500",
      "count": 2
-    },
-    {
-     "value": "17040",
-     "count": 1
     }
    ]
   },
@@ -883,14 +929,13 @@
    "max_length": null,
    "value": 13.6,
    "model_value": 13.6,
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF418918",
-    "SF417767",
-    "SF415378"
+   "source": "mail",
+   "quote": "13,6 lm",
+   "quote_span": [
+    479,
+    486
    ],
+   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
@@ -904,121 +949,247 @@
   }
  ],
  "evidence": {
-  "SF415378": {
-   "order_no": "SF415378",
-   "order_date": "2026-09-18",
-   "customer_code": "MARERFOOLIL01",
-   "invoice_party_code": "MARERFOOLIL01",
+  "SF414442": {
+   "order_no": "SF414442",
+   "order_date": "2026-09-02",
+   "customer_code": "TORANCHEPDV01",
+   "invoice_party_code": "TORANCHEPDV01",
    "customer_reference": null,
-   "office_code": "GNT",
-   "department_code": "IMP",
+   "office_code": "ANR",
+   "department_code": "KA1",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRLIL035",
-   "load_date": "2026-09-21",
-   "load_time": "08:00",
-   "load_reference": "FR2774774",
-   "unload_site_code": "BEZEE017",
-   "unload_date": "2026-09-22",
-   "unload_time": "08:00",
-   "unload_reference": "DN3001477",
-   "goods_description": "DRY PET FOOD",
-   "product_group": "FOOD",
-   "package_type": "PLT",
-   "package_count": 33,
-   "gross_weight_kg": 22000,
-   "loading_meters": 13.6
-  },
-  "SF417767": {
-   "order_no": "SF417767",
-   "order_date": "2026-10-30",
-   "customer_code": "MARERFOOLIL01",
-   "invoice_party_code": "MARERFOOLIL01",
-   "customer_reference": "TR636477",
-   "office_code": "GNT",
-   "department_code": "IMP",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRLIL035",
-   "load_date": "2026-11-03",
-   "load_time": "08:00",
-   "load_reference": "FR9993247",
-   "unload_site_code": "BEZEE017",
-   "unload_date": "2026-11-04",
-   "unload_time": "08:00",
-   "unload_reference": "DN6397618",
-   "goods_description": "DRY PET FOOD",
-   "product_group": "FOOD",
-   "package_type": "PLT",
-   "package_count": 33,
-   "gross_weight_kg": 21180,
-   "loading_meters": 13.6
-  },
-  "SF417933": {
-   "order_no": "SF417933",
-   "order_date": "2026-11-03",
-   "customer_code": "MARERFOOLIL01",
-   "invoice_party_code": "MARERFOOLIL01",
-   "customer_reference": "TR497656",
-   "office_code": "GNT",
-   "department_code": "DOM",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "BEAAL001",
-   "load_date": "2026-11-03",
-   "load_time": "07:30",
-   "load_reference": "FR4464254",
-   "unload_site_code": "BEZEE017",
-   "unload_date": "2026-11-03",
-   "unload_time": "08:00",
-   "unload_reference": "DN4058067",
-   "goods_description": "DRY PET FOOD",
-   "product_group": "FOOD",
-   "package_type": "PLT",
-   "package_count": 31,
-   "gross_weight_kg": 22000,
-   "loading_meters": 13.6
-  },
-  "SF418918": {
-   "order_no": "SF418918",
-   "order_date": "2026-11-19",
-   "customer_code": "MARERFOOLIL01",
-   "invoice_party_code": "MARERFOOLIL01",
-   "customer_reference": "TR708778",
-   "office_code": "GNT",
-   "department_code": "IMP",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRLIL035",
-   "load_date": "2026-12-03",
+   "load_site_code": "ITPDV010",
+   "load_date": "2026-09-03",
    "load_time": "08:00",
    "load_reference": null,
-   "unload_site_code": "BEZEE017",
-   "unload_date": "2026-12-04",
-   "unload_time": "08:00",
-   "unload_reference": "DN4341273",
-   "goods_description": "DRY PET FOOD",
-   "product_group": "FOOD",
-   "package_type": "PLT",
-   "package_count": 33,
+   "unload_site_code": "BEKRT004",
+   "unload_date": "2026-09-07",
+   "unload_time": "07:00",
+   "unload_reference": null,
+   "goods_description": "PET RESIN BOTTLE GRADE",
+   "product_group": "CHEMICALS",
+   "package_type": "BIGBAG",
+   "package_count": 22,
    "gross_weight_kg": 22000,
+   "loading_meters": 13.6
+  },
+  "SF414587": {
+   "order_no": "SF414587",
+   "order_date": "2026-09-04",
+   "customer_code": "TORANCHEPDV01",
+   "invoice_party_code": "TORANCHEPDV01",
+   "customer_reference": "4546104446",
+   "office_code": "ANR",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITPDV010",
+   "load_date": "2026-09-07",
+   "load_time": "08:00",
+   "load_reference": "4546104446",
+   "unload_site_code": "BEANR022",
+   "unload_date": "2026-09-10",
+   "unload_time": "06:00",
+   "unload_reference": "BL008624",
+   "goods_description": "PET RESIN BOTTLE GRADE",
+   "product_group": "CHEMICALS",
+   "package_type": "BIGBAG",
+   "package_count": 22,
+   "gross_weight_kg": 22000,
+   "loading_meters": 13.6
+  },
+  "SF416387": {
+   "order_no": "SF416387",
+   "order_date": "2026-10-06",
+   "customer_code": "TORANCHEPDV01",
+   "invoice_party_code": "TORANCHEPDV01",
+   "customer_reference": "4524339850",
+   "office_code": "ANR",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITPDV010",
+   "load_date": "2026-10-07",
+   "load_time": "08:00",
+   "load_reference": "4524339850",
+   "unload_site_code": "BEKRT004",
+   "unload_date": "2026-10-12",
+   "unload_time": "07:00",
+   "unload_reference": null,
+   "goods_description": "PET RESIN BOTTLE GRADE",
+   "product_group": "CHEMICALS",
+   "package_type": "BIGBAG",
+   "package_count": 22,
+   "gross_weight_kg": 21200,
+   "loading_meters": 13.6
+  },
+  "SF417710": {
+   "order_no": "SF417710",
+   "order_date": "2026-10-29",
+   "customer_code": "TORANCHEPDV01",
+   "invoice_party_code": "TORANCHEPDV01",
+   "customer_reference": "4506803400",
+   "office_code": "ANR",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITPDV010",
+   "load_date": "2026-11-04",
+   "load_time": "08:00",
+   "load_reference": "4506803400",
+   "unload_site_code": "BEKRT004",
+   "unload_date": "2026-11-09",
+   "unload_time": "07:00",
+   "unload_reference": null,
+   "goods_description": "PET RESIN BOTTLE GRADE",
+   "product_group": "CHEMICALS",
+   "package_type": "BIGBAG",
+   "package_count": 22,
+   "gross_weight_kg": 22000,
+   "loading_meters": 13.6
+  },
+  "SF418860": {
+   "order_no": "SF418860",
+   "order_date": "2026-11-18",
+   "customer_code": "TORANCHEPDV01",
+   "invoice_party_code": "TORANCHEPDV01",
+   "customer_reference": "4549818444",
+   "office_code": "ANR",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITPDV010",
+   "load_date": "2026-11-20",
+   "load_time": "08:00",
+   "load_reference": "4549818444",
+   "unload_site_code": "DEDTM004",
+   "unload_date": "2026-11-23",
+   "unload_time": "08:00",
+   "unload_reference": "BL331310",
+   "goods_description": "PE GRANULATE LD 2420",
+   "product_group": "CHEMICALS",
+   "package_type": "BIGBAG",
+   "package_count": 24,
+   "gross_weight_kg": 24000,
+   "loading_meters": 13.6
+  },
+  "SF419181": {
+   "order_no": "SF419181",
+   "order_date": "2026-11-24",
+   "customer_code": "TORANCHEPDV01",
+   "invoice_party_code": "TORANCHEPDV01",
+   "customer_reference": null,
+   "office_code": "ANR",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITPDV010",
+   "load_date": "2026-11-30",
+   "load_time": "08:00",
+   "load_reference": null,
+   "unload_site_code": "BEGNK009",
+   "unload_date": "2026-12-03",
+   "unload_time": "06:00",
+   "unload_reference": "BL831455",
+   "goods_description": "PET RESIN BOTTLE GRADE",
+   "product_group": "CHEMICALS",
+   "package_type": "BIGBAG",
+   "package_count": 22,
+   "gross_weight_kg": 23000,
+   "loading_meters": 13.6
+  },
+  "SF419416": {
+   "order_no": "SF419416",
+   "order_date": "2026-11-27",
+   "customer_code": "TORANCHEPDV01",
+   "invoice_party_code": "TORANCHEPDV01",
+   "customer_reference": "4594495028",
+   "office_code": "ANR",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITVCE005",
+   "load_date": "2026-11-30",
+   "load_time": "09:30",
+   "load_reference": "4594495028",
+   "unload_site_code": "BECRL009",
+   "unload_date": "2026-12-03",
+   "unload_time": "09:00",
+   "unload_reference": "4594495028",
+   "goods_description": "PET RESIN BOTTLE GRADE",
+   "product_group": "CHEMICALS",
+   "package_type": "BIGBAG",
+   "package_count": 16,
+   "gross_weight_kg": 16500,
+   "loading_meters": 13.6
+  },
+  "SF419488": {
+   "order_no": "SF419488",
+   "order_date": "2026-11-30",
+   "customer_code": "TORANCHEPDV01",
+   "invoice_party_code": "TORANCHEPDV01",
+   "customer_reference": null,
+   "office_code": "ANR",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITVCE005",
+   "load_date": "2026-12-07",
+   "load_time": "08:30",
+   "load_reference": null,
+   "unload_site_code": "BECRL009",
+   "unload_date": "2026-12-10",
+   "unload_time": "09:00",
+   "unload_reference": null,
+   "goods_description": "PET RESIN BOTTLE GRADE",
+   "product_group": "CHEMICALS",
+   "package_type": "BIGBAG",
+   "package_count": 22,
+   "gross_weight_kg": 22900,
+   "loading_meters": 13.6
+  },
+  "SF419489": {
+   "order_no": "SF419489",
+   "order_date": "2026-11-30",
+   "customer_code": "TORANCHEPDV01",
+   "invoice_party_code": "TORANCHEPDV01",
+   "customer_reference": "4580391466",
+   "office_code": "ANR",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITVCE005",
+   "load_date": "2026-12-01",
+   "load_time": null,
+   "load_reference": "4580391466",
+   "unload_site_code": "DEAAH002",
+   "unload_date": "2026-12-04",
+   "unload_time": "06:00",
+   "unload_reference": "4580391466",
+   "goods_description": "EPOXY RESIN LIQUID",
+   "product_group": "CHEMICALS",
+   "package_type": "DRUM",
+   "package_count": 80,
+   "gross_weight_kg": 17430,
    "loading_meters": 13.6
   }
  },
  "usage": {
-  "prompt_tokens": 2093810,
-  "cached_tokens": 2068096,
-  "completion_tokens": 8562,
-  "reasoning_tokens": 7361,
-  "latency_ms": 146611,
-  "latency_s": 146.6,
-  "cost_usd": 0.027533,
+  "prompt_tokens": 31313,
+  "cached_tokens": 0,
+  "completion_tokens": 23836,
+  "reasoning_tokens": 17009,
+  "latency_ms": 184017,
+  "latency_s": 184.0,
+  "cost_usd": 0.015049,
   "attempts": 1,
   "model": "subq-savant-1.4",
   "effort": "low",
-  "cache_key": "cd-d6c7ace792f75eee11441ec1839fa26b",
+  "cache_key": "cd-69572ea892a386e2a31958346771521a",
   "replayed": true,
-  "shared_by": 1
+  "shared_by": 8,
+  "history_rows": 294
  },
  "outputs": [
   "json",
@@ -1026,17 +1197,11 @@
   "tms-xml",
   "iftmin"
  ],
- "started_at": "2026-12-12T20:18:40.342882Z",
+ "started_at": "2026-12-14T10:13:44.311722Z",
  "approved_at": null,
  "rerun_note": null,
- "triage": {
-  "decision": "order",
-  "category": "transport_order",
-  "confidence": 0.9600273867448171,
-  "order_probability": 0.9679876260925084,
-  "reason": "Asks the forwarder to transport goods: a new order, a booking or a transport order, also when the details are in an attachment.",
-  "model": "subq-snap-1.3",
-  "latency_ms": 590
- },
- "deliveries": []
+ "triage": null,
+ "deliveries": [],
+ "rule_alert": null,
+ "rulebook_id": 1
 }

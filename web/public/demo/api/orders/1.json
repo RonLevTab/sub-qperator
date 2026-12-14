@@ -1,34 +1,48 @@
 {
  "id": 1,
  "order_index": 0,
- "order_count": 1,
+ "order_count": 2,
  "label": "",
- "mail_summary": "",
+ "mail_summary": "Two Mermere Retail loads booked for week 50.",
  "siblings": [
   {
    "id": 1,
    "order_index": 0,
-   "status": "approved",
+   "status": "review",
+   "label": ""
+  },
+  {
+   "id": 14,
+   "order_index": 1,
+   "status": "review",
    "label": ""
   }
  ],
- "status": "approved",
+ "status": "review",
  "status_reason": null,
- "order_no": "CD-1002",
- "summary": "",
- "customer_name": "Ardoois Aciers SAS",
+ "order_no": null,
+ "summary": "Two Mermere Retail loads booked for week 50.",
+ "customer_name": "Mermere Retail BV",
  "error": null,
  "mail": {
-  "id": "0ac2ab0b390deba1",
-  "sender": "Élodie Simon <elodie.simon@ardoois-aciers.example>",
+  "id": "8741fa998e76610f",
+  "sender": "Katrien Van Damme <katrien.vandamme@mermere.example>",
   "to": [
    "Scheldt Forwarding <orders@scheldt-forwarding.example>"
   ],
   "cc": [],
-  "subject": "Pick-up request 26-87277",
-  "received_at": "2026-12-01T07:27:08+01:00",
-  "text": "From: Élodie Simon <elodie.simon@ardoois-aciers.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-01T07:27:08+01:00\nSubject: Pick-up request 26-87277\n\nDear transport team,\n\nPlease arrange the following transport for us:\n\nLoading: Kortrijk\nPick-up date: 01-12-26\nPick-up from: 7:30\nLoading reference: PK29781952\nUnloading place: Demermere Retail DC BV, Antwerp\nUnloading date: 1 December 2026\nDelivery ref.: 80826179\nGross weight: 12 tons\nOrder no.: 26-87277\n\nOur file: WH-26-66562\nQuotation AWB 923-17331159\n\nPlease confirm.\n\nKind regards,\nÉlodie Simon\nCustomer Service\nArdoois Aciers SAS\n121 Rue de l'Artisanat\n69120 Lyon\nFrance\nTel. +33 4 72 96 37\n\nThis e-mail and any attachments are confidential and intended only for the addressee. If you have received it by mistake, please inform the sender and delete it.",
-  "attachments": []
+  "subject": "Planning week 50",
+  "received_at": "2026-12-04T09:43:53+01:00",
+  "text": "From: Katrien Van Damme <katrien.vandamme@mermere.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-04T09:43:53+01:00\nSubject: Planning week 50\n\nGoedemorgen,\n\nIn bijlage onze laadplanning voor week 50.\n\nLaat ons weten als iets niet lukt.\n\nMet vriendelijke groeten,\nKatrien Van Damme\nSupply chain manager\nMermere Retail BV\nLogistiekweg 6\n2060 Antwerpen\nT +32 3 681 77 49\nFax +32 3 740 13 18\nBTW BE 0441.025.550\n\n=== Attachment: laadplanning_50.xlsx ===\n--- sheet Laadplanning week 50 ---\nOphaaldatum,Ophaaladres,Losadres,Losdatum,Ophaalnummer,Leveringsbon,Omschrijving,LDM\n2026-12-08 00:00:00,\"Mermere Retail, Logistiekweg 6, 2060 Antwerpen\",Kortrijk,2026-12-08 00:00:00,PK47994906,80154765,GARDEN FURNITURE,\"13,6 LDM\"\n2026-12-11 00:00:00,\"Rupelhout Opslag DC Antwerpen, Oostkaai 182, 2030 Antwerpen\",Schelbrug,2026-12-14 00:00:00,PK67005172,80876946,GARDEN FURNITURE,\"13,6 LDM\"",
+  "attachments": [
+   {
+    "n": 0,
+    "filename": "laadplanning_50.xlsx",
+    "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "size": 5192,
+    "to_model": false
+   }
+  ]
  },
  "fields": [
   {
@@ -44,30 +58,30 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "ARDOOSTELYS01",
-   "model_value": "ARDOOSTELYS01",
+   "value": "MERMERETANR01",
+   "model_value": "MERMERETANR01",
    "source": "directory",
-   "quote": "ardoois-aciers.example",
+   "quote": "Mermere Retail BV",
    "quote_span": [
-    33,
-    55
+    336,
+    353
    ],
    "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "ARDOOSTELYS01",
-    "name": "Ardoois Aciers SAS",
-    "email_domain": "ardoois-aciers.example",
-    "street": "121 Rue de l'Artisanat",
-    "postcode": "69120",
-    "city": "Lyon",
-    "country": "FR"
+    "code": "MERMERETANR01",
+    "name": "Mermere Retail BV",
+    "email_domain": "mermere.example",
+    "street": "Logistiekweg 6",
+    "postcode": "2060",
+    "city": "Antwerpen",
+    "country": "BE"
    },
    "habit": [
     {
-     "value": "ARDOOSTELYS01",
+     "value": "MERMERETANR01",
      "count": 20
     }
    ]
@@ -85,32 +99,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "ARDOOSTELYS01",
-   "model_value": "ARDOOSTELYS01",
+   "value": "MERMERETANR01",
+   "model_value": "MERMERETANR01",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF417036",
-    "SF416399",
-    "SF412025",
-    "SF408831"
+    "SF419320",
+    "SF419077",
+    "SF418697"
    ],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "ARDOOSTELYS01",
-    "name": "Ardoois Aciers SAS",
-    "email_domain": "ardoois-aciers.example",
-    "street": "121 Rue de l'Artisanat",
-    "postcode": "69120",
-    "city": "Lyon",
-    "country": "FR"
+    "code": "MERMERETANR01",
+    "name": "Mermere Retail BV",
+    "email_domain": "mermere.example",
+    "street": "Logistiekweg 6",
+    "postcode": "2060",
+    "city": "Antwerpen",
+    "country": "BE"
    },
    "habit": [
     {
-     "value": "ARDOOSTELYS01",
+     "value": "MERMERETANR01",
      "count": 20
     }
    ]
@@ -128,30 +141,33 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "26-87277",
-   "model_value": "26-87277",
-   "source": "mail",
-   "quote": "26-87277",
-   "quote_span": [
-    173,
-    181
-   ],
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
    "past_orders": [],
-   "note": "",
-   "flags": [],
+   "note": "The mail gives no customer order/PO number; it prints only Ophaalnummer PK47994906 and Leveringsbon 80154765.",
+   "flags": [
+    {
+     "code": "required_empty",
+     "message": "A mandatory field is empty.",
+     "level": "warn"
+    }
+   ],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "26-87277",
+     "value": "2026508367",
      "count": 1
     },
     {
-     "value": "26-55121",
+     "value": "2026452534",
      "count": 1
     },
     {
-     "value": "26-80607",
+     "value": "2026417839",
      "count": 1
     }
    ]
@@ -169,16 +185,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "GNT",
-   "model_value": "GNT",
+   "value": "ANR",
+   "model_value": "ANR",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF417036",
-    "SF416399",
-    "SF412025",
-    "SF408831"
+    "SF419320",
+    "SF419077",
+    "SF418697"
    ],
    "note": "",
    "flags": [],
@@ -186,7 +201,7 @@
    "master": null,
    "habit": [
     {
-     "value": "GNT",
+     "value": "ANR",
      "count": 20
     }
    ]
@@ -210,10 +225,9 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF417036",
-    "SF416399",
-    "SF412025",
-    "SF408831"
+    "SF419320",
+    "SF419077",
+    "SF418697"
    ],
    "note": "",
    "flags": [],
@@ -221,16 +235,16 @@
    "master": null,
    "habit": [
     {
-     "value": "IMP",
-     "count": 13
+     "value": "EXP",
+     "count": 10
     },
     {
      "value": "DOM",
-     "count": 3
+     "count": 9
     },
     {
-     "value": "XTR",
-     "count": 3
+     "value": "IMP",
+     "count": 1
     }
    ]
   },
@@ -256,10 +270,9 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF417036",
-    "SF416399",
-    "SF412025",
-    "SF408831"
+    "SF419320",
+    "SF419077",
+    "SF418697"
    ],
    "note": "",
    "flags": [],
@@ -294,16 +307,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "13.6 TAUTLINER",
-   "model_value": "13.6 TAUTLINER",
+   "value": "45FT BOX",
+   "model_value": "45FT BOX",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF417036",
-    "SF416399",
-    "SF412025",
-    "SF408831"
+    "SF419320",
+    "SF419077",
+    "SF418697"
    ],
    "note": "",
    "flags": [],
@@ -311,8 +323,12 @@
    "master": null,
    "habit": [
     {
+     "value": "45FT BOX",
+     "count": 19
+    },
+    {
      "value": "13.6 TAUTLINER",
-     "count": 20
+     "count": 1
     }
    ]
   },
@@ -329,40 +345,38 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "BEKRT008",
-   "model_value": "BEKRT008",
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF417036",
-    "SF416399",
-    "SF412025",
-    "SF408831"
+   "value": "BEANR066",
+   "model_value": "BEANR066",
+   "source": "directory",
+   "quote": "Mermere Retail, Logistiekweg 6, 2060 Antwerpen",
+   "quote_span": [
+    625,
+    671
    ],
+   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "BEKRT008",
-    "name": "Wesmere Bouwcenter BV",
-    "street": "Oostkaai 98",
-    "postcode": "8500",
-    "city": "Kortrijk",
+    "code": "BEANR066",
+    "name": "Mermere Retail",
+    "street": "Logistiekweg 6",
+    "postcode": "2060",
+    "city": "Antwerpen",
     "country": "BE",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "FRLYS034",
-     "count": 16
+     "value": "BEANR066",
+     "count": 15
     },
     {
-     "value": "BEKRT008",
-     "count": 3
+     "value": "BEANR007",
+     "count": 4
     },
     {
-     "value": "BEANR025",
+     "value": "ITVRN006",
      "count": 1
     }
    ]
@@ -380,13 +394,13 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-01",
-   "model_value": "2026-12-01",
+   "value": "2026-12-08",
+   "model_value": "2026-12-08",
    "source": "mail",
-   "quote": "01-12-26",
+   "quote": "2026-12-08",
    "quote_span": [
-    285,
-    293
+    604,
+    614
    ],
    "past_orders": [],
    "note": "",
@@ -395,16 +409,16 @@
    "master": null,
    "habit": [
     {
-     "value": "2026-10-16",
+     "value": "2026-11-27",
      "count": 2
     },
     {
-     "value": "2026-09-30",
+     "value": "2026-07-06",
      "count": 2
     },
     {
-     "value": "2026-09-09",
-     "count": 2
+     "value": "2026-11-24",
+     "count": 1
     }
    ]
   },
@@ -421,30 +435,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "07:30",
-   "model_value": "07:30",
-   "source": "mail",
-   "quote": "7:30",
-   "quote_span": [
-    308,
-    312
+   "value": "07:00",
+   "model_value": "07:00",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419320",
+    "SF419077",
+    "SF417695"
    ],
-   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "07:30",
-     "count": 2
+     "value": "07:00",
+     "count": 13
     },
     {
-     "value": "12:00",
+     "value": "06:00",
      "count": 1
     },
     {
-     "value": "11:00",
+     "value": "09:30",
      "count": 1
     }
    ]
@@ -462,13 +477,13 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "PK29781952",
-   "model_value": "PK29781952",
+   "value": "PK47994906",
+   "model_value": "PK47994906",
    "source": "mail",
-   "quote": "PK29781952",
+   "quote": "PK47994906",
    "quote_span": [
-    332,
-    342
+    702,
+    712
    ],
    "past_orders": [],
    "note": "",
@@ -477,15 +492,15 @@
    "master": null,
    "habit": [
     {
-     "value": "PK29781952",
+     "value": "PK58868762",
      "count": 1
     },
     {
-     "value": "PK04448148",
+     "value": "PK83910897",
      "count": 1
     },
     {
-     "value": "PK00741502",
+     "value": "PK60995274",
      "count": 1
     }
    ]
@@ -503,38 +518,39 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "BEANR016",
-   "model_value": "BEANR016",
-   "source": "directory",
-   "quote": "Demermere Retail DC BV",
-   "quote_span": [
-    360,
-    382
+   "value": "BEKRT004",
+   "model_value": "BEKRT004",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419320",
+    "SF419077",
+    "SF417695"
    ],
-   "past_orders": [],
-   "note": "",
+   "note": "Kortrijk has several sites; this customer's recent Kortrijk garden-furniture orders use BEKRT004.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "BEANR016",
-    "name": "Demermere Retail DC BV",
-    "street": "Ambachtsweg 180",
-    "postcode": "2030",
-    "city": "Antwerpen",
+    "code": "BEKRT004",
+    "name": "Korthove Retail DC",
+    "street": "Westkaai 106",
+    "postcode": "8500",
+    "city": "Kortrijk",
     "country": "BE",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "BEANR016",
-     "count": 6
+     "value": "BEKRT004",
+     "count": 9
     },
     {
-     "value": "BEZEE017",
+     "value": "NLRTM020",
      "count": 3
     },
     {
-     "value": "BEBER001",
+     "value": "ITVRN007",
      "count": 2
     }
    ]
@@ -552,13 +568,13 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-01",
-   "model_value": "2026-12-01",
+   "value": "2026-12-08",
+   "model_value": "2026-12-08",
    "source": "mail",
-   "quote": "1 December 2026",
+   "quote": "2026-12-08",
    "quote_span": [
-    408,
-    423
+    604,
+    614
    ],
    "past_orders": [],
    "note": "",
@@ -567,16 +583,16 @@
    "master": null,
    "habit": [
     {
-     "value": "2026-10-19",
-     "count": 2
+     "value": "2026-11-27",
+     "count": 1
     },
     {
-     "value": "2026-10-01",
-     "count": 2
+     "value": "2026-11-24",
+     "count": 1
     },
     {
-     "value": "2026-09-10",
-     "count": 2
+     "value": "2026-11-30",
+     "count": 1
     }
    ]
   },
@@ -593,16 +609,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "09:00",
-   "model_value": "09:00",
+   "value": "07:00",
+   "model_value": "07:00",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF417036",
-    "SF416399",
-    "SF412025",
-    "SF408831"
+    "SF419320",
+    "SF419077",
+    "SF417695"
    ],
    "note": "",
    "flags": [],
@@ -610,16 +625,16 @@
    "master": null,
    "habit": [
     {
-     "value": "08:00",
+     "value": "07:00",
      "count": 8
     },
     {
-     "value": "09:00",
-     "count": 7
+     "value": "08:00",
+     "count": 4
     },
     {
-     "value": "07:00",
-     "count": 1
+     "value": "06:30",
+     "count": 2
     }
    ]
   },
@@ -636,13 +651,13 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "80826179",
-   "model_value": "80826179",
+   "value": "80154765",
+   "model_value": "80154765",
    "source": "mail",
-   "quote": "80826179",
+   "quote": "80154765",
    "quote_span": [
-    439,
-    447
+    713,
+    721
    ],
    "past_orders": [],
    "note": "",
@@ -651,15 +666,15 @@
    "master": null,
    "habit": [
     {
-     "value": "80826179",
+     "value": "80302197",
      "count": 1
     },
     {
-     "value": "80275523",
+     "value": "80551226",
      "count": 1
     },
     {
-     "value": "80380117",
+     "value": "80029878",
      "count": 1
     }
    ]
@@ -671,22 +686,21 @@
    "group": "Goods",
    "required": true,
    "origin": "either",
-   "hint": "The goods, in the desk's own words for them.",
+   "hint": "The desk's own name for these goods, as this customer's past orders on the same lane write it, the newest name when it changed. A general word in the mail names the kind of goods, not the desk's name for them.",
    "values": [],
    "table": null,
    "min": null,
    "max": null,
    "max_length": 100,
-   "value": "STEEL SHEETS 2MM",
-   "model_value": "STEEL SHEETS 2MM",
+   "value": "GARDEN FURNITURE",
+   "model_value": "GARDEN FURNITURE",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF417036",
-    "SF416399",
-    "SF412025",
-    "SF408831"
+    "SF419320",
+    "SF419077",
+    "SF417695"
    ],
    "note": "",
    "flags": [],
@@ -694,7 +708,7 @@
    "master": null,
    "habit": [
     {
-     "value": "STEEL SHEETS 2MM",
+     "value": "GARDEN FURNITURE",
      "count": 20
     }
    ]
@@ -721,16 +735,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "STEEL",
-   "model_value": "STEEL",
+   "value": "RETAIL",
+   "model_value": "RETAIL",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF417036",
-    "SF416399",
-    "SF412025",
-    "SF408831"
+    "SF419320",
+    "SF419077",
+    "SF417695"
    ],
    "note": "",
    "flags": [],
@@ -738,7 +751,7 @@
    "master": null,
    "habit": [
     {
-     "value": "STEEL",
+     "value": "RETAIL",
      "count": 20
     }
    ]
@@ -773,10 +786,9 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF417036",
-    "SF416399",
-    "SF412025",
-    "SF408831"
+    "SF419320",
+    "SF419077",
+    "SF417695"
    ],
    "note": "",
    "flags": [],
@@ -802,15 +814,15 @@
    "min": 1.0,
    "max": 999.0,
    "max_length": null,
-   "value": 6,
-   "model_value": 6,
+   "value": 33,
+   "model_value": 33,
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF409300",
-    "SF412281",
-    "SF413211"
+    "SF419320",
+    "SF419077",
+    "SF417695"
    ],
    "note": "",
    "flags": [],
@@ -818,15 +830,15 @@
    "master": null,
    "habit": [
     {
-     "value": "12",
-     "count": 11
+     "value": "33",
+     "count": 13
     },
     {
-     "value": "6",
-     "count": 2
+     "value": "30",
+     "count": 3
     },
     {
-     "value": "9",
+     "value": "31",
      "count": 2
     }
    ]
@@ -844,30 +856,31 @@
    "min": 1.0,
    "max": 40000.0,
    "max_length": null,
-   "value": 12000,
-   "model_value": 12000,
-   "source": "mail",
-   "quote": "12 tons",
-   "quote_span": [
-    462,
-    469
+   "value": 8000,
+   "model_value": 8000,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419320",
+    "SF419077",
+    "SF417695"
    ],
-   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "24000",
-     "count": 6
+     "value": "8000",
+     "count": 5
     },
     {
-     "value": "22000",
-     "count": 3
+     "value": "7000",
+     "count": 4
     },
     {
-     "value": "12000",
+     "value": "6360",
      "count": 2
     }
    ]
@@ -887,15 +900,13 @@
    "max_length": null,
    "value": 13.6,
    "model_value": 13.6,
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF417036",
-    "SF416399",
-    "SF412025",
-    "SF408831"
+   "source": "mail",
+   "quote": "13,6",
+   "quote_span": [
+    740,
+    744
    ],
+   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
@@ -909,196 +920,122 @@
   }
  ],
  "evidence": {
-  "SF408831": {
-   "order_no": "SF408831",
-   "order_date": "2026-05-20",
-   "customer_code": "ARDOOSTELYS01",
-   "invoice_party_code": "ARDOOSTELYS01",
-   "customer_reference": null,
-   "office_code": "GNT",
+  "SF417695": {
+   "order_no": "SF417695",
+   "order_date": "2026-10-29",
+   "customer_code": "MERMERETANR01",
+   "invoice_party_code": "MERMERETANR01",
+   "customer_reference": "2026326638",
+   "office_code": "ANR",
    "department_code": "DOM",
    "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "BEKRT008",
-   "load_date": "2026-05-21",
-   "load_time": "08:30",
-   "load_reference": "PK91400705",
-   "unload_site_code": "BEANR016",
-   "unload_date": "2026-05-21",
-   "unload_time": "09:00",
-   "unload_reference": "80705851",
-   "goods_description": "STEEL SHEETS 2MM",
-   "product_group": "STEEL",
+   "equipment_type": "45FT BOX",
+   "load_site_code": "BEANR066",
+   "load_date": "2026-10-30",
+   "load_time": "07:00",
+   "load_reference": "PK31410131",
+   "unload_site_code": "BEKRT004",
+   "unload_date": "2026-10-30",
+   "unload_time": "07:00",
+   "unload_reference": "80436505",
+   "goods_description": "GARDEN FURNITURE",
+   "product_group": "RETAIL",
    "package_type": "PLT",
-   "package_count": 12,
-   "gross_weight_kg": 24000,
+   "package_count": 33,
+   "gross_weight_kg": 8290,
    "loading_meters": 13.6
   },
-  "SF409300": {
-   "order_no": "SF409300",
-   "order_date": "2026-05-28",
-   "customer_code": "ARDOOSTELYS01",
-   "invoice_party_code": "ARDOOSTELYS01",
-   "customer_reference": "26-49030",
-   "office_code": "GNT",
-   "department_code": "IMP",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRLYS034",
-   "load_date": "2026-05-29",
-   "load_time": "08:30",
-   "load_reference": "26-49030",
-   "unload_site_code": "BEBRU015",
-   "unload_date": "2026-06-01",
-   "unload_time": "09:30",
-   "unload_reference": "80252396",
-   "goods_description": "STEEL SHEETS 2MM",
-   "product_group": "STEEL",
-   "package_type": "PLT",
-   "package_count": 6,
-   "gross_weight_kg": 12000,
-   "loading_meters": 13.6
-  },
-  "SF412025": {
-   "order_no": "SF412025",
-   "order_date": "2026-07-15",
-   "customer_code": "ARDOOSTELYS01",
-   "invoice_party_code": "ARDOOSTELYS01",
-   "customer_reference": "26-28645",
-   "office_code": "GNT",
+  "SF418697": {
+   "order_no": "SF418697",
+   "order_date": "2026-11-16",
+   "customer_code": "MERMERETANR01",
+   "invoice_party_code": "MERMERETANR01",
+   "customer_reference": "2026580697",
+   "office_code": "ANR",
    "department_code": "DOM",
    "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "BEKRT008",
-   "load_date": "2026-07-16",
-   "load_time": null,
-   "load_reference": "PK45529494",
-   "unload_site_code": "BEANR016",
-   "unload_date": "2026-07-16",
-   "unload_time": "09:00",
-   "unload_reference": "80774286",
-   "goods_description": "STEEL SHEETS 2MM",
-   "product_group": "STEEL",
+   "equipment_type": "45FT BOX",
+   "load_site_code": "BEANR066",
+   "load_date": "2026-11-20",
+   "load_time": "06:00",
+   "load_reference": "PK99165238",
+   "unload_site_code": "BEKRT004",
+   "unload_date": "2026-11-20",
+   "unload_time": "08:00",
+   "unload_reference": "80031919",
+   "goods_description": "GARDEN FURNITURE",
+   "product_group": "RETAIL",
    "package_type": "PLT",
-   "package_count": 12,
-   "gross_weight_kg": 24000,
+   "package_count": 31,
+   "gross_weight_kg": 7520,
    "loading_meters": 13.6
   },
-  "SF412281": {
-   "order_no": "SF412281",
-   "order_date": "2026-07-20",
-   "customer_code": "ARDOOSTELYS01",
-   "invoice_party_code": "ARDOOSTELYS01",
-   "customer_reference": "26-16238",
-   "office_code": "GNT",
-   "department_code": "IMP",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRLYS034",
-   "load_date": "2026-08-03",
-   "load_time": "11:00",
-   "load_reference": "PK44612760",
-   "unload_site_code": "BELGG019",
-   "unload_date": "2026-08-04",
-   "unload_time": "06:00",
-   "unload_reference": null,
-   "goods_description": "STEEL SHEETS 2MM",
-   "product_group": "STEEL",
-   "package_type": "PLT",
-   "package_count": 6,
-   "gross_weight_kg": 12000,
-   "loading_meters": 13.6
-  },
-  "SF413211": {
-   "order_no": "SF413211",
-   "order_date": "2026-08-04",
-   "customer_code": "ARDOOSTELYS01",
-   "invoice_party_code": "ARDOOSTELYS01",
-   "customer_reference": "26-86390",
-   "office_code": "GNT",
-   "department_code": "IMP",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRLYS034",
-   "load_date": "2026-08-05",
-   "load_time": null,
-   "load_reference": "PK65448538",
-   "unload_site_code": "BEANR041",
-   "unload_date": "2026-08-06",
-   "unload_time": "06:30",
-   "unload_reference": null,
-   "goods_description": "STEEL SHEETS 2MM",
-   "product_group": "STEEL",
-   "package_type": "PLT",
-   "package_count": 6,
-   "gross_weight_kg": 12000,
-   "loading_meters": 13.6
-  },
-  "SF416399": {
-   "order_no": "SF416399",
-   "order_date": "2026-10-07",
-   "customer_code": "ARDOOSTELYS01",
-   "invoice_party_code": "ARDOOSTELYS01",
-   "customer_reference": "26-81452",
-   "office_code": "GNT",
+  "SF419077": {
+   "order_no": "SF419077",
+   "order_date": "2026-11-23",
+   "customer_code": "MERMERETANR01",
+   "invoice_party_code": "MERMERETANR01",
+   "customer_reference": "2026452534",
+   "office_code": "ANR",
    "department_code": "DOM",
    "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "BEKRT008",
-   "load_date": "2026-10-08",
-   "load_time": "11:00",
-   "load_reference": "PK38100626",
-   "unload_site_code": "BEANR016",
-   "unload_date": "2026-10-08",
-   "unload_time": "09:00",
-   "unload_reference": "80362762",
-   "goods_description": "STEEL SHEETS 2MM",
-   "product_group": "STEEL",
+   "equipment_type": "45FT BOX",
+   "load_site_code": "BEANR066",
+   "load_date": "2026-11-24",
+   "load_time": "07:00",
+   "load_reference": "PK83910897",
+   "unload_site_code": "BEKRT004",
+   "unload_date": "2026-11-24",
+   "unload_time": "07:00",
+   "unload_reference": "80551226",
+   "goods_description": "GARDEN FURNITURE",
+   "product_group": "RETAIL",
    "package_type": "PLT",
-   "package_count": 12,
-   "gross_weight_kg": 24000,
+   "package_count": 33,
+   "gross_weight_kg": 8000,
    "loading_meters": 13.6
   },
-  "SF417036": {
-   "order_no": "SF417036",
-   "order_date": "2026-10-19",
-   "customer_code": "ARDOOSTELYS01",
-   "invoice_party_code": "ARDOOSTELYS01",
-   "customer_reference": null,
-   "office_code": "GNT",
+  "SF419320": {
+   "order_no": "SF419320",
+   "order_date": "2026-11-26",
+   "customer_code": "MERMERETANR01",
+   "invoice_party_code": "MERMERETANR01",
+   "customer_reference": "2026508367",
+   "office_code": "ANR",
    "department_code": "DOM",
    "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "BEKRT008",
-   "load_date": "2026-10-20",
-   "load_time": null,
-   "load_reference": null,
-   "unload_site_code": "BEANR016",
-   "unload_date": "2026-10-20",
-   "unload_time": "09:00",
-   "unload_reference": "80396479",
-   "goods_description": "STEEL SHEETS 2MM",
-   "product_group": "STEEL",
+   "equipment_type": "45FT BOX",
+   "load_site_code": "BEANR066",
+   "load_date": "2026-11-27",
+   "load_time": "07:00",
+   "load_reference": "PK58868762",
+   "unload_site_code": "BEKRT004",
+   "unload_date": "2026-11-27",
+   "unload_time": "07:00",
+   "unload_reference": "80302197",
+   "goods_description": "GARDEN FURNITURE",
+   "product_group": "RETAIL",
    "package_type": "PLT",
-   "package_count": 12,
-   "gross_weight_kg": 24000,
+   "package_count": 33,
+   "gross_weight_kg": 8000,
    "loading_meters": 13.6
   }
  },
  "usage": {
-  "prompt_tokens": 2094093,
-  "cached_tokens": 0,
-  "completion_tokens": 6825,
-  "reasoning_tokens": 5550,
-  "latency_ms": 271258,
-  "latency_s": 271.3,
-  "cost_usd": 0.212822,
+  "prompt_tokens": 30684,
+  "cached_tokens": 12928,
+  "completion_tokens": 12962,
+  "reasoning_tokens": 10557,
+  "latency_ms": 108785,
+  "latency_s": 108.8,
+  "cost_usd": 0.008386,
   "attempts": 1,
   "model": "subq-savant-1.4",
   "effort": "low",
-  "cache_key": "cd-d6c7ace792f75eee11441ec1839fa26b",
+  "cache_key": "cd-7452c32cd14f8c30aa0734f8d7f46613",
   "replayed": true,
-  "shared_by": 1
+  "shared_by": 2,
+  "history_rows": 322
  },
  "outputs": [
   "json",
@@ -1106,29 +1043,11 @@
   "tms-xml",
   "iftmin"
  ],
- "started_at": "2026-12-12T20:18:38.403120Z",
- "approved_at": "2026-12-12T20:18:41.215551Z",
+ "started_at": "2026-12-14T10:13:39.613922Z",
+ "approved_at": null,
  "rerun_note": null,
- "triage": {
-  "decision": "order",
-  "category": "transport_order",
-  "confidence": 0.9985877374807993,
-  "order_probability": 0.999083958537085,
-  "reason": "Asks the forwarder to transport goods: a new order, a booking or a transport order, also when the details are in an attachment.",
-  "model": "subq-snap-1.3",
-  "latency_ms": 648
- },
- "deliveries": [
-  {
-   "connector": "outbox",
-   "ok": true,
-   "detail": "wrote 4 file(s)",
-   "paths": [
-    "data\\outbox\\CD-1002.json",
-    "data\\outbox\\CD-1002.csv",
-    "data\\outbox\\CD-1002.xml",
-    "data\\outbox\\CD-1002.edi"
-   ]
-  }
- ]
+ "triage": null,
+ "deliveries": [],
+ "rule_alert": null,
+ "rulebook_id": 1
 }

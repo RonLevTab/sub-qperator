@@ -4,146 +4,137 @@
     "name": "road-freight",
     "version": 1
   },
-  "created_at": "2026-12-12T20:18:41+00:00",
+  "created_at": "2026-12-14T10:13:50+00:00",
   "values": {
-    "customer_code": "LUANTCHEMIL01",
-    "invoice_party_code": "LUANTCHEMIL01",
-    "customer_reference": "ORD-25386",
-    "office_code": "ANR",
-    "department_code": "XTR",
+    "customer_code": "FONIGAGRRHE01",
+    "invoice_party_code": "FONIGAGRRHE02",
+    "customer_reference": "B2026-7090",
+    "office_code": "GNT",
+    "department_code": "IMP",
     "load_indicator": "FTL",
     "equipment_type": "13.6 TAUTLINER",
-    "load_site_code": "ITMIL029",
-    "load_date": "2026-12-11",
+    "load_site_code": "FRRHE007",
+    "load_date": "2026-12-15",
     "load_time": "13:00",
-    "load_reference": "ORD-25386",
-    "unload_site_code": "PLWRO008",
+    "load_reference": "FON-B2026-7090",
+    "unload_site_code": "BEANR056",
     "unload_date": null,
-    "unload_time": null,
-    "unload_reference": null,
-    "goods_description": "PVC COMPOUND K67",
-    "product_group": "CHEMICALS",
+    "unload_time": "06:00",
+    "unload_reference": "B2026-7090",
+    "goods_description": "NPK FERTILIZER 15-15-15",
+    "product_group": "AGRI",
     "package_type": "BIGBAG",
-    "package_count": 20,
-    "gross_weight_kg": 20000,
+    "package_count": 24,
+    "gross_weight_kg": 24000,
     "loading_meters": 13.6
   },
   "master": {
     "customer_code": {
-      "name": "Luanti Chimica S.p.A.",
-      "street": "Via dell'Industria 218",
-      "postcode": "20151",
-      "city": "Milano",
-      "country": "IT"
+      "name": "Fonignac Engrais SAS",
+      "street": "44 Rue de l'Industrie",
+      "postcode": "51100",
+      "city": "Reims",
+      "country": "FR"
     },
     "invoice_party_code": {
-      "name": "Luanti Chimica S.p.A.",
-      "street": "Via dell'Industria 218",
-      "postcode": "20151",
-      "city": "Milano",
-      "country": "IT"
+      "name": "Fonignac Holding SAS",
+      "street": "12 Boulevard de la Paix",
+      "postcode": "51100",
+      "city": "Reims",
+      "country": "FR"
     },
     "load_site_code": {
-      "name": "Luanti Chimica Stabilimento 1",
-      "street": "Via dell'Industria 218",
-      "postcode": "20151",
-      "city": "Milano",
-      "country": "IT"
+      "name": "Fonignac Engrais",
+      "street": "44 Rue de l'Industrie",
+      "postcode": "51100",
+      "city": "Reims",
+      "country": "FR"
     },
     "unload_site_code": {
-      "name": "Wispol Centrum Logistyczne",
-      "street": "ul. Kolejowa 201",
-      "postcode": "54-614",
-      "city": "Wrocław",
-      "country": "PL"
+      "name": "Verrode Groothandel",
+      "street": "Logistiekweg 38",
+      "postcode": "2018",
+      "city": "Antwerpen",
+      "country": "BE"
     }
   },
   "provenance": {
     "customer_code": {
-      "source": "directory",
-      "quote": "luanti-chimica.example",
+      "source": "mail",
+      "quote": "Fonignac Engrais SAS",
       "past_orders": []
     },
     "invoice_party_code": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
-      ]
+      "source": "notice",
+      "quote": "adresser toutes les factures de transport à partir du 1er décembre 2026 à : Fonignac Holding SAS, 12 Boulevard de la Paix, 51100 Reims",
+      "past_orders": []
     },
     "customer_reference": {
       "source": "mail",
-      "quote": "ORD-25386",
+      "quote": "N° de commande: B2026-7090",
       "past_orders": []
     },
     "office_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
+        "SF419063",
+        "SF419062"
       ]
     },
     "department_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558"
+        "SF419063",
+        "SF419062"
       ]
     },
     "load_indicator": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
+        "SF419063",
+        "SF419062"
       ]
     },
     "equipment_type": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
+        "SF419063",
+        "SF419062"
       ]
     },
     "load_site_code": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
-      ]
+      "source": "directory",
+      "quote": "notre site de Reims",
+      "past_orders": []
     },
     "load_date": {
       "source": "mail",
-      "quote": "2026-12-11",
+      "quote": "Date d'enlèvement: 15/12",
       "past_orders": []
     },
     "load_time": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
+        "SF413105",
+        "SF414488"
       ]
     },
     "load_reference": {
-      "source": "mail",
-      "quote": "ORD-25386",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419063",
+        "SF418973"
+      ]
     },
     "unload_site_code": {
       "source": "directory",
-      "quote": "ul. Kolejowa 201, 54-614 Wrocław",
+      "quote": "Verrode Groothandel, Logistiekweg 38, 2018 Antwerpen",
       "past_orders": []
     },
     "unload_date": {
@@ -152,74 +143,75 @@
       "past_orders": []
     },
     "unload_time": {
-      "source": "empty",
+      "source": "history",
       "quote": "",
-      "past_orders": []
+      "past_orders": [
+        "SF413105",
+        "SF412561",
+        "SF412842"
+      ]
     },
     "unload_reference": {
-      "source": "empty",
+      "source": "history",
       "quote": "",
-      "past_orders": []
+      "past_orders": [
+        "SF419063",
+        "SF418973"
+      ]
     },
     "goods_description": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
+        "SF419063",
+        "SF419062"
       ]
     },
     "product_group": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
+        "SF419063",
+        "SF419062"
       ]
     },
     "package_type": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
+        "SF419063",
+        "SF419062"
       ]
     },
     "package_count": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417558",
-        "SF417482",
-        "SF417326"
+        "SF419063",
+        "SF419062"
       ]
     },
     "gross_weight_kg": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417558",
-        "SF417482",
-        "SF417326"
+        "SF419063",
+        "SF419062"
       ]
     },
     "loading_meters": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
+        "SF419063",
+        "SF419062"
       ]
     }
   },
   "mail": {
-    "sender": "Silvia Russo <silvia.russo@luanti-chimica.example>",
-    "subject": "Carichi settimana 50",
-    "received_at": "2026-12-03T09:32:03+01:00",
-    "message_id": "<5d5d1f77e635315b4b6b@luanti-chimica.example>"
+    "sender": "Camille Dubois <camille.dubois@fonignac.example>",
+    "subject": "Planning transport semaine 51",
+    "received_at": "2026-12-08T11:44:00+01:00",
+    "message_id": "<d8d7ea2f9cd1cf8919fa@fonignac.example>"
   }
 }

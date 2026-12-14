@@ -1,0 +1,1240 @@
+{
+ "id": 40,
+ "order_index": 4,
+ "order_count": 5,
+ "label": "Load 5 – PO 2026815329",
+ "mail_summary": "Halmere Food Group Ltd asks for 5 truckloads (week 50) from its Birmingham plant: 4 to Verery Entrepôts, Strasbourg and 1 to Werrawerth Distribution, Cologne.",
+ "siblings": [
+  {
+   "id": 12,
+   "order_index": 0,
+   "status": "review",
+   "label": "Load 1 – PO 2026980429"
+  },
+  {
+   "id": 37,
+   "order_index": 1,
+   "status": "review",
+   "label": "Load 2 – PO 2026858065"
+  },
+  {
+   "id": 38,
+   "order_index": 2,
+   "status": "review",
+   "label": "Load 3 – PO 2026103775"
+  },
+  {
+   "id": 39,
+   "order_index": 3,
+   "status": "review",
+   "label": "Load 4 – PO 2026609848"
+  },
+  {
+   "id": 40,
+   "order_index": 4,
+   "status": "review",
+   "label": "Load 5 – PO 2026815329"
+  }
+ ],
+ "status": "review",
+ "status_reason": null,
+ "order_no": null,
+ "summary": "Halmere Food Group Ltd asks for 5 truckloads (week 50) from its Birmingham plant: 4 to Verery Entrepôts, Strasbourg and 1 to Werrawerth Distribution, Cologne.",
+ "customer_name": "Halmere Food Group Ltd",
+ "error": null,
+ "mail": {
+  "id": "e56a905a664614ad",
+  "sender": "Helen Wilson <helen.wilson@halmere-food-group.example>",
+  "to": [
+   "Scheldt Forwarding <orders@scheldt-forwarding.example>"
+  ],
+  "cc": [],
+  "subject": "Pickups next week",
+  "received_at": "2026-12-10T11:27:09+01:00",
+  "text": "From: Helen Wilson <helen.wilson@halmere-food-group.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-10T11:27:09+01:00\nSubject: Pickups next week\n\nGood morning,\n\nOur pickups for week 50 are in the attachment.\n\nPlease confirm the trucks.\n\nRegards,\nHelen Wilson\nShipping Department\nHalmere Food Group Ltd\n188 Trade Street\nB6 7JU Birmingham\nUnited Kingdom\nPhone +44 121 496 0230\nwww.halmere-food-group.example",
+  "attachments": [
+   {
+    "n": 0,
+    "filename": "planning_50.pdf",
+    "content_type": "application/pdf",
+    "size": 4242,
+    "to_model": true
+   }
+  ]
+ },
+ "fields": [
+  {
+   "key": "customer_code",
+   "label": "Customer",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "either",
+   "hint": "The company the transport is for, as its code. Usually the sender's company; a warehouse, a carrier or a colleague may write on its behalf, and the history shows whose orders those are.",
+   "values": [],
+   "table": "customers",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "HALMEFOOBHX01",
+   "model_value": "HALMEFOOBHX01",
+   "source": "directory",
+   "quote": "Halmere Food Group Ltd",
+   "quote_span": [
+    313,
+    335
+   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "HALMEFOOBHX01",
+    "name": "Halmere Food Group Ltd",
+    "email_domain": "halmere-food-group.example",
+    "street": "188 Trade Street",
+    "postcode": "B6 7JU",
+    "city": "Birmingham",
+    "country": "GB"
+   },
+   "habit": [
+    {
+     "value": "HALMEFOOBHX01",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "invoice_party_code",
+   "label": "Invoice to",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "Who is invoiced. Usually the customer itself; some customers are invoiced to their group's head office.",
+   "values": [],
+   "table": "customers",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "HALMEFOOBHX01",
+   "model_value": "HALMEFOOBHX01",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418759",
+    "SF416522",
+    "SF416028",
+    "SF414972",
+    "SF413504"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": {
+    "code": "HALMEFOOBHX01",
+    "name": "Halmere Food Group Ltd",
+    "email_domain": "halmere-food-group.example",
+    "street": "188 Trade Street",
+    "postcode": "B6 7JU",
+    "city": "Birmingham",
+    "country": "GB"
+   },
+   "habit": [
+    {
+     "value": "HALMEFOOBHX01",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "customer_reference",
+   "label": "Customer reference",
+   "type": "reference",
+   "group": "Order",
+   "required": true,
+   "origin": "mail",
+   "hint": "The customer's own order or PO number for this transport, as the mail prints it.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": "2026815329",
+   "model_value": "2026815329",
+   "source": "mail",
+   "quote": "2026815329",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read planning_50.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "2026926929",
+     "count": 1
+    },
+    {
+     "value": "2026156067",
+     "count": 1
+    },
+    {
+     "value": "2026309486",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "office_code",
+   "label": "Office",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "The branch that handles this customer.",
+   "values": [],
+   "table": "offices",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "GNT",
+   "model_value": "GNT",
+   "source": "notice",
+   "quote": "Customers based in the United Kingdom: Gent handles all their orders from 1 December 2026.",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "Notice N23, 2026-11-17, Scheldt Forwarding Operations (operations@scheldt-forwarding.example); replaces ANR from 2026-12-01, load day 2026-12-16.",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "ANR",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "department_code",
+   "label": "Department",
+   "type": "code",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "The department that handles this movement.",
+   "values": [],
+   "table": "departments",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "XTR",
+   "model_value": "XTR",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF416522",
+    "SF414972",
+    "SF410415",
+    "SF409334",
+    "SF403111"
+   ],
+   "note": "cross-trade GB to France",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "IMP",
+     "count": 7
+    },
+    {
+     "value": "XTR",
+     "count": 7
+    },
+    {
+     "value": "EXP",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "key": "load_indicator",
+   "label": "FTL / LTL",
+   "type": "enum",
+   "group": "Order",
+   "required": true,
+   "origin": "habit",
+   "hint": "Full or part load.",
+   "values": [
+    "FTL",
+    "LTL"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "FTL",
+   "model_value": "FTL",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF416522",
+    "SF414972",
+    "SF410415",
+    "SF409334",
+    "SF403111"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "FTL",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "equipment_type",
+   "label": "Equipment",
+   "type": "enum",
+   "group": "Order",
+   "required": true,
+   "origin": "either",
+   "hint": "The truck or trailer type the desk books.",
+   "values": [
+    "13.6 TAUTLINER",
+    "13.6 MEGA",
+    "13.6 REEFER",
+    "45FT BOX",
+    "COIL TRAILER",
+    "WALKING FLOOR",
+    "BULK TIPPER",
+    "7.7 BOX"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "13.6 TAUTLINER",
+   "model_value": "13.6 TAUTLINER",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418759",
+    "SF416522",
+    "SF414972",
+    "SF413504",
+    "SF411120"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "13.6 TAUTLINER",
+     "count": 15
+    },
+    {
+     "value": "45FT BOX",
+     "count": 4
+    },
+    {
+     "value": "13.6 REEFER",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "load_site_code",
+   "label": "Load site",
+   "type": "code",
+   "group": "Load",
+   "required": true,
+   "origin": "either",
+   "hint": "Where the truck loads, as its site code.",
+   "values": [],
+   "table": "sites",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "GBBHX019",
+   "model_value": "GBBHX019",
+   "source": "directory",
+   "quote": "HFG",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "HFG is Halmere Food Group, 188 Trade Street, B6 7JU Birmingham",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read planning_50.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": {
+    "code": "GBBHX019",
+    "name": "Halmere Food Group",
+    "street": "188 Trade Street",
+    "postcode": "B6 7JU",
+    "city": "Birmingham",
+    "country": "GB",
+    "active": "Y"
+   },
+   "habit": [
+    {
+     "value": "GBBHX019",
+     "count": 14
+    },
+    {
+     "value": "BEGNK015",
+     "count": 4
+    },
+    {
+     "value": "BEMEC003",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "load_date",
+   "label": "Load date",
+   "type": "date",
+   "group": "Load",
+   "required": true,
+   "origin": "mail",
+   "hint": "The day of loading the mail gives.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "2026-12-16",
+   "model_value": "2026-12-16",
+   "source": "mail",
+   "quote": "16 December 2026",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read planning_50.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "2026-11-18",
+     "count": 1
+    },
+    {
+     "value": "2026-10-27",
+     "count": 1
+    },
+    {
+     "value": "2026-10-09",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "load_time",
+   "label": "Load from",
+   "type": "time",
+   "group": "Load",
+   "required": false,
+   "origin": "either",
+   "hint": "The time loading can start.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "the mail gives no loading time and the desk's Halmere orders at GBBHX019 mostly leave it empty",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "08:00",
+     "count": 4
+    },
+    {
+     "value": "12:00",
+     "count": 2
+    },
+    {
+     "value": "07:30",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "load_reference",
+   "label": "Load reference",
+   "type": "reference",
+   "group": "Load",
+   "required": true,
+   "origin": "either",
+   "hint": "The reference the driver gives at loading.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": "HAL-2026815329",
+   "model_value": "HAL-2026815329",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418759",
+    "SF416522",
+    "SF416028",
+    "SF414972"
+   ],
+   "note": "the desk writes this customer's load reference as HAL- plus the PO number",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "HAL-2026926929",
+     "count": 1
+    },
+    {
+     "value": "HAL-2026309486",
+     "count": 1
+    },
+    {
+     "value": "HAL-2026520247",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "unload_site_code",
+   "label": "Unload site",
+   "type": "code",
+   "group": "Unload",
+   "required": true,
+   "origin": "either",
+   "hint": "Where the truck unloads, as its site code.",
+   "values": [],
+   "table": "sites",
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "FRSXB016",
+   "model_value": "FRSXB016",
+   "source": "directory",
+   "quote": "79 Avenue du Port, 67100 Strasbourg",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read planning_50.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": {
+    "code": "FRSXB016",
+    "name": "Verery Entrepôts SAS",
+    "street": "79 Avenue du Port",
+    "postcode": "67100",
+    "city": "Strasbourg",
+    "country": "FR",
+    "active": "Y"
+   },
+   "habit": [
+    {
+     "value": "GBBHX019",
+     "count": 4
+    },
+    {
+     "value": "BEBRU017",
+     "count": 3
+    },
+    {
+     "value": "LUBET006",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "unload_date",
+   "label": "Unload date",
+   "type": "date",
+   "group": "Unload",
+   "required": true,
+   "origin": "mail",
+   "hint": "The day of delivery the mail gives.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "2026-12-18",
+   "model_value": "2026-12-18",
+   "source": "mail",
+   "quote": "18 December 2026",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read planning_50.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "2026-11-20",
+     "count": 1
+    },
+    {
+     "value": "2026-10-27",
+     "count": 1
+    },
+    {
+     "value": "2026-10-12",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "unload_time",
+   "label": "Unload from",
+   "type": "time",
+   "group": "Unload",
+   "required": false,
+   "origin": "either",
+   "hint": "The time unloading can start.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "the mail gives no unloading time and Halmere's past orders mostly leave it empty",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "07:00",
+     "count": 4
+    },
+    {
+     "value": "09:00",
+     "count": 3
+    },
+    {
+     "value": "06:00",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "unload_reference",
+   "label": "Unload reference",
+   "type": "reference",
+   "group": "Unload",
+   "required": false,
+   "origin": "either",
+   "hint": "The reference the driver gives at delivery.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 50,
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "the mail gives no delivery reference",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "80983606",
+     "count": 1
+    },
+    {
+     "value": "80564574",
+     "count": 1
+    },
+    {
+     "value": "80406187",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "goods_description",
+   "label": "Goods",
+   "type": "text",
+   "group": "Goods",
+   "required": true,
+   "origin": "either",
+   "hint": "The desk's own name for these goods, as this customer's past orders on the same lane write it, the newest name when it changed. A general word in the mail names the kind of goods, not the desk's name for them.",
+   "values": [],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": 100,
+   "value": "CANNED TOMATOES",
+   "model_value": "CANNED TOMATOES",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418759",
+    "SF417472",
+    "SF416522",
+    "SF416028",
+    "SF414972"
+   ],
+   "note": "the mail only says 'groceries'; the desk names this customer's goods CANNED TOMATOES",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "CANNED TOMATOES",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "product_group",
+   "label": "Product group",
+   "type": "enum",
+   "group": "Goods",
+   "required": false,
+   "origin": "habit",
+   "hint": "The desk's product group for these goods.",
+   "values": [
+    "FOOD",
+    "CHEMICALS",
+    "PAPER/PACK",
+    "STEEL",
+    "CONSTRUCT",
+    "RETAIL",
+    "AGRI",
+    "AUTOMOTIVE"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "FOOD",
+   "model_value": "FOOD",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418759",
+    "SF417472",
+    "SF416522",
+    "SF416028",
+    "SF414972"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "FOOD",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "package_type",
+   "label": "Package",
+   "type": "enum",
+   "group": "Goods",
+   "required": false,
+   "origin": "either",
+   "hint": "How the goods are packed, as the desk's package code.",
+   "values": [
+    "PLT",
+    "LOAD",
+    "BAG",
+    "BIGBAG",
+    "IBC",
+    "DRUM",
+    "COIL",
+    "ROLL",
+    "CRATE",
+    "PCS"
+   ],
+   "table": null,
+   "min": null,
+   "max": null,
+   "max_length": null,
+   "value": "PLT",
+   "model_value": "PLT",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418759",
+    "SF417472",
+    "SF416522",
+    "SF416028",
+    "SF414972"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "PLT",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "key": "package_count",
+   "label": "Count",
+   "type": "integer",
+   "group": "Goods",
+   "required": false,
+   "origin": "either",
+   "hint": "How many packages.",
+   "values": [],
+   "table": null,
+   "min": 1.0,
+   "max": 999.0,
+   "max_length": null,
+   "value": 26,
+   "model_value": 26,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418759",
+    "SF416522",
+    "SF416028"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "26",
+     "count": 16
+    },
+    {
+     "value": "23",
+     "count": 1
+    },
+    {
+     "value": "17",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "gross_weight_kg",
+   "label": "Gross weight",
+   "type": "weight",
+   "group": "Goods",
+   "required": true,
+   "origin": "either",
+   "hint": "The gross weight of the load in kilograms.",
+   "values": [],
+   "table": null,
+   "min": 1.0,
+   "max": 40000.0,
+   "max_length": null,
+   "value": 24770,
+   "model_value": 24770,
+   "source": "mail",
+   "quote": "24.770 kg",
+   "quote_span": null,
+   "past_orders": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_in_file",
+     "message": "Not in the mail's text; Savant read planning_50.pdf as a file, which is not searched here.",
+     "level": "info"
+    }
+   ],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "24000",
+     "count": 12
+    },
+    {
+     "value": "23080",
+     "count": 1
+    },
+    {
+     "value": "16000",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "loading_meters",
+   "label": "Loading metres",
+   "type": "decimal",
+   "group": "Goods",
+   "required": false,
+   "origin": "habit",
+   "hint": "The trailer length the load takes.",
+   "values": [],
+   "table": null,
+   "min": 0.4,
+   "max": 13.6,
+   "max_length": null,
+   "value": 13.6,
+   "model_value": 13.6,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418759",
+    "SF416522",
+    "SF416028"
+   ],
+   "note": "",
+   "flags": [],
+   "edited": false,
+   "master": null,
+   "habit": [
+    {
+     "value": "13.6",
+     "count": 20
+    }
+   ]
+  }
+ ],
+ "evidence": {
+  "SF403111": {
+   "order_no": "SF403111",
+   "order_date": "2026-02-05",
+   "customer_code": "HALMEFOOBHX01",
+   "invoice_party_code": "HALMEFOOBHX01",
+   "customer_reference": "2026338712",
+   "office_code": "ANR",
+   "department_code": "XTR",
+   "load_indicator": "FTL",
+   "equipment_type": "45FT BOX",
+   "load_site_code": "GBBHX019",
+   "load_date": "2026-02-06",
+   "load_time": null,
+   "load_reference": "HAL-2026338712",
+   "unload_site_code": "DEKOE006",
+   "unload_date": "2026-02-09",
+   "unload_time": null,
+   "unload_reference": null,
+   "goods_description": "CANNED TOMATOES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 26,
+   "gross_weight_kg": 24050,
+   "loading_meters": 13.6
+  },
+  "SF409334": {
+   "order_no": "SF409334",
+   "order_date": "2026-05-28",
+   "customer_code": "HALMEFOOBHX01",
+   "invoice_party_code": "HALMEFOOBHX01",
+   "customer_reference": "2026402615",
+   "office_code": "ANR",
+   "department_code": "XTR",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "GBBHX019",
+   "load_date": "2026-06-02",
+   "load_time": "11:00",
+   "load_reference": "HAL-2026402615",
+   "unload_site_code": "ITSAS003",
+   "unload_date": "2026-06-05",
+   "unload_time": "07:00",
+   "unload_reference": "80406187",
+   "goods_description": "CANNED TOMATOES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 26,
+   "gross_weight_kg": 24000,
+   "loading_meters": 13.6
+  },
+  "SF410415": {
+   "order_no": "SF410415",
+   "order_date": "2026-06-16",
+   "customer_code": "HALMEFOOBHX01",
+   "invoice_party_code": "HALMEFOOBHX01",
+   "customer_reference": "2026574568",
+   "office_code": "ANR",
+   "department_code": "XTR",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "GBBHX019",
+   "load_date": "2026-06-17",
+   "load_time": null,
+   "load_reference": "HAL-2026574568",
+   "unload_site_code": "ITSAS003",
+   "unload_date": "2026-06-22",
+   "unload_time": "07:00",
+   "unload_reference": "80564574",
+   "goods_description": "CANNED TOMATOES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 26,
+   "gross_weight_kg": 10000,
+   "loading_meters": 13.6
+  },
+  "SF411120": {
+   "order_no": "SF411120",
+   "order_date": "2026-06-29",
+   "customer_code": "HALMEFOOBHX01",
+   "invoice_party_code": "HALMEFOOBHX01",
+   "customer_reference": "2026839089",
+   "office_code": "ANR",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "GBBHX019",
+   "load_date": "2026-07-09",
+   "load_time": "13:00",
+   "load_reference": "2026839089",
+   "unload_site_code": "BEGNT025",
+   "unload_date": "2026-07-13",
+   "unload_time": "07:00",
+   "unload_reference": null,
+   "goods_description": "CANNED TOMATOES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 26,
+   "gross_weight_kg": 24000,
+   "loading_meters": 13.6
+  },
+  "SF413504": {
+   "order_no": "SF413504",
+   "order_date": "2026-08-11",
+   "customer_code": "HALMEFOOBHX01",
+   "invoice_party_code": "HALMEFOOBHX01",
+   "customer_reference": "2026173025",
+   "office_code": "ANR",
+   "department_code": "XTR",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "GBBHX019",
+   "load_date": "2026-08-18",
+   "load_time": "07:00",
+   "load_reference": "HAL-2026173025",
+   "unload_site_code": "LUBET006",
+   "unload_date": "2026-08-20",
+   "unload_time": null,
+   "unload_reference": null,
+   "goods_description": "CANNED TOMATOES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 17,
+   "gross_weight_kg": 16000,
+   "loading_meters": 13.6
+  },
+  "SF414972": {
+   "order_no": "SF414972",
+   "order_date": "2026-09-11",
+   "customer_code": "HALMEFOOBHX01",
+   "invoice_party_code": "HALMEFOOBHX01",
+   "customer_reference": "2026922822",
+   "office_code": "ANR",
+   "department_code": "XTR",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "GBBHX019",
+   "load_date": "2026-09-14",
+   "load_time": null,
+   "load_reference": "REL636557",
+   "unload_site_code": "GBLBA002",
+   "unload_date": "2026-09-15",
+   "unload_time": null,
+   "unload_reference": "80983606",
+   "goods_description": "CANNED TOMATOES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 26,
+   "gross_weight_kg": 24000,
+   "loading_meters": 13.6
+  },
+  "SF416028": {
+   "order_no": "SF416028",
+   "order_date": "2026-09-30",
+   "customer_code": "HALMEFOOBHX01",
+   "invoice_party_code": "HALMEFOOBHX01",
+   "customer_reference": "2026520247",
+   "office_code": "ANR",
+   "department_code": "EXP",
+   "load_indicator": "FTL",
+   "equipment_type": "45FT BOX",
+   "load_site_code": "BEGNK015",
+   "load_date": "2026-10-02",
+   "load_time": "08:00",
+   "load_reference": "HAL-2026520247",
+   "unload_site_code": "GBBHX019",
+   "unload_date": "2026-10-05",
+   "unload_time": null,
+   "unload_reference": null,
+   "goods_description": "CANNED TOMATOES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 26,
+   "gross_weight_kg": 24000,
+   "loading_meters": 13.6
+  },
+  "SF416522": {
+   "order_no": "SF416522",
+   "order_date": "2026-10-08",
+   "customer_code": "HALMEFOOBHX01",
+   "invoice_party_code": "HALMEFOOBHX01",
+   "customer_reference": "2026309486",
+   "office_code": "ANR",
+   "department_code": "XTR",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "GBBHX019",
+   "load_date": "2026-10-09",
+   "load_time": "12:00",
+   "load_reference": "HAL-2026309486",
+   "unload_site_code": "LUBET006",
+   "unload_date": "2026-10-12",
+   "unload_time": null,
+   "unload_reference": null,
+   "goods_description": "CANNED TOMATOES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 26,
+   "gross_weight_kg": 24000,
+   "loading_meters": 13.6
+  },
+  "SF417472": {
+   "order_no": "SF417472",
+   "order_date": "2026-10-26",
+   "customer_code": "HALMEFOOBHX01",
+   "invoice_party_code": "HALMEFOOBHX01",
+   "customer_reference": "2026156067",
+   "office_code": "ANR",
+   "department_code": "DOM",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "BEMEC003",
+   "load_date": "2026-10-27",
+   "load_time": "12:00",
+   "load_reference": null,
+   "unload_site_code": "BEBRU017",
+   "unload_date": "2026-10-27",
+   "unload_time": "09:00",
+   "unload_reference": null,
+   "goods_description": "CANNED TOMATOES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 23,
+   "gross_weight_kg": 24000,
+   "loading_meters": 13.6
+  },
+  "SF418759": {
+   "order_no": "SF418759",
+   "order_date": "2026-11-17",
+   "customer_code": "HALMEFOOBHX01",
+   "invoice_party_code": "HALMEFOOBHX01",
+   "customer_reference": "2026926929",
+   "office_code": "ANR",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "GBBHX019",
+   "load_date": "2026-11-18",
+   "load_time": null,
+   "load_reference": "HAL-2026926929",
+   "unload_site_code": "BELOM007",
+   "unload_date": "2026-11-20",
+   "unload_time": "07:00",
+   "unload_reference": null,
+   "goods_description": "CANNED TOMATOES",
+   "product_group": "FOOD",
+   "package_type": "PLT",
+   "package_count": 26,
+   "gross_weight_kg": 23080,
+   "loading_meters": 13.6
+  }
+ },
+ "usage": {
+  "prompt_tokens": 61566,
+  "cached_tokens": 61440,
+  "completion_tokens": 29989,
+  "reasoning_tokens": 22612,
+  "latency_ms": 1735523,
+  "latency_s": 1735.5,
+  "cost_usd": 0.015622,
+  "attempts": 3,
+  "model": "subq-savant-1.4",
+  "effort": "low",
+  "cache_key": "cd-84e91fee5c04b9a82056097af415c829",
+  "replayed": true,
+  "shared_by": 5,
+  "history_rows": 326
+ },
+ "outputs": [
+  "json",
+  "csv",
+  "tms-xml",
+  "iftmin"
+ ],
+ "started_at": null,
+ "approved_at": null,
+ "rerun_note": null,
+ "triage": null,
+ "deliveries": [],
+ "rule_alert": null,
+ "rulebook_id": 1
+}

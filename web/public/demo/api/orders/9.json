@@ -1,84 +1,34 @@
 {
  "id": 9,
  "order_index": 0,
- "order_count": 8,
- "label": "JSON",
- "mail_summary": "8 orders read from the mail.",
+ "order_count": 1,
+ "label": "TR753017 / ABH-41206: Merstede Paper Aalst -> Rosery Distribution Metz, 14-15 Dec 2026",
+ "mail_summary": "One order requested: pickup at Merstede Paper Aalst on 14-12-2026, delivery to Rosery Distribution Metz on 15-12-2026, under customer reference TR753017.",
  "siblings": [
   {
    "id": 9,
    "order_index": 0,
    "status": "review",
-   "label": "JSON"
-  },
-  {
-   "id": 21,
-   "order_index": 1,
-   "status": "review",
-   "label": "JSON"
-  },
-  {
-   "id": 22,
-   "order_index": 2,
-   "status": "review",
-   "label": "JSON"
-  },
-  {
-   "id": 23,
-   "order_index": 3,
-   "status": "review",
-   "label": "JSON"
-  },
-  {
-   "id": 24,
-   "order_index": 4,
-   "status": "review",
-   "label": "JSON"
-  },
-  {
-   "id": 25,
-   "order_index": 5,
-   "status": "review",
-   "label": "JSON"
-  },
-  {
-   "id": 26,
-   "order_index": 6,
-   "status": "review",
-   "label": "JSON"
-  },
-  {
-   "id": 27,
-   "order_index": 7,
-   "status": "review",
-   "label": "JSON"
+   "label": "TR753017 / ABH-41206: Merstede Paper Aalst -> Rosery Distribution Metz, 14-15 Dec 2026"
   }
  ],
  "status": "review",
  "status_reason": null,
  "order_no": null,
- "summary": "8 orders read from the mail.",
- "customer_name": "Luanti Chimica S.p.A.",
+ "summary": "One order requested: pickup at Merstede Paper Aalst on 14-12-2026, delivery to Rosery Distribution Metz on 15-12-2026, under customer reference TR753017.",
+ "customer_name": "Merstede Paper BV",
  "error": null,
  "mail": {
-  "id": "0f321400dd787f59",
-  "sender": "Silvia Russo <silvia.russo@luanti-chimica.example>",
+  "id": "1504da81ff2eb7a9",
+  "sender": "Dirk Hermans <dirk.hermans@scheldt-forwarding.example>",
   "to": [
    "Scheldt Forwarding <orders@scheldt-forwarding.example>"
   ],
   "cc": [],
-  "subject": "Carichi settimana 50",
-  "received_at": "2026-12-03T09:32:03+01:00",
-  "text": "From: Silvia Russo <silvia.russo@luanti-chimica.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-03T09:32:03+01:00\nSubject: Carichi settimana 50\n\nBuongiorno a tutti,\n\nIn allegato la programmazione della prossima settimana, attendiamo conferma.\n\nGrazie per la programmazione.\n\nCordiali saluti,\nSilvia Russo\nPianificazione trasporti\nLuanti Chimica S.p.A.\nVia dell'Industria 218\n20151 Milano\nItalia\nTelefono +39 02 3433569\n\n=== Attachment: programmazione_50.xlsx ===\n--- sheet Piano carichi settimana 50 ---\nRif. ordine,Data di ritiro,Carico,Indirizzo di consegna,DDT,Merce\nORD-21177,2026-12-07 00:00:00,Milano,\"Brieière Distribution, 210 Quai des Usines, 6000 Charleroi\",,granulo\nORD-05342,2026-12-07 00:00:00,Milano,Düsseldorf,80987839,granulo\nORD-68052,2026-12-08 00:00:00,Milano,Düsseldorf,80490093,granulo\nORD-71850,2026-12-09 00:00:00,Milano,Düsseldorf,80805064,granulo\nORD-33469,2026-12-10 00:00:00,Milano,Düsseldorf,80662268,granulo\nORD-69313,2026-12-10 00:00:00,Milano,Lipphof Handels GmbH (Mannheim),80316420,granulo\nORD-03185,2026-12-11 00:00:00,Milano,\"Feldloh Logistikzentrum GmbH, Logistikring 202, 67063 Ludwigshafen\",,granulo\nORD-25386,2026-12-11 00:00:00,Milano,\"ul. Kolejowa 201, 54-614 Wrocław\",,granulo",
-  "attachments": [
-   {
-    "n": 0,
-    "filename": "programmazione_50.xlsx",
-    "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-    "size": 5433,
-    "to_model": false
-   }
-  ]
+  "subject": "FW: Ophaling TR753017",
+  "received_at": "2026-12-08T13:17:11+01:00",
+  "text": "From: Dirk Hermans <dirk.hermans@scheldt-forwarding.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-08T13:17:11+01:00\nSubject: FW: Ophaling TR753017\n\nTer info, graag inplannen.\n\nDirk\n\n-----Oorspronkelijk bericht-----\nVan: Joris Lambrechts <joris.lambrechts@merstede-paper.example>\nVerzonden: dinsdag 8 december 2026 11:11\nAan: Dirk Hermans <dirk.hermans@scheldt-forwarding.example>\nOnderwerp: Ophaling TR753017\n\nGeacht transportteam,\n\nHieronder onze nieuwe transportopdracht.\n\n* Laadplaats: Merstede Paper, Havenstraat 15, 9300 Aalst\n* Laaddatum: 14-12-2026\n* Laaduur: 9u00\n* Ophaalnummer: ABH-41206\n* Losadres: Rosery Distribution, Metz\n* Losdatum: 15-12-2026\n* Goederen: verpakkingsmateriaal\n* FTL/LTL: complete lading\n* Onze referentie: TR753017\n\nAlvast bedankt.\n\nMvg,\nJoris Lambrechts\nLogistiek coördinator\nMerstede Paper BV\nHavenstraat 15\n9300 Aalst\nT +32 53 415 78 46\nFax +32 53 222 75 40",
+  "attachments": []
  },
  "fields": [
   {
@@ -94,30 +44,30 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "LUANTCHEMIL01",
-   "model_value": "LUANTCHEMIL01",
+   "value": "MERSTPAPAAL01",
+   "model_value": "MERSTPAPAAL01",
    "source": "directory",
-   "quote": "luanti-chimica.example",
+   "quote": "merstede-paper.example",
    "quote_span": [
-    33,
-    55
+    291,
+    313
    ],
    "past_orders": [],
-   "note": "",
+   "note": "Sender domain matches Merstede Paper BV in the customers directory.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "LUANTCHEMIL01",
-    "name": "Luanti Chimica S.p.A.",
-    "email_domain": "luanti-chimica.example",
-    "street": "Via dell'Industria 218",
-    "postcode": "20151",
-    "city": "Milano",
-    "country": "IT"
+    "code": "MERSTPAPAAL01",
+    "name": "Merstede Paper BV",
+    "email_domain": "merstede-paper.example",
+    "street": "Havenstraat 15",
+    "postcode": "9300",
+    "city": "Aalst",
+    "country": "BE"
    },
    "habit": [
     {
-     "value": "LUANTCHEMIL01",
+     "value": "MERSTPAPAAL01",
      "count": 20
     }
    ]
@@ -135,31 +85,32 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "LUANTCHEMIL01",
-   "model_value": "LUANTCHEMIL01",
+   "value": "MERSTPAPAAL01",
+   "model_value": "MERSTPAPAAL01",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+    "SF419477",
+    "SF419476",
+    "SF419475",
+    "SF419323"
    ],
-   "note": "",
+   "note": "Merstede Paper's orders are habitually invoiced to the same customer code.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "LUANTCHEMIL01",
-    "name": "Luanti Chimica S.p.A.",
-    "email_domain": "luanti-chimica.example",
-    "street": "Via dell'Industria 218",
-    "postcode": "20151",
-    "city": "Milano",
-    "country": "IT"
+    "code": "MERSTPAPAAL01",
+    "name": "Merstede Paper BV",
+    "email_domain": "merstede-paper.example",
+    "street": "Havenstraat 15",
+    "postcode": "9300",
+    "city": "Aalst",
+    "country": "BE"
    },
    "habit": [
     {
-     "value": "LUANTCHEMIL01",
+     "value": "MERSTPAPAAL01",
      "count": 20
     }
    ]
@@ -177,30 +128,30 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "ORD-21177",
-   "model_value": "ORD-21177",
+   "value": "TR753017",
+   "model_value": "TR753017",
    "source": "mail",
-   "quote": "ORD-21177",
+   "quote": "TR753017",
    "quote_span": [
-    604,
-    613
+    174,
+    182
    ],
    "past_orders": [],
-   "note": "",
+   "note": "The mail's own reference for this transport.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "ORD-10858",
+     "value": "TR862192",
      "count": 1
     },
     {
-     "value": "ORD-87395",
+     "value": "TR556224",
      "count": 1
     },
     {
-     "value": "ORD-22328",
+     "value": "TR530628",
      "count": 1
     }
    ]
@@ -218,23 +169,24 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "ANR",
-   "model_value": "ANR",
+   "value": "GNT",
+   "model_value": "GNT",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+    "SF419477",
+    "SF419476",
+    "SF419475",
+    "SF419323"
    ],
-   "note": "",
+   "note": "Merstede Paper is handled by the Gent branch; no office notice applies to this Belgian customer on the load day.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "ANR",
+     "value": "GNT",
      "count": 20
     }
    ]
@@ -252,30 +204,27 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "IMP",
-   "model_value": "IMP",
+   "value": "EXP",
+   "model_value": "EXP",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF406655",
-    "SF404967"
+    "SF419477",
+    "SF419323",
+    "SF418997"
    ],
-   "note": "",
+   "note": "Loading in Belgium and unloading in France is an export movement.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "XTR",
-     "count": 14
-    },
-    {
      "value": "EXP",
-     "count": 3
+     "count": 18
     },
     {
-     "value": "DOM",
+     "value": "IMP",
      "count": 2
     }
    ]
@@ -298,14 +247,13 @@
    "max_length": null,
    "value": "FTL",
    "model_value": "FTL",
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+   "source": "mail",
+   "quote": "complete lading",
+   "quote_span": [
+    739,
+    754
    ],
+   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
@@ -345,18 +293,23 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+    "SF419323",
+    "SF418997",
+    "SF418780",
+    "SF418778"
    ],
-   "note": "",
+   "note": "The desk habitually books tautliners for Merstede Paper's stretch-film loads to Metz.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
+     "value": "13.6 MEGA",
+     "count": 11
+    },
+    {
      "value": "13.6 TAUTLINER",
-     "count": 20
+     "count": 9
     }
    ]
   },
@@ -373,39 +326,38 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "ITMIL029",
-   "model_value": "ITMIL029",
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+   "value": "BEAAL008",
+   "model_value": "BEAAL008",
+   "source": "directory",
+   "quote": "Merstede Paper, Havenstraat 15, 9300 Aalst",
+   "quote_span": [
+    525,
+    567
    ],
-   "note": "",
+   "past_orders": [],
+   "note": "The active Merstede Paper site code in Aalst; BEAAL005 is the inactive old code at the same address.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "ITMIL029",
-    "name": "Luanti Chimica Stabilimento 1",
-    "street": "Via dell'Industria 218",
-    "postcode": "20151",
-    "city": "Milano",
-    "country": "IT",
+    "code": "BEAAL008",
+    "name": "Merstede Paper",
+    "street": "Havenstraat 15",
+    "postcode": "9300",
+    "city": "Aalst",
+    "country": "BE",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "ITMIL029",
-     "count": 11
+     "value": "BEAAL008",
+     "count": 12
     },
     {
-     "value": "ITMIL023",
-     "count": 4
+     "value": "BELEU005",
+     "count": 3
     },
     {
-     "value": "BEGNT027",
+     "value": "BEGEE007",
      "count": 2
     }
    ]
@@ -423,13 +375,13 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-07",
-   "model_value": "2026-12-07",
+   "value": "2026-12-14",
+   "model_value": "2026-12-14",
    "source": "mail",
-   "quote": "2026-12-07",
+   "quote": "14-12-2026",
    "quote_span": [
-    614,
-    624
+    581,
+    591
    ],
    "past_orders": [],
    "note": "",
@@ -438,16 +390,16 @@
    "master": null,
    "habit": [
     {
-     "value": "2026-10-27",
-     "count": 2
+     "value": "2026-12-01",
+     "count": 6
     },
     {
      "value": "2026-11-30",
-     "count": 1
+     "count": 6
     },
     {
-     "value": "2026-10-23",
-     "count": 1
+     "value": "2026-11-27",
+     "count": 5
     }
    ]
   },
@@ -464,31 +416,30 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "13:00",
-   "model_value": "13:00",
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+   "value": "09:00",
+   "model_value": "09:00",
+   "source": "mail",
+   "quote": "9u00",
+   "quote_span": [
+    603,
+    607
    ],
+   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "13:00",
-     "count": 11
+     "value": "07:30",
+     "count": 12
     },
     {
-     "value": "16:00",
-     "count": 1
+     "value": "10:00",
+     "count": 3
     },
     {
-     "value": "14:00",
+     "value": "11:00",
      "count": 1
     }
    ]
@@ -506,30 +457,30 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "ORD-21177",
-   "model_value": "ORD-21177",
+   "value": "ABH-41206",
+   "model_value": "ABH-41206",
    "source": "mail",
-   "quote": "ORD-21177",
+   "quote": "ABH-41206",
    "quote_span": [
-    604,
-    613
+    624,
+    633
    ],
    "past_orders": [],
-   "note": "",
+   "note": "The mail's pickup number.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "ORD-10858",
+     "value": "TR862192",
      "count": 1
     },
     {
-     "value": "ORD-87395",
+     "value": "ABH-63941",
      "count": 1
     },
     {
-     "value": "ORD-22328",
+     "value": "ABH-16216",
      "count": 1
     }
    ]
@@ -547,39 +498,39 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "BECRL012",
-   "model_value": "BECRL012",
+   "value": "FRETZ003",
+   "model_value": "FRETZ003",
    "source": "directory",
-   "quote": "Brieière Distribution, 210 Quai des Usines, 6000 Charleroi",
+   "quote": "Rosery Distribution, Metz",
    "quote_span": [
-    642,
-    700
+    646,
+    671
    ],
    "past_orders": [],
-   "note": "",
+   "note": "Rosery Distribution in Metz is FRETZ003; FRETZ013 is the inactive old code at the same address.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "BECRL012",
-    "name": "Brieière Distribution",
-    "street": "210 Quai des Usines",
-    "postcode": "6000",
-    "city": "Charleroi",
-    "country": "BE",
+    "code": "FRETZ003",
+    "name": "Rosery Distribution",
+    "street": "239 Rue de l'Industrie",
+    "postcode": "57050",
+    "city": "Metz",
+    "country": "FR",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "DEMHG004",
-     "count": 4
+     "value": "FRORL005",
+     "count": 8
     },
     {
-     "value": "DEDUS011",
-     "count": 3
+     "value": "GBBHX007",
+     "count": 5
     },
     {
-     "value": "ITMOD002",
-     "count": 3
+     "value": "ITGOA003",
+     "count": 2
     }
    ]
   },
@@ -596,34 +547,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [],
-   "note": "The mail gives no delivery date.",
-   "flags": [
-    {
-     "code": "required_empty",
-     "message": "A mandatory field is empty.",
-     "level": "warn"
-    }
+   "value": "2026-12-15",
+   "model_value": "2026-12-15",
+   "source": "mail",
+   "quote": "15-12-2026",
+   "quote_span": [
+    684,
+    694
    ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "2026-08-10",
-     "count": 2
+     "value": "2026-11-30",
+     "count": 5
     },
     {
-     "value": "2026-12-03",
-     "count": 1
+     "value": "2026-12-02",
+     "count": 4
     },
     {
-     "value": "2026-10-30",
-     "count": 1
+     "value": "2026-12-01",
+     "count": 4
     }
    ]
   },
@@ -640,28 +588,33 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
+   "value": "07:00",
+   "model_value": "07:00",
+   "source": "history",
    "quote": "",
    "quote_span": null,
-   "past_orders": [],
-   "note": "The mail gives no unload time and the history for this lane is not settled.",
+   "past_orders": [
+    "SF419323",
+    "SF418997",
+    "SF418780",
+    "SF418778"
+   ],
+   "note": "No unload time is given; the desk habitually uses 07:00 for this delivery site.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
      "value": "06:00",
+     "count": 8
+    },
+    {
+     "value": "07:00",
      "count": 4
     },
     {
-     "value": "06:30",
-     "count": 3
-    },
-    {
      "value": "08:00",
-     "count": 3
+     "count": 2
     }
    ]
   },
@@ -680,25 +633,36 @@
    "max_length": 50,
    "value": null,
    "model_value": null,
-   "source": "empty",
+   "source": "history",
    "quote": "",
    "quote_span": null,
-   "past_orders": [],
-   "note": "The mail gives no DDT for this load.",
-   "flags": [],
+   "past_orders": [
+    "SF419323",
+    "SF418997",
+    "SF418780",
+    "SF418778"
+   ],
+   "note": "No unload reference is given in the mail, and the desk's history leaves this field blank for this lane.",
+   "flags": [
+    {
+     "code": "empty_with_source",
+     "message": "Empty, though the source says history.",
+     "level": "info"
+    }
+   ],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "80502417",
+     "value": "TR862192",
      "count": 1
     },
     {
-     "value": "80105205",
+     "value": "TR556224",
      "count": 1
     },
     {
-     "value": "80194787",
+     "value": "BL126926",
      "count": 1
     }
    ]
@@ -710,30 +674,34 @@
    "group": "Goods",
    "required": true,
    "origin": "either",
-   "hint": "The goods, in the desk's own words for them.",
+   "hint": "The desk's own name for these goods, as this customer's past orders on the same lane write it, the newest name when it changed. A general word in the mail names the kind of goods, not the desk's name for them.",
    "values": [],
    "table": null,
    "min": null,
    "max": null,
    "max_length": 100,
-   "value": "PVC COMPOUND K67",
-   "model_value": "PVC COMPOUND K67",
-   "source": "history",
-   "quote": "",
+   "value": "STRETCH FILM ECO 23MU",
+   "model_value": "STRETCH FILM ECO 23MU",
+   "source": "notice",
+   "quote": "Onze STRETCH FILM EU wordt vanaf 1 december 2026 vervangen door STRETCH FILM ECO 23MU (dunnere, gerecycleerde folie).",
    "quote_span": null,
-   "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
-   ],
-   "note": "",
+   "past_orders": [],
+   "note": "Notice N21 (2026-10-30, Els Claes, Merstede Paper): the customer's stretch film was renamed from STRETCH FILM EU to STRETCH FILM ECO 23MU from 1 December 2026; the load day 2026-12-14 is within its days.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "PVC COMPOUND K67",
-     "count": 20
+     "value": "STRETCH FILM EU",
+     "count": 8
+    },
+    {
+     "value": "CORRUGATED BOXES",
+     "count": 6
+    },
+    {
+     "value": "TISSUE PARENT REELS",
+     "count": 2
     }
    ]
   },
@@ -759,23 +727,24 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "CHEMICALS",
-   "model_value": "CHEMICALS",
+   "value": "PAPER/PACK",
+   "model_value": "PAPER/PACK",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+    "SF419323",
+    "SF418997",
+    "SF418780",
+    "SF418778"
    ],
-   "note": "",
+   "note": "The desk habitually groups this customer's packaging goods as PAPER/PACK.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "CHEMICALS",
+     "value": "PAPER/PACK",
      "count": 20
     }
    ]
@@ -804,28 +773,29 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "BIGBAG",
-   "model_value": "BIGBAG",
+   "value": "PLT",
+   "model_value": "PLT",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+    "SF419323",
+    "SF418997",
+    "SF418780",
+    "SF418778"
    ],
-   "note": "",
+   "note": "The desk habitually keys this lane's stretch film as pallets.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "BIGBAG",
-     "count": 18
+     "value": "PLT",
+     "count": 16
     },
     {
-     "value": "PLT",
-     "count": 2
+     "value": "ROLL",
+     "count": 4
     }
    ]
   },
@@ -842,32 +812,33 @@
    "min": 1.0,
    "max": 999.0,
    "max_length": null,
-   "value": 20,
-   "model_value": 20,
+   "value": 24,
+   "model_value": 24,
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF417558",
-    "SF417482",
-    "SF417326"
+    "SF419323",
+    "SF418997",
+    "SF418780",
+    "SF418778"
    ],
-   "note": "",
+   "note": "Not given in the mail; the usual full load of stretch film on this lane is 24 pallets.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "20",
-     "count": 14
+     "value": "24",
+     "count": 7
     },
     {
-     "value": "17",
-     "count": 2
+     "value": "33",
+     "count": 6
     },
     {
-     "value": "15",
-     "count": 1
+     "value": "22",
+     "count": 3
     }
    ]
   },
@@ -884,32 +855,33 @@
    "min": 1.0,
    "max": 40000.0,
    "max_length": null,
-   "value": 20000,
-   "model_value": 20000,
+   "value": 18000,
+   "model_value": 18000,
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF417558",
-    "SF417482",
-    "SF417326"
+    "SF419323",
+    "SF418997",
+    "SF418780",
+    "SF418778"
    ],
-   "note": "",
+   "note": "Not given in the mail; the usual full load of stretch film on this lane is 18,000 kg.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "20000",
-     "count": 8
+     "value": "9000",
+     "count": 4
     },
     {
-     "value": "17000",
-     "count": 2
+     "value": "18000",
+     "count": 4
     },
     {
-     "value": "19000",
-     "count": 2
+     "value": "12000",
+     "count": 3
     }
    ]
   },
@@ -932,11 +904,12 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418991",
-    "SF417558",
-    "SF417245"
+    "SF419323",
+    "SF418997",
+    "SF418780",
+    "SF418778"
    ],
-   "note": "",
+   "note": "The desk habitually uses 13.6 loading metres for this lane.",
    "flags": [],
    "edited": false,
    "master": null,
@@ -949,196 +922,197 @@
   }
  ],
  "evidence": {
-  "SF404967": {
-   "order_no": "SF404967",
-   "order_date": "2026-03-11",
-   "customer_code": "LUANTCHEMIL01",
-   "invoice_party_code": "LUANTCHEMIL01",
-   "customer_reference": "ORD-00128",
-   "office_code": "ANR",
+  "SF418778": {
+   "order_no": "SF418778",
+   "order_date": "2026-11-17",
+   "customer_code": "MERSTPAPAAL01",
+   "invoice_party_code": "MERSTPAPAAL01",
+   "customer_reference": "TR574256",
+   "office_code": "GNT",
+   "department_code": "EXP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "BEAAL008",
+   "load_date": "2026-11-19",
+   "load_time": "07:30",
+   "load_reference": "ABH-11554",
+   "unload_site_code": "FRETZ003",
+   "unload_date": "2026-11-20",
+   "unload_time": "07:00",
+   "unload_reference": null,
+   "goods_description": "STRETCH FILM EU",
+   "product_group": "PAPER/PACK",
+   "package_type": "PLT",
+   "package_count": 24,
+   "gross_weight_kg": 18000,
+   "loading_meters": 13.6
+  },
+  "SF418780": {
+   "order_no": "SF418780",
+   "order_date": "2026-11-17",
+   "customer_code": "MERSTPAPAAL01",
+   "invoice_party_code": "MERSTPAPAAL01",
+   "customer_reference": null,
+   "office_code": "GNT",
+   "department_code": "EXP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "BEAAL008",
+   "load_date": "2026-11-19",
+   "load_time": "07:30",
+   "load_reference": "ABH-44450",
+   "unload_site_code": "FRETZ003",
+   "unload_date": "2026-11-20",
+   "unload_time": "07:00",
+   "unload_reference": null,
+   "goods_description": "STRETCH FILM EU",
+   "product_group": "PAPER/PACK",
+   "package_type": "PLT",
+   "package_count": 24,
+   "gross_weight_kg": 18000,
+   "loading_meters": 13.6
+  },
+  "SF418997": {
+   "order_no": "SF418997",
+   "order_date": "2026-11-20",
+   "customer_code": "MERSTPAPAAL01",
+   "invoice_party_code": "MERSTPAPAAL01",
+   "customer_reference": null,
+   "office_code": "GNT",
+   "department_code": "EXP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "BEAAL008",
+   "load_date": "2026-11-25",
+   "load_time": "07:30",
+   "load_reference": "ABH-01296",
+   "unload_site_code": "FRETZ003",
+   "unload_date": "2026-11-26",
+   "unload_time": "07:00",
+   "unload_reference": null,
+   "goods_description": "STRETCH FILM EU",
+   "product_group": "PAPER/PACK",
+   "package_type": "PLT",
+   "package_count": 24,
+   "gross_weight_kg": 18000,
+   "loading_meters": 13.6
+  },
+  "SF419323": {
+   "order_no": "SF419323",
+   "order_date": "2026-11-26",
+   "customer_code": "MERSTPAPAAL01",
+   "invoice_party_code": "MERSTPAPAAL01",
+   "customer_reference": "TR254060",
+   "office_code": "GNT",
+   "department_code": "EXP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "BEAAL008",
+   "load_date": "2026-12-04",
+   "load_time": "07:30",
+   "load_reference": "ABH-77520",
+   "unload_site_code": "FRETZ003",
+   "unload_date": "2026-12-07",
+   "unload_time": "07:00",
+   "unload_reference": null,
+   "goods_description": "STRETCH FILM EU",
+   "product_group": "PAPER/PACK",
+   "package_type": "PLT",
+   "package_count": 24,
+   "gross_weight_kg": 18000,
+   "loading_meters": 13.6
+  },
+  "SF419475": {
+   "order_no": "SF419475",
+   "order_date": "2026-11-30",
+   "customer_code": "MERSTPAPAAL01",
+   "invoice_party_code": "MERSTPAPAAL01",
+   "customer_reference": "TR556224",
+   "office_code": "GNT",
    "department_code": "IMP",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "ITMIL023",
-   "load_date": "2026-03-12",
-   "load_time": "13:00",
-   "load_reference": "ORD-00128",
-   "unload_site_code": "BECRL012",
-   "unload_date": "2026-03-16",
+   "load_site_code": "DELEV002",
+   "load_date": "2026-12-01",
+   "load_time": "10:00",
+   "load_reference": "ABH-63941",
+   "unload_site_code": "BEANR058",
+   "unload_date": "2026-12-02",
    "unload_time": null,
-   "unload_reference": null,
-   "goods_description": "PVC COMPOUND K67",
-   "product_group": "CHEMICALS",
+   "unload_reference": "TR556224",
+   "goods_description": "STRETCH FILM EU",
+   "product_group": "PAPER/PACK",
    "package_type": "PLT",
-   "package_count": 20,
-   "gross_weight_kg": 20000,
-   "loading_meters": 13.6
-  },
-  "SF406655": {
-   "order_no": "SF406655",
-   "order_date": "2026-04-10",
-   "customer_code": "LUANTCHEMIL01",
-   "invoice_party_code": "LUANTCHEMIL01",
-   "customer_reference": "ORD-03089",
-   "office_code": "ANR",
-   "department_code": "IMP",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "ITMIL023",
-   "load_date": "2026-04-13",
-   "load_time": "13:00",
-   "load_reference": "ORD-03089",
-   "unload_site_code": "BECRL012",
-   "unload_date": "2026-04-16",
-   "unload_time": null,
-   "unload_reference": null,
-   "goods_description": "PVC COMPOUND K67",
-   "product_group": "CHEMICALS",
-   "package_type": "PLT",
-   "package_count": 20,
-   "gross_weight_kg": 8000,
-   "loading_meters": 13.6
-  },
-  "SF417245": {
-   "order_no": "SF417245",
-   "order_date": "2026-10-21",
-   "customer_code": "LUANTCHEMIL01",
-   "invoice_party_code": "LUANTCHEMIL01",
-   "customer_reference": "ORD-22328",
-   "office_code": "ANR",
-   "department_code": "XTR",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "ITMIL029",
-   "load_date": "2026-10-29",
-   "load_time": "13:00",
-   "load_reference": "ORD-22328",
-   "unload_site_code": "DEHAJ005",
-   "unload_date": "2026-11-02",
-   "unload_time": "10:00",
-   "unload_reference": null,
-   "goods_description": "PVC COMPOUND K67",
-   "product_group": "CHEMICALS",
-   "package_type": "BIGBAG",
-   "package_count": 20,
+   "package_count": 24,
    "gross_weight_kg": 19000,
    "loading_meters": 13.6
   },
-  "SF417326": {
-   "order_no": "SF417326",
-   "order_date": "2026-10-22",
-   "customer_code": "LUANTCHEMIL01",
-   "invoice_party_code": "LUANTCHEMIL01",
+  "SF419476": {
+   "order_no": "SF419476",
+   "order_date": "2026-11-30",
+   "customer_code": "MERSTPAPAAL01",
+   "invoice_party_code": "MERSTPAPAAL01",
    "customer_reference": null,
-   "office_code": "ANR",
-   "department_code": "DOM",
+   "office_code": "GNT",
+   "department_code": "EXP",
    "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "BEGNT027",
-   "load_date": "2026-10-23",
-   "load_time": null,
+   "equipment_type": "13.6 MEGA",
+   "load_site_code": "BEAAL008",
+   "load_date": "2026-12-01",
+   "load_time": "07:30",
    "load_reference": null,
-   "unload_site_code": "BEANR056",
-   "unload_date": "2026-10-23",
-   "unload_time": "06:00",
-   "unload_reference": "80913139",
-   "goods_description": "PVC COMPOUND K67",
-   "product_group": "CHEMICALS",
-   "package_type": "BIGBAG",
-   "package_count": 20,
-   "gross_weight_kg": 20000,
-   "loading_meters": 13.6
-  },
-  "SF417482": {
-   "order_no": "SF417482",
-   "order_date": "2026-10-26",
-   "customer_code": "LUANTCHEMIL01",
-   "invoice_party_code": "LUANTCHEMIL01",
-   "customer_reference": "ORD-87395",
-   "office_code": "ANR",
-   "department_code": "DOM",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "BEGNT027",
-   "load_date": "2026-10-27",
-   "load_time": null,
-   "load_reference": "ORD-87395",
-   "unload_site_code": "BEANR056",
-   "unload_date": "2026-10-27",
-   "unload_time": "06:00",
-   "unload_reference": "80194787",
-   "goods_description": "PVC COMPOUND K67",
-   "product_group": "CHEMICALS",
-   "package_type": "BIGBAG",
-   "package_count": 20,
-   "gross_weight_kg": 20000,
-   "loading_meters": 13.6
-  },
-  "SF417558": {
-   "order_no": "SF417558",
-   "order_date": "2026-10-27",
-   "customer_code": "LUANTCHEMIL01",
-   "invoice_party_code": "LUANTCHEMIL01",
-   "customer_reference": null,
-   "office_code": "ANR",
-   "department_code": "XTR",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "ITMIL029",
-   "load_date": "2026-10-27",
-   "load_time": "13:00",
-   "load_reference": null,
-   "unload_site_code": "DEMHG004",
-   "unload_date": "2026-10-30",
-   "unload_time": null,
-   "unload_reference": "80105205",
-   "goods_description": "PVC COMPOUND K67",
-   "product_group": "CHEMICALS",
-   "package_type": "BIGBAG",
-   "package_count": 20,
-   "gross_weight_kg": 20000,
-   "loading_meters": 13.6
-  },
-  "SF418991": {
-   "order_no": "SF418991",
-   "order_date": "2026-11-20",
-   "customer_code": "LUANTCHEMIL01",
-   "invoice_party_code": "LUANTCHEMIL01",
-   "customer_reference": "ORD-10858",
-   "office_code": "ANR",
-   "department_code": "XTR",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "ITMIL029",
-   "load_date": "2026-11-30",
-   "load_time": "13:00",
-   "load_reference": "ORD-10858",
-   "unload_site_code": "NLWAA005",
+   "unload_site_code": "GBBHX007",
    "unload_date": "2026-12-03",
-   "unload_time": "06:00",
-   "unload_reference": "80502417",
-   "goods_description": "PVC COMPOUND K67",
-   "product_group": "CHEMICALS",
-   "package_type": "BIGBAG",
-   "package_count": 17,
-   "gross_weight_kg": 17000,
+   "unload_time": "07:00",
+   "unload_reference": null,
+   "goods_description": "CORRUGATED BOXES",
+   "product_group": "PAPER/PACK",
+   "package_type": "PLT",
+   "package_count": 33,
+   "gross_weight_kg": 9000,
+   "loading_meters": 13.6
+  },
+  "SF419477": {
+   "order_no": "SF419477",
+   "order_date": "2026-11-30",
+   "customer_code": "MERSTPAPAAL01",
+   "invoice_party_code": "MERSTPAPAAL01",
+   "customer_reference": "TR862192",
+   "office_code": "GNT",
+   "department_code": "EXP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 MEGA",
+   "load_site_code": "BEGEE007",
+   "load_date": "2026-12-01",
+   "load_time": "11:00",
+   "load_reference": "TR862192",
+   "unload_site_code": "ITGOA003",
+   "unload_date": "2026-12-04",
+   "unload_time": "08:00",
+   "unload_reference": "TR862192",
+   "goods_description": "TISSUE PARENT REELS",
+   "product_group": "PAPER/PACK",
+   "package_type": "ROLL",
+   "package_count": 22,
+   "gross_weight_kg": 12000,
    "loading_meters": 13.6
   }
  },
  "usage": {
-  "prompt_tokens": 2095090,
-  "cached_tokens": 2068096,
-  "completion_tokens": 15936,
-  "reasoning_tokens": 8119,
-  "latency_ms": 1487713,
-  "latency_s": 1487.7,
-  "cost_usd": 0.031348,
-  "attempts": 2,
+  "prompt_tokens": 30680,
+  "cached_tokens": 0,
+  "completion_tokens": 7137,
+  "reasoning_tokens": 5464,
+  "latency_ms": 80861,
+  "latency_s": 80.9,
+  "cost_usd": 0.006636,
+  "attempts": 1,
   "model": "subq-savant-1.4",
   "effort": "low",
-  "cache_key": "cd-d6c7ace792f75eee11441ec1839fa26b",
+  "cache_key": "cd-29b4ae15b61011c4294108d846e8b820",
   "replayed": true,
-  "shared_by": 8
+  "shared_by": 1,
+  "history_rows": 317
  },
  "outputs": [
   "json",
@@ -1146,17 +1120,11 @@
   "tms-xml",
   "iftmin"
  ],
- "started_at": "2026-12-12T20:18:40.724290Z",
+ "started_at": "2026-12-14T10:13:47.136591Z",
  "approved_at": null,
  "rerun_note": null,
- "triage": {
-  "decision": "order",
-  "category": "transport_order",
-  "confidence": 0.9975379804770151,
-  "order_probability": 0.998420066840481,
-  "reason": "Asks the forwarder to transport goods: a new order, a booking or a transport order, also when the details are in an attachment.",
-  "model": "subq-snap-1.3",
-  "latency_ms": 662
- },
- "deliveries": []
+ "triage": null,
+ "deliveries": [],
+ "rule_alert": null,
+ "rulebook_id": 1
 }

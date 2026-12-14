@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TransportOrder xmlns="urn:qperator:transport-order:1" schemaVersion="1">
+  <Header>
+    <OrderNumber>CD-DRAFT-29</OrderNumber>
+    <CreatedAt>2026-12-14T10:13:50+00:00</CreatedAt>
+    <CustomerReference>B2026-1461</CustomerReference>
+    <Office code="GNT"/>
+    <Department code="XTR"/>
+    <LoadIndicator>FTL</LoadIndicator>
+    <Equipment>13.6 TAUTLINER</Equipment>
+    <TransportMode>ROAD</TransportMode>
+  </Header>
+  <Customer code="FONIGAGRRHE01">
+    <Name>Fonignac Engrais SAS</Name>
+    <Address>
+      <Street>44 Rue de l&#39;Industrie</Street>
+      <PostalCode>51100</PostalCode>
+      <City>Reims</City>
+      <CountryCode>FR</CountryCode>
+    </Address>
+  </Customer>
+  <InvoiceParty code="FONIGAGRRHE02">
+    <Name>Fonignac Holding SAS</Name>
+    <Address>
+      <Street>12 Boulevard de la Paix</Street>
+      <PostalCode>51100</PostalCode>
+      <City>Reims</City>
+      <CountryCode>FR</CountryCode>
+    </Address>
+  </InvoiceParty>
+  <Stops>
+    <Stop sequence="1" type="PICKUP">
+      <Location code="FRRHE007">
+        <Name>Fonignac Engrais</Name>
+        <Address>
+          <Street>44 Rue de l&#39;Industrie</Street>
+          <PostalCode>51100</PostalCode>
+          <City>Reims</City>
+          <CountryCode>FR</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-16</Date>
+      <Reference>B2026-1461</Reference>
+    </Stop>
+    <Stop sequence="2" type="DELIVERY">
+      <Location code="ITVRN008">
+        <Name>Rosiano Supermercati DC</Name>
+        <Address>
+          <Street>Via del Lavoro 164</Street>
+          <PostalCode>37135</PostalCode>
+          <City>Verona</City>
+          <CountryCode>IT</CountryCode>
+        </Address>
+      </Location>
+      <Reference>B2026-1461</Reference>
+    </Stop>
+  </Stops>
+  <Goods>
+    <Item line="1">
+      <Description>NPK FERTILIZER 15-15-15</Description>
+      <ProductGroup>AGRI</ProductGroup>
+      <PackageType>BIGBAG</PackageType>
+      <PackageCount>24</PackageCount>
+      <GrossWeight unit="KGM">24000</GrossWeight>
+      <LoadingMeters unit="MTR">13.6</LoadingMeters>
+    </Item>
+  </Goods>
+</TransportOrder>

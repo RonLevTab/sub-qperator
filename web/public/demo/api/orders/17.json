@@ -1,48 +1,58 @@
 {
  "id": 17,
- "order_index": 1,
- "order_count": 2,
- "label": "",
- "mail_summary": "",
+ "order_index": 3,
+ "order_count": 5,
+ "label": "Order 4: 76971597",
+ "mail_summary": "5 transport orders from Adani Polimeri S.p.A., loading at Novara on 08-11 December 2026.",
  "siblings": [
   {
-   "id": 5,
+   "id": 4,
    "order_index": 0,
    "status": "review",
-   "label": ""
+   "label": "Order 1: 95356812"
+  },
+  {
+   "id": 15,
+   "order_index": 1,
+   "status": "review",
+   "label": "Order 2: VK171830"
+  },
+  {
+   "id": 16,
+   "order_index": 2,
+   "status": "review",
+   "label": "Order 3: 36611927"
   },
   {
    "id": 17,
-   "order_index": 1,
+   "order_index": 3,
    "status": "review",
-   "label": ""
+   "label": "Order 4: 76971597"
+  },
+  {
+   "id": 18,
+   "order_index": 4,
+   "status": "review",
+   "label": "Order 5: VK949288"
   }
  ],
  "status": "review",
  "status_reason": null,
  "order_no": null,
- "summary": "",
- "customer_name": "Domois Matériaux SAS",
+ "summary": "5 transport orders from Adani Polimeri S.p.A., loading at Novara on 08-11 December 2026.",
+ "customer_name": "Adani Polimeri S.p.A.",
  "error": null,
  "mail": {
-  "id": "e15c380e075b06f2",
-  "sender": "Claire Lefèvre <claire.lefevre@domois.example>",
+  "id": "4942377141f5be53",
+  "sender": "Elena Costa <elena.costa@adani-polimeri.example>",
   "to": [
    "Scheldt Forwarding <orders@scheldt-forwarding.example>"
   ],
   "cc": [],
-  "subject": "Planning semaine 49",
-  "received_at": "2026-12-01T13:22:58+01:00",
-  "text": "From: Claire Lefèvre <claire.lefevre@domois.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-01T13:22:58+01:00\nSubject: Planning semaine 49\n\nSalut,\n\nVoir la liste des chargements en pièce jointe.\n\nMerci pour la planification.\n\nCordialement,\nClaire Lefèvre\nExpéditions\nDomois Matériaux SAS\n154 Rue de la Gare\n59100 Roubaix\nFrance\nTéléphone +33 3 20 88 51\nN° TVA FR96 922850389\n\n=== Attachment: planning_chargements_49.xlsx ===\n--- sheet Planning chargements semaine 49 ---\nNotre référence,Date d'enlèvement,Adresse d'enlèvement,Adresse de livraison,Date de livraison,Bon de livraison,Désignation,Colis\nPO-545460,2026-12-02 00:00:00,Domois Matériaux (Roubaix),\"Transportweg 95, 2040 Antwerpen\",2026-12-03 00:00:00,80757428,carrelage,23 europalettes\n99829720,2026-12-07 00:00:00,Domois Matériaux (Roubaix),\"Sobmax Hurtownia, ul. Kolejowa 78, 62-080 Poznań, Pologne\",2026-12-09 00:00:00,,carrelage,24 europalettes",
-  "attachments": [
-   {
-    "n": 0,
-    "filename": "planning_chargements_49.xlsx",
-    "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-    "size": 5230,
-    "to_model": false
-   }
-  ]
+  "subject": "Carichi settimana 50",
+  "received_at": "2026-12-04T14:53:14+01:00",
+  "text": "From: Elena Costa <elena.costa@adani-polimeri.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-04T14:53:14+01:00\nSubject: Carichi settimana 50\n\nSalve,\n\nDi seguito il nostro piano carichi per la settimana 50:\n\nN. ordine | Data di ritiro | Carico dalle | Luogo di carico                  | Destinatario                                          | Rif. consegna | Imballo    | Peso lordo | Metri di carico\n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n95356812  | 08/12/2026     | 10:00        | Via del Lavoro 203, 28100 Novara | DLC                                                   | DN4121681     | 800 sacchi | 19.730 kg  | 13,6 lm\nVK171830  | 10/12/2026     | 07:30        | Via del Lavoro 203, 28100 Novara | Zwalmere Bouwcenter, Westkaai 184, 2018 Anversa       |               | 20 pallet  | 21.210 kg  | 13,6 lm\n36611927  | 10/12/2026     | 08:00        | Via del Lavoro 203, 28100 Novara | Heirbaut Handelshuis NV, Distributieweg 71, 9042 Gent | DN7252668     | 800 sacchi | 19.850 kg  | 13,6 lm\n76971597  | 11/12/2026     | 08:30        | Via del Lavoro 203, 28100 Novara | Zwalmere Bouwcenter, Westkaai 184, 2018 Anversa       |               | 20 pallet  | 20.770 kg  | 13,6 lm\nVK949288  | 11/12/2026     | 10:30        | Via del Lavoro 203, 28100 Novara | Heirbaut Handelshuis NV, Distributieweg 71, 9042 Gent | DN9841281     | 800 sacchi | 19.310 kg  | 13,6 lm\n\nGrazie per la programmazione.\n\nCordiali saluti,\nElena Costa\nResponsabile supply chain\nAdani Polimeri S.p.A.\nVia del Lavoro 203\n28100 Novara\nItalia\nTelefono +39 0321 5421946",
+  "attachments": []
  },
  "fields": [
   {
@@ -58,30 +68,30 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "DOMOICONRBX01",
-   "model_value": "DOMOICONRBX01",
+   "value": "ADANICHENVR01",
+   "model_value": "ADANICHENVR01",
    "source": "directory",
-   "quote": "domois.example",
+   "quote": "adani-polimeri.example",
    "quote_span": [
-    37,
-    51
+    31,
+    53
    ],
    "past_orders": [],
-   "note": "",
+   "note": "Sender domain matches Adani Polimeri S.p.A.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "DOMOICONRBX01",
-    "name": "Domois Matériaux SAS",
-    "email_domain": "domois.example",
-    "street": "154 Rue de la Gare",
-    "postcode": "59100",
-    "city": "Roubaix",
-    "country": "FR"
+    "code": "ADANICHENVR01",
+    "name": "Adani Polimeri S.p.A.",
+    "email_domain": "adani-polimeri.example",
+    "street": "Via del Lavoro 203",
+    "postcode": "28100",
+    "city": "Novara",
+    "country": "IT"
    },
    "habit": [
     {
-     "value": "DOMOICONRBX01",
+     "value": "ADANICHENVR01",
      "count": 20
     }
    ]
@@ -99,31 +109,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "DOMOICONRBX01",
-   "model_value": "DOMOICONRBX01",
+   "value": "ADANICHENVR01",
+   "model_value": "ADANICHENVR01",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419211",
-    "SF418487",
-    "SF417455"
+    "SF419424",
+    "SF419102",
+    "SF419025"
    ],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "DOMOICONRBX01",
-    "name": "Domois Matériaux SAS",
-    "email_domain": "domois.example",
-    "street": "154 Rue de la Gare",
-    "postcode": "59100",
-    "city": "Roubaix",
-    "country": "FR"
+    "code": "ADANICHENVR01",
+    "name": "Adani Polimeri S.p.A.",
+    "email_domain": "adani-polimeri.example",
+    "street": "Via del Lavoro 203",
+    "postcode": "28100",
+    "city": "Novara",
+    "country": "IT"
    },
    "habit": [
     {
-     "value": "DOMOICONRBX01",
+     "value": "ADANICHENVR01",
      "count": 20
     }
    ]
@@ -141,13 +151,13 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "99829720",
-   "model_value": "99829720",
+   "value": "76971597",
+   "model_value": "76971597",
    "source": "mail",
-   "quote": "99829720",
+   "quote": "76971597",
    "quote_span": [
-    780,
-    788
+    1183,
+    1191
    ],
    "past_orders": [],
    "note": "",
@@ -156,15 +166,15 @@
    "master": null,
    "habit": [
     {
-     "value": "21810479",
+     "value": "70139922",
      "count": 1
     },
     {
-     "value": "02409346",
+     "value": "00259777",
      "count": 1
     },
     {
-     "value": "84316144",
+     "value": "VK690413",
      "count": 1
     }
    ]
@@ -182,15 +192,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "GNT",
-   "model_value": "GNT",
+   "value": "ANR",
+   "model_value": "ANR",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419211",
-    "SF418487",
-    "SF417455"
+    "SF419424",
+    "SF419102",
+    "SF419025"
    ],
    "note": "",
    "flags": [],
@@ -198,7 +208,7 @@
    "master": null,
    "habit": [
     {
-     "value": "GNT",
+     "value": "ANR",
      "count": 20
     }
    ]
@@ -216,32 +226,32 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "XTR",
-   "model_value": "XTR",
+   "value": "IMP",
+   "model_value": "IMP",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF410156",
-    "SF417455",
-    "SF414954"
+    "SF419102",
+    "SF413530",
+    "SF413308"
    ],
-   "note": "",
+   "note": "Load in Italy, unload in Belgium.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
      "value": "IMP",
-     "count": 9
-    },
-    {
-     "value": "EXP",
-     "count": 6
+     "count": 11
     },
     {
      "value": "XTR",
-     "count": 5
+     "count": 8
+    },
+    {
+     "value": "EXP",
+     "count": 1
     }
    ]
   },
@@ -267,9 +277,9 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419211",
-    "SF418487",
-    "SF417455"
+    "SF419424",
+    "SF419102",
+    "SF419025"
    ],
    "note": "",
    "flags": [],
@@ -310,9 +320,9 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419211",
-    "SF418487",
-    "SF417455"
+    "SF419102",
+    "SF413530",
+    "SF413308"
    ],
    "note": "",
    "flags": [],
@@ -321,11 +331,7 @@
    "habit": [
     {
      "value": "13.6 TAUTLINER",
-     "count": 19
-    },
-    {
-     "value": "13.6 MEGA",
-     "count": 1
+     "count": 20
     }
    ]
   },
@@ -342,38 +348,34 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "FRRBX012",
-   "model_value": "FRRBX012",
+   "value": "ITNVR015",
+   "model_value": "ITNVR015",
    "source": "directory",
-   "quote": "Domois Matériaux (Roubaix)",
+   "quote": "Via del Lavoro 203, 28100 Novara",
    "quote_span": [
-    664,
-    690
+    672,
+    704
    ],
    "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "FRRBX012",
-    "name": "Domois Matériaux",
-    "street": "154 Rue de la Gare",
-    "postcode": "59100",
-    "city": "Roubaix",
-    "country": "FR",
+    "code": "ITNVR015",
+    "name": "Adani Polimeri",
+    "street": "Via del Lavoro 203",
+    "postcode": "28100",
+    "city": "Novara",
+    "country": "IT",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "FRRBX012",
-     "count": 14
+     "value": "ITNVR015",
+     "count": 19
     },
     {
-     "value": "BEBER001",
-     "count": 5
-    },
-    {
-     "value": "BEGNK003",
+     "value": "BEANR015",
      "count": 1
     }
    ]
@@ -391,13 +393,13 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-07",
-   "model_value": "2026-12-07",
+   "value": "2026-12-11",
+   "model_value": "2026-12-11",
    "source": "mail",
-   "quote": "2026-12-07",
+   "quote": "11/12/2026",
    "quote_span": [
-    789,
-    799
+    1195,
+    1205
    ],
    "past_orders": [],
    "note": "",
@@ -406,15 +408,15 @@
    "master": null,
    "habit": [
     {
-     "value": "2026-11-27",
-     "count": 1
+     "value": "2026-10-01",
+     "count": 2
     },
     {
-     "value": "2026-11-13",
-     "count": 1
+     "value": "2026-06-19",
+     "count": 2
     },
     {
-     "value": "2026-10-30",
+     "value": "2026-12-01",
      "count": 1
     }
    ]
@@ -432,31 +434,30 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "07:00",
-   "model_value": "07:00",
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF417455",
-    "SF417215",
-    "SF416975"
+   "value": "08:30",
+   "model_value": "08:30",
+   "source": "mail",
+   "quote": "08:30",
+   "quote_span": [
+    1212,
+    1217
    ],
+   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "07:00",
-     "count": 12
+     "value": "10:00",
+     "count": 2
     },
     {
-     "value": "08:00",
-     "count": 4
+     "value": "13:00",
+     "count": 2
     },
     {
-     "value": "09:30",
+     "value": "07:30",
      "count": 1
     }
    ]
@@ -474,33 +475,32 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "99829720",
-   "model_value": "99829720",
-   "source": "mail",
-   "quote": "99829720",
-   "quote_span": [
-    780,
-    788
+   "value": null,
+   "model_value": null,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419102",
+    "SF413530",
+    "SF413308"
    ],
-   "past_orders": [],
-   "note": "",
-   "flags": [],
+   "note": "Adani orders are keyed without a load reference.",
+   "flags": [
+    {
+     "code": "empty_with_source",
+     "message": "Empty, though the source says history.",
+     "level": "info"
+    },
+    {
+     "code": "required_empty",
+     "message": "A mandatory field is empty.",
+     "level": "warn"
+    }
+   ],
    "edited": false,
    "master": null,
-   "habit": [
-    {
-     "value": "02409346",
-     "count": 1
-    },
-    {
-     "value": "84316144",
-     "count": 1
-    },
-    {
-     "value": "PO-553683",
-     "count": 1
-    }
-   ]
+   "habit": []
   },
   {
    "key": "unload_site_code",
@@ -515,38 +515,38 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "PLPOZ005",
-   "model_value": "PLPOZ005",
+   "value": "BEANR045",
+   "model_value": "BEANR045",
    "source": "directory",
-   "quote": "Sobmax Hurtownia, ul. Kolejowa 78, 62-080 Poznań",
+   "quote": "Zwalmere Bouwcenter, Westkaai 184",
    "quote_span": [
-    837,
-    885
+    892,
+    925
    ],
    "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "PLPOZ005",
-    "name": "Sobmax Hurtownia",
-    "street": "ul. Kolejowa 78",
-    "postcode": "62-080",
-    "city": "Poznań",
-    "country": "PL",
+    "code": "BEANR045",
+    "name": "Zwalmere Bouwcenter",
+    "street": "Westkaai 184",
+    "postcode": "2018",
+    "city": "Antwerpen",
+    "country": "BE",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "FRDKK008",
-     "count": 6
+     "value": "GBFXT008",
+     "count": 4
     },
     {
-     "value": "BEPUU008",
-     "count": 3
+     "value": "BEZWD004",
+     "count": 4
     },
     {
-     "value": "BEANR025",
+     "value": "BEANR045",
      "count": 3
     }
    ]
@@ -564,30 +564,33 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-09",
-   "model_value": "2026-12-09",
-   "source": "mail",
-   "quote": "2026-12-09",
-   "quote_span": [
-    896,
-    906
-   ],
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
    "past_orders": [],
-   "note": "",
-   "flags": [],
+   "note": "The mail gives no delivery date.",
+   "flags": [
+    {
+     "code": "required_empty",
+     "message": "A mandatory field is empty.",
+     "level": "warn"
+    }
+   ],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "2026-11-30",
-     "count": 1
+     "value": "2026-10-05",
+     "count": 2
     },
     {
-     "value": "2026-11-16",
-     "count": 1
+     "value": "2026-06-22",
+     "count": 2
     },
     {
-     "value": "2026-11-02",
+     "value": "2026-12-04",
      "count": 1
     }
    ]
@@ -605,30 +608,38 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "08:30",
-   "model_value": "08:30",
+   "value": null,
+   "model_value": null,
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF410156"
+    "SF419102",
+    "SF413530",
+    "SF413308"
    ],
-   "note": "",
-   "flags": [],
+   "note": "Recent orders to this site have no unload time.",
+   "flags": [
+    {
+     "code": "empty_with_source",
+     "message": "Empty, though the source says history.",
+     "level": "info"
+    }
+   ],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "08:00",
-     "count": 4
-    },
-    {
      "value": "09:00",
-     "count": 3
+     "count": 2
     },
     {
-     "value": "11:00",
-     "count": 3
+     "value": "07:00",
+     "count": 2
+    },
+    {
+     "value": "08:30",
+     "count": 2
     }
    ]
   },
@@ -651,21 +662,21 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [],
-   "note": "No delivery note is given in the mail, and the customer's unload references are inconsistent in the history.",
+   "note": "The mail leaves it blank and history is mixed.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "80963729",
+     "value": "70139922",
      "count": 1
     },
     {
-     "value": "80747203",
+     "value": "00259777",
      "count": 1
     },
     {
-     "value": "84316144",
+     "value": "DN2023710",
      "count": 1
     }
    ]
@@ -677,21 +688,21 @@
    "group": "Goods",
    "required": true,
    "origin": "either",
-   "hint": "The goods, in the desk's own words for them.",
+   "hint": "The desk's own name for these goods, as this customer's past orders on the same lane write it, the newest name when it changed. A general word in the mail names the kind of goods, not the desk's name for them.",
    "values": [],
    "table": null,
    "min": null,
    "max": null,
    "max_length": 100,
-   "value": "PORCELAIN STONEWARE TILES HQ",
-   "model_value": "PORCELAIN STONEWARE TILES HQ",
+   "value": "IRON OXIDE PIGMENT",
+   "model_value": "IRON OXIDE PIGMENT",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419211",
-    "SF418487",
-    "SF417455"
+    "SF419102",
+    "SF413530",
+    "SF413308"
    ],
    "note": "",
    "flags": [],
@@ -699,12 +710,12 @@
    "master": null,
    "habit": [
     {
-     "value": "PORCELAIN STONEWARE TILES HQ",
-     "count": 15
+     "value": "IRON OXIDE PIGMENT",
+     "count": 19
     },
     {
-     "value": "PORCELAIN STONEWARE TILES",
-     "count": 5
+     "value": "CAUSTIC SODA 50%",
+     "count": 1
     }
    ]
   },
@@ -730,15 +741,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "CONSTRUCT",
-   "model_value": "CONSTRUCT",
+   "value": "CHEMICALS",
+   "model_value": "CHEMICALS",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419211",
-    "SF418487",
-    "SF417455"
+    "SF419102",
+    "SF413530",
+    "SF413308"
    ],
    "note": "",
    "flags": [],
@@ -746,7 +757,7 @@
    "master": null,
    "habit": [
     {
-     "value": "CONSTRUCT",
+     "value": "CHEMICALS",
      "count": 20
     }
    ]
@@ -778,10 +789,10 @@
    "value": "PLT",
    "model_value": "PLT",
    "source": "mail",
-   "quote": "europalettes",
+   "quote": "pallet",
    "quote_span": [
-    767,
-    779
+    967,
+    973
    ],
    "past_orders": [],
    "note": "",
@@ -790,8 +801,16 @@
    "master": null,
    "habit": [
     {
+     "value": "BAG",
+     "count": 16
+    },
+    {
      "value": "PLT",
-     "count": 20
+     "count": 3
+    },
+    {
+     "value": "IBC",
+     "count": 1
     }
    ]
   },
@@ -808,13 +827,13 @@
    "min": 1.0,
    "max": 999.0,
    "max_length": null,
-   "value": 24,
-   "model_value": 24,
+   "value": 20,
+   "model_value": 20,
    "source": "mail",
-   "quote": "24",
+   "quote": "20",
    "quote_span": [
-    927,
-    929
+    120,
+    122
    ],
    "past_orders": [],
    "note": "",
@@ -823,15 +842,15 @@
    "master": null,
    "habit": [
     {
-     "value": "24",
-     "count": 17
+     "value": "800",
+     "count": 14
     },
     {
      "value": "20",
-     "count": 1
+     "count": 3
     },
     {
-     "value": "18",
+     "value": "377",
      "count": 1
     }
    ]
@@ -849,32 +868,31 @@
    "min": 1.0,
    "max": 40000.0,
    "max_length": null,
-   "value": 26000,
-   "model_value": 26000,
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF417455",
-    "SF416975",
-    "SF414860"
+   "value": 20770,
+   "model_value": 20770,
+   "source": "mail",
+   "quote": "20.770 kg",
+   "quote_span": [
+    1347,
+    1356
    ],
+   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "26000",
-     "count": 5
+     "value": "20000",
+     "count": 12
     },
     {
-     "value": "25000",
-     "count": 3
+     "value": "9420",
+     "count": 1
     },
     {
-     "value": "24000",
-     "count": 3
+     "value": "19300",
+     "count": 1
     }
    ]
   },
@@ -893,14 +911,13 @@
    "max_length": null,
    "value": 13.6,
    "model_value": 13.6,
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF419211",
-    "SF418487",
-    "SF417455"
+   "source": "mail",
+   "quote": "13,6 lm",
+   "quote_span": [
+    805,
+    812
    ],
+   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
@@ -914,221 +931,147 @@
   }
  ],
  "evidence": {
-  "SF410156": {
-   "order_no": "SF410156",
-   "order_date": "2026-06-11",
-   "customer_code": "DOMOICONRBX01",
-   "invoice_party_code": "DOMOICONRBX01",
-   "customer_reference": "89991808",
-   "office_code": "GNT",
-   "department_code": "XTR",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRRBX012",
-   "load_date": "2026-06-16",
-   "load_time": "07:00",
-   "load_reference": "89991808",
-   "unload_site_code": "PLPOZ005",
-   "unload_date": "2026-06-18",
-   "unload_time": "08:30",
-   "unload_reference": "89991808",
-   "goods_description": "PORCELAIN STONEWARE TILES",
-   "product_group": "CONSTRUCT",
-   "package_type": "PLT",
-   "package_count": 24,
-   "gross_weight_kg": 26000,
-   "loading_meters": 13.6
-  },
-  "SF414860": {
-   "order_no": "SF414860",
-   "order_date": "2026-09-10",
-   "customer_code": "DOMOICONRBX01",
-   "invoice_party_code": "DOMOICONRBX01",
-   "customer_reference": "90415485",
-   "office_code": "GNT",
+  "SF413308": {
+   "order_no": "SF413308",
+   "order_date": "2026-08-06",
+   "customer_code": "ADANICHENVR01",
+   "invoice_party_code": "ADANICHENVR01",
+   "customer_reference": "70210921",
+   "office_code": "ANR",
    "department_code": "IMP",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRRBX012",
-   "load_date": "2026-09-15",
-   "load_time": "07:00",
-   "load_reference": "90415485",
-   "unload_site_code": "BEANR025",
-   "unload_date": "2026-09-16",
-   "unload_time": "11:00",
-   "unload_reference": "80389814",
-   "goods_description": "PORCELAIN STONEWARE TILES HQ",
-   "product_group": "CONSTRUCT",
-   "package_type": "PLT",
-   "package_count": 24,
-   "gross_weight_kg": 24000,
-   "loading_meters": 13.6
-  },
-  "SF414954": {
-   "order_no": "SF414954",
-   "order_date": "2026-09-11",
-   "customer_code": "DOMOICONRBX01",
-   "invoice_party_code": "DOMOICONRBX01",
-   "customer_reference": null,
-   "office_code": "GNT",
-   "department_code": "XTR",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRRBX012",
-   "load_date": "2026-09-18",
-   "load_time": "07:00",
+   "load_site_code": "ITNVR015",
+   "load_date": "2026-08-10",
+   "load_time": null,
    "load_reference": null,
-   "unload_site_code": "DEHAJ003",
-   "unload_date": "2026-09-21",
-   "unload_time": "06:00",
-   "unload_reference": null,
-   "goods_description": "PORCELAIN STONEWARE TILES HQ",
-   "product_group": "CONSTRUCT",
-   "package_type": "PLT",
-   "package_count": 24,
-   "gross_weight_kg": 23830,
-   "loading_meters": 13.6
-  },
-  "SF416975": {
-   "order_no": "SF416975",
-   "order_date": "2026-10-16",
-   "customer_code": "DOMOICONRBX01",
-   "invoice_party_code": "DOMOICONRBX01",
-   "customer_reference": "55477213",
-   "office_code": "GNT",
-   "department_code": "IMP",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRRBX012",
-   "load_date": "2026-10-16",
-   "load_time": "07:00",
-   "load_reference": "55477213",
-   "unload_site_code": "BEBRU014",
-   "unload_date": "2026-10-19",
-   "unload_time": "09:00",
-   "unload_reference": "55477213",
-   "goods_description": "PORCELAIN STONEWARE TILES HQ",
-   "product_group": "CONSTRUCT",
-   "package_type": "PLT",
-   "package_count": 24,
-   "gross_weight_kg": 24000,
-   "loading_meters": 13.6
-  },
-  "SF417215": {
-   "order_no": "SF417215",
-   "order_date": "2026-10-21",
-   "customer_code": "DOMOICONRBX01",
-   "invoice_party_code": "DOMOICONRBX01",
-   "customer_reference": "PO-553683",
-   "office_code": "GNT",
-   "department_code": "XTR",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRRBX012",
-   "load_date": "2026-10-22",
-   "load_time": "07:00",
-   "load_reference": "PO-553683",
-   "unload_site_code": "DEHAM014",
-   "unload_date": "2026-10-23",
-   "unload_time": "08:00",
-   "unload_reference": "PO-553683",
-   "goods_description": "PORCELAIN STONEWARE TILES HQ",
-   "product_group": "CONSTRUCT",
-   "package_type": "PLT",
-   "package_count": 24,
-   "gross_weight_kg": 26160,
-   "loading_meters": 13.6
-  },
-  "SF417455": {
-   "order_no": "SF417455",
-   "order_date": "2026-10-26",
-   "customer_code": "DOMOICONRBX01",
-   "invoice_party_code": "DOMOICONRBX01",
-   "customer_reference": "02409346",
-   "office_code": "GNT",
-   "department_code": "XTR",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRRBX012",
-   "load_date": "2026-10-30",
-   "load_time": "07:00",
-   "load_reference": "02409346",
-   "unload_site_code": "NLAMS012",
-   "unload_date": "2026-11-02",
+   "unload_site_code": "BEANR045",
+   "unload_date": "2026-08-13",
    "unload_time": null,
-   "unload_reference": "80747203",
-   "goods_description": "PORCELAIN STONEWARE TILES HQ",
-   "product_group": "CONSTRUCT",
-   "package_type": "PLT",
-   "package_count": 24,
-   "gross_weight_kg": 26000,
-   "loading_meters": 13.6
-  },
-  "SF418487": {
-   "order_no": "SF418487",
-   "order_date": "2026-11-12",
-   "customer_code": "DOMOICONRBX01",
-   "invoice_party_code": "DOMOICONRBX01",
-   "customer_reference": "21810479",
-   "office_code": "GNT",
-   "department_code": "EXP",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "BEBER001",
-   "load_date": "2026-11-13",
-   "load_time": "09:30",
-   "load_reference": null,
-   "unload_site_code": "FRDKK008",
-   "unload_date": "2026-11-16",
-   "unload_time": "11:00",
-   "unload_reference": "80963729",
-   "goods_description": "PORCELAIN STONEWARE TILES HQ",
-   "product_group": "CONSTRUCT",
+   "unload_reference": "70210921",
+   "goods_description": "IRON OXIDE PIGMENT",
+   "product_group": "CHEMICALS",
    "package_type": "PLT",
    "package_count": 20,
-   "gross_weight_kg": 20830,
+   "gross_weight_kg": 20000,
    "loading_meters": 13.6
   },
-  "SF419211": {
-   "order_no": "SF419211",
-   "order_date": "2026-11-25",
-   "customer_code": "DOMOICONRBX01",
-   "invoice_party_code": "DOMOICONRBX01",
-   "customer_reference": null,
-   "office_code": "GNT",
+  "SF413530": {
+   "order_no": "SF413530",
+   "order_date": "2026-08-12",
+   "customer_code": "ADANICHENVR01",
+   "invoice_party_code": "ADANICHENVR01",
+   "customer_reference": "33506870",
+   "office_code": "ANR",
    "department_code": "IMP",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "FRRBX012",
-   "load_date": "2026-11-27",
-   "load_time": "08:00",
+   "load_site_code": "ITNVR015",
+   "load_date": "2026-08-14",
+   "load_time": null,
    "load_reference": null,
-   "unload_site_code": "BEPUU008",
+   "unload_site_code": "BEANR045",
+   "unload_date": "2026-08-17",
+   "unload_time": null,
+   "unload_reference": "33506870",
+   "goods_description": "IRON OXIDE PIGMENT",
+   "product_group": "CHEMICALS",
+   "package_type": "PLT",
+   "package_count": 20,
+   "gross_weight_kg": 20000,
+   "loading_meters": 13.6
+  },
+  "SF419025": {
+   "order_no": "SF419025",
+   "order_date": "2026-11-23",
+   "customer_code": "ADANICHENVR01",
+   "invoice_party_code": "ADANICHENVR01",
+   "customer_reference": "00259777",
+   "office_code": "ANR",
+   "department_code": "XTR",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITNVR015",
+   "load_date": "2026-11-26",
+   "load_time": null,
+   "load_reference": null,
+   "unload_site_code": "NLTIL007",
    "unload_date": "2026-11-30",
+   "unload_time": "07:00",
+   "unload_reference": "00259777",
+   "goods_description": "IRON OXIDE PIGMENT",
+   "product_group": "CHEMICALS",
+   "package_type": "BAG",
+   "package_count": 377,
+   "gross_weight_kg": 9420,
+   "loading_meters": 13.6
+  },
+  "SF419102": {
+   "order_no": "SF419102",
+   "order_date": "2026-11-24",
+   "customer_code": "ADANICHENVR01",
+   "invoice_party_code": "ADANICHENVR01",
+   "customer_reference": "70139922",
+   "office_code": "ANR",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITNVR015",
+   "load_date": "2026-11-24",
+   "load_time": null,
+   "load_reference": null,
+   "unload_site_code": "BEANR045",
+   "unload_date": "2026-11-27",
+   "unload_time": null,
+   "unload_reference": "70139922",
+   "goods_description": "IRON OXIDE PIGMENT",
+   "product_group": "CHEMICALS",
+   "package_type": "PLT",
+   "package_count": 20,
+   "gross_weight_kg": 20000,
+   "loading_meters": 13.6
+  },
+  "SF419424": {
+   "order_no": "SF419424",
+   "order_date": "2026-11-30",
+   "customer_code": "ADANICHENVR01",
+   "invoice_party_code": "ADANICHENVR01",
+   "customer_reference": null,
+   "office_code": "ANR",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITNVR015",
+   "load_date": "2026-12-01",
+   "load_time": "10:00",
+   "load_reference": null,
+   "unload_site_code": "BEANR016",
+   "unload_date": "2026-12-04",
    "unload_time": "09:00",
    "unload_reference": null,
-   "goods_description": "PORCELAIN STONEWARE TILES HQ",
-   "product_group": "CONSTRUCT",
-   "package_type": "PLT",
-   "package_count": 24,
-   "gross_weight_kg": 26810,
+   "goods_description": "IRON OXIDE PIGMENT",
+   "product_group": "CHEMICALS",
+   "package_type": "BAG",
+   "package_count": 800,
+   "gross_weight_kg": 20000,
    "loading_meters": 13.6
   }
  },
  "usage": {
-  "prompt_tokens": 2094729,
-  "cached_tokens": 2068096,
-  "completion_tokens": 12761,
-  "reasoning_tokens": 10345,
-  "latency_ms": 159871,
-  "latency_s": 159.9,
-  "cost_usd": 0.029725,
-  "attempts": 1,
+  "prompt_tokens": 61932,
+  "cached_tokens": 61696,
+  "completion_tokens": 32870,
+  "reasoning_tokens": 23079,
+  "latency_ms": 1839555,
+  "latency_s": 1839.6,
+  "cost_usd": 0.017076,
+  "attempts": 3,
   "model": "subq-savant-1.4",
   "effort": "low",
-  "cache_key": "cd-d6c7ace792f75eee11441ec1839fa26b",
+  "cache_key": "cd-e60113328f8c1651627c5059b5f225f6",
   "replayed": true,
-  "shared_by": 2
+  "shared_by": 5,
+  "history_rows": 311
  },
  "outputs": [
   "json",
@@ -1140,5 +1083,7 @@
  "approved_at": null,
  "rerun_note": null,
  "triage": null,
- "deliveries": []
+ "deliveries": [],
+ "rule_alert": null,
+ "rulebook_id": 1
 }

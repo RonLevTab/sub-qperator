@@ -1,0 +1,229 @@
+{
+  "order_no": "CD-DRAFT-38",
+  "profile": {
+    "name": "road-freight",
+    "version": 1
+  },
+  "created_at": "2026-12-14T10:13:49+00:00",
+  "values": {
+    "customer_code": "HALMEFOOBHX01",
+    "invoice_party_code": "HALMEFOOBHX01",
+    "customer_reference": "2026103775",
+    "office_code": "GNT",
+    "department_code": "XTR",
+    "load_indicator": "FTL",
+    "equipment_type": "13.6 TAUTLINER",
+    "load_site_code": "GBBHX019",
+    "load_date": "2026-12-14",
+    "load_time": null,
+    "load_reference": "HAL-2026103775",
+    "unload_site_code": "FRSXB016",
+    "unload_date": "2026-12-16",
+    "unload_time": null,
+    "unload_reference": null,
+    "goods_description": "CANNED TOMATOES",
+    "product_group": "FOOD",
+    "package_type": "PLT",
+    "package_count": 26,
+    "gross_weight_kg": 24000,
+    "loading_meters": 13.6
+  },
+  "master": {
+    "customer_code": {
+      "name": "Halmere Food Group Ltd",
+      "street": "188 Trade Street",
+      "postcode": "B6 7JU",
+      "city": "Birmingham",
+      "country": "GB"
+    },
+    "invoice_party_code": {
+      "name": "Halmere Food Group Ltd",
+      "street": "188 Trade Street",
+      "postcode": "B6 7JU",
+      "city": "Birmingham",
+      "country": "GB"
+    },
+    "load_site_code": {
+      "name": "Halmere Food Group",
+      "street": "188 Trade Street",
+      "postcode": "B6 7JU",
+      "city": "Birmingham",
+      "country": "GB"
+    },
+    "unload_site_code": {
+      "name": "Verery Entrepôts SAS",
+      "street": "79 Avenue du Port",
+      "postcode": "67100",
+      "city": "Strasbourg",
+      "country": "FR"
+    }
+  },
+  "provenance": {
+    "customer_code": {
+      "source": "directory",
+      "quote": "Halmere Food Group Ltd",
+      "past_orders": []
+    },
+    "invoice_party_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418759",
+        "SF416522",
+        "SF416028",
+        "SF414972",
+        "SF413504"
+      ]
+    },
+    "customer_reference": {
+      "source": "mail",
+      "quote": "2026103775",
+      "past_orders": []
+    },
+    "office_code": {
+      "source": "notice",
+      "quote": "Customers based in the United Kingdom: Gent handles all their orders from 1 December 2026.",
+      "past_orders": []
+    },
+    "department_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416522",
+        "SF414972",
+        "SF410415",
+        "SF409334",
+        "SF403111"
+      ]
+    },
+    "load_indicator": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416522",
+        "SF414972",
+        "SF410415",
+        "SF409334",
+        "SF403111"
+      ]
+    },
+    "equipment_type": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418759",
+        "SF416522",
+        "SF414972",
+        "SF413504",
+        "SF411120"
+      ]
+    },
+    "load_site_code": {
+      "source": "directory",
+      "quote": "HFG",
+      "past_orders": []
+    },
+    "load_date": {
+      "source": "mail",
+      "quote": "14 December 2026",
+      "past_orders": []
+    },
+    "load_time": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "load_reference": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418759",
+        "SF416522",
+        "SF416028",
+        "SF414972"
+      ]
+    },
+    "unload_site_code": {
+      "source": "directory",
+      "quote": "79 Avenue du Port, 67100 Strasbourg",
+      "past_orders": []
+    },
+    "unload_date": {
+      "source": "mail",
+      "quote": "16 December 2026",
+      "past_orders": []
+    },
+    "unload_time": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "unload_reference": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "goods_description": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418759",
+        "SF417472",
+        "SF416522",
+        "SF416028",
+        "SF414972"
+      ]
+    },
+    "product_group": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418759",
+        "SF417472",
+        "SF416522",
+        "SF416028",
+        "SF414972"
+      ]
+    },
+    "package_type": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418759",
+        "SF417472",
+        "SF416522",
+        "SF416028",
+        "SF414972"
+      ]
+    },
+    "package_count": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418759",
+        "SF416522",
+        "SF416028"
+      ]
+    },
+    "gross_weight_kg": {
+      "source": "mail",
+      "quote": "24.000 kg",
+      "past_orders": []
+    },
+    "loading_meters": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418759",
+        "SF416522",
+        "SF416028"
+      ]
+    }
+  },
+  "mail": {
+    "sender": "Helen Wilson <helen.wilson@halmere-food-group.example>",
+    "subject": "Pickups next week",
+    "received_at": "2026-12-10T11:27:09+01:00",
+    "message_id": "<9e4dd7c0dba88032a3dc@halmere-food-group.example>"
+  }
+}

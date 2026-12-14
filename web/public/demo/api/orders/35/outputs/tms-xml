@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TransportOrder xmlns="urn:qperator:transport-order:1" schemaVersion="1">
+  <Header>
+    <OrderNumber>CD-DRAFT-35</OrderNumber>
+    <CreatedAt>2026-12-14T10:13:50+00:00</CreatedAt>
+    <CustomerReference>ORD-86118</CustomerReference>
+    <Office code="ANR"/>
+    <Department code="EXP"/>
+    <LoadIndicator>FTL</LoadIndicator>
+    <Equipment>13.6 TAUTLINER</Equipment>
+    <TransportMode>ROAD</TransportMode>
+  </Header>
+  <Customer code="NARELCHEMIL01">
+    <Name>Narelli Polimeri S.p.A.</Name>
+    <Address>
+      <Street>Via Stazione 133</Street>
+      <PostalCode>20138</PostalCode>
+      <City>Milano</City>
+      <CountryCode>IT</CountryCode>
+    </Address>
+  </Customer>
+  <InvoiceParty code="NARELCHEMIL01">
+    <Name>Narelli Polimeri S.p.A.</Name>
+    <Address>
+      <Street>Via Stazione 133</Street>
+      <PostalCode>20138</PostalCode>
+      <City>Milano</City>
+      <CountryCode>IT</CountryCode>
+    </Address>
+  </InvoiceParty>
+  <Stops>
+    <Stop sequence="1" type="PICKUP">
+      <Location code="BEHSL002">
+        <Name>Rijmans Warehousing</Name>
+        <Address>
+          <Street>Molenweg 229</Street>
+          <PostalCode>3500</PostalCode>
+          <City>Hasselt</City>
+          <CountryCode>BE</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-14</Date>
+      <Time>09:00</Time>
+      <Reference>PU896675</Reference>
+    </Stop>
+    <Stop sequence="2" type="DELIVERY">
+      <Location code="ITBLQ002">
+        <Name>Galiano Magazzini Generali DC Bologna</Name>
+        <Address>
+          <Street>Via del Commercio 4</Street>
+          <PostalCode>40138</PostalCode>
+          <City>Bologna</City>
+          <CountryCode>IT</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-17</Date>
+      <Time>10:00</Time>
+      <Reference>ORD-86118</Reference>
+    </Stop>
+  </Stops>
+  <Goods>
+    <Item line="1">
+      <Description>PET RESIN BOTTLE GRADE</Description>
+      <ProductGroup>CHEMICALS</ProductGroup>
+      <PackageType>BIGBAG</PackageType>
+      <PackageCount>22</PackageCount>
+      <GrossWeight unit="KGM">22000</GrossWeight>
+      <LoadingMeters unit="MTR">13.6</LoadingMeters>
+    </Item>
+  </Goods>
+</TransportOrder>

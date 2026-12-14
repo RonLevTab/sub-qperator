@@ -1,69 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+<TransportOrder xmlns="urn:qperator:transport-order:1" schemaVersion="1">
   <Header>
     <OrderNumber>CD-DRAFT-22</OrderNumber>
-    <CreatedAt>2026-12-12T20:18:41+00:00</CreatedAt>
-    <CustomerReference>ORD-68052</CustomerReference>
+    <CreatedAt>2026-12-14T10:13:51+00:00</CreatedAt>
+    <CustomerReference>4502330422</CustomerReference>
     <Office code="ANR"/>
-    <Department code="XTR"/>
+    <Department code="KA1"/>
     <LoadIndicator>FTL</LoadIndicator>
-    <Equipment>13.6 TAUTLINER</Equipment>
+    <Equipment>13.6 MEGA</Equipment>
     <TransportMode>ROAD</TransportMode>
   </Header>
-  <Customer code="LUANTCHEMIL01">
-    <Name>Luanti Chimica S.p.A.</Name>
+  <Customer code="TORANCHEPDV01">
+    <Name>Torani Chimica S.p.A.</Name>
     <Address>
-      <Street>Via dell&#39;Industria 218</Street>
-      <PostalCode>20151</PostalCode>
-      <City>Milano</City>
+      <Street>Via del Porto 52</Street>
+      <PostalCode>35127</PostalCode>
+      <City>Padova</City>
       <CountryCode>IT</CountryCode>
     </Address>
   </Customer>
-  <InvoiceParty code="LUANTCHEMIL01">
-    <Name>Luanti Chimica S.p.A.</Name>
+  <InvoiceParty code="TORANCHEPDV01">
+    <Name>Torani Chimica S.p.A.</Name>
     <Address>
-      <Street>Via dell&#39;Industria 218</Street>
-      <PostalCode>20151</PostalCode>
-      <City>Milano</City>
+      <Street>Via del Porto 52</Street>
+      <PostalCode>35127</PostalCode>
+      <City>Padova</City>
       <CountryCode>IT</CountryCode>
     </Address>
   </InvoiceParty>
   <Stops>
     <Stop sequence="1" type="PICKUP">
-      <Location code="ITMIL029">
-        <Name>Luanti Chimica Stabilimento 1</Name>
+      <Location code="ITMIL001">
+        <Name>Marese Magazzini Generali</Name>
         <Address>
-          <Street>Via dell&#39;Industria 218</Street>
+          <Street>Via del Porto 116</Street>
           <PostalCode>20151</PostalCode>
           <City>Milano</City>
           <CountryCode>IT</CountryCode>
         </Address>
       </Location>
-      <Date>2026-12-08</Date>
-      <Time>13:00</Time>
-      <Reference>ORD-68052</Reference>
+      <Date>2026-12-15</Date>
+      <Time>08:00</Time>
+      <Reference>PU396944</Reference>
     </Stop>
     <Stop sequence="2" type="DELIVERY">
-      <Location code="DEDUS011">
-        <Name>Lahnhorst Großhandel</Name>
+      <Location code="BELOM007">
+        <Name>Brenvliet Handelshuis</Name>
         <Address>
-          <Street>Werkstraße 219</Street>
-          <PostalCode>40221</PostalCode>
-          <City>Düsseldorf</City>
-          <CountryCode>DE</CountryCode>
+          <Street>Transportweg 99</Street>
+          <PostalCode>3920</PostalCode>
+          <City>Lommel</City>
+          <CountryCode>BE</CountryCode>
         </Address>
       </Location>
-      <Time>06:30</Time>
-      <Reference>80490093</Reference>
+      <Time>07:00</Time>
+      <Reference>BL141554</Reference>
     </Stop>
   </Stops>
   <Goods>
     <Item line="1">
-      <Description>PVC COMPOUND K67</Description>
+      <Description>EPOXY RESIN LIQUID</Description>
       <ProductGroup>CHEMICALS</ProductGroup>
-      <PackageType>BIGBAG</PackageType>
-      <PackageCount>20</PackageCount>
-      <GrossWeight unit="KGM">20000</GrossWeight>
+      <PackageType>IBC</PackageType>
+      <PackageCount>18</PackageCount>
+      <GrossWeight unit="KGM">19800</GrossWeight>
       <LoadingMeters unit="MTR">13.6</LoadingMeters>
     </Item>
   </Goods>

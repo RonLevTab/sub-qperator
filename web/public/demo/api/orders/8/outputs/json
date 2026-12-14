@@ -4,207 +4,189 @@
     "name": "road-freight",
     "version": 1
   },
-  "created_at": "2026-12-12T20:18:41+00:00",
+  "created_at": "2026-12-14T10:13:50+00:00",
   "values": {
-    "customer_code": "GARIECHECRL01",
-    "invoice_party_code": "GARIECHECRL01",
-    "customer_reference": "4600676952",
-    "office_code": "GNT",
-    "department_code": "DOM",
+    "customer_code": "KEMLACHELOM01",
+    "invoice_party_code": "KEMLACHELOM01",
+    "customer_reference": "4502197846",
+    "office_code": "GNK",
+    "department_code": "KA1",
     "load_indicator": "FTL",
     "equipment_type": "13.6 TAUTLINER",
-    "load_site_code": "BELEU004",
-    "load_date": "2026-12-04",
-    "load_time": "07:30",
-    "load_reference": "RLS-882545",
-    "unload_site_code": "BELOM007",
-    "unload_date": null,
-    "unload_time": "07:00",
-    "unload_reference": "DN1508693",
-    "goods_description": "LIQUID CHEMICALS",
+    "load_site_code": "BEHSL002",
+    "load_date": "2026-12-11",
+    "load_time": "09:00",
+    "load_reference": "4502197846",
+    "unload_site_code": "BEANR015",
+    "unload_date": "2026-12-11",
+    "unload_time": null,
+    "unload_reference": "LS479971",
+    "goods_description": "PE GRANULATE LD 2420",
     "product_group": "CHEMICALS",
-    "package_type": "IBC",
-    "package_count": 16,
+    "package_type": "BAG",
+    "package_count": 960,
     "gross_weight_kg": 24000,
     "loading_meters": 13.6
   },
   "master": {
     "customer_code": {
-      "name": "Garière Polymères NV",
-      "street": "170 Rue du Canal",
-      "postcode": "6041",
-      "city": "Charleroi",
+      "name": "Kemlaar Coatings BV",
+      "street": "Nijverheidsstraat 212",
+      "postcode": "3920",
+      "city": "Lommel",
       "country": "BE"
     },
     "invoice_party_code": {
-      "name": "Garière Polymères NV",
-      "street": "170 Rue du Canal",
-      "postcode": "6041",
-      "city": "Charleroi",
+      "name": "Kemlaar Coatings BV",
+      "street": "Nijverheidsstraat 212",
+      "postcode": "3920",
+      "city": "Lommel",
       "country": "BE"
     },
     "load_site_code": {
-      "name": "Neterode Opslag",
-      "street": "Distributieweg 163",
-      "postcode": "3000",
-      "city": "Leuven",
+      "name": "Rijmans Warehousing",
+      "street": "Molenweg 229",
+      "postcode": "3500",
+      "city": "Hasselt",
       "country": "BE"
     },
     "unload_site_code": {
-      "name": "Brenvliet Handelshuis",
-      "street": "Transportweg 99",
-      "postcode": "3920",
-      "city": "Lommel",
+      "name": "Schelveld Logistiek Centrum NV",
+      "street": "Fabrieksstraat 90",
+      "postcode": "2018",
+      "city": "Antwerpen",
       "country": "BE"
     }
   },
   "provenance": {
     "customer_code": {
-      "source": "directory",
-      "quote": "Garière Polymères NV",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF408453"
+      ]
     },
     "invoice_party_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF403692",
-        "SF403400",
-        "SF402647"
+        "SF408453"
       ]
     },
     "customer_reference": {
       "source": "mail",
-      "quote": "4600676952",
+      "quote": "4502197846",
       "past_orders": []
     },
     "office_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF403692",
-        "SF403400",
-        "SF402647"
+        "SF408453"
       ]
     },
     "department_code": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF403692",
-        "SF403400",
-        "SF402647"
-      ]
+      "source": "notice",
+      "quote": "From 1 December 2026 Fonrive Automobile NV (Charleroi) and Kemlaar Coatings BV (Lommel) are key accounts. All their orders go to the Key accounts department from that day, whatever the direction.",
+      "past_orders": []
     },
     "load_indicator": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF403692",
-        "SF403400",
-        "SF402647"
+        "SF408453"
       ]
     },
     "equipment_type": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF403692",
-        "SF403400",
-        "SF402647"
-      ]
+      "source": "mail",
+      "quote": "schuifzeil",
+      "past_orders": []
     },
     "load_site_code": {
       "source": "directory",
-      "quote": "Distributieweg 163",
+      "quote": "Molenweg 229",
       "past_orders": []
     },
     "load_date": {
       "source": "mail",
-      "quote": "04-12-2026",
+      "quote": "11/12",
       "past_orders": []
     },
     "load_time": {
-      "source": "mail",
-      "quote": "07:30",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF408453"
+      ]
     },
     "load_reference": {
-      "source": "mail",
-      "quote": "RLS-882545",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF408453"
+      ]
     },
     "unload_site_code": {
       "source": "directory",
-      "quote": "Transportweg 99, 3920 Lommel",
+      "quote": "Fabrieksstraat 90, 2018 Antwerpen",
       "past_orders": []
     },
     "unload_date": {
+      "source": "mail",
+      "quote": "11/12",
+      "past_orders": []
+    },
+    "unload_time": {
       "source": "empty",
       "quote": "",
       "past_orders": []
     },
-    "unload_time": {
-      "source": "mail",
-      "quote": "07:00",
-      "past_orders": []
-    },
     "unload_reference": {
       "source": "mail",
-      "quote": "DN1508693",
+      "quote": "LS479971",
       "past_orders": []
     },
     "goods_description": {
-      "source": "mail",
-      "quote": "vloeistoffen",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF408453"
+      ]
     },
     "product_group": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF403692",
-        "SF403400",
-        "SF402647"
+        "SF408453"
       ]
     },
     "package_type": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF403692",
-        "SF403400",
-        "SF402647"
-      ]
+      "source": "mail",
+      "quote": "zakken",
+      "past_orders": []
     },
     "package_count": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF403692",
-        "SF403400",
-        "SF402647"
-      ]
+      "source": "mail",
+      "quote": "960",
+      "past_orders": []
     },
     "gross_weight_kg": {
+      "source": "mail",
+      "quote": "24.000 kg",
+      "past_orders": []
+    },
+    "loading_meters": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF403692",
-        "SF403400",
-        "SF402647"
+        "SF408453"
       ]
-    },
-    "loading_meters": {
-      "source": "mail",
-      "quote": "13,6 ldm",
-      "past_orders": []
     }
   },
   "mail": {
-    "sender": "Hilde Jacobs <hilde.jacobs@neterode-opslag.example>",
-    "subject": "Ophalingen volgende week",
-    "received_at": "2026-12-03T09:21:33+01:00",
-    "message_id": "<e45a139b6476c918e09e@neterode-opslag.example>"
+    "sender": "Koen Verstraeten <koen.verstraeten@rijmans-warehousing.example>",
+    "subject": "Ladingen week 50",
+    "received_at": "2026-12-08T12:44:07+01:00",
+    "message_id": "<55a5dbb87bf939dc5ff3@rijmans-warehousing.example>"
   }
 }

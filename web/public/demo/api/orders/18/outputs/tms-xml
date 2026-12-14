@@ -1,69 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+<TransportOrder xmlns="urn:qperator:transport-order:1" schemaVersion="1">
   <Header>
     <OrderNumber>CD-DRAFT-18</OrderNumber>
-    <CreatedAt>2026-12-12T20:18:41+00:00</CreatedAt>
-    <CustomerReference>4600002054</CustomerReference>
-    <Office code="GNT"/>
-    <Department code="DOM"/>
+    <CreatedAt>2026-12-14T10:13:52+00:00</CreatedAt>
+    <CustomerReference>VK949288</CustomerReference>
+    <Office code="ANR"/>
+    <Department code="IMP"/>
     <LoadIndicator>FTL</LoadIndicator>
     <Equipment>13.6 TAUTLINER</Equipment>
     <TransportMode>ROAD</TransportMode>
   </Header>
-  <Customer code="GARIECHECRL01">
-    <Name>Garière Polymères NV</Name>
+  <Customer code="ADANICHENVR01">
+    <Name>Adani Polimeri S.p.A.</Name>
     <Address>
-      <Street>170 Rue du Canal</Street>
-      <PostalCode>6041</PostalCode>
-      <City>Charleroi</City>
-      <CountryCode>BE</CountryCode>
+      <Street>Via del Lavoro 203</Street>
+      <PostalCode>28100</PostalCode>
+      <City>Novara</City>
+      <CountryCode>IT</CountryCode>
     </Address>
   </Customer>
-  <InvoiceParty code="GARIECHECRL01">
-    <Name>Garière Polymères NV</Name>
+  <InvoiceParty code="ADANICHENVR01">
+    <Name>Adani Polimeri S.p.A.</Name>
     <Address>
-      <Street>170 Rue du Canal</Street>
-      <PostalCode>6041</PostalCode>
-      <City>Charleroi</City>
-      <CountryCode>BE</CountryCode>
+      <Street>Via del Lavoro 203</Street>
+      <PostalCode>28100</PostalCode>
+      <City>Novara</City>
+      <CountryCode>IT</CountryCode>
     </Address>
   </InvoiceParty>
   <Stops>
     <Stop sequence="1" type="PICKUP">
-      <Location code="BELEU004">
-        <Name>Neterode Opslag</Name>
+      <Location code="ITNVR015">
+        <Name>Adani Polimeri</Name>
         <Address>
-          <Street>Distributieweg 163</Street>
-          <PostalCode>3000</PostalCode>
-          <City>Leuven</City>
-          <CountryCode>BE</CountryCode>
+          <Street>Via del Lavoro 203</Street>
+          <PostalCode>28100</PostalCode>
+          <City>Novara</City>
+          <CountryCode>IT</CountryCode>
         </Address>
       </Location>
-      <Date>2026-12-07</Date>
-      <Time>06:30</Time>
-      <Reference>RLS-312378</Reference>
+      <Date>2026-12-11</Date>
+      <Time>10:30</Time>
     </Stop>
     <Stop sequence="2" type="DELIVERY">
-      <Location code="BELOM007">
-        <Name>Brenvliet Handelshuis</Name>
+      <Location code="BEGNT027">
+        <Name>Heirbaut Handelshuis NV</Name>
         <Address>
-          <Street>Transportweg 99</Street>
-          <PostalCode>3920</PostalCode>
-          <City>Lommel</City>
+          <Street>Distributieweg 71</Street>
+          <PostalCode>9042</PostalCode>
+          <City>Gent</City>
           <CountryCode>BE</CountryCode>
         </Address>
       </Location>
-      <Time>07:30</Time>
-      <Reference>DN3128973</Reference>
+      <Time>07:00</Time>
+      <Reference>DN9841281</Reference>
     </Stop>
   </Stops>
   <Goods>
     <Item line="1">
-      <Description>LIQUID CHEMICALS</Description>
+      <Description>IRON OXIDE PIGMENT</Description>
       <ProductGroup>CHEMICALS</ProductGroup>
-      <PackageType>IBC</PackageType>
-      <PackageCount>16</PackageCount>
-      <GrossWeight unit="KGM">24000</GrossWeight>
+      <PackageType>BAG</PackageType>
+      <PackageCount>800</PackageCount>
+      <GrossWeight unit="KGM">19310</GrossWeight>
       <LoadingMeters unit="MTR">13.6</LoadingMeters>
     </Item>
   </Goods>

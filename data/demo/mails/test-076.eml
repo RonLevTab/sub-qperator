@@ -1,0 +1,21 @@
+From: Sergio =?utf-8?q?L=C3=B3pez?= <sergio.lopez@alcoz.example>
+To: Scheldt Forwarding <orders@scheldt-forwarding.example>
+Date: Fri, 11 Dec 2026 13:20:58 +0100
+Subject: New load Zaragoza > Barcelona
+Message-ID: <dc8c3e46b1ab771c923f@alcoz.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Order form
+
+Pick-up address:  Alcoz Química Planta 2 (Saragossa)
+Pick-up date:     on Monday
+Delivery address: Guaar Comercial (Barcelona)
+Delivery date:    15 December 2026
+Packages:         26 euro pallets
+Gross weight:     15.440 kg
+PO number:        71546070
+
+Best regards,
+Sergio López

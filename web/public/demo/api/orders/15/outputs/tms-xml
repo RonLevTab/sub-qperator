@@ -1,67 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+<TransportOrder xmlns="urn:qperator:transport-order:1" schemaVersion="1">
   <Header>
     <OrderNumber>CD-DRAFT-15</OrderNumber>
-    <CreatedAt>2026-12-12T20:18:42+00:00</CreatedAt>
-    <CustomerReference>PO-230466</CustomerReference>
+    <CreatedAt>2026-12-14T10:13:51+00:00</CreatedAt>
+    <CustomerReference>VK171830</CustomerReference>
     <Office code="ANR"/>
-    <Department code="KA1"/>
+    <Department code="IMP"/>
     <LoadIndicator>FTL</LoadIndicator>
-    <Equipment>13.6 MEGA</Equipment>
+    <Equipment>13.6 TAUTLINER</Equipment>
     <TransportMode>ROAD</TransportMode>
   </Header>
-  <Customer code="VELBRAUTPUU01">
-    <Name>Velbrug Components BV</Name>
+  <Customer code="ADANICHENVR01">
+    <Name>Adani Polimeri S.p.A.</Name>
     <Address>
-      <Street>Zuidkaai 103</Street>
-      <PostalCode>2870</PostalCode>
-      <City>Puurs</City>
-      <CountryCode>BE</CountryCode>
+      <Street>Via del Lavoro 203</Street>
+      <PostalCode>28100</PostalCode>
+      <City>Novara</City>
+      <CountryCode>IT</CountryCode>
     </Address>
   </Customer>
-  <InvoiceParty code="VELBRAUTPUU01">
-    <Name>Velbrug Components BV</Name>
+  <InvoiceParty code="ADANICHENVR01">
+    <Name>Adani Polimeri S.p.A.</Name>
     <Address>
-      <Street>Zuidkaai 103</Street>
-      <PostalCode>2870</PostalCode>
-      <City>Puurs</City>
-      <CountryCode>BE</CountryCode>
+      <Street>Via del Lavoro 203</Street>
+      <PostalCode>28100</PostalCode>
+      <City>Novara</City>
+      <CountryCode>IT</CountryCode>
     </Address>
   </InvoiceParty>
   <Stops>
     <Stop sequence="1" type="PICKUP">
-      <Location code="BEPUU009">
-        <Name>Velbrug Components</Name>
+      <Location code="ITNVR015">
+        <Name>Adani Polimeri</Name>
         <Address>
-          <Street>Zuidkaai 103</Street>
-          <PostalCode>2870</PostalCode>
-          <City>Puurs</City>
-          <CountryCode>BE</CountryCode>
+          <Street>Via del Lavoro 203</Street>
+          <PostalCode>28100</PostalCode>
+          <City>Novara</City>
+          <CountryCode>IT</CountryCode>
         </Address>
       </Location>
-      <Date>2026-12-07</Date>
-      <Reference>FR5538118</Reference>
+      <Date>2026-12-10</Date>
+      <Time>07:30</Time>
     </Stop>
     <Stop sequence="2" type="DELIVERY">
-      <Location code="BEANR039">
-        <Name>Rupelmans Retail DC</Name>
+      <Location code="BEANR045">
+        <Name>Zwalmere Bouwcenter</Name>
         <Address>
-          <Street>Noorderlaan 119</Street>
+          <Street>Westkaai 184</Street>
           <PostalCode>2018</PostalCode>
           <City>Antwerpen</City>
           <CountryCode>BE</CountryCode>
         </Address>
       </Location>
-      <Date>2026-12-07</Date>
     </Stop>
   </Stops>
   <Goods>
     <Item line="1">
-      <Description>CAR PARTS IN GITTERBOXES</Description>
-      <ProductGroup>AUTOMOTIVE</ProductGroup>
-      <PackageType>CRATE</PackageType>
-      <PackageCount>29</PackageCount>
-      <GrossWeight unit="KGM">8700</GrossWeight>
+      <Description>IRON OXIDE PIGMENT</Description>
+      <ProductGroup>CHEMICALS</ProductGroup>
+      <PackageType>PLT</PackageType>
+      <PackageCount>20</PackageCount>
+      <GrossWeight unit="KGM">21210</GrossWeight>
       <LoadingMeters unit="MTR">13.6</LoadingMeters>
     </Item>
   </Goods>

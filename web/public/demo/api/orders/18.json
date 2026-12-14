@@ -1,60 +1,58 @@
 {
  "id": 18,
- "order_index": 1,
- "order_count": 4,
- "label": "",
- "mail_summary": "",
+ "order_index": 4,
+ "order_count": 5,
+ "label": "Order 5: VK949288",
+ "mail_summary": "5 transport orders from Adani Polimeri S.p.A., loading at Novara on 08-11 December 2026.",
  "siblings": [
   {
-   "id": 8,
+   "id": 4,
    "order_index": 0,
    "status": "review",
-   "label": ""
+   "label": "Order 1: 95356812"
+  },
+  {
+   "id": 15,
+   "order_index": 1,
+   "status": "review",
+   "label": "Order 2: VK171830"
+  },
+  {
+   "id": 16,
+   "order_index": 2,
+   "status": "review",
+   "label": "Order 3: 36611927"
+  },
+  {
+   "id": 17,
+   "order_index": 3,
+   "status": "review",
+   "label": "Order 4: 76971597"
   },
   {
    "id": 18,
-   "order_index": 1,
+   "order_index": 4,
    "status": "review",
-   "label": ""
-  },
-  {
-   "id": 19,
-   "order_index": 2,
-   "status": "review",
-   "label": ""
-  },
-  {
-   "id": 20,
-   "order_index": 3,
-   "status": "review",
-   "label": ""
+   "label": "Order 5: VK949288"
   }
  ],
  "status": "review",
  "status_reason": null,
  "order_no": null,
- "summary": "",
- "customer_name": "Garière Polymères NV",
+ "summary": "5 transport orders from Adani Polimeri S.p.A., loading at Novara on 08-11 December 2026.",
+ "customer_name": "Adani Polimeri S.p.A.",
  "error": null,
  "mail": {
-  "id": "162223f9dacc4050",
-  "sender": "Hilde Jacobs <hilde.jacobs@neterode-opslag.example>",
+  "id": "4942377141f5be53",
+  "sender": "Elena Costa <elena.costa@adani-polimeri.example>",
   "to": [
    "Scheldt Forwarding <orders@scheldt-forwarding.example>"
   ],
   "cc": [],
-  "subject": "Ophalingen volgende week",
-  "received_at": "2026-12-03T09:21:33+01:00",
-  "text": "From: Hilde Jacobs <hilde.jacobs@neterode-opslag.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-03T09:21:33+01:00\nSubject: Ophalingen volgende week\n\nGoedemorgen,\n\nOnze ophalingen voor week 49 vinden jullie in bijlage.\nLaadadres: Leuven\n\nLaat ons weten als iets niet lukt.\n\nGroeten,\nHilde Jacobs\nSupply chain manager\nNeterode Opslag\nDistributieweg 163\n3000 Leuven\nT +32 16 607 74 74\nwww.neterode-opslag.example",
-  "attachments": [
-   {
-    "n": 0,
-    "filename": "laadplanning_49.pdf",
-    "content_type": "application/pdf",
-    "size": 4669,
-    "to_model": true
-   }
-  ]
+  "subject": "Carichi settimana 50",
+  "received_at": "2026-12-04T14:53:14+01:00",
+  "text": "From: Elena Costa <elena.costa@adani-polimeri.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-04T14:53:14+01:00\nSubject: Carichi settimana 50\n\nSalve,\n\nDi seguito il nostro piano carichi per la settimana 50:\n\nN. ordine | Data di ritiro | Carico dalle | Luogo di carico                  | Destinatario                                          | Rif. consegna | Imballo    | Peso lordo | Metri di carico\n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n95356812  | 08/12/2026     | 10:00        | Via del Lavoro 203, 28100 Novara | DLC                                                   | DN4121681     | 800 sacchi | 19.730 kg  | 13,6 lm\nVK171830  | 10/12/2026     | 07:30        | Via del Lavoro 203, 28100 Novara | Zwalmere Bouwcenter, Westkaai 184, 2018 Anversa       |               | 20 pallet  | 21.210 kg  | 13,6 lm\n36611927  | 10/12/2026     | 08:00        | Via del Lavoro 203, 28100 Novara | Heirbaut Handelshuis NV, Distributieweg 71, 9042 Gent | DN7252668     | 800 sacchi | 19.850 kg  | 13,6 lm\n76971597  | 11/12/2026     | 08:30        | Via del Lavoro 203, 28100 Novara | Zwalmere Bouwcenter, Westkaai 184, 2018 Anversa       |               | 20 pallet  | 20.770 kg  | 13,6 lm\nVK949288  | 11/12/2026     | 10:30        | Via del Lavoro 203, 28100 Novara | Heirbaut Handelshuis NV, Distributieweg 71, 9042 Gent | DN9841281     | 800 sacchi | 19.310 kg  | 13,6 lm\n\nGrazie per la programmazione.\n\nCordiali saluti,\nElena Costa\nResponsabile supply chain\nAdani Polimeri S.p.A.\nVia del Lavoro 203\n28100 Novara\nItalia\nTelefono +39 0321 5421946",
+  "attachments": []
  },
  "fields": [
   {
@@ -70,33 +68,30 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "GARIECHECRL01",
-   "model_value": "GARIECHECRL01",
+   "value": "ADANICHENVR01",
+   "model_value": "ADANICHENVR01",
    "source": "directory",
-   "quote": "Garière Polymères NV",
-   "quote_span": null,
-   "past_orders": [],
-   "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read laadplanning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
+   "quote": "adani-polimeri.example",
+   "quote_span": [
+    31,
+    53
    ],
+   "past_orders": [],
+   "note": "Sender domain matches Adani Polimeri S.p.A.",
+   "flags": [],
    "edited": false,
    "master": {
-    "code": "GARIECHECRL01",
-    "name": "Garière Polymères NV",
-    "email_domain": "gariere-group.example",
-    "street": "170 Rue du Canal",
-    "postcode": "6041",
-    "city": "Charleroi",
-    "country": "BE"
+    "code": "ADANICHENVR01",
+    "name": "Adani Polimeri S.p.A.",
+    "email_domain": "adani-polimeri.example",
+    "street": "Via del Lavoro 203",
+    "postcode": "28100",
+    "city": "Novara",
+    "country": "IT"
    },
    "habit": [
     {
-     "value": "GARIECHECRL01",
+     "value": "ADANICHENVR01",
      "count": 20
     }
    ]
@@ -114,31 +109,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "GARIECHECRL01",
-   "model_value": "GARIECHECRL01",
+   "value": "ADANICHENVR01",
+   "model_value": "ADANICHENVR01",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF403692",
-    "SF403400",
-    "SF402647"
+    "SF419424",
+    "SF419102",
+    "SF419025"
    ],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "GARIECHECRL01",
-    "name": "Garière Polymères NV",
-    "email_domain": "gariere-group.example",
-    "street": "170 Rue du Canal",
-    "postcode": "6041",
-    "city": "Charleroi",
-    "country": "BE"
+    "code": "ADANICHENVR01",
+    "name": "Adani Polimeri S.p.A.",
+    "email_domain": "adani-polimeri.example",
+    "street": "Via del Lavoro 203",
+    "postcode": "28100",
+    "city": "Novara",
+    "country": "IT"
    },
    "habit": [
     {
-     "value": "GARIECHECRL01",
+     "value": "ADANICHENVR01",
      "count": 20
     }
    ]
@@ -156,33 +151,30 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "4600002054",
-   "model_value": "4600002054",
+   "value": "VK949288",
+   "model_value": "VK949288",
    "source": "mail",
-   "quote": "4600002054",
-   "quote_span": null,
+   "quote": "VK949288",
+   "quote_span": [
+    1368,
+    1376
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read laadplanning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "4600777881",
+     "value": "70139922",
      "count": 1
     },
     {
-     "value": "4600819319",
+     "value": "00259777",
      "count": 1
     },
     {
-     "value": "4600563537",
+     "value": "VK690413",
      "count": 1
     }
    ]
@@ -200,15 +192,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "GNT",
-   "model_value": "GNT",
+   "value": "ANR",
+   "model_value": "ANR",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF403692",
-    "SF403400",
-    "SF402647"
+    "SF419424",
+    "SF419102",
+    "SF419025"
    ],
    "note": "",
    "flags": [],
@@ -216,7 +208,7 @@
    "master": null,
    "habit": [
     {
-     "value": "GNT",
+     "value": "ANR",
      "count": 20
     }
    ]
@@ -234,32 +226,32 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "DOM",
-   "model_value": "DOM",
+   "value": "IMP",
+   "model_value": "IMP",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF403692",
-    "SF403400",
-    "SF402647"
+    "SF410229",
+    "SF407368",
+    "SF406222"
    ],
-   "note": "",
+   "note": "Load in Italy, unload in Belgium.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
      "value": "IMP",
-     "count": 10
+     "count": 11
     },
     {
-     "value": "EXP",
+     "value": "XTR",
      "count": 8
     },
     {
-     "value": "DOM",
-     "count": 2
+     "value": "EXP",
+     "count": 1
     }
    ]
   },
@@ -285,9 +277,9 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF403692",
-    "SF403400",
-    "SF402647"
+    "SF419424",
+    "SF419102",
+    "SF419025"
    ],
    "note": "",
    "flags": [],
@@ -328,9 +320,9 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF403692",
-    "SF403400",
-    "SF402647"
+    "SF410229",
+    "SF407368",
+    "SF406222"
    ],
    "note": "",
    "flags": [],
@@ -356,38 +348,34 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "BELEU004",
-   "model_value": "BELEU004",
+   "value": "ITNVR015",
+   "model_value": "ITNVR015",
    "source": "directory",
-   "quote": "Distributieweg 163",
+   "quote": "Via del Lavoro 203, 28100 Novara",
    "quote_span": [
-    367,
-    385
+    672,
+    704
    ],
    "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "BELEU004",
-    "name": "Neterode Opslag",
-    "street": "Distributieweg 163",
-    "postcode": "3000",
-    "city": "Leuven",
-    "country": "BE",
+    "code": "ITNVR015",
+    "name": "Adani Polimeri",
+    "street": "Via del Lavoro 203",
+    "postcode": "28100",
+    "city": "Novara",
+    "country": "IT",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "BECRL016",
-     "count": 9
+     "value": "ITNVR015",
+     "count": 19
     },
     {
-     "value": "GBMAN005",
-     "count": 8
-    },
-    {
-     "value": "NLMST012",
+     "value": "BEANR015",
      "count": 1
     }
    ]
@@ -405,33 +393,30 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-07",
-   "model_value": "2026-12-07",
+   "value": "2026-12-11",
+   "model_value": "2026-12-11",
    "source": "mail",
-   "quote": "07-12-2026",
-   "quote_span": null,
+   "quote": "11/12/2026",
+   "quote_span": [
+    1195,
+    1205
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read laadplanning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "2026-11-17",
-     "count": 4
+     "value": "2026-10-01",
+     "count": 2
     },
     {
-     "value": "2026-11-27",
-     "count": 1
+     "value": "2026-06-19",
+     "count": 2
     },
     {
-     "value": "2026-11-24",
+     "value": "2026-12-01",
      "count": 1
     }
    ]
@@ -449,33 +434,30 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "06:30",
-   "model_value": "06:30",
+   "value": "10:30",
+   "model_value": "10:30",
    "source": "mail",
-   "quote": "06:30",
-   "quote_span": null,
+   "quote": "10:30",
+   "quote_span": [
+    1397,
+    1402
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read laadplanning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "09:00",
-     "count": 8
+     "value": "10:00",
+     "count": 2
     },
     {
      "value": "13:00",
-     "count": 8
+     "count": 2
     },
     {
-     "value": "10:00",
+     "value": "07:30",
      "count": 1
     }
    ]
@@ -493,36 +475,32 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "RLS-312378",
-   "model_value": "RLS-312378",
-   "source": "mail",
-   "quote": "RLS-312378",
+   "value": null,
+   "model_value": null,
+   "source": "history",
+   "quote": "",
    "quote_span": null,
-   "past_orders": [],
-   "note": "",
+   "past_orders": [
+    "SF410229",
+    "SF407368",
+    "SF406222"
+   ],
+   "note": "Adani orders are keyed without a load reference.",
    "flags": [
     {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read laadplanning_49.pdf as a file, which is not searched here.",
+     "code": "empty_with_source",
+     "message": "Empty, though the source says history.",
      "level": "info"
+    },
+    {
+     "code": "required_empty",
+     "message": "A mandatory field is empty.",
+     "level": "warn"
     }
    ],
    "edited": false,
    "master": null,
-   "habit": [
-    {
-     "value": "4600777881",
-     "count": 1
-    },
-    {
-     "value": "4600819319",
-     "count": 1
-    },
-    {
-     "value": "4600563537",
-     "count": 1
-    }
-   ]
+   "habit": []
   },
   {
    "key": "unload_site_code",
@@ -537,42 +515,39 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "BELOM007",
-   "model_value": "BELOM007",
+   "value": "BEGNT027",
+   "model_value": "BEGNT027",
    "source": "directory",
-   "quote": "Transportweg 99, 3920 Lommel",
-   "quote_span": null,
+   "quote": "Heirbaut Handelshuis NV, Distributieweg 71",
+   "quote_span": [
+    1077,
+    1119
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read laadplanning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": {
-    "code": "BELOM007",
-    "name": "Brenvliet Handelshuis",
-    "street": "Transportweg 99",
-    "postcode": "3920",
-    "city": "Lommel",
+    "code": "BEGNT027",
+    "name": "Heirbaut Handelshuis NV",
+    "street": "Distributieweg 71",
+    "postcode": "9042",
+    "city": "Gent",
     "country": "BE",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "BECRL016",
-     "count": 9
-    },
-    {
-     "value": "FRLEH013",
+     "value": "GBFXT008",
      "count": 4
     },
     {
-     "value": "BELEU004",
-     "count": 1
+     "value": "BEZWD004",
+     "count": 4
+    },
+    {
+     "value": "BEANR045",
+     "count": 3
     }
    ]
   },
@@ -595,7 +570,7 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [],
-   "note": "The mail gives only the unload time ('Lossen vanaf'), not an unload date.",
+   "note": "The mail gives no delivery date.",
    "flags": [
     {
      "code": "required_empty",
@@ -607,16 +582,16 @@
    "master": null,
    "habit": [
     {
-     "value": "2026-11-19",
-     "count": 3
-    },
-    {
-     "value": "2026-10-26",
-     "count": 3
-    },
-    {
-     "value": "2026-11-02",
+     "value": "2026-10-05",
      "count": 2
+    },
+    {
+     "value": "2026-06-22",
+     "count": 2
+    },
+    {
+     "value": "2026-12-04",
+     "count": 1
     }
    ]
   },
@@ -633,33 +608,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "07:30",
-   "model_value": "07:30",
-   "source": "mail",
-   "quote": "07:30",
+   "value": "07:00",
+   "model_value": "07:00",
+   "source": "history",
+   "quote": "",
    "quote_span": null,
-   "past_orders": [],
-   "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read laadplanning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
+   "past_orders": [
+    "SF410229",
+    "SF407368",
+    "SF406222"
    ],
+   "note": "",
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "08:00",
-     "count": 10
-    },
-    {
-     "value": "06:00",
-     "count": 5
+     "value": "09:00",
+     "count": 2
     },
     {
      "value": "07:00",
+     "count": 2
+    },
+    {
+     "value": "08:30",
      "count": 2
     }
    ]
@@ -677,33 +650,30 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "DN3128973",
-   "model_value": "DN3128973",
+   "value": "DN9841281",
+   "model_value": "DN9841281",
    "source": "mail",
-   "quote": "DN3128973",
-   "quote_span": null,
+   "quote": "DN9841281",
+   "quote_span": [
+    1503,
+    1512
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read laadplanning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "4600777881",
+     "value": "70139922",
      "count": 1
     },
     {
-     "value": "DN0646424",
+     "value": "00259777",
      "count": 1
     },
     {
-     "value": "DN9773952",
+     "value": "DN2023710",
      "count": 1
     }
    ]
@@ -715,39 +685,33 @@
    "group": "Goods",
    "required": true,
    "origin": "either",
-   "hint": "The goods, in the desk's own words for them.",
+   "hint": "The desk's own name for these goods, as this customer's past orders on the same lane write it, the newest name when it changed. A general word in the mail names the kind of goods, not the desk's name for them.",
    "values": [],
    "table": null,
    "min": null,
    "max": null,
    "max_length": 100,
-   "value": "LIQUID CHEMICALS",
-   "model_value": "LIQUID CHEMICALS",
-   "source": "mail",
-   "quote": "vloeistoffen",
+   "value": "IRON OXIDE PIGMENT",
+   "model_value": "IRON OXIDE PIGMENT",
+   "source": "history",
+   "quote": "",
    "quote_span": null,
-   "past_orders": [],
-   "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read laadplanning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
+   "past_orders": [
+    "SF410229",
+    "SF407368",
+    "SF406222"
    ],
+   "note": "",
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "CAUSTIC SODA 50% HQ",
-     "count": 14
+     "value": "IRON OXIDE PIGMENT",
+     "count": 19
     },
     {
-     "value": "TITANIUM DIOXIDE RUTILE",
-     "count": 5
-    },
-    {
-     "value": "EPOXY RESIN LIQUID",
+     "value": "CAUSTIC SODA 50%",
      "count": 1
     }
    ]
@@ -780,9 +744,9 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF403692",
-    "SF403400",
-    "SF402647"
+    "SF410229",
+    "SF407368",
+    "SF406222"
    ],
    "note": "",
    "flags": [],
@@ -819,32 +783,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "IBC",
-   "model_value": "IBC",
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF403692",
-    "SF403400",
-    "SF402647"
+   "value": "BAG",
+   "model_value": "BAG",
+   "source": "mail",
+   "quote": "sacchi",
+   "quote_span": [
+    783,
+    789
    ],
+   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "IBC",
-     "count": 14
+     "value": "BAG",
+     "count": 16
     },
     {
      "value": "PLT",
      "count": 3
     },
     {
-     "value": "BAG",
-     "count": 2
+     "value": "IBC",
+     "count": 1
     }
    ]
   },
@@ -861,32 +824,31 @@
    "min": 1.0,
    "max": 999.0,
    "max_length": null,
-   "value": 16,
-   "model_value": 16,
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF403692",
-    "SF403400",
-    "SF402647"
+   "value": 800,
+   "model_value": 800,
+   "source": "mail",
+   "quote": "800",
+   "quote_span": [
+    779,
+    782
    ],
+   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "16",
-     "count": 10
+     "value": "800",
+     "count": 14
     },
     {
-     "value": "12",
+     "value": "20",
      "count": 3
     },
     {
-     "value": "24",
-     "count": 3
+     "value": "377",
+     "count": 1
     }
    ]
   },
@@ -903,31 +865,30 @@
    "min": 1.0,
    "max": 40000.0,
    "max_length": null,
-   "value": 24000,
-   "model_value": 24000,
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF403692",
-    "SF403400",
-    "SF402647"
+   "value": 19310,
+   "model_value": 19310,
+   "source": "mail",
+   "quote": "19.310 kg",
+   "quote_span": [
+    1532,
+    1541
    ],
+   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "24000",
-     "count": 14
+     "value": "20000",
+     "count": 12
     },
     {
-     "value": "18000",
-     "count": 2
+     "value": "9420",
+     "count": 1
     },
     {
-     "value": "23120",
+     "value": "19300",
      "count": 1
     }
    ]
@@ -948,17 +909,14 @@
    "value": 13.6,
    "model_value": 13.6,
    "source": "mail",
-   "quote": "13,6 ldm",
-   "quote_span": null,
+   "quote": "13,6 lm",
+   "quote_span": [
+    805,
+    812
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read laadplanning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
@@ -970,96 +928,172 @@
   }
  ],
  "evidence": {
-  "SF402647": {
-   "order_no": "SF402647",
-   "order_date": "2026-01-28",
-   "customer_code": "GARIECHECRL01",
-   "invoice_party_code": "GARIECHECRL01",
-   "customer_reference": "26-05049",
-   "office_code": "GNT",
-   "department_code": "DOM",
+  "SF406222": {
+   "order_no": "SF406222",
+   "order_date": "2026-04-03",
+   "customer_code": "ADANICHENVR01",
+   "invoice_party_code": "ADANICHENVR01",
+   "customer_reference": "45689904",
+   "office_code": "ANR",
+   "department_code": "IMP",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "BELEU004",
-   "load_date": "2026-01-28",
-   "load_time": "07:30",
-   "load_reference": "RLS-854397",
-   "unload_site_code": "BELOM007",
-   "unload_date": "2026-01-28",
+   "load_site_code": "ITNVR015",
+   "load_date": "2026-04-10",
+   "load_time": "10:30",
+   "load_reference": null,
+   "unload_site_code": "BEGNT027",
+   "unload_date": "2026-04-13",
    "unload_time": "07:00",
-   "unload_reference": "DN5306547",
-   "goods_description": "CAUSTIC SODA 50%",
+   "unload_reference": "DN9866547",
+   "goods_description": "IRON OXIDE PIGMENT",
    "product_group": "CHEMICALS",
-   "package_type": "IBC",
-   "package_count": 16,
-   "gross_weight_kg": 24270,
+   "package_type": "BAG",
+   "package_count": 720,
+   "gross_weight_kg": 18000,
    "loading_meters": 13.6
   },
-  "SF403400": {
-   "order_no": "SF403400",
-   "order_date": "2026-02-11",
-   "customer_code": "GARIECHECRL01",
-   "invoice_party_code": "GARIECHECRL01",
-   "customer_reference": "26-68884",
-   "office_code": "GNT",
-   "department_code": "DOM",
+  "SF407368": {
+   "order_no": "SF407368",
+   "order_date": "2026-04-24",
+   "customer_code": "ADANICHENVR01",
+   "invoice_party_code": "ADANICHENVR01",
+   "customer_reference": "14129023",
+   "office_code": "ANR",
+   "department_code": "IMP",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "BELEU004",
-   "load_date": "2026-02-16",
-   "load_time": "07:30",
-   "load_reference": "RLS-562907",
-   "unload_site_code": "BELOM007",
-   "unload_date": "2026-02-16",
-   "unload_time": "10:00",
-   "unload_reference": "DN6279123",
-   "goods_description": "CAUSTIC SODA 50%",
+   "load_site_code": "ITNVR015",
+   "load_date": "2026-04-28",
+   "load_time": "08:30",
+   "load_reference": null,
+   "unload_site_code": "BEGNT027",
+   "unload_date": "2026-05-01",
+   "unload_time": "07:00",
+   "unload_reference": "DN2382297",
+   "goods_description": "IRON OXIDE PIGMENT",
    "product_group": "CHEMICALS",
-   "package_type": "IBC",
-   "package_count": 16,
-   "gross_weight_kg": 24000,
+   "package_type": "BAG",
+   "package_count": 800,
+   "gross_weight_kg": 18000,
    "loading_meters": 13.6
   },
-  "SF403692": {
-   "order_no": "SF403692",
-   "order_date": "2026-02-17",
-   "customer_code": "GARIECHECRL01",
-   "invoice_party_code": "GARIECHECRL01",
-   "customer_reference": "26-58654",
-   "office_code": "GNT",
-   "department_code": "DOM",
+  "SF410229": {
+   "order_no": "SF410229",
+   "order_date": "2026-06-12",
+   "customer_code": "ADANICHENVR01",
+   "invoice_party_code": "ADANICHENVR01",
+   "customer_reference": "93061740",
+   "office_code": "ANR",
+   "department_code": "IMP",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "BELEU004",
-   "load_date": "2026-02-19",
-   "load_time": "07:30",
-   "load_reference": "RLS-352215",
-   "unload_site_code": "BELOM007",
-   "unload_date": "2026-02-19",
+   "load_site_code": "ITNVR015",
+   "load_date": "2026-06-12",
+   "load_time": null,
+   "load_reference": null,
+   "unload_site_code": "BEGNT027",
+   "unload_date": "2026-06-15",
    "unload_time": "07:00",
-   "unload_reference": "DN8542779",
-   "goods_description": "CAUSTIC SODA 50%",
+   "unload_reference": "DN8256602",
+   "goods_description": "IRON OXIDE PIGMENT",
    "product_group": "CHEMICALS",
-   "package_type": "IBC",
-   "package_count": 16,
-   "gross_weight_kg": 23300,
+   "package_type": "BAG",
+   "package_count": 800,
+   "gross_weight_kg": 20000,
+   "loading_meters": 13.6
+  },
+  "SF419025": {
+   "order_no": "SF419025",
+   "order_date": "2026-11-23",
+   "customer_code": "ADANICHENVR01",
+   "invoice_party_code": "ADANICHENVR01",
+   "customer_reference": "00259777",
+   "office_code": "ANR",
+   "department_code": "XTR",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITNVR015",
+   "load_date": "2026-11-26",
+   "load_time": null,
+   "load_reference": null,
+   "unload_site_code": "NLTIL007",
+   "unload_date": "2026-11-30",
+   "unload_time": "07:00",
+   "unload_reference": "00259777",
+   "goods_description": "IRON OXIDE PIGMENT",
+   "product_group": "CHEMICALS",
+   "package_type": "BAG",
+   "package_count": 377,
+   "gross_weight_kg": 9420,
+   "loading_meters": 13.6
+  },
+  "SF419102": {
+   "order_no": "SF419102",
+   "order_date": "2026-11-24",
+   "customer_code": "ADANICHENVR01",
+   "invoice_party_code": "ADANICHENVR01",
+   "customer_reference": "70139922",
+   "office_code": "ANR",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITNVR015",
+   "load_date": "2026-11-24",
+   "load_time": null,
+   "load_reference": null,
+   "unload_site_code": "BEANR045",
+   "unload_date": "2026-11-27",
+   "unload_time": null,
+   "unload_reference": "70139922",
+   "goods_description": "IRON OXIDE PIGMENT",
+   "product_group": "CHEMICALS",
+   "package_type": "PLT",
+   "package_count": 20,
+   "gross_weight_kg": 20000,
+   "loading_meters": 13.6
+  },
+  "SF419424": {
+   "order_no": "SF419424",
+   "order_date": "2026-11-30",
+   "customer_code": "ADANICHENVR01",
+   "invoice_party_code": "ADANICHENVR01",
+   "customer_reference": null,
+   "office_code": "ANR",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITNVR015",
+   "load_date": "2026-12-01",
+   "load_time": "10:00",
+   "load_reference": null,
+   "unload_site_code": "BEANR016",
+   "unload_date": "2026-12-04",
+   "unload_time": "09:00",
+   "unload_reference": null,
+   "goods_description": "IRON OXIDE PIGMENT",
+   "product_group": "CHEMICALS",
+   "package_type": "BAG",
+   "package_count": 800,
+   "gross_weight_kg": 20000,
    "loading_meters": 13.6
   }
  },
  "usage": {
-  "prompt_tokens": 2095442,
-  "cached_tokens": 2068224,
-  "completion_tokens": 15940,
-  "reasoning_tokens": 12048,
-  "latency_ms": 302386,
-  "latency_s": 302.4,
-  "cost_usd": 0.031374,
-  "attempts": 1,
+  "prompt_tokens": 61932,
+  "cached_tokens": 61696,
+  "completion_tokens": 32870,
+  "reasoning_tokens": 23079,
+  "latency_ms": 1839555,
+  "latency_s": 1839.6,
+  "cost_usd": 0.017076,
+  "attempts": 3,
   "model": "subq-savant-1.4",
   "effort": "low",
-  "cache_key": "cd-d6c7ace792f75eee11441ec1839fa26b",
+  "cache_key": "cd-e60113328f8c1651627c5059b5f225f6",
   "replayed": true,
-  "shared_by": 4
+  "shared_by": 5,
+  "history_rows": 311
  },
  "outputs": [
   "json",
@@ -1071,5 +1105,7 @@
  "approved_at": null,
  "rerun_note": null,
  "triage": null,
- "deliveries": []
+ "deliveries": [],
+ "rule_alert": null,
+ "rulebook_id": 1
 }

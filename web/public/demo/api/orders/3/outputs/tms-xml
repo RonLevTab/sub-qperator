@@ -1,69 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+<TransportOrder xmlns="urn:qperator:transport-order:1" schemaVersion="1">
   <Header>
-    <OrderNumber>CD-1001</OrderNumber>
-    <CreatedAt>2026-12-12T20:18:41+00:00</CreatedAt>
-    <CustomerReference>2026666397</CustomerReference>
-    <Office code="ANR"/>
+    <OrderNumber>CD-DRAFT-3</OrderNumber>
+    <CreatedAt>2026-12-14T10:13:52+00:00</CreatedAt>
+    <CustomerReference>TR684403</CustomerReference>
+    <Office code="GNK"/>
     <Department code="XTR"/>
     <LoadIndicator>FTL</LoadIndicator>
     <Equipment>13.6 TAUTLINER</Equipment>
     <TransportMode>ROAD</TransportMode>
   </Header>
-  <Customer code="DEKMECHEWAA01">
-    <Name>Dekmere Coatings BV</Name>
+  <Customer code="DUINRFOOTIL01">
+    <Name>Duinrode Foods BV</Name>
     <Address>
-      <Street>Industrieweg 63</Street>
-      <PostalCode>5145 PZ</PostalCode>
-      <City>Waalwijk</City>
+      <Street>Kanaaldijk 163</Street>
+      <PostalCode>5048 AB</PostalCode>
+      <City>Tilburg</City>
       <CountryCode>NL</CountryCode>
     </Address>
   </Customer>
-  <InvoiceParty code="DEKMECHEWAA01">
-    <Name>Dekmere Coatings BV</Name>
+  <InvoiceParty code="DUINRFOOTIL01">
+    <Name>Duinrode Foods BV</Name>
     <Address>
-      <Street>Industrieweg 63</Street>
-      <PostalCode>5145 PZ</PostalCode>
-      <City>Waalwijk</City>
+      <Street>Kanaaldijk 163</Street>
+      <PostalCode>5048 AB</PostalCode>
+      <City>Tilburg</City>
       <CountryCode>NL</CountryCode>
     </Address>
   </InvoiceParty>
   <Stops>
     <Stop sequence="1" type="PICKUP">
-      <Location code="NLWAA010">
-        <Name>Dekmere Coatings Fabriek Waalwijk</Name>
+      <Location code="NLTIL009">
+        <Name>Duinrode Foods</Name>
         <Address>
-          <Street>Industrieweg 63</Street>
-          <PostalCode>5145 PZ</PostalCode>
-          <City>Waalwijk</City>
+          <Street>Kanaaldijk 163</Street>
+          <PostalCode>5048 AB</PostalCode>
+          <City>Tilburg</City>
           <CountryCode>NL</CountryCode>
         </Address>
       </Location>
-      <Date>2026-12-03</Date>
+      <Date>2026-12-07</Date>
       <Time>07:00</Time>
-      <Reference>RLS-943022</Reference>
+      <Reference>TR684403</Reference>
     </Stop>
     <Stop sequence="2" type="DELIVERY">
-      <Location code="DEBRM003">
-        <Name>Lahnkamp Handels GmbH</Name>
+      <Location code="ESVLC009">
+        <Name>Mirar Almacenes</Name>
         <Address>
-          <Street>Hansestraße 114</Street>
-          <PostalCode>28197</PostalCode>
-          <City>Bremen</City>
-          <CountryCode>DE</CountryCode>
+          <Street>Avenida de Europa 148</Street>
+          <PostalCode>46024</PostalCode>
+          <City>Valencia</City>
+          <CountryCode>ES</CountryCode>
         </Address>
       </Location>
-      <Date>2026-12-04</Date>
-      <Time>08:00</Time>
+      <Date>2026-12-08</Date>
+      <Reference>BL306194</Reference>
     </Stop>
   </Stops>
   <Goods>
     <Item line="1">
-      <Description>POWDER</Description>
-      <ProductGroup>CHEMICALS</ProductGroup>
-      <PackageType>BAG</PackageType>
-      <PackageCount>800</PackageCount>
-      <GrossWeight unit="KGM">17540</GrossWeight>
+      <Description>CANNED TOMATOES</Description>
+      <ProductGroup>FOOD</ProductGroup>
+      <PackageType>PLT</PackageType>
+      <PackageCount>26</PackageCount>
+      <GrossWeight unit="KGM">24000</GrossWeight>
       <LoadingMeters unit="MTR">13.6</LoadingMeters>
     </Item>
   </Goods>

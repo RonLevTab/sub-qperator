@@ -1,0 +1,198 @@
+{
+  "order_no": "CD-DRAFT-35",
+  "profile": {
+    "name": "road-freight",
+    "version": 1
+  },
+  "created_at": "2026-12-14T10:13:50+00:00",
+  "values": {
+    "customer_code": "NARELCHEMIL01",
+    "invoice_party_code": "NARELCHEMIL01",
+    "customer_reference": "ORD-86118",
+    "office_code": "ANR",
+    "department_code": "EXP",
+    "load_indicator": "FTL",
+    "equipment_type": "13.6 TAUTLINER",
+    "load_site_code": "BEHSL002",
+    "load_date": "2026-12-14",
+    "load_time": "09:00",
+    "load_reference": "PU896675",
+    "unload_site_code": "ITBLQ002",
+    "unload_date": "2026-12-17",
+    "unload_time": "10:00",
+    "unload_reference": "ORD-86118",
+    "goods_description": "PET RESIN BOTTLE GRADE",
+    "product_group": "CHEMICALS",
+    "package_type": "BIGBAG",
+    "package_count": 22,
+    "gross_weight_kg": 22000,
+    "loading_meters": 13.6
+  },
+  "master": {
+    "customer_code": {
+      "name": "Narelli Polimeri S.p.A.",
+      "street": "Via Stazione 133",
+      "postcode": "20138",
+      "city": "Milano",
+      "country": "IT"
+    },
+    "invoice_party_code": {
+      "name": "Narelli Polimeri S.p.A.",
+      "street": "Via Stazione 133",
+      "postcode": "20138",
+      "city": "Milano",
+      "country": "IT"
+    },
+    "load_site_code": {
+      "name": "Rijmans Warehousing",
+      "street": "Molenweg 229",
+      "postcode": "3500",
+      "city": "Hasselt",
+      "country": "BE"
+    },
+    "unload_site_code": {
+      "name": "Galiano Magazzini Generali DC Bologna",
+      "street": "Via del Commercio 4",
+      "postcode": "40138",
+      "city": "Bologna",
+      "country": "IT"
+    }
+  },
+  "provenance": {
+    "customer_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419001"
+      ]
+    },
+    "invoice_party_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419001"
+      ]
+    },
+    "customer_reference": {
+      "source": "mail",
+      "quote": "ORD-86118",
+      "past_orders": []
+    },
+    "office_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419001"
+      ]
+    },
+    "department_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419001"
+      ]
+    },
+    "load_indicator": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419001"
+      ]
+    },
+    "equipment_type": {
+      "source": "mail",
+      "quote": "tautliner",
+      "past_orders": []
+    },
+    "load_site_code": {
+      "source": "directory",
+      "quote": "Molenweg 229",
+      "past_orders": []
+    },
+    "load_date": {
+      "source": "mail",
+      "quote": "14/12",
+      "past_orders": []
+    },
+    "load_time": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419001"
+      ]
+    },
+    "load_reference": {
+      "source": "mail",
+      "quote": "PU896675",
+      "past_orders": []
+    },
+    "unload_site_code": {
+      "source": "directory",
+      "quote": "Galiano Magazzini Generali DC Bologna, Via del Commercio 4, 40138 Bologna",
+      "past_orders": []
+    },
+    "unload_date": {
+      "source": "mail",
+      "quote": "17/12",
+      "past_orders": []
+    },
+    "unload_time": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419001"
+      ]
+    },
+    "unload_reference": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF417159",
+        "SF415470"
+      ]
+    },
+    "goods_description": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419001",
+        "SF417159"
+      ]
+    },
+    "product_group": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419001"
+      ]
+    },
+    "package_type": {
+      "source": "mail",
+      "quote": "bigbags",
+      "past_orders": []
+    },
+    "package_count": {
+      "source": "mail",
+      "quote": "22",
+      "past_orders": []
+    },
+    "gross_weight_kg": {
+      "source": "mail",
+      "quote": "22.000 kg",
+      "past_orders": []
+    },
+    "loading_meters": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419001"
+      ]
+    }
+  },
+  "mail": {
+    "sender": "Koen Verstraeten <koen.verstraeten@rijmans-warehousing.example>",
+    "subject": "Ladingen week 50",
+    "received_at": "2026-12-08T12:44:07+01:00",
+    "message_id": "<55a5dbb87bf939dc5ff3@rijmans-warehousing.example>"
+  }
+}

@@ -4,41 +4,231 @@
     "name": "road-freight",
     "version": 1
   },
-  "created_at": "2026-12-12T20:18:41+00:00",
+  "created_at": "2026-12-14T10:13:49+00:00",
   "values": {
-    "customer_code": null,
-    "invoice_party_code": null,
-    "customer_reference": null,
-    "office_code": null,
-    "department_code": null,
-    "load_indicator": null,
-    "equipment_type": null,
-    "load_site_code": null,
-    "load_date": null,
-    "load_time": null,
-    "load_reference": null,
-    "unload_site_code": null,
-    "unload_date": null,
-    "unload_time": null,
-    "unload_reference": null,
-    "goods_description": null,
-    "product_group": null,
-    "package_type": null,
-    "package_count": null,
-    "gross_weight_kg": null,
-    "loading_meters": null
+    "customer_code": "ALCOZCHEZAZ01",
+    "invoice_party_code": "ALCOZCHEZAZ01",
+    "customer_reference": "71546070",
+    "office_code": "ANR",
+    "department_code": "KA1",
+    "load_indicator": "FTL",
+    "equipment_type": "13.6 TAUTLINER",
+    "load_site_code": "ESZAZ011",
+    "load_date": "2026-12-14",
+    "load_time": "13:00",
+    "load_reference": "71546070",
+    "unload_site_code": "ESBCN011",
+    "unload_date": "2026-12-15",
+    "unload_time": "07:00",
+    "unload_reference": "71546070",
+    "goods_description": "WATER-BASED ADHESIVES",
+    "product_group": "CHEMICALS",
+    "package_type": "PLT",
+    "package_count": 26,
+    "gross_weight_kg": 15440,
+    "loading_meters": 13.6
   },
   "master": {
-    "customer_code": {},
-    "invoice_party_code": {},
-    "load_site_code": {},
-    "unload_site_code": {}
+    "customer_code": {
+      "name": "Alcoz Química S.L.",
+      "street": "Calle del Comercio 57",
+      "postcode": "50197",
+      "city": "Zaragoza",
+      "country": "ES"
+    },
+    "invoice_party_code": {
+      "name": "Alcoz Química S.L.",
+      "street": "Calle del Comercio 57",
+      "postcode": "50197",
+      "city": "Zaragoza",
+      "country": "ES"
+    },
+    "load_site_code": {
+      "name": "Alcoz Química Planta 2",
+      "street": "Calle del Comercio 212",
+      "postcode": "50197",
+      "city": "Zaragoza",
+      "country": "ES"
+    },
+    "unload_site_code": {
+      "name": "Guaar Comercial",
+      "street": "Calle Logística 106",
+      "postcode": "08040",
+      "city": "Barcelona",
+      "country": "ES"
+    }
   },
-  "provenance": {},
+  "provenance": {
+    "customer_code": {
+      "source": "directory",
+      "quote": "alcoz.example",
+      "past_orders": []
+    },
+    "invoice_party_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416878",
+        "SF412865",
+        "SF412516",
+        "SF411492",
+        "SF408557"
+      ]
+    },
+    "customer_reference": {
+      "source": "mail",
+      "quote": "71546070",
+      "past_orders": []
+    },
+    "office_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416878",
+        "SF412865",
+        "SF412516",
+        "SF411492",
+        "SF408557"
+      ]
+    },
+    "department_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416878",
+        "SF412865",
+        "SF412516",
+        "SF411492",
+        "SF408557"
+      ]
+    },
+    "load_indicator": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416878",
+        "SF412865",
+        "SF412516",
+        "SF411492",
+        "SF408557"
+      ]
+    },
+    "equipment_type": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416878",
+        "SF412865",
+        "SF412516",
+        "SF411492",
+        "SF408557"
+      ]
+    },
+    "load_site_code": {
+      "source": "directory",
+      "quote": "Alcoz Química Planta 2 (Saragossa)",
+      "past_orders": []
+    },
+    "load_date": {
+      "source": "mail",
+      "quote": "on Monday",
+      "past_orders": []
+    },
+    "load_time": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416878",
+        "SF412865",
+        "SF412516",
+        "SF411492",
+        "SF408557"
+      ]
+    },
+    "load_reference": {
+      "source": "mail",
+      "quote": "71546070",
+      "past_orders": []
+    },
+    "unload_site_code": {
+      "source": "directory",
+      "quote": "Guaar Comercial (Barcelona)",
+      "past_orders": []
+    },
+    "unload_date": {
+      "source": "mail",
+      "quote": "15 December 2026",
+      "past_orders": []
+    },
+    "unload_time": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416878",
+        "SF412865",
+        "SF412516",
+        "SF411492",
+        "SF408557"
+      ]
+    },
+    "unload_reference": {
+      "source": "mail",
+      "quote": "71546070",
+      "past_orders": []
+    },
+    "goods_description": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416878",
+        "SF412865",
+        "SF412516",
+        "SF411492",
+        "SF408557"
+      ]
+    },
+    "product_group": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416878",
+        "SF412865",
+        "SF412516",
+        "SF411492",
+        "SF408557"
+      ]
+    },
+    "package_type": {
+      "source": "mail",
+      "quote": "euro pallets",
+      "past_orders": []
+    },
+    "package_count": {
+      "source": "mail",
+      "quote": "26",
+      "past_orders": []
+    },
+    "gross_weight_kg": {
+      "source": "mail",
+      "quote": "15.440 kg",
+      "past_orders": []
+    },
+    "loading_meters": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416878",
+        "SF412865",
+        "SF412516",
+        "SF411492",
+        "SF408557"
+      ]
+    }
+  },
   "mail": {
-    "sender": "Anke Velden <anke@veldenplastics.example>",
-    "subject": "Where is our truck?",
-    "received_at": "2026-12-07T14:28:00+00:00",
-    "message_id": "<179707482319.30700.17103497544768561913.triage22@veldenplastics.example>"
+    "sender": "Sergio López <sergio.lopez@alcoz.example>",
+    "subject": "New load Zaragoza > Barcelona",
+    "received_at": "2026-12-11T13:20:58+01:00",
+    "message_id": "<dc8c3e46b1ab771c923f@alcoz.example>"
   }
 }

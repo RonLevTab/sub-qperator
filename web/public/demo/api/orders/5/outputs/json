@@ -4,215 +4,210 @@
     "name": "road-freight",
     "version": 1
   },
-  "created_at": "2026-12-12T20:18:42+00:00",
+  "created_at": "2026-12-14T10:13:51+00:00",
   "values": {
-    "customer_code": "DOMOICONRBX01",
-    "invoice_party_code": "DOMOICONRBX01",
-    "customer_reference": "PO-545460",
-    "office_code": "GNT",
-    "department_code": "IMP",
+    "customer_code": "EDERHCONHAM01",
+    "invoice_party_code": "EDERHCONHAM01",
+    "customer_reference": "PO-027930",
+    "office_code": "GNK",
+    "department_code": "KA1",
     "load_indicator": "FTL",
     "equipment_type": "13.6 TAUTLINER",
-    "load_site_code": "FRRBX012",
-    "load_date": "2026-12-02",
-    "load_time": "07:00",
-    "load_reference": "PO-545460",
-    "unload_site_code": "BEANR018",
-    "unload_date": "2026-12-03",
-    "unload_time": "08:00",
-    "unload_reference": "80757428",
-    "goods_description": "PORCELAIN STONEWARE TILES HQ",
+    "load_site_code": "DEDUI032",
+    "load_date": "2026-12-10",
+    "load_time": "07:30",
+    "load_reference": "PO-027930",
+    "unload_site_code": "NLWAA003",
+    "unload_date": "2026-12-11",
+    "unload_time": "07:00",
+    "unload_reference": null,
+    "goods_description": "PORCELAIN STONEWARE TILES",
     "product_group": "CONSTRUCT",
     "package_type": "PLT",
-    "package_count": 23,
-    "gross_weight_kg": 26000,
+    "package_count": 24,
+    "gross_weight_kg": 20120,
     "loading_meters": 13.6
   },
   "master": {
     "customer_code": {
-      "name": "Domois Matériaux SAS",
-      "street": "154 Rue de la Gare",
-      "postcode": "59100",
-      "city": "Roubaix",
-      "country": "FR"
+      "name": "Ederhagen Keramik GmbH",
+      "street": "Am Kanal 153",
+      "postcode": "20457",
+      "city": "Hamburg",
+      "country": "DE"
     },
     "invoice_party_code": {
-      "name": "Domois Matériaux SAS",
-      "street": "154 Rue de la Gare",
-      "postcode": "59100",
-      "city": "Roubaix",
-      "country": "FR"
+      "name": "Ederhagen Keramik GmbH",
+      "street": "Am Kanal 153",
+      "postcode": "20457",
+      "city": "Hamburg",
+      "country": "DE"
     },
     "load_site_code": {
-      "name": "Domois Matériaux",
-      "street": "154 Rue de la Gare",
-      "postcode": "59100",
-      "city": "Roubaix",
-      "country": "FR"
+      "name": "Ederhagen Keramik Werk Duisburg",
+      "street": "Am Kanal 150",
+      "postcode": "47138",
+      "city": "Duisburg",
+      "country": "DE"
     },
     "unload_site_code": {
-      "name": "Schelvliet Handelshuis BV",
-      "street": "Transportweg 95",
-      "postcode": "2040",
-      "city": "Antwerpen",
-      "country": "BE"
+      "name": "Leiehout Bouwcenter",
+      "street": "Fabrieksstraat 58",
+      "postcode": "5145 PZ",
+      "city": "Waalwijk",
+      "country": "NL"
     }
   },
   "provenance": {
     "customer_code": {
       "source": "directory",
-      "quote": "domois.example",
+      "quote": "ederhagen.example",
       "past_orders": []
     },
     "invoice_party_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419211",
-        "SF418487",
-        "SF417455"
+        "SF419451",
+        "SF419450",
+        "SF419374"
       ]
     },
     "customer_reference": {
       "source": "mail",
-      "quote": "PO-545460",
+      "quote": "PO-027930",
       "past_orders": []
     },
     "office_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419211",
-        "SF418487",
-        "SF417455"
+        "SF419451",
+        "SF419450"
       ]
     },
     "department_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417369",
-        "SF416975",
-        "SF416420"
+        "SF419451",
+        "SF419450"
       ]
     },
     "load_indicator": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419211",
-        "SF418487",
-        "SF417455"
+        "SF418962",
+        "SF415844"
       ]
     },
     "equipment_type": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419211",
-        "SF418487",
-        "SF417455"
+        "SF418962",
+        "SF415844",
+        "SF415431"
       ]
     },
     "load_site_code": {
       "source": "directory",
-      "quote": "Domois Matériaux (Roubaix)",
+      "quote": "Duisburg",
       "past_orders": []
     },
     "load_date": {
       "source": "mail",
-      "quote": "2026-12-02",
+      "quote": "10.12.2026",
       "past_orders": []
     },
     "load_time": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417455",
-        "SF417215",
-        "SF416975"
+        "SF418962",
+        "SF415844"
       ]
     },
     "load_reference": {
       "source": "mail",
-      "quote": "PO-545460",
+      "quote": "PO-027930",
       "past_orders": []
     },
     "unload_site_code": {
       "source": "directory",
-      "quote": "Transportweg 95, 2040 Antwerpen",
+      "quote": "Leiehout Bouwcenter",
       "past_orders": []
     },
     "unload_date": {
       "source": "mail",
-      "quote": "2026-12-03",
+      "quote": "11.12.2026",
       "past_orders": []
     },
     "unload_time": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF414778",
-        "SF413487",
-        "SF404865"
+        "SF418962",
+        "SF415431"
       ]
     },
     "unload_reference": {
-      "source": "mail",
-      "quote": "80757428",
+      "source": "empty",
+      "quote": "",
       "past_orders": []
     },
     "goods_description": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419211",
-        "SF418487",
-        "SF417455"
+        "SF418962",
+        "SF415844",
+        "SF415431"
       ]
     },
     "product_group": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419211",
-        "SF418487",
-        "SF417455"
+        "SF418962",
+        "SF415844"
       ]
     },
     "package_type": {
-      "source": "mail",
-      "quote": "europalettes",
-      "past_orders": []
-    },
-    "package_count": {
-      "source": "mail",
-      "quote": "23",
-      "past_orders": []
-    },
-    "gross_weight_kg": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417455",
-        "SF416975",
-        "SF414860"
+        "SF418962",
+        "SF415844"
       ]
+    },
+    "package_count": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418962",
+        "SF415844"
+      ]
+    },
+    "gross_weight_kg": {
+      "source": "mail",
+      "quote": "20.120 kg",
+      "past_orders": []
     },
     "loading_meters": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419211",
-        "SF418487",
-        "SF417455"
+        "SF418962",
+        "SF415844"
       ]
     }
   },
   "mail": {
-    "sender": "Claire Lefèvre <claire.lefevre@domois.example>",
-    "subject": "Planning semaine 49",
-    "received_at": "2026-12-01T13:22:58+01:00",
-    "message_id": "<86d5f787474f5adff2e5@domois.example>"
+    "sender": "Petra Neumann <petra.neumann@ederhagen.example>",
+    "subject": "Planung KW 50",
+    "received_at": "2026-12-07T09:34:18+01:00",
+    "message_id": "<b3cf647f3ec1abfd6097@ederhagen.example>"
   }
 }

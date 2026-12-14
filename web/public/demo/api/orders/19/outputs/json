@@ -4,211 +4,206 @@
     "name": "road-freight",
     "version": 1
   },
-  "created_at": "2026-12-12T20:18:41+00:00",
+  "created_at": "2026-12-14T10:13:51+00:00",
   "values": {
-    "customer_code": "BERBRAUTWAA01",
-    "invoice_party_code": "BERBRAUTWAA01",
-    "customer_reference": "B2026-4459",
-    "office_code": "ANR",
-    "department_code": "EXP",
+    "customer_code": "EDERHCONHAM01",
+    "invoice_party_code": "EDERHCONHAM02",
+    "customer_reference": "PO-295895",
+    "office_code": "GNK",
+    "department_code": "KA1",
     "load_indicator": "FTL",
     "equipment_type": "13.6 MEGA",
-    "load_site_code": "BELEU004",
-    "load_date": "2026-12-09",
-    "load_time": "08:00",
-    "load_reference": "1616940",
-    "unload_site_code": "NLWAA012",
-    "unload_date": null,
-    "unload_time": "06:00",
-    "unload_reference": "B2026-4459",
-    "goods_description": "CAR PARTS",
-    "product_group": "AUTOMOTIVE",
-    "package_type": "CRATE",
+    "load_site_code": "DEDUI032",
+    "load_date": "2026-12-14",
+    "load_time": "07:30",
+    "load_reference": "PO-295895",
+    "unload_site_code": "FRLIL014",
+    "unload_date": "2026-12-15",
+    "unload_time": "07:00",
+    "unload_reference": "LS569938",
+    "goods_description": "MINERAL WOOL PANELS",
+    "product_group": "CONSTRUCT",
+    "package_type": "PLT",
     "package_count": 30,
-    "gross_weight_kg": 5500,
+    "gross_weight_kg": 6240,
     "loading_meters": 13.6
   },
   "master": {
     "customer_code": {
-      "name": "Berbrug Components BV",
-      "street": "Distributieweg 200",
-      "postcode": "5145 PZ",
-      "city": "Waalwijk",
-      "country": "NL"
+      "name": "Ederhagen Keramik GmbH",
+      "street": "Am Kanal 153",
+      "postcode": "20457",
+      "city": "Hamburg",
+      "country": "DE"
     },
     "invoice_party_code": {
-      "name": "Berbrug Components BV",
-      "street": "Distributieweg 200",
-      "postcode": "5145 PZ",
-      "city": "Waalwijk",
-      "country": "NL"
+      "name": "Ederhagen Keramik Vertrieb GmbH",
+      "street": "Speicherstadt 8",
+      "postcode": "20457",
+      "city": "Hamburg",
+      "country": "DE"
     },
     "load_site_code": {
-      "name": "Neterode Opslag",
-      "street": "Distributieweg 163",
-      "postcode": "3000",
-      "city": "Leuven",
-      "country": "BE"
+      "name": "Ederhagen Keramik Werk Duisburg",
+      "street": "Am Kanal 150",
+      "postcode": "47138",
+      "city": "Duisburg",
+      "country": "DE"
     },
     "unload_site_code": {
-      "name": "Berbrug Components",
-      "street": "Distributieweg 200",
-      "postcode": "5145 PZ",
-      "city": "Waalwijk",
-      "country": "NL"
+      "name": "Serelle Entrepôts",
+      "street": "202 Rue du Commerce",
+      "postcode": "59000",
+      "city": "Lille",
+      "country": "FR"
     }
   },
   "provenance": {
     "customer_code": {
       "source": "directory",
-      "quote": "Berbrug Components BV",
+      "quote": "ederhagen.example",
       "past_orders": []
     },
     "invoice_party_code": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF417445",
-        "SF418479",
-        "SF416084"
-      ]
+      "source": "notice",
+      "quote": "für alle Transporte mit Ladedatum ab dem 14.12.2026 stellen Sie bitte die Rechnung an unsere Vertriebsgesellschaft: Ederhagen Keramik Vertrieb GmbH, Speicherstadt 8, 20457 Hamburg.",
+      "past_orders": []
     },
     "customer_reference": {
       "source": "mail",
-      "quote": "B2026-4459",
+      "quote": "PO-295895",
       "past_orders": []
     },
     "office_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417445",
-        "SF418479",
-        "SF416084"
+        "SF419451",
+        "SF419373"
       ]
     },
     "department_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417445",
-        "SF418479",
-        "SF416084"
+        "SF419451",
+        "SF419373"
       ]
     },
     "load_indicator": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417445",
-        "SF418479",
-        "SF416084"
+        "SF419451",
+        "SF419373"
       ]
     },
     "equipment_type": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417445",
-        "SF418479",
-        "SF416084"
+        "SF419451",
+        "SF419373",
+        "SF419296"
       ]
     },
     "load_site_code": {
       "source": "directory",
-      "quote": "Distributieweg 163",
+      "quote": "Duisburg",
       "past_orders": []
     },
     "load_date": {
       "source": "mail",
-      "quote": "09-12-2026",
+      "quote": "14.12.2026",
       "past_orders": []
     },
     "load_time": {
-      "source": "mail",
-      "quote": "08:00",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419451",
+        "SF419373"
+      ]
     },
     "load_reference": {
       "source": "mail",
-      "quote": "1616940",
+      "quote": "PO-295895",
       "past_orders": []
     },
     "unload_site_code": {
       "source": "directory",
-      "quote": "Waalwijk",
+      "quote": "202 Rue du Commerce, 59000 Lille",
       "past_orders": []
     },
     "unload_date": {
-      "source": "empty",
-      "quote": "",
+      "source": "mail",
+      "quote": "15.12.2026",
       "past_orders": []
     },
     "unload_time": {
-      "source": "mail",
-      "quote": "06:00",
-      "past_orders": []
-    },
-    "unload_reference": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417445",
-        "SF418479",
-        "SF416084"
+        "SF419451",
+        "SF419293"
       ]
     },
-    "goods_description": {
+    "unload_reference": {
       "source": "mail",
-      "quote": "auto-onderdelen",
+      "quote": "LS569938",
       "past_orders": []
+    },
+    "goods_description": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419451",
+        "SF419373",
+        "SF419296"
+      ]
     },
     "product_group": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417445",
-        "SF418479",
-        "SF416084"
+        "SF419451",
+        "SF419373"
       ]
     },
     "package_type": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417445",
-        "SF418479",
-        "SF416084"
+        "SF419451",
+        "SF419373"
       ]
     },
     "package_count": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417445",
-        "SF418479",
-        "SF416084"
+        "SF419451",
+        "SF419373"
       ]
     },
     "gross_weight_kg": {
+      "source": "mail",
+      "quote": "6.240 kg",
+      "past_orders": []
+    },
+    "loading_meters": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417445",
-        "SF418479",
-        "SF416084"
+        "SF419451",
+        "SF419373"
       ]
-    },
-    "loading_meters": {
-      "source": "mail",
-      "quote": "13,6 ldm",
-      "past_orders": []
     }
   },
   "mail": {
-    "sender": "Hilde Jacobs <hilde.jacobs@neterode-opslag.example>",
-    "subject": "Ophalingen volgende week",
-    "received_at": "2026-12-03T09:21:33+01:00",
-    "message_id": "<e45a139b6476c918e09e@neterode-opslag.example>"
+    "sender": "Petra Neumann <petra.neumann@ederhagen.example>",
+    "subject": "Planung KW 50",
+    "received_at": "2026-12-07T09:34:18+01:00",
+    "message_id": "<b3cf647f3ec1abfd6097@ederhagen.example>"
   }
 }

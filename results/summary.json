@@ -28,54 +28,47 @@
  ],
  "charts": [
   {
-   "id": "depth",
-   "kind": "line",
-   "title": "Accuracy on the fields the mail leaves out, by how much history Savant sees",
-   "y_format": "percent",
-   "x_scale": "log",
-   "series": [
-    {
-     "name": "Fields the mail leaves out, right",
-     "points": [
-      [
-       145476.25,
-       0.8184319119669876
-      ],
-      [
-       34022.23333333333,
-       0.9297423887587822
-      ],
-      [
-       42484.5,
-       0.8817330210772834
-      ],
-      [
-       33366.9125,
-       0.952544704264099
-      ]
-     ]
-    }
-   ]
-  },
-  {
    "id": "ready",
    "kind": "bar",
-   "title": "Orders ready as they are",
+   "title": "Orders ready as they are, on the 30 notice mails (92 orders)",
    "y_format": "percent",
    "categories": [
-    "Keyed search + mail search, 128k",
-    "Keyed search, no mail, 128k",
-    "Keyed search + notices from 128k parts",
-    "Keyed search + notices from the whole mailbox"
+    "No mail",
+    "Mail search, 128k",
+    "Notices, 128k parts",
+    "Notices, whole mailbox"
    ],
    "series": [
     {
      "name": "ready",
      "values": [
-      0.5197368421052632,
       0.17391304347826086,
+      0.4673913043478261,
       0.5,
-      0.6381578947368421
+      0.5652173913043478
+     ]
+    }
+   ]
+  },
+  {
+   "id": "habit_accuracy",
+   "kind": "bar",
+   "title": "Fields the mail leaves out, filled right, on the same mails",
+   "y_format": "percent",
+   "categories": [
+    "No mail",
+    "Mail search, 128k",
+    "Notices, 128k parts",
+    "Notices, whole mailbox"
+   ],
+   "series": [
+    {
+     "name": "habit_accuracy",
+     "values": [
+      0.9297423887587822,
+      0.7704918032786885,
+      0.8817330210772834,
+      0.9484777517564403
      ]
     }
    ]

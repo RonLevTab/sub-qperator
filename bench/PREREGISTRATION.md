@@ -315,7 +315,7 @@ Finding the notices:
 | Build | Desk v2r, notices in one mail (14) | Desk v2x, notices that need two mails (13) |
 |---|---|---|
 | Whole read, low effort | 12 | 10 and 11 (a third run collapsed, asked again) |
-| Whole read, high effort | collapsed (asked again: see below) | not run |
+| Whole read, high effort | no notice; asked again, refused after 28 min by SubQ's limit of 5M input tokens in flight (429), not asked a third time | not run |
 | 128k parts, merge as registered | 0 (the merge text asked for ids it was not shown) | |
 | 128k parts, merge text fixed | 13 and 9 | 2 and 5 (one merge returned nothing, asked again) |
 | 128k parts, each name looked up on its own | 14 and 14 | not run |

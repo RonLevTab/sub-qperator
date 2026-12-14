@@ -1,67 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+<TransportOrder xmlns="urn:qperator:transport-order:1" schemaVersion="1">
   <Header>
     <OrderNumber>CD-DRAFT-11</OrderNumber>
-    <CreatedAt>2026-12-12T20:18:41+00:00</CreatedAt>
-    <Office code="ANR"/>
-    <Department code="EXP"/>
+    <CreatedAt>2026-12-14T10:13:50+00:00</CreatedAt>
+    <CustomerReference>TR840686</CustomerReference>
+    <Office code="GNT"/>
+    <Department code="KA1"/>
     <LoadIndicator>FTL</LoadIndicator>
-    <Equipment>COIL TRAILER</Equipment>
+    <Equipment>13.6 MEGA</Equipment>
     <TransportMode>ROAD</TransportMode>
   </Header>
-  <Customer code="GORTRSTEWAW01">
-    <Name>Gortrans Steel Sp. z o.o.</Name>
+  <Customer code="ASHFIAUTMAN01">
+    <Name>Ashfield Automotive Ltd</Name>
     <Address>
-      <Street>ul. Magazynowa 98</Street>
-      <PostalCode>02-285</PostalCode>
-      <City>Warszawa</City>
-      <CountryCode>PL</CountryCode>
+      <Street>60 Distribution Park</Street>
+      <PostalCode>M17 1DP</PostalCode>
+      <City>Manchester</City>
+      <CountryCode>GB</CountryCode>
     </Address>
   </Customer>
-  <InvoiceParty code="GORTRSTEWAW01">
-    <Name>Gortrans Steel Sp. z o.o.</Name>
+  <InvoiceParty code="ASHFIAUTMAN01">
+    <Name>Ashfield Automotive Ltd</Name>
     <Address>
-      <Street>ul. Magazynowa 98</Street>
-      <PostalCode>02-285</PostalCode>
-      <City>Warszawa</City>
-      <CountryCode>PL</CountryCode>
+      <Street>60 Distribution Park</Street>
+      <PostalCode>M17 1DP</PostalCode>
+      <City>Manchester</City>
+      <CountryCode>GB</CountryCode>
     </Address>
   </InvoiceParty>
   <Stops>
     <Stop sequence="1" type="PICKUP">
-      <Location code="BEANR012">
-        <Name>Velkamp Logistics</Name>
+      <Location code="GBBHX012">
+        <Name>Ashfield Automotive Plant 4</Name>
         <Address>
-          <Street>Fabrieksstraat 63</Street>
-          <PostalCode>2060</PostalCode>
-          <City>Antwerpen</City>
-          <CountryCode>BE</CountryCode>
+          <Street>5 Distribution Park</Street>
+          <PostalCode>B6 7JU</PostalCode>
+          <City>Birmingham</City>
+          <CountryCode>GB</CountryCode>
         </Address>
       </Location>
-      <Time>06:00</Time>
-      <Reference>RLS-553549</Reference>
+      <Date>2026-12-10</Date>
+      <Reference>ASH-TR840686</Reference>
     </Stop>
     <Stop sequence="2" type="DELIVERY">
-      <Location code="PLWAW004">
-        <Name>Gortrans Steel</Name>
+      <Location code="DEHAJ004">
+        <Name>Niddheim Zentrallager</Name>
         <Address>
-          <Street>ul. Magazynowa 98</Street>
-          <PostalCode>02-285</PostalCode>
-          <City>Warszawa</City>
-          <CountryCode>PL</CountryCode>
+          <Street>Hafenstraße 239</Street>
+          <PostalCode>30179</PostalCode>
+          <City>Hannover</City>
+          <CountryCode>DE</CountryCode>
         </Address>
       </Location>
-      <Date>2026-12-07</Date>
-      <Time>06:00</Time>
+      <Reference>80378210</Reference>
     </Stop>
   </Stops>
   <Goods>
     <Item line="1">
-      <Description>COLD ROLLED COILS BIO</Description>
-      <ProductGroup>STEEL</ProductGroup>
-      <PackageType>COIL</PackageType>
-      <PackageCount>2</PackageCount>
-      <GrossWeight unit="KGM">23050</GrossWeight>
+      <Description>CAR SEATS FSC</Description>
+      <ProductGroup>AUTOMOTIVE</ProductGroup>
+      <PackageType>CRATE</PackageType>
+      <PackageCount>36</PackageCount>
+      <GrossWeight unit="KGM">5000</GrossWeight>
       <LoadingMeters unit="MTR">13.6</LoadingMeters>
     </Item>
   </Goods>

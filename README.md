@@ -60,11 +60,14 @@ past orders the same way; only what it is told about notices differs.
 - On the notice fields alone, the leads over the 128k parts (+2.2 points) and over search (+16.9) are within
   the noise of 30 mails.
 - A full read of the mailbox costs about 14 ct and four minutes; the next one reuses the cached mailbox.
+- What the mail states is read right: 98.6% of the values a mail gives (every one of 89 stated weights, 21 of 21
+  stated unload times, 18 of 18 stated equipment types). What is left to check is what no mail gives: a lane's usual
+  weight when the mail names none (84% of weights right in all), and the orders of the two notices the build missed.
 
 Order entry alone does not need a long context, and we measured that too: on the same 80 mails a keyed 128k
 read of the customer's lanes fills 95.9% of the fields the mail leaves out, the whole 2.1M-token desk in every
 request 89.6%. So Qperator reads the whole mailbox once, where only a whole read works, and keeps each order
-small. The full report: [docs/report.md](docs/report.md).
+small. How the notices work: [docs/notices.md](docs/notices.md); the full report: [docs/report.md](docs/report.md).
 
 ## How it uses Savant
 

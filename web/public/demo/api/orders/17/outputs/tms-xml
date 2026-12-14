@@ -1,69 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+<TransportOrder xmlns="urn:qperator:transport-order:1" schemaVersion="1">
   <Header>
     <OrderNumber>CD-DRAFT-17</OrderNumber>
-    <CreatedAt>2026-12-12T20:18:42+00:00</CreatedAt>
-    <CustomerReference>99829720</CustomerReference>
-    <Office code="GNT"/>
-    <Department code="XTR"/>
+    <CreatedAt>2026-12-14T10:13:52+00:00</CreatedAt>
+    <CustomerReference>76971597</CustomerReference>
+    <Office code="ANR"/>
+    <Department code="IMP"/>
     <LoadIndicator>FTL</LoadIndicator>
     <Equipment>13.6 TAUTLINER</Equipment>
     <TransportMode>ROAD</TransportMode>
   </Header>
-  <Customer code="DOMOICONRBX01">
-    <Name>Domois Matériaux SAS</Name>
+  <Customer code="ADANICHENVR01">
+    <Name>Adani Polimeri S.p.A.</Name>
     <Address>
-      <Street>154 Rue de la Gare</Street>
-      <PostalCode>59100</PostalCode>
-      <City>Roubaix</City>
-      <CountryCode>FR</CountryCode>
+      <Street>Via del Lavoro 203</Street>
+      <PostalCode>28100</PostalCode>
+      <City>Novara</City>
+      <CountryCode>IT</CountryCode>
     </Address>
   </Customer>
-  <InvoiceParty code="DOMOICONRBX01">
-    <Name>Domois Matériaux SAS</Name>
+  <InvoiceParty code="ADANICHENVR01">
+    <Name>Adani Polimeri S.p.A.</Name>
     <Address>
-      <Street>154 Rue de la Gare</Street>
-      <PostalCode>59100</PostalCode>
-      <City>Roubaix</City>
-      <CountryCode>FR</CountryCode>
+      <Street>Via del Lavoro 203</Street>
+      <PostalCode>28100</PostalCode>
+      <City>Novara</City>
+      <CountryCode>IT</CountryCode>
     </Address>
   </InvoiceParty>
   <Stops>
     <Stop sequence="1" type="PICKUP">
-      <Location code="FRRBX012">
-        <Name>Domois Matériaux</Name>
+      <Location code="ITNVR015">
+        <Name>Adani Polimeri</Name>
         <Address>
-          <Street>154 Rue de la Gare</Street>
-          <PostalCode>59100</PostalCode>
-          <City>Roubaix</City>
-          <CountryCode>FR</CountryCode>
+          <Street>Via del Lavoro 203</Street>
+          <PostalCode>28100</PostalCode>
+          <City>Novara</City>
+          <CountryCode>IT</CountryCode>
         </Address>
       </Location>
-      <Date>2026-12-07</Date>
-      <Time>07:00</Time>
-      <Reference>99829720</Reference>
+      <Date>2026-12-11</Date>
+      <Time>08:30</Time>
     </Stop>
     <Stop sequence="2" type="DELIVERY">
-      <Location code="PLPOZ005">
-        <Name>Sobmax Hurtownia</Name>
+      <Location code="BEANR045">
+        <Name>Zwalmere Bouwcenter</Name>
         <Address>
-          <Street>ul. Kolejowa 78</Street>
-          <PostalCode>62-080</PostalCode>
-          <City>Poznań</City>
-          <CountryCode>PL</CountryCode>
+          <Street>Westkaai 184</Street>
+          <PostalCode>2018</PostalCode>
+          <City>Antwerpen</City>
+          <CountryCode>BE</CountryCode>
         </Address>
       </Location>
-      <Date>2026-12-09</Date>
-      <Time>08:30</Time>
     </Stop>
   </Stops>
   <Goods>
     <Item line="1">
-      <Description>PORCELAIN STONEWARE TILES HQ</Description>
-      <ProductGroup>CONSTRUCT</ProductGroup>
+      <Description>IRON OXIDE PIGMENT</Description>
+      <ProductGroup>CHEMICALS</ProductGroup>
       <PackageType>PLT</PackageType>
-      <PackageCount>24</PackageCount>
-      <GrossWeight unit="KGM">26000</GrossWeight>
+      <PackageCount>20</PackageCount>
+      <GrossWeight unit="KGM">20770</GrossWeight>
       <LoadingMeters unit="MTR">13.6</LoadingMeters>
     </Item>
   </Goods>

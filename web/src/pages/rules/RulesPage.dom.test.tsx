@@ -133,3 +133,12 @@ it("holds the button while building and shows the last failure", async () => {
   expect(host.querySelector(".alert")?.textContent).toBe("The last build failed: the model is down");
   act(() => root.unmount());
 });
+
+it("dates a rule from its mail heading, past the mail id in front of it", async () => {
+  const mail = "[r00649] 2026-09-05T09:16 | From: Nadia <nadia@plant.example> | Subject: Docks";
+  const { host, root } = await show(book([rule({ mail, mail_id: "r00649" })]));
+  const from = host.querySelector(".rules__from")?.textContent ?? "";
+  expect(from).toContain("05-09-2026");
+  expect(from).not.toContain("[r00649]");
+  act(() => root.unmount());
+});

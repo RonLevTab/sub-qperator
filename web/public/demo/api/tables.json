@@ -30,14 +30,15 @@
    "gross_weight_kg",
    "loading_meters"
   ],
-  "est_tokens": 2099038
+  "est_tokens": 2099038,
+  "synced_from": null
  },
  {
   "name": "customers",
   "role": "directory",
   "file": "customers.csv",
   "exists": true,
-  "rows": 304,
+  "rows": 307,
   "columns": [
    "code",
    "name",
@@ -47,7 +48,8 @@
    "city",
    "country"
   ],
-  "est_tokens": 16048
+  "est_tokens": 16220,
+  "synced_from": null
  },
  {
   "name": "sites",
@@ -64,7 +66,8 @@
    "country",
    "active"
   ],
-  "est_tokens": 58738
+  "est_tokens": 58738,
+  "synced_from": null
  },
  {
   "name": "offices",
@@ -77,7 +80,8 @@
    "name",
    "description"
   ],
-  "est_tokens": 223
+  "est_tokens": 223,
+  "synced_from": null
  },
  {
   "name": "departments",
@@ -90,6 +94,7 @@
    "name",
    "description"
   ],
-  "est_tokens": 175
+  "est_tokens": 175,
+  "synced_from": null
  }
 ]

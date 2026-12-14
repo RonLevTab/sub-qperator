@@ -2,32 +2,32 @@
  "id": 11,
  "order_index": 0,
  "order_count": 1,
- "label": "order 1",
- "mail_summary": "One order requested. Several codes were resolved from the desk habit because the mail's 'RLL' unload place is not in the sites directory.",
+ "label": "TR840686 Birmingham -> Niddheim Zentrallager",
+ "mail_summary": "",
  "siblings": [
   {
    "id": 11,
    "order_index": 0,
    "status": "review",
-   "label": "order 1"
+   "label": "TR840686 Birmingham -> Niddheim Zentrallager"
   }
  ],
  "status": "review",
  "status_reason": null,
  "order_no": null,
- "summary": "One order requested. Several codes were resolved from the desk habit because the mail's 'RLL' unload place is not in the sites directory.",
- "customer_name": "Gortrans Steel Sp. z o.o.",
+ "summary": "TR840686 Birmingham -> Niddheim Zentrallager",
+ "customer_name": "Ashfield Automotive Ltd",
  "error": null,
  "mail": {
-  "id": "a56b4f92ffd44d6a",
-  "sender": "Agnieszka Nowak <agnieszka.nowak@gortrans-steel.example>",
+  "id": "e379d35da85c67db",
+  "sender": "Laura Evans <laura.evans@ashfield-automotive.example>",
   "to": [
    "Scheldt Forwarding <orders@scheldt-forwarding.example>"
   ],
   "cc": [],
-  "subject": "New booking",
-  "received_at": "2026-12-03T11:07:27+01:00",
-  "text": "From: Agnieszka Nowak <agnieszka.nowak@gortrans-steel.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-03T11:07:27+01:00\nSubject: New booking\n\nBooking request\n\nLoading:           Velkamp Logistics, Fabrieksstraat 63, 2060 Antwerp\nLoading date:      next week\nLoading reference: RLS-553549\nUnloading place:   RLL\nUnloading date:    Mon 7 Dec\nDelivery time:     6:00\nPacking:           2 coils\nGross weight:      23,050 kg\nLoad type:         full truck load\n\nThanks,\nAgnieszka Nowak",
+  "subject": "Pick-up request TR840686",
+  "received_at": "2026-12-09T11:45:43+01:00",
+  "text": "From: Laura Evans <laura.evans@ashfield-automotive.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-09T11:45:43+01:00\nSubject: Pick-up request TR840686\n\nWe have a load ready at Birmingham on 10/12.\nIt goes to Niddheim Zentrallager, Hanover.\nGoods: car parts.\nType: full truck load.\nDelivery number 80378210 at the consignee.\nOur reference: TR840686\nJob no. K-1369/26\n\nLaura",
   "attachments": []
  },
  "fields": [
@@ -44,30 +44,33 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "GORTRSTEWAW01",
-   "model_value": "GORTRSTEWAW01",
+   "value": "ASHFIAUTMAN01",
+   "model_value": "ASHFIAUTMAN01",
    "source": "directory",
-   "quote": "gortrans-steel.example",
-   "quote_span": [
-    39,
-    61
-   ],
+   "quote": "ashfield-automotive.example (laura.evans@ashfield-automotive.example)",
+   "quote_span": null,
    "past_orders": [],
-   "note": "The sender is in the customers directory.",
-   "flags": [],
+   "note": "",
+   "flags": [
+    {
+     "code": "quote_not_found",
+     "message": "The quote is not in the mail.",
+     "level": "warn"
+    }
+   ],
    "edited": false,
    "master": {
-    "code": "GORTRSTEWAW01",
-    "name": "Gortrans Steel Sp. z o.o.",
-    "email_domain": "gortrans-steel.example",
-    "street": "ul. Magazynowa 98",
-    "postcode": "02-285",
-    "city": "Warszawa",
-    "country": "PL"
+    "code": "ASHFIAUTMAN01",
+    "name": "Ashfield Automotive Ltd",
+    "email_domain": "ashfield-automotive.example",
+    "street": "60 Distribution Park",
+    "postcode": "M17 1DP",
+    "city": "Manchester",
+    "country": "GB"
    },
    "habit": [
     {
-     "value": "GORTRSTEWAW01",
+     "value": "ASHFIAUTMAN01",
      "count": 20
     }
    ]
@@ -85,31 +88,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "GORTRSTEWAW01",
-   "model_value": "GORTRSTEWAW01",
+   "value": "ASHFIAUTMAN01",
+   "model_value": "ASHFIAUTMAN01",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419459",
-    "SF419458",
-    "SF419382"
+    "SF419429",
+    "SF419428",
+    "SF419427"
    ],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "GORTRSTEWAW01",
-    "name": "Gortrans Steel Sp. z o.o.",
-    "email_domain": "gortrans-steel.example",
-    "street": "ul. Magazynowa 98",
-    "postcode": "02-285",
-    "city": "Warszawa",
-    "country": "PL"
+    "code": "ASHFIAUTMAN01",
+    "name": "Ashfield Automotive Ltd",
+    "email_domain": "ashfield-automotive.example",
+    "street": "60 Distribution Park",
+    "postcode": "M17 1DP",
+    "city": "Manchester",
+    "country": "GB"
    },
    "habit": [
     {
-     "value": "GORTRSTEWAW01",
+     "value": "ASHFIAUTMAN01",
      "count": 20
     }
    ]
@@ -127,33 +130,30 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [],
-   "note": "The mail gives no customer reference.",
-   "flags": [
-    {
-     "code": "required_empty",
-     "message": "A mandatory field is empty.",
-     "level": "warn"
-    }
+   "value": "TR840686",
+   "model_value": "TR840686",
+   "source": "mail",
+   "quote": "TR840686",
+   "quote_span": [
+    176,
+    184
    ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "26-98550",
+     "value": "TR940586",
      "count": 1
     },
     {
-     "value": "26-04422",
+     "value": "TR525784",
      "count": 1
     },
     {
-     "value": "4600640183",
+     "value": "TR320806",
      "count": 1
     }
    ]
@@ -171,17 +171,13 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "ANR",
-   "model_value": "ANR",
-   "source": "history",
-   "quote": "",
+   "value": "GNT",
+   "model_value": "GNT",
+   "source": "notice",
+   "quote": "Customers based in the United Kingdom: Gent handles all their orders from 1 December 2026.",
    "quote_span": null,
-   "past_orders": [
-    "SF419459",
-    "SF419458",
-    "SF419382"
-   ],
-   "note": "",
+   "past_orders": [],
+   "note": "Notice N23, 2026-11-17, Scheldt Forwarding, Operations <operations@scheldt-forwarding.example>",
    "flags": [],
    "edited": false,
    "master": null,
@@ -205,15 +201,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "EXP",
-   "model_value": "EXP",
+   "value": "KA1",
+   "model_value": "KA1",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419459",
-    "SF419458",
-    "SF419310"
+    "SF419429",
+    "SF419428",
+    "SF419427"
    ],
    "note": "",
    "flags": [],
@@ -221,16 +217,8 @@
    "master": null,
    "habit": [
     {
-     "value": "EXP",
-     "count": 10
-    },
-    {
-     "value": "IMP",
-     "count": 6
-    },
-    {
-     "value": "XTR",
-     "count": 4
+     "value": "KA1",
+     "count": 20
     }
    ]
   },
@@ -255,8 +243,8 @@
    "source": "mail",
    "quote": "full truck load",
    "quote_span": [
-    473,
-    488
+    298,
+    313
    ],
    "past_orders": [],
    "note": "",
@@ -292,15 +280,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "COIL TRAILER",
-   "model_value": "COIL TRAILER",
+   "value": "13.6 MEGA",
+   "model_value": "13.6 MEGA",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419459",
-    "SF419458",
-    "SF419310"
+    "SF418726",
+    "SF418467",
+    "SF418644"
    ],
    "note": "",
    "flags": [],
@@ -308,8 +296,12 @@
    "master": null,
    "habit": [
     {
-     "value": "COIL TRAILER",
-     "count": 20
+     "value": "13.6 MEGA",
+     "count": 19
+    },
+    {
+     "value": "13.6 TAUTLINER",
+     "count": 1
     }
    ]
   },
@@ -326,38 +318,39 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "BEANR012",
-   "model_value": "BEANR012",
-   "source": "directory",
-   "quote": "Velkamp Logistics",
-   "quote_span": [
-    212,
-    229
+   "value": "GBBHX012",
+   "model_value": "GBBHX012",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418726",
+    "SF418467",
+    "SF418644"
    ],
-   "past_orders": [],
-   "note": "",
+   "note": "Mail says Birmingham; the desk's usual Birmingham site for this customer is Ashfield Automotive Plant 4.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "BEANR012",
-    "name": "Velkamp Logistics",
-    "street": "Fabrieksstraat 63",
-    "postcode": "2060",
-    "city": "Antwerpen",
-    "country": "BE",
+    "code": "GBBHX012",
+    "name": "Ashfield Automotive Plant 4",
+    "street": "5 Distribution Park",
+    "postcode": "B6 7JU",
+    "city": "Birmingham",
+    "country": "GB",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "BEANR012",
-     "count": 10
+     "value": "GBMAN006",
+     "count": 4
     },
     {
-     "value": "PLWAW004",
-     "count": 7
+     "value": "BEANR038",
+     "count": 4
     },
     {
-     "value": "PLWRO001",
+     "value": "GBLBA007",
      "count": 3
     }
    ]
@@ -375,33 +368,30 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [],
-   "note": "The mail says 'next week', which is a span, not a single day.",
-   "flags": [
-    {
-     "code": "required_empty",
-     "message": "A mandatory field is empty.",
-     "level": "warn"
-    }
+   "value": "2026-12-10",
+   "model_value": "2026-12-10",
+   "source": "mail",
+   "quote": "10/12",
+   "quote_span": [
+    224,
+    229
    ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "2026-12-01",
+     "value": "2026-11-23",
+     "count": 4
+    },
+    {
+     "value": "2026-12-03",
      "count": 2
     },
     {
-     "value": "2026-11-30",
-     "count": 2
-    },
-    {
-     "value": "2026-11-27",
+     "value": "2026-12-04",
      "count": 2
     }
    ]
@@ -419,31 +409,27 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "06:00",
-   "model_value": "06:00",
-   "source": "history",
+   "value": null,
+   "model_value": null,
+   "source": "empty",
    "quote": "",
    "quote_span": null,
-   "past_orders": [
-    "SF419459",
-    "SF419458",
-    "SF419309"
-   ],
-   "note": "",
+   "past_orders": [],
+   "note": "The mail gives no loading time and the desk's orders on this lane usually carry none.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "06:00",
-     "count": 7
+     "value": "08:00",
+     "count": 5
+    },
+    {
+     "value": "10:00",
+     "count": 4
     },
     {
      "value": "13:00",
-     "count": 3
-    },
-    {
-     "value": "10:30",
      "count": 1
     }
    ]
@@ -461,30 +447,31 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "RLS-553549",
-   "model_value": "RLS-553549",
-   "source": "mail",
-   "quote": "RLS-553549",
-   "quote_span": [
-    311,
-    321
+   "value": "ASH-TR840686",
+   "model_value": "ASH-TR840686",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418726",
+    "SF418467",
+    "SF418644"
    ],
-   "past_orders": [],
-   "note": "",
+   "note": "The desk writes this customer's load reference as ASH- followed by the customer reference.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "RLS-565622",
+     "value": "PU241680",
      "count": 1
     },
     {
-     "value": "RLS-880130",
+     "value": "PU164054",
      "count": 1
     },
     {
-     "value": "RLS-738502",
+     "value": "PU910219",
      "count": 1
     }
    ]
@@ -502,40 +489,39 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "PLWAW004",
-   "model_value": "PLWAW004",
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF419459",
-    "SF419458",
-    "SF419310"
+   "value": "DEHAJ004",
+   "model_value": "DEHAJ004",
+   "source": "directory",
+   "quote": "Niddheim Zentrallager",
+   "quote_span": [
+    242,
+    263
    ],
+   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "PLWAW004",
-    "name": "Gortrans Steel",
-    "street": "ul. Magazynowa 98",
-    "postcode": "02-285",
-    "city": "Warszawa",
-    "country": "PL",
+    "code": "DEHAJ004",
+    "name": "Niddheim Zentrallager",
+    "street": "Hafenstraße 239",
+    "postcode": "30179",
+    "city": "Hannover",
+    "country": "DE",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "PLWAW004",
-     "count": 7
+     "value": "BEGNT023",
+     "count": 6
     },
     {
-     "value": "PLWRO008",
+     "value": "ESZAZ006",
      "count": 3
     },
     {
-     "value": "BEGNT024",
-     "count": 1
+     "value": "DEHAJ004",
+     "count": 3
     }
    ]
   },
@@ -552,31 +538,34 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-07",
-   "model_value": "2026-12-07",
-   "source": "mail",
-   "quote": "Mon 7 Dec",
-   "quote_span": [
-    364,
-    373
-   ],
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
    "past_orders": [],
-   "note": "",
-   "flags": [],
+   "note": "The mail gives no delivery day, and this field comes from the mail only.",
+   "flags": [
+    {
+     "code": "required_empty",
+     "message": "A mandatory field is empty.",
+     "level": "warn"
+    }
+   ],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "2026-12-03",
-     "count": 2
+     "value": "2026-11-23",
+     "count": 4
     },
     {
-     "value": "2026-12-02",
-     "count": 2
+     "value": "2026-12-07",
+     "count": 3
     },
     {
-     "value": "2026-11-30",
-     "count": 2
+     "value": "2026-11-20",
+     "count": 3
     }
    ]
   },
@@ -593,30 +582,27 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "06:00",
-   "model_value": "06:00",
-   "source": "mail",
-   "quote": "6:00",
-   "quote_span": [
-    393,
-    397
-   ],
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
+   "quote_span": null,
    "past_orders": [],
-   "note": "",
+   "note": "The mail gives no unloading time and the desk's history has no usual time.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "08:00",
-     "count": 5
-    },
-    {
-     "value": "09:00",
-     "count": 3
-    },
-    {
      "value": "06:00",
+     "count": 9
+    },
+    {
+     "value": "08:30",
+     "count": 1
+    },
+    {
+     "value": "08:00",
      "count": 1
     }
    ]
@@ -634,37 +620,30 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": null,
-   "model_value": null,
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF419459",
-    "SF419458",
-    "SF419310"
+   "value": "80378210",
+   "model_value": "80378210",
+   "source": "mail",
+   "quote": "Delivery number 80378210 at the consignee",
+   "quote_span": [
+    315,
+    356
    ],
+   "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "empty_with_source",
-     "message": "Empty, though the source says history.",
-     "level": "info"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "DN1505237",
+     "value": "80431735",
      "count": 1
     },
     {
-     "value": "DN3534978",
+     "value": "80027217",
      "count": 1
     },
     {
-     "value": "DN8828341",
+     "value": "80330235",
      "count": 1
     }
    ]
@@ -676,30 +655,34 @@
    "group": "Goods",
    "required": true,
    "origin": "either",
-   "hint": "The goods, in the desk's own words for them.",
+   "hint": "The desk's own name for these goods, as this customer's past orders on the same lane write it, the newest name when it changed. A general word in the mail names the kind of goods, not the desk's name for them.",
    "values": [],
    "table": null,
    "min": null,
    "max": null,
    "max_length": 100,
-   "value": "COLD ROLLED COILS BIO",
-   "model_value": "COLD ROLLED COILS BIO",
+   "value": "CAR SEATS FSC",
+   "model_value": "CAR SEATS FSC",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419459",
-    "SF419458",
-    "SF419310"
+    "SF418726",
+    "SF418644",
+    "SF418467"
    ],
-   "note": "",
+   "note": "The mail's 'car parts' is a general word; the desk's name for these goods on this lane is CAR SEATS FSC.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "COLD ROLLED COILS BIO",
-     "count": 20
+     "value": "CAR SEATS FSC",
+     "count": 18
+    },
+    {
+     "value": "PASSENGER CAR TYRES",
+     "count": 2
     }
    ]
   },
@@ -725,15 +708,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "STEEL",
-   "model_value": "STEEL",
+   "value": "AUTOMOTIVE",
+   "model_value": "AUTOMOTIVE",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419459",
-    "SF419458",
-    "SF419310"
+    "SF418726",
+    "SF418644",
+    "SF418467"
    ],
    "note": "",
    "flags": [],
@@ -741,7 +724,7 @@
    "master": null,
    "habit": [
     {
-     "value": "STEEL",
+     "value": "AUTOMOTIVE",
      "count": 20
     }
    ]
@@ -770,23 +753,28 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "COIL",
-   "model_value": "COIL",
-   "source": "mail",
-   "quote": "coils",
-   "quote_span": [
-    419,
-    424
+   "value": "CRATE",
+   "model_value": "CRATE",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418726",
+    "SF418644",
+    "SF418467"
    ],
-   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "COIL",
-     "count": 20
+     "value": "CRATE",
+     "count": 18
+    },
+    {
+     "value": "PCS",
+     "count": 2
     }
    ]
   },
@@ -803,23 +791,32 @@
    "min": 1.0,
    "max": 999.0,
    "max_length": null,
-   "value": 2,
-   "model_value": 2,
-   "source": "mail",
-   "quote": "2 coils",
-   "quote_span": [
-    417,
-    424
+   "value": 36,
+   "model_value": 36,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418726",
+    "SF418644",
+    "SF418467"
    ],
-   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "2",
-     "count": 20
+     "value": "36",
+     "count": 14
+    },
+    {
+     "value": "35",
+     "count": 2
+    },
+    {
+     "value": "600",
+     "count": 2
     }
    ]
   },
@@ -836,31 +833,32 @@
    "min": 1.0,
    "max": 40000.0,
    "max_length": null,
-   "value": 23050,
-   "model_value": 23050,
-   "source": "mail",
-   "quote": "23,050 kg",
-   "quote_span": [
-    444,
-    453
+   "value": 5000,
+   "model_value": 5000,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF418726",
+    "SF418644",
+    "SF418467"
    ],
-   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "24000",
-     "count": 9
+     "value": "5000",
+     "count": 13
     },
     {
-     "value": "25140",
-     "count": 1
+     "value": "4860",
+     "count": 2
     },
     {
-     "value": "20200",
-     "count": 1
+     "value": "3500",
+     "count": 2
     }
    ]
   },
@@ -883,9 +881,9 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419459",
-    "SF419458",
-    "SF419310"
+    "SF418726",
+    "SF418644",
+    "SF418467"
    ],
    "note": "",
    "flags": [],
@@ -900,146 +898,172 @@
   }
  ],
  "evidence": {
-  "SF419309": {
-   "order_no": "SF419309",
-   "order_date": "2026-11-26",
-   "customer_code": "GORTRSTEWAW01",
-   "invoice_party_code": "GORTRSTEWAW01",
-   "customer_reference": "26-55019",
+  "SF418467": {
+   "order_no": "SF418467",
+   "order_date": "2026-11-12",
+   "customer_code": "ASHFIAUTMAN01",
+   "invoice_party_code": "ASHFIAUTMAN01",
+   "customer_reference": "TR605538",
    "office_code": "ANR",
-   "department_code": "EXP",
+   "department_code": "KA1",
    "load_indicator": "FTL",
-   "equipment_type": "COIL TRAILER",
-   "load_site_code": "BEANR012",
-   "load_date": "2026-11-30",
-   "load_time": "06:00",
-   "load_reference": "RLS-029182",
-   "unload_site_code": "PLWAW004",
-   "unload_date": "2026-12-02",
+   "equipment_type": "13.6 MEGA",
+   "load_site_code": "GBBHX012",
+   "load_date": "2026-11-18",
+   "load_time": "08:30",
+   "load_reference": "ASH-TR605538",
+   "unload_site_code": "DEHAJ004",
+   "unload_date": "2026-11-20",
    "unload_time": null,
-   "unload_reference": null,
-   "goods_description": "COLD ROLLED COILS BIO",
-   "product_group": "STEEL",
-   "package_type": "COIL",
-   "package_count": 2,
-   "gross_weight_kg": 24000,
+   "unload_reference": "80602647",
+   "goods_description": "CAR SEATS FSC",
+   "product_group": "AUTOMOTIVE",
+   "package_type": "CRATE",
+   "package_count": 36,
+   "gross_weight_kg": 5000,
    "loading_meters": 13.6
   },
-  "SF419310": {
-   "order_no": "SF419310",
-   "order_date": "2026-11-26",
-   "customer_code": "GORTRSTEWAW01",
-   "invoice_party_code": "GORTRSTEWAW01",
-   "customer_reference": "26-56365",
+  "SF418644": {
+   "order_no": "SF418644",
+   "order_date": "2026-11-16",
+   "customer_code": "ASHFIAUTMAN01",
+   "invoice_party_code": "ASHFIAUTMAN01",
+   "customer_reference": "TR619359",
    "office_code": "ANR",
-   "department_code": "EXP",
+   "department_code": "KA1",
    "load_indicator": "FTL",
-   "equipment_type": "COIL TRAILER",
-   "load_site_code": "BEANR012",
-   "load_date": "2026-11-27",
-   "load_time": "06:30",
-   "load_reference": "RLS-738502",
-   "unload_site_code": "PLWAW004",
-   "unload_date": "2026-11-30",
+   "equipment_type": "13.6 MEGA",
+   "load_site_code": "GBBHX012",
+   "load_date": "2026-11-19",
+   "load_time": "10:00",
+   "load_reference": "ASH-TR619359",
+   "unload_site_code": "DEHAJ004",
+   "unload_date": "2026-11-23",
    "unload_time": null,
-   "unload_reference": null,
-   "goods_description": "COLD ROLLED COILS BIO",
-   "product_group": "STEEL",
-   "package_type": "COIL",
-   "package_count": 2,
-   "gross_weight_kg": 24000,
+   "unload_reference": "80223649",
+   "goods_description": "CAR SEATS FSC",
+   "product_group": "AUTOMOTIVE",
+   "package_type": "CRATE",
+   "package_count": 35,
+   "gross_weight_kg": 4860,
    "loading_meters": 13.6
   },
-  "SF419382": {
-   "order_no": "SF419382",
-   "order_date": "2026-11-27",
-   "customer_code": "GORTRSTEWAW01",
-   "invoice_party_code": "GORTRSTEWAW01",
-   "customer_reference": "4600640183",
+  "SF418726": {
+   "order_no": "SF418726",
+   "order_date": "2026-11-17",
+   "customer_code": "ASHFIAUTMAN01",
+   "invoice_party_code": "ASHFIAUTMAN01",
+   "customer_reference": "TR483999",
    "office_code": "ANR",
-   "department_code": "IMP",
+   "department_code": "KA1",
    "load_indicator": "FTL",
-   "equipment_type": "COIL TRAILER",
-   "load_site_code": "PLWAW004",
-   "load_date": "2026-11-30",
-   "load_time": "10:30",
-   "load_reference": "RLS-880130",
-   "unload_site_code": "BEGNT024",
-   "unload_date": "2026-12-02",
+   "equipment_type": "13.6 MEGA",
+   "load_site_code": "GBBHX012",
+   "load_date": "2026-11-18",
+   "load_time": "07:30",
+   "load_reference": "ASH-TR483999",
+   "unload_site_code": "DEHAJ004",
+   "unload_date": "2026-11-20",
+   "unload_time": null,
+   "unload_reference": "80942886",
+   "goods_description": "CAR SEATS FSC",
+   "product_group": "AUTOMOTIVE",
+   "package_type": "CRATE",
+   "package_count": 36,
+   "gross_weight_kg": 5000,
+   "loading_meters": 13.6
+  },
+  "SF419427": {
+   "order_no": "SF419427",
+   "order_date": "2026-11-30",
+   "customer_code": "ASHFIAUTMAN01",
+   "invoice_party_code": "ASHFIAUTMAN01",
+   "customer_reference": "TR320806",
+   "office_code": "ANR",
+   "department_code": "KA1",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 MEGA",
+   "load_site_code": "GBBHX002",
+   "load_date": "2026-12-04",
+   "load_time": "10:00",
+   "load_reference": "PU910219",
+   "unload_site_code": "BEGNT023",
+   "unload_date": "2026-12-07",
    "unload_time": "06:00",
-   "unload_reference": "DN1505237",
-   "goods_description": "COLD ROLLED COILS BIO",
-   "product_group": "STEEL",
-   "package_type": "COIL",
-   "package_count": 2,
-   "gross_weight_kg": 20200,
+   "unload_reference": null,
+   "goods_description": "PASSENGER CAR TYRES",
+   "product_group": "AUTOMOTIVE",
+   "package_type": "PCS",
+   "package_count": 600,
+   "gross_weight_kg": 5000,
    "loading_meters": 13.6
   },
-  "SF419458": {
-   "order_no": "SF419458",
+  "SF419428": {
+   "order_no": "SF419428",
    "order_date": "2026-11-30",
-   "customer_code": "GORTRSTEWAW01",
-   "invoice_party_code": "GORTRSTEWAW01",
-   "customer_reference": "26-04422",
+   "customer_code": "ASHFIAUTMAN01",
+   "invoice_party_code": "ASHFIAUTMAN01",
+   "customer_reference": "TR525784",
    "office_code": "ANR",
-   "department_code": "EXP",
+   "department_code": "KA1",
    "load_indicator": "FTL",
-   "equipment_type": "COIL TRAILER",
-   "load_site_code": "BEANR012",
-   "load_date": "2026-12-01",
-   "load_time": "06:00",
-   "load_reference": null,
-   "unload_site_code": "PLWAW004",
-   "unload_date": "2026-12-03",
-   "unload_time": "09:00",
+   "equipment_type": "13.6 MEGA",
+   "load_site_code": "GBMAN006",
+   "load_date": "2026-12-03",
+   "load_time": "08:00",
+   "load_reference": "PU164054",
+   "unload_site_code": "GBMAN005",
+   "unload_date": "2026-12-04",
+   "unload_time": "06:00",
    "unload_reference": null,
-   "goods_description": "COLD ROLLED COILS BIO",
-   "product_group": "STEEL",
-   "package_type": "COIL",
-   "package_count": 2,
-   "gross_weight_kg": 24000,
+   "goods_description": "CAR SEATS FSC",
+   "product_group": "AUTOMOTIVE",
+   "package_type": "CRATE",
+   "package_count": 35,
+   "gross_weight_kg": 4860,
    "loading_meters": 13.6
   },
-  "SF419459": {
-   "order_no": "SF419459",
+  "SF419429": {
+   "order_no": "SF419429",
    "order_date": "2026-11-30",
-   "customer_code": "GORTRSTEWAW01",
-   "invoice_party_code": "GORTRSTEWAW01",
-   "customer_reference": "26-98550",
+   "customer_code": "ASHFIAUTMAN01",
+   "invoice_party_code": "ASHFIAUTMAN01",
+   "customer_reference": "TR940586",
    "office_code": "ANR",
-   "department_code": "EXP",
+   "department_code": "KA1",
    "load_indicator": "FTL",
-   "equipment_type": "COIL TRAILER",
-   "load_site_code": "BEANR012",
-   "load_date": "2026-12-01",
-   "load_time": "06:00",
-   "load_reference": "RLS-565622",
-   "unload_site_code": "PLWAW004",
-   "unload_date": "2026-12-03",
-   "unload_time": null,
-   "unload_reference": null,
-   "goods_description": "COLD ROLLED COILS BIO",
-   "product_group": "STEEL",
-   "package_type": "COIL",
-   "package_count": 2,
-   "gross_weight_kg": 25140,
+   "equipment_type": "13.6 MEGA",
+   "load_site_code": "GBLBA007",
+   "load_date": "2026-12-03",
+   "load_time": null,
+   "load_reference": "PU241680",
+   "unload_site_code": "ESZAZ006",
+   "unload_date": "2026-12-07",
+   "unload_time": "06:00",
+   "unload_reference": "80431735",
+   "goods_description": "CAR SEATS FSC",
+   "product_group": "AUTOMOTIVE",
+   "package_type": "CRATE",
+   "package_count": 36,
+   "gross_weight_kg": 5000,
    "loading_meters": 13.6
   }
  },
  "usage": {
-  "prompt_tokens": 2094321,
-  "cached_tokens": 2068096,
-  "completion_tokens": 7660,
-  "reasoning_tokens": 6447,
-  "latency_ms": 194781,
-  "latency_s": 194.8,
-  "cost_usd": 0.027133,
+  "prompt_tokens": 30498,
+  "cached_tokens": 12928,
+  "completion_tokens": 8653,
+  "reasoning_tokens": 7496,
+  "latency_ms": 167755,
+  "latency_s": 167.8,
+  "cost_usd": 0.006213,
   "attempts": 1,
   "model": "subq-savant-1.4",
   "effort": "low",
-  "cache_key": "cd-d6c7ace792f75eee11441ec1839fa26b",
+  "cache_key": "cd-4ebc10420c05b030949872947032790e",
   "replayed": true,
-  "shared_by": 1
+  "shared_by": 1,
+  "history_rows": 336
  },
  "outputs": [
   "json",
@@ -1047,17 +1071,11 @@
   "tms-xml",
   "iftmin"
  ],
- "started_at": "2026-12-12T20:18:41.027662Z",
+ "started_at": "2026-12-14T10:13:47.920284Z",
  "approved_at": null,
  "rerun_note": null,
- "triage": {
-  "decision": "order",
-  "category": "transport_order",
-  "confidence": 0.9987898866335551,
-  "order_probability": 0.9991527507518185,
-  "reason": "Asks the forwarder to transport goods: a new order, a booking or a transport order, also when the details are in an attachment.",
-  "model": "subq-snap-1.3",
-  "latency_ms": 1120
- },
- "deliveries": []
+ "triage": null,
+ "deliveries": [],
+ "rule_alert": null,
+ "rulebook_id": 1
 }

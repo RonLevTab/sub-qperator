@@ -1,8 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+<TransportOrder xmlns="urn:qperator:transport-order:1" schemaVersion="1">
   <Header>
     <OrderNumber>CD-DRAFT-14</OrderNumber>
-    <CreatedAt>2026-12-12T20:18:41+00:00</CreatedAt>
+    <CreatedAt>2026-12-14T10:13:52+00:00</CreatedAt>
+    <Office code="ANR"/>
+    <Department code="EXP"/>
+    <LoadIndicator>FTL</LoadIndicator>
+    <Equipment>45FT BOX</Equipment>
     <TransportMode>ROAD</TransportMode>
   </Header>
+  <Customer code="MERMERETANR01">
+    <Name>Mermere Retail BV</Name>
+    <Address>
+      <Street>Logistiekweg 6</Street>
+      <PostalCode>2060</PostalCode>
+      <City>Antwerpen</City>
+      <CountryCode>BE</CountryCode>
+    </Address>
+  </Customer>
+  <InvoiceParty code="MERMERETANR01">
+    <Name>Mermere Retail BV</Name>
+    <Address>
+      <Street>Logistiekweg 6</Street>
+      <PostalCode>2060</PostalCode>
+      <City>Antwerpen</City>
+      <CountryCode>BE</CountryCode>
+    </Address>
+  </InvoiceParty>
+  <Stops>
+    <Stop sequence="1" type="PICKUP">
+      <Location code="BEANR007">
+        <Name>Rupelhout Opslag DC Antwerpen</Name>
+        <Address>
+          <Street>Oostkaai 182</Street>
+          <PostalCode>2030</PostalCode>
+          <City>Antwerpen</City>
+          <CountryCode>BE</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-11</Date>
+      <Reference>PK67005172</Reference>
+    </Stop>
+    <Stop sequence="2" type="DELIVERY">
+      <Location code="NLRTM020">
+        <Name>Schelbrug Handelshuis BV</Name>
+        <Address>
+          <Street>Europalaan 201</Street>
+          <PostalCode>3089 KM</PostalCode>
+          <City>Rotterdam</City>
+          <CountryCode>NL</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-14</Date>
+      <Reference>80876946</Reference>
+    </Stop>
+  </Stops>
+  <Goods>
+    <Item line="1">
+      <Description>GARDEN FURNITURE</Description>
+      <ProductGroup>RETAIL</ProductGroup>
+      <PackageType>PLT</PackageType>
+      <PackageCount>33</PackageCount>
+      <GrossWeight unit="KGM">7000</GrossWeight>
+      <LoadingMeters unit="MTR">13.6</LoadingMeters>
+    </Item>
+  </Goods>
 </TransportOrder>

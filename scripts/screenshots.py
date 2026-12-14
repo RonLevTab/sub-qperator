@@ -17,6 +17,7 @@ PAGES = [
     ("settings-data", "#/settings/data"),
     ("settings-connectors", "#/settings/connectors"),
     ("settings-outputs", "#/settings/outputs"),
+    ("notices", "#/notices"),
     ("results", "#/results"),
 ]
 

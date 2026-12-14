@@ -1,0 +1,226 @@
+{
+ "reports": [
+  {
+   "field": "goods_description",
+   "summary": "",
+   "changes": [],
+   "request": {
+    "model": "subq-savant-1.4",
+    "effort": "low",
+    "history_format": "csv",
+    "cache_key": "cdc-d71dab3bba0bfac953ad27d0a048b01a",
+    "prompt_version": "changes-1",
+    "block_chars": {
+     "system": 894,
+     "stable": 3719715,
+     "question": 296
+    },
+    "history_rows": 19500
+   },
+   "usage": {
+    "prompt_tokens": 0,
+    "cached_tokens": 0,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "latency_ms": 0,
+    "attempts": 1,
+    "finish_reason": null,
+    "cost_usd": 0.0
+   },
+   "raw": null,
+   "error": "No recorded reading for this mail."
+  },
+  {
+   "field": "equipment_type",
+   "summary": "",
+   "changes": [],
+   "request": {
+    "model": "subq-savant-1.4",
+    "effort": "low",
+    "history_format": "csv",
+    "cache_key": "cdc-d71dab3bba0bfac953ad27d0a048b01a",
+    "prompt_version": "changes-1",
+    "block_chars": {
+     "system": 894,
+     "stable": 3719715,
+     "question": 129
+    },
+    "history_rows": 19500
+   },
+   "usage": {
+    "prompt_tokens": 0,
+    "cached_tokens": 0,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "latency_ms": 0,
+    "attempts": 1,
+    "finish_reason": null,
+    "cost_usd": 0.0
+   },
+   "raw": null,
+   "error": "No recorded reading for this mail."
+  },
+  {
+   "field": "gross_weight_kg",
+   "summary": "",
+   "changes": [],
+   "request": {
+    "model": "subq-savant-1.4",
+    "effort": "low",
+    "history_format": "csv",
+    "cache_key": "cdc-d71dab3bba0bfac953ad27d0a048b01a",
+    "prompt_version": "changes-1",
+    "block_chars": {
+     "system": 894,
+     "stable": 3719715,
+     "question": 134
+    },
+    "history_rows": 19500
+   },
+   "usage": {
+    "prompt_tokens": 0,
+    "cached_tokens": 0,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "latency_ms": 0,
+    "attempts": 1,
+    "finish_reason": null,
+    "cost_usd": 0.0
+   },
+   "raw": null,
+   "error": "No recorded reading for this mail."
+  },
+  {
+   "field": "load_site_code",
+   "summary": "",
+   "changes": [],
+   "request": {
+    "model": "subq-savant-1.4",
+    "effort": "low",
+    "history_format": "csv",
+    "cache_key": "cdc-d71dab3bba0bfac953ad27d0a048b01a",
+    "prompt_version": "changes-1",
+    "block_chars": {
+     "system": 894,
+     "stable": 3719715,
+     "question": 128
+    },
+    "history_rows": 19500
+   },
+   "usage": {
+    "prompt_tokens": 0,
+    "cached_tokens": 0,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "latency_ms": 0,
+    "attempts": 1,
+    "finish_reason": null,
+    "cost_usd": 0.0
+   },
+   "raw": null,
+   "error": "No recorded reading for this mail."
+  },
+  {
+   "field": "unload_site_code",
+   "summary": "",
+   "changes": [],
+   "request": {
+    "model": "subq-savant-1.4",
+    "effort": "low",
+    "history_format": "csv",
+    "cache_key": "cdc-d71dab3bba0bfac953ad27d0a048b01a",
+    "prompt_version": "changes-1",
+    "block_chars": {
+     "system": 894,
+     "stable": 3719715,
+     "question": 134
+    },
+    "history_rows": 19500
+   },
+   "usage": {
+    "prompt_tokens": 0,
+    "cached_tokens": 0,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "latency_ms": 0,
+    "attempts": 1,
+    "finish_reason": null,
+    "cost_usd": 0.0
+   },
+   "raw": null,
+   "error": "No recorded reading for this mail."
+  },
+  {
+   "field": "customer_reference",
+   "summary": "",
+   "changes": [],
+   "request": {
+    "model": "subq-savant-1.4",
+    "effort": "low",
+    "history_format": "csv",
+    "cache_key": "cdc-d71dab3bba0bfac953ad27d0a048b01a",
+    "prompt_version": "changes-1",
+    "block_chars": {
+     "system": 894,
+     "stable": 3719715,
+     "question": 181
+    },
+    "history_rows": 19500
+   },
+   "usage": {
+    "prompt_tokens": 0,
+    "cached_tokens": 0,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "latency_ms": 0,
+    "attempts": 1,
+    "finish_reason": null,
+    "cost_usd": 0.0
+   },
+   "raw": null,
+   "error": "No recorded reading for this mail."
+  },
+  {
+   "field": "department_code",
+   "summary": "",
+   "changes": [],
+   "request": {
+    "model": "subq-savant-1.4",
+    "effort": "low",
+    "history_format": "csv",
+    "cache_key": "cdc-d71dab3bba0bfac953ad27d0a048b01a",
+    "prompt_version": "changes-1",
+    "block_chars": {
+     "system": 894,
+     "stable": 3719715,
+     "question": 132
+    },
+    "history_rows": 19500
+   },
+   "usage": {
+    "prompt_tokens": 0,
+    "cached_tokens": 0,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "latency_ms": 0,
+    "attempts": 1,
+    "finish_reason": null,
+    "cost_usd": 0.0
+   },
+   "raw": null,
+   "error": "No recorded reading for this mail."
+  }
+ ],
+ "fields": [
+  "goods_description",
+  "equipment_type",
+  "gross_weight_kg",
+  "load_site_code",
+  "unload_site_code",
+  "customer_reference",
+  "department_code"
+ ],
+ "orders": 19500,
+ "at": "2026-12-14T10:13:54.837283Z",
+ "running": false
+}

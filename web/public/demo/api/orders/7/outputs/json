@@ -4,150 +4,141 @@
     "name": "road-freight",
     "version": 1
   },
-  "created_at": "2026-12-12T20:18:41+00:00",
+  "created_at": "2026-12-14T10:13:50+00:00",
   "values": {
-    "customer_code": "ADOZZCHEMIL01",
-    "invoice_party_code": "HARMACHEWAA01",
-    "customer_reference": null,
-    "office_code": "ANR",
+    "customer_code": "FONIGAGRRHE01",
+    "invoice_party_code": "FONIGAGRRHE02",
+    "customer_reference": "B2026-9988",
+    "office_code": "GNT",
     "department_code": "IMP",
     "load_indicator": "FTL",
     "equipment_type": "13.6 TAUTLINER",
-    "load_site_code": "ITMIL026",
-    "load_date": "2026-12-07",
-    "load_time": "13:00",
-    "load_reference": null,
-    "unload_site_code": "BELHSL008",
+    "load_site_code": "FRRHE007",
+    "load_date": "2026-12-14",
+    "load_time": "11:00",
+    "load_reference": "FON-B2026-9988",
+    "unload_site_code": "BEMEC009",
     "unload_date": null,
-    "unload_time": "08:00",
-    "unload_reference": null,
-    "goods_description": "POLYPROPYLENE PP-H 450",
-    "product_group": "CHEMICALS",
-    "package_type": "BAG",
-    "package_count": 960,
-    "gross_weight_kg": 23440,
+    "unload_time": "07:00",
+    "unload_reference": "80868027",
+    "goods_description": "NPK FERTILIZER 15-15-15",
+    "product_group": "AGRI",
+    "package_type": "BIGBAG",
+    "package_count": 24,
+    "gross_weight_kg": 24000,
     "loading_meters": 13.6
   },
   "master": {
     "customer_code": {
-      "name": "Adozzi Polimeri S.p.A.",
-      "street": "Via Europa 190",
-      "postcode": "20151",
-      "city": "Milano",
-      "country": "IT"
+      "name": "Fonignac Engrais SAS",
+      "street": "44 Rue de l'Industrie",
+      "postcode": "51100",
+      "city": "Reims",
+      "country": "FR"
     },
     "invoice_party_code": {
-      "name": "Harmans Coatings BV",
-      "street": "Westkaai 100",
-      "postcode": "5145 PZ",
-      "city": "Waalwijk",
-      "country": "NL"
+      "name": "Fonignac Holding SAS",
+      "street": "12 Boulevard de la Paix",
+      "postcode": "51100",
+      "city": "Reims",
+      "country": "FR"
     },
     "load_site_code": {
-      "name": "Adozzi Polimeri",
-      "street": "Via Europa 190",
-      "postcode": "20151",
-      "city": "Milano",
-      "country": "IT"
+      "name": "Fonignac Engrais",
+      "street": "44 Rue de l'Industrie",
+      "postcode": "51100",
+      "city": "Reims",
+      "country": "FR"
     },
-    "unload_site_code": {}
+    "unload_site_code": {
+      "name": "Lomvliet Handelshuis",
+      "street": "Industrieweg 90",
+      "postcode": "2800",
+      "city": "Mechelen",
+      "country": "BE"
+    }
   },
   "provenance": {
     "customer_code": {
-      "source": "directory",
-      "quote": "adozzi-polimeri.example",
+      "source": "mail",
+      "quote": "Fonignac Engrais SAS",
       "past_orders": []
     },
     "invoice_party_code": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF419268",
-        "SF414752",
-        "SF411491",
-        "SF408732",
-        "SF408254"
-      ]
+      "source": "notice",
+      "quote": "adresser toutes les factures de transport à partir du 1er décembre 2026 à : Fonignac Holding SAS, 12 Boulevard de la Paix, 51100 Reims",
+      "past_orders": []
     },
     "customer_reference": {
-      "source": "empty",
-      "quote": "",
+      "source": "mail",
+      "quote": "N° de commande: B2026-9988",
       "past_orders": []
     },
     "office_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419268",
-        "SF414752",
-        "SF411491",
-        "SF408732",
-        "SF408254"
+        "SF419063",
+        "SF419062",
+        "SF418973"
       ]
     },
     "department_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF408732",
-        "SF408254",
-        "SF408015",
-        "SF419268"
+        "SF419063",
+        "SF419062",
+        "SF418754"
       ]
     },
     "load_indicator": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF408732",
-        "SF408254",
-        "SF408015",
-        "SF419268"
+        "SF419063",
+        "SF419062"
       ]
     },
     "equipment_type": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF408732",
-        "SF408254",
-        "SF408015",
-        "SF419268"
+        "SF419063",
+        "SF419062",
+        "SF418754"
       ]
     },
     "load_site_code": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF408732",
-        "SF408254",
-        "SF408015",
-        "SF419268"
-      ]
+      "source": "directory",
+      "quote": "notre site de Reims",
+      "past_orders": []
     },
     "load_date": {
       "source": "mail",
-      "quote": "lunedì 7 dicembre",
+      "quote": "Date d'enlèvement: 14/12",
       "past_orders": []
     },
     "load_time": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF408732",
-        "SF408254",
-        "SF408015",
-        "SF419268"
+        "SF419063",
+        "SF418754",
+        "SF417995"
       ]
     },
     "load_reference": {
-      "source": "empty",
+      "source": "history",
       "quote": "",
-      "past_orders": []
+      "past_orders": [
+        "SF419063",
+        "SF418973"
+      ]
     },
     "unload_site_code": {
       "source": "directory",
-      "quote": "Leiedonk Logistiek Centrum BV",
+      "quote": "Lomvliet Handelshuis, Mechelen",
       "past_orders": []
     },
     "unload_date": {
@@ -159,53 +150,70 @@
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF408732"
+        "SF419063",
+        "SF419062",
+        "SF417995"
       ]
     },
     "unload_reference": {
-      "source": "empty",
-      "quote": "",
+      "source": "mail",
+      "quote": "Bon de livraison: 80868027",
       "past_orders": []
     },
     "goods_description": {
-      "source": "mail",
-      "quote": "POLYPROPYLENE PP-H 450",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419063",
+        "SF419062",
+        "SF418754"
+      ]
     },
     "product_group": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF408732",
-        "SF408254",
-        "SF408015"
+        "SF419063",
+        "SF419062"
       ]
     },
     "package_type": {
-      "source": "mail",
-      "quote": "sacchi",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419063",
+        "SF419062"
+      ]
     },
     "package_count": {
-      "source": "mail",
-      "quote": "960 sacchi",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419063",
+        "SF419062"
+      ]
     },
     "gross_weight_kg": {
-      "source": "mail",
-      "quote": "23.440 kg",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419063",
+        "SF419062"
+      ]
     },
     "loading_meters": {
-      "source": "mail",
-      "quote": "13,6 ldm",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419063",
+        "SF419062"
+      ]
     }
   },
   "mail": {
-    "sender": "Matteo Ferrari <matteo.ferrari@adozzi-polimeri.example>",
-    "subject": "Nuova prenotazione",
-    "received_at": "2026-12-02T15:41:57+01:00",
-    "message_id": "<46c493e321ecde00230a@adozzi-polimeri.example>"
+    "sender": "Camille Dubois <camille.dubois@fonignac.example>",
+    "subject": "Planning transport semaine 51",
+    "received_at": "2026-12-08T11:44:00+01:00",
+    "message_id": "<d8d7ea2f9cd1cf8919fa@fonignac.example>"
   }
 }

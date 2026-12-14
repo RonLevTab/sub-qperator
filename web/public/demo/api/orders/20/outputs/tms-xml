@@ -1,69 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+<TransportOrder xmlns="urn:qperator:transport-order:1" schemaVersion="1">
   <Header>
     <OrderNumber>CD-DRAFT-20</OrderNumber>
-    <CreatedAt>2026-12-12T20:18:41+00:00</CreatedAt>
-    <CustomerReference>4600570171</CustomerReference>
-    <Office code="GNT"/>
-    <Department code="DOM"/>
+    <CreatedAt>2026-12-14T10:13:51+00:00</CreatedAt>
+    <CustomerReference>4542251379</CustomerReference>
+    <Office code="ANR"/>
+    <Department code="KA1"/>
     <LoadIndicator>FTL</LoadIndicator>
     <Equipment>13.6 TAUTLINER</Equipment>
     <TransportMode>ROAD</TransportMode>
   </Header>
-  <Customer code="GARIECHECRL01">
-    <Name>Garière Polymères NV</Name>
+  <Customer code="TORANCHEPDV01">
+    <Name>Torani Chimica S.p.A.</Name>
     <Address>
-      <Street>170 Rue du Canal</Street>
-      <PostalCode>6041</PostalCode>
-      <City>Charleroi</City>
-      <CountryCode>BE</CountryCode>
+      <Street>Via del Porto 52</Street>
+      <PostalCode>35127</PostalCode>
+      <City>Padova</City>
+      <CountryCode>IT</CountryCode>
     </Address>
   </Customer>
-  <InvoiceParty code="GARIECHECRL01">
-    <Name>Garière Polymères NV</Name>
+  <InvoiceParty code="TORANCHEPDV01">
+    <Name>Torani Chimica S.p.A.</Name>
     <Address>
-      <Street>170 Rue du Canal</Street>
-      <PostalCode>6041</PostalCode>
-      <City>Charleroi</City>
-      <CountryCode>BE</CountryCode>
+      <Street>Via del Porto 52</Street>
+      <PostalCode>35127</PostalCode>
+      <City>Padova</City>
+      <CountryCode>IT</CountryCode>
     </Address>
   </InvoiceParty>
   <Stops>
     <Stop sequence="1" type="PICKUP">
-      <Location code="BELEU004">
-        <Name>Neterode Opslag</Name>
+      <Location code="ITVCE005">
+        <Name>Torani Chimica Stabilimento Venezia</Name>
         <Address>
-          <Street>Distributieweg 163</Street>
-          <PostalCode>3000</PostalCode>
-          <City>Leuven</City>
-          <CountryCode>BE</CountryCode>
+          <Street>Via della Logistica 53</Street>
+          <PostalCode>30175</PostalCode>
+          <City>Venezia</City>
+          <CountryCode>IT</CountryCode>
         </Address>
       </Location>
-      <Date>2026-12-10</Date>
-      <Time>07:30</Time>
-      <Reference>RLS-678086</Reference>
+      <Date>2026-12-14</Date>
+      <Reference>4542251379</Reference>
     </Stop>
     <Stop sequence="2" type="DELIVERY">
-      <Location code="BELOM007">
-        <Name>Brenvliet Handelshuis</Name>
+      <Location code="DEAAH002">
+        <Name>Altstedt Zentrallager</Name>
         <Address>
-          <Street>Transportweg 99</Street>
-          <PostalCode>3920</PostalCode>
-          <City>Lommel</City>
-          <CountryCode>BE</CountryCode>
+          <Street>Rheinuferstraße 143</Street>
+          <PostalCode>52068</PostalCode>
+          <City>Aachen</City>
+          <CountryCode>DE</CountryCode>
         </Address>
       </Location>
-      <Time>07:00</Time>
-      <Reference>DN3726081</Reference>
+      <Time>06:00</Time>
+      <Reference>4542251379</Reference>
     </Stop>
   </Stops>
   <Goods>
     <Item line="1">
-      <Description>LIQUID CHEMICALS</Description>
+      <Description>EPOXY RESIN LIQUID</Description>
       <ProductGroup>CHEMICALS</ProductGroup>
-      <PackageType>IBC</PackageType>
-      <PackageCount>16</PackageCount>
-      <GrossWeight unit="KGM">24000</GrossWeight>
+      <PackageType>DRUM</PackageType>
+      <PackageCount>80</PackageCount>
+      <GrossWeight unit="KGM">17430</GrossWeight>
       <LoadingMeters unit="MTR">13.6</LoadingMeters>
     </Item>
   </Goods>

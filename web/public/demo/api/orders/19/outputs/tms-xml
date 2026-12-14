@@ -1,69 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+<TransportOrder xmlns="urn:qperator:transport-order:1" schemaVersion="1">
   <Header>
     <OrderNumber>CD-DRAFT-19</OrderNumber>
-    <CreatedAt>2026-12-12T20:18:41+00:00</CreatedAt>
-    <CustomerReference>B2026-4459</CustomerReference>
-    <Office code="ANR"/>
-    <Department code="EXP"/>
+    <CreatedAt>2026-12-14T10:13:51+00:00</CreatedAt>
+    <CustomerReference>PO-295895</CustomerReference>
+    <Office code="GNK"/>
+    <Department code="KA1"/>
     <LoadIndicator>FTL</LoadIndicator>
     <Equipment>13.6 MEGA</Equipment>
     <TransportMode>ROAD</TransportMode>
   </Header>
-  <Customer code="BERBRAUTWAA01">
-    <Name>Berbrug Components BV</Name>
+  <Customer code="EDERHCONHAM01">
+    <Name>Ederhagen Keramik GmbH</Name>
     <Address>
-      <Street>Distributieweg 200</Street>
-      <PostalCode>5145 PZ</PostalCode>
-      <City>Waalwijk</City>
-      <CountryCode>NL</CountryCode>
+      <Street>Am Kanal 153</Street>
+      <PostalCode>20457</PostalCode>
+      <City>Hamburg</City>
+      <CountryCode>DE</CountryCode>
     </Address>
   </Customer>
-  <InvoiceParty code="BERBRAUTWAA01">
-    <Name>Berbrug Components BV</Name>
+  <InvoiceParty code="EDERHCONHAM02">
+    <Name>Ederhagen Keramik Vertrieb GmbH</Name>
     <Address>
-      <Street>Distributieweg 200</Street>
-      <PostalCode>5145 PZ</PostalCode>
-      <City>Waalwijk</City>
-      <CountryCode>NL</CountryCode>
+      <Street>Speicherstadt 8</Street>
+      <PostalCode>20457</PostalCode>
+      <City>Hamburg</City>
+      <CountryCode>DE</CountryCode>
     </Address>
   </InvoiceParty>
   <Stops>
     <Stop sequence="1" type="PICKUP">
-      <Location code="BELEU004">
-        <Name>Neterode Opslag</Name>
+      <Location code="DEDUI032">
+        <Name>Ederhagen Keramik Werk Duisburg</Name>
         <Address>
-          <Street>Distributieweg 163</Street>
-          <PostalCode>3000</PostalCode>
-          <City>Leuven</City>
-          <CountryCode>BE</CountryCode>
+          <Street>Am Kanal 150</Street>
+          <PostalCode>47138</PostalCode>
+          <City>Duisburg</City>
+          <CountryCode>DE</CountryCode>
         </Address>
       </Location>
-      <Date>2026-12-09</Date>
-      <Time>08:00</Time>
-      <Reference>1616940</Reference>
+      <Date>2026-12-14</Date>
+      <Time>07:30</Time>
+      <Reference>PO-295895</Reference>
     </Stop>
     <Stop sequence="2" type="DELIVERY">
-      <Location code="NLWAA012">
-        <Name>Berbrug Components</Name>
+      <Location code="FRLIL014">
+        <Name>Serelle Entrepôts</Name>
         <Address>
-          <Street>Distributieweg 200</Street>
-          <PostalCode>5145 PZ</PostalCode>
-          <City>Waalwijk</City>
-          <CountryCode>NL</CountryCode>
+          <Street>202 Rue du Commerce</Street>
+          <PostalCode>59000</PostalCode>
+          <City>Lille</City>
+          <CountryCode>FR</CountryCode>
         </Address>
       </Location>
-      <Time>06:00</Time>
-      <Reference>B2026-4459</Reference>
+      <Date>2026-12-15</Date>
+      <Time>07:00</Time>
+      <Reference>LS569938</Reference>
     </Stop>
   </Stops>
   <Goods>
     <Item line="1">
-      <Description>CAR PARTS</Description>
-      <ProductGroup>AUTOMOTIVE</ProductGroup>
-      <PackageType>CRATE</PackageType>
+      <Description>MINERAL WOOL PANELS</Description>
+      <ProductGroup>CONSTRUCT</ProductGroup>
+      <PackageType>PLT</PackageType>
       <PackageCount>30</PackageCount>
-      <GrossWeight unit="KGM">5500</GrossWeight>
+      <GrossWeight unit="KGM">6240</GrossWeight>
       <LoadingMeters unit="MTR">13.6</LoadingMeters>
     </Item>
   </Goods>

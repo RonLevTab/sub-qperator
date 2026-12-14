@@ -2,7 +2,7 @@
 # Every field is typed; codes point at a directory table; the history table holds the desk's past orders.
 name: road-freight
 version: 1
-description: Road transport orders. One order per mail, one cargo line.
+description: Road transport orders, one per load, one cargo line each.
 order_no_prefix: CD-
 
 tables:
@@ -80,7 +80,7 @@ fields:
 
   # --- Goods (one line) --------------------------------------------------------------------
   - {key: goods_description, label: Goods, type: text, max_length: 100, group: Goods, required: true,
-     role: goods.description, hint: "The goods, in the desk's own words for them."}
+     role: goods.description, hint: "The desk's own name for these goods, as this customer's past orders on the same lane write it, the newest name when it changed. A general word in the mail names the kind of goods, not the desk's name for them."}
   - {key: product_group, label: Product group, type: enum, group: Goods, origin: habit, role: goods.product_group,
      values: [FOOD, CHEMICALS, PAPER/PACK, STEEL, CONSTRUCT, RETAIL, AGRI, AUTOMOTIVE],
      hint: "The desk's product group for these goods."}
@@ -94,8 +94,11 @@ fields:
   - {key: loading_meters, label: Loading metres, type: decimal, min: 0.4, max: 13.6, group: Goods, origin: habit,
      role: goods.loading_meters, hint: "The trailer length the load takes."}
 
+# What changed: the fields whose habits the whole desk is asked about.
+watch: [goods_description, equipment_type, gross_weight_kg, load_site_code, unload_site_code, customer_reference, department_code]
+
 outputs:
   - {name: json, kind: json, filename: "{order_no}.json"}
   - {name: csv, kind: csv, filename: "{order_no}.csv"}
   - {name: tms-xml, kind: tms_xml, filename: "{order_no}.xml"}
-  - {name: iftmin, kind: iftmin, filename: "{order_no}.edi", options: {sender: CONTEXTDESK, recipient: TMS}}
+  - {name: iftmin, kind: iftmin, filename: "{order_no}.edi", options: {sender: QPERATOR, recipient: TMS}}

@@ -43,8 +43,10 @@
 .rules__row--off td {
   opacity: 0.6;
 }
-.rules__source {
-  max-width: 40ch;
+.grid td.rules__source {
+  min-width: 30ch;
+  max-width: 44ch;
+  white-space: normal;
 }
 .rules__from {
   display: block;

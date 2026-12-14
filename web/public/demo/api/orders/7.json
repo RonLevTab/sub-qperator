@@ -1,33 +1,69 @@
 {
  "id": 7,
  "order_index": 0,
- "order_count": 1,
- "label": "Adozzi Polimeri S.p.A.",
- "mail_summary": "1 order filled; unload date, customer reference and references left empty because the mail does not give them.",
+ "order_count": 7,
+ "label": "B2026-9988",
+ "mail_summary": "Fonignac planning week 51 – 7 loads; Reims to Mechelen, Antwerpen and Verona; rates and data per desk habit; invoice party Fonignac Holding per notice N18 from 1 December 2026.",
  "siblings": [
   {
    "id": 7,
    "order_index": 0,
    "status": "review",
-   "label": "Adozzi Polimeri S.p.A."
+   "label": "B2026-9988"
+  },
+  {
+   "id": 27,
+   "order_index": 1,
+   "status": "review",
+   "label": "B2026-7090"
+  },
+  {
+   "id": 28,
+   "order_index": 2,
+   "status": "review",
+   "label": "B2026-4959"
+  },
+  {
+   "id": 29,
+   "order_index": 3,
+   "status": "review",
+   "label": "B2026-1461"
+  },
+  {
+   "id": 30,
+   "order_index": 4,
+   "status": "review",
+   "label": "B2026-1593"
+  },
+  {
+   "id": 31,
+   "order_index": 5,
+   "status": "review",
+   "label": "B2026-9860"
+  },
+  {
+   "id": 32,
+   "order_index": 6,
+   "status": "review",
+   "label": "B2026-7783"
   }
  ],
  "status": "review",
  "status_reason": null,
  "order_no": null,
- "summary": "1 order filled; unload date, customer reference and references left empty because the mail does not give them.",
- "customer_name": "Adozzi Polimeri S.p.A.",
+ "summary": "Fonignac planning week 51 – 7 loads; Reims to Mechelen, Antwerpen and Verona; rates and data per desk habit; invoice party Fonignac Holding per notice N18 from 1 December 2026.",
+ "customer_name": "Fonignac Engrais SAS",
  "error": null,
  "mail": {
-  "id": "45947c8078222b8a",
-  "sender": "Matteo Ferrari <matteo.ferrari@adozzi-polimeri.example>",
+  "id": "b4b51155f1b60d7b",
+  "sender": "Camille Dubois <camille.dubois@fonignac.example>",
   "to": [
    "Scheldt Forwarding <orders@scheldt-forwarding.example>"
   ],
   "cc": [],
-  "subject": "Nuova prenotazione",
-  "received_at": "2026-12-02T15:41:57+01:00",
-  "text": "From: Matteo Ferrari <matteo.ferrari@adozzi-polimeri.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-02T15:41:57+01:00\nSubject: Nuova prenotazione\n\nSalve,\n\nDesideriamo prenotare un camion per il carico sotto indicato.\n\nIndirizzo di consegna                                         | Merce                  | Colli      | Peso      | LDM\n---------------------------------------------------------------------------------------------------------------------\nLeiedonk Logistiek Centrum BV, Kanaalstraat 171, 3500 Hasselt | POLYPROPYLENE PP-H 450 | 960 sacchi | 23.440 kg | 13,6 ldm\n\nCarico presso il solito luogo lunedì 7 dicembre.\n\nSaluti,\nMatteo Ferrari\nUfficio spedizioni\nAdozzi Polimeri S.p.A.\nVia Europa 190\n20151 Milano\nItalia\nTel. +39 02 9600814",
+  "subject": "Planning transport semaine 51",
+  "received_at": "2026-12-08T11:44:00+01:00",
+  "text": "From: Camille Dubois <camille.dubois@fonignac.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-08T11:44:00+01:00\nSubject: Planning transport semaine 51\n\nBonjour,\n\nPlanning semaine 51 :\n\n1) N° de commande: B2026-9988 | Date d'enlèvement: 14/12 | Lieu de chargement: notre site de Reims | Destinataire: Lomvliet Handelshuis, Mechelen | Bon de livraison: 80868027 | Marchandise: engrais\n2) N° de commande: B2026-7090 | Date d'enlèvement: 15/12 | Lieu de chargement: notre site de Reims | Destinataire: Verrode Groothandel, Logistiekweg 38, 2018 Antwerpen | Marchandise: engrais\n3) N° de commande: B2026-4959 | Date d'enlèvement: 16/12 | Lieu de chargement: notre site de Reims | Destinataire: Lomvliet Handelshuis, Mechelen | Bon de livraison: 80541694 | Marchandise: engrais\n4) N° de commande: B2026-1461 | Date d'enlèvement: 16/12 | Lieu de chargement: notre site de Reims | Destinataire: Verona | Marchandise: engrais\n5) N° de commande: B2026-1593 | Date d'enlèvement: 17/12 | Lieu de chargement: notre site de Reims | Destinataire: Lomvliet Handelshuis, Mechelen | Bon de livraison: 80225092 | Marchandise: engrais\n6) N° de commande: B2026-9860 | Date d'enlèvement: 17/12 | Lieu de chargement: notre site de Reims | Destinataire: Verona | Marchandise: engrais\n7) N° de commande: B2026-7783 | Date d'enlèvement: 18/12 | Lieu de chargement: notre site de Reims | Destinataire: Verona | Marchandise: engrais\n\nMerci de nous prévenir si quelque chose n'est pas possible.\n\nCordialement,\nCamille Dubois\nService client\nFonignac Engrais SAS\n44 Rue de l'Industrie\n51100 Reims\nFrance\nTél. +33 3 26 50 80\nN° TVA FR28 583242311",
   "attachments": []
  },
  "fields": [
@@ -44,31 +80,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "ADOZZCHEMIL01",
-   "model_value": "ADOZZCHEMIL01",
-   "source": "directory",
-   "quote": "adozzi-polimeri.example",
+   "value": "FONIGAGRRHE01",
+   "model_value": "FONIGAGRRHE01",
+   "source": "mail",
+   "quote": "Fonignac Engrais SAS",
    "quote_span": [
-    37,
-    60
+    1545,
+    1565
    ],
    "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "ADOZZCHEMIL01",
-    "name": "Adozzi Polimeri S.p.A.",
-    "email_domain": "adozzi-polimeri.example",
-    "street": "Via Europa 190",
-    "postcode": "20151",
-    "city": "Milano",
-    "country": "IT"
+    "code": "FONIGAGRRHE01",
+    "name": "Fonignac Engrais SAS",
+    "email_domain": "fonignac.example",
+    "street": "44 Rue de l'Industrie",
+    "postcode": "51100",
+    "city": "Reims",
+    "country": "FR"
    },
    "habit": [
     {
-     "value": "ADOZZCHEMIL01",
-     "count": 14
+     "value": "FONIGAGRRHE01",
+     "count": 20
     }
    ]
   },
@@ -85,34 +121,28 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "HARMACHEWAA01",
-   "model_value": "HARMACHEWAA01",
-   "source": "history",
-   "quote": "",
+   "value": "FONIGAGRRHE02",
+   "model_value": "FONIGAGRRHE02",
+   "source": "notice",
+   "quote": "adresser toutes les factures de transport à partir du 1er décembre 2026 à : Fonignac Holding SAS, 12 Boulevard de la Paix, 51100 Reims",
    "quote_span": null,
-   "past_orders": [
-    "SF419268",
-    "SF414752",
-    "SF411491",
-    "SF408732",
-    "SF408254"
-   ],
-   "note": "",
+   "past_orders": [],
+   "note": "Notice N18, 2026-11-12, Claire Dubois <claire.dubois@fonignac.example>.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "HARMACHEWAA01",
-    "name": "Harmans Coatings BV",
-    "email_domain": "harmans-coatings.example",
-    "street": "Westkaai 100",
-    "postcode": "5145 PZ",
-    "city": "Waalwijk",
-    "country": "NL"
+    "code": "FONIGAGRRHE02",
+    "name": "Fonignac Holding SAS",
+    "email_domain": "fonignac-holding.example",
+    "street": "12 Boulevard de la Paix",
+    "postcode": "51100",
+    "city": "Reims",
+    "country": "FR"
    },
    "habit": [
     {
-     "value": "HARMACHEWAA01",
-     "count": 14
+     "value": "FONIGAGRRHE01",
+     "count": 20
     }
    ]
   },
@@ -129,33 +159,30 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [],
-   "note": "No customer reference is printed in the mail.",
-   "flags": [
-    {
-     "code": "required_empty",
-     "message": "A mandatory field is empty.",
-     "level": "warn"
-    }
+   "value": "B2026-9988",
+   "model_value": "B2026-9988",
+   "source": "mail",
+   "quote": "N° de commande: B2026-9988",
+   "quote_span": [
+    222,
+    248
    ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "DEL7306202",
+     "value": "B2026-2119",
      "count": 1
     },
     {
-     "value": "DEL1554213",
+     "value": "B2026-1829",
      "count": 1
     },
     {
-     "value": "DEL0461505",
+     "value": "B2026-7296",
      "count": 1
     }
    ]
@@ -173,26 +200,24 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "ANR",
-   "model_value": "ANR",
+   "value": "GNT",
+   "model_value": "GNT",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419268",
-    "SF414752",
-    "SF411491",
-    "SF408732",
-    "SF408254"
+    "SF419063",
+    "SF419062",
+    "SF418973"
    ],
-   "note": "",
+   "note": "Fonignac handled by Gent.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "ANR",
-     "count": 14
+     "value": "GNT",
+     "count": 20
     }
    ]
   },
@@ -215,27 +240,26 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF408732",
-    "SF408254",
-    "SF408015",
-    "SF419268"
+    "SF419063",
+    "SF419062",
+    "SF418754"
    ],
-   "note": "",
+   "note": "Loading France, unloading Belgium.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "IMP",
-     "count": 7
-    },
-    {
      "value": "XTR",
-     "count": 5
+     "count": 9
     },
     {
-     "value": "DOM",
-     "count": 2
+     "value": "IMP",
+     "count": 8
+    },
+    {
+     "value": "EXP",
+     "count": 3
     }
    ]
   },
@@ -261,10 +285,8 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF408732",
-    "SF408254",
-    "SF408015",
-    "SF419268"
+    "SF419063",
+    "SF419062"
    ],
    "note": "",
    "flags": [],
@@ -273,7 +295,7 @@
    "habit": [
     {
      "value": "FTL",
-     "count": 14
+     "count": 20
     }
    ]
   },
@@ -305,10 +327,9 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF408732",
-    "SF408254",
-    "SF408015",
-    "SF419268"
+    "SF419063",
+    "SF419062",
+    "SF418754"
    ],
    "note": "",
    "flags": [],
@@ -317,7 +338,11 @@
    "habit": [
     {
      "value": "13.6 TAUTLINER",
-     "count": 14
+     "count": 19
+    },
+    {
+     "value": "BULK TIPPER",
+     "count": 1
     }
    ]
   },
@@ -334,41 +359,39 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "ITMIL026",
-   "model_value": "ITMIL026",
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF408732",
-    "SF408254",
-    "SF408015",
-    "SF419268"
+   "value": "FRRHE007",
+   "model_value": "FRRHE007",
+   "source": "directory",
+   "quote": "notre site de Reims",
+   "quote_span": [
+    298,
+    317
    ],
-   "note": "",
+   "past_orders": [],
+   "note": "Fonignac Engrais, 44 Rue de l'Industrie, 51100 Reims.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "ITMIL026",
-    "name": "Adozzi Polimeri",
-    "street": "Via Europa 190",
-    "postcode": "20151",
-    "city": "Milano",
-    "country": "IT",
+    "code": "FRRHE007",
+    "name": "Fonignac Engrais",
+    "street": "44 Rue de l'Industrie",
+    "postcode": "51100",
+    "city": "Reims",
+    "country": "FR",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "ITMIL026",
-     "count": 10
+     "value": "FRRHE007",
+     "count": 17
     },
     {
-     "value": "ITNVR014",
+     "value": "BEBRU014",
      "count": 2
     },
     {
-     "value": "BELGG002",
-     "count": 2
+     "value": "BETES004",
+     "count": 1
     }
    ]
   },
@@ -385,13 +408,13 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-07",
-   "model_value": "2026-12-07",
+   "value": "2026-12-14",
+   "model_value": "2026-12-14",
    "source": "mail",
-   "quote": "lunedì 7 dicembre",
+   "quote": "Date d'enlèvement: 14/12",
    "quote_span": [
-    643,
-    660
+    251,
+    275
    ],
    "past_orders": [],
    "note": "",
@@ -400,16 +423,16 @@
    "master": null,
    "habit": [
     {
-     "value": "2026-11-27",
-     "count": 1
+     "value": "2026-11-25",
+     "count": 2
     },
     {
-     "value": "2026-09-10",
-     "count": 1
+     "value": "2026-11-24",
+     "count": 2
     },
     {
-     "value": "2026-07-07",
-     "count": 1
+     "value": "2026-11-06",
+     "count": 2
     }
    ]
   },
@@ -426,29 +449,32 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "13:00",
-   "model_value": "13:00",
+   "value": "11:00",
+   "model_value": "11:00",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF408732",
-    "SF408254",
-    "SF408015",
-    "SF419268"
+    "SF419063",
+    "SF418754",
+    "SF417995"
    ],
-   "note": "",
+   "note": "Usual Fonignac IMP loading time.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "13:00",
-     "count": 10
+     "value": "11:00",
+     "count": 4
     },
     {
-     "value": "08:00",
-     "count": 1
+     "value": "10:00",
+     "count": 2
+    },
+    {
+     "value": "07:30",
+     "count": 2
     }
    ]
   },
@@ -465,33 +491,30 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
+   "value": "FON-B2026-9988",
+   "model_value": "FON-B2026-9988",
+   "source": "history",
    "quote": "",
    "quote_span": null,
-   "past_orders": [],
-   "note": "No reference number is printed in the mail; past references are not reused.",
-   "flags": [
-    {
-     "code": "required_empty",
-     "message": "A mandatory field is empty.",
-     "level": "warn"
-    }
+   "past_orders": [
+    "SF419063",
+    "SF418973"
    ],
+   "note": "Desk shape FON- plus customer reference.",
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "REL962815",
+     "value": "FON-B2026-2119",
      "count": 1
     },
     {
-     "value": "DEL1554213",
+     "value": "FON-B2026-1829",
      "count": 1
     },
     {
-     "value": "REL093135",
+     "value": "FON-B2026-7296",
      "count": 1
     }
    ]
@@ -509,36 +532,38 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "BELHSL008",
-   "model_value": "BELHSL008",
+   "value": "BEMEC009",
+   "model_value": "BEMEC009",
    "source": "directory",
-   "quote": "Leiedonk Logistiek Centrum BV",
+   "quote": "Lomvliet Handelshuis, Mechelen",
    "quote_span": [
-    489,
-    518
+    334,
+    364
    ],
    "past_orders": [],
-   "note": "",
-   "flags": [
-    {
-     "code": "unknown_code",
-     "message": "BELHSL008 is not a code in sites.",
-     "level": "warn"
-    }
-   ],
+   "note": "Lomvliet Handelshuis, Industrieweg 90, 2800 Mechelen.",
+   "flags": [],
    "edited": false,
-   "master": null,
+   "master": {
+    "code": "BEMEC009",
+    "name": "Lomvliet Handelshuis",
+    "street": "Industrieweg 90",
+    "postcode": "2800",
+    "city": "Mechelen",
+    "country": "BE",
+    "active": "Y"
+   },
    "habit": [
     {
-     "value": "BEZEE013",
-     "count": 3
+     "value": "ITVRN008",
+     "count": 5
     },
     {
-     "value": "PLWAW002",
-     "count": 2
+     "value": "BEKRT008",
+     "count": 4
     },
     {
-     "value": "BELGG021",
+     "value": "FRRHE007",
      "count": 2
     }
    ]
@@ -562,7 +587,7 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [],
-   "note": "The mail gives only the loading day; no delivery day is stated.",
+   "note": "Mail gives no delivery date; unload_date is mail only.",
    "flags": [
     {
      "code": "required_empty",
@@ -574,16 +599,16 @@
    "master": null,
    "habit": [
     {
-     "value": "2026-11-30",
-     "count": 1
+     "value": "2026-11-25",
+     "count": 2
     },
     {
-     "value": "2026-09-14",
-     "count": 1
+     "value": "2026-11-20",
+     "count": 2
     },
     {
-     "value": "2026-07-10",
-     "count": 1
+     "value": "2026-11-09",
+     "count": 2
     }
    ]
   },
@@ -600,30 +625,32 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "08:00",
-   "model_value": "08:00",
+   "value": "07:00",
+   "model_value": "07:00",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF408732"
+    "SF419063",
+    "SF419062",
+    "SF417995"
    ],
-   "note": "",
+   "note": "Usual Belgian IMP unloading time.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "10:00",
-     "count": 5
+     "value": "07:00",
+     "count": 7
     },
     {
      "value": "09:00",
-     "count": 1
+     "count": 2
     },
     {
-     "value": "08:00",
-     "count": 1
+     "value": "06:30",
+     "count": 2
     }
    ]
   },
@@ -640,23 +667,30 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
-   "quote": "",
-   "quote_span": null,
+   "value": "80868027",
+   "model_value": "80868027",
+   "source": "mail",
+   "quote": "Bon de livraison: 80868027",
+   "quote_span": [
+    367,
+    393
+   ],
    "past_orders": [],
-   "note": "No reference number is printed in the mail.",
+   "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "80111854",
+     "value": "B2026-2119",
      "count": 1
     },
     {
-     "value": "DEL8183390",
+     "value": "B2026-1829",
+     "count": 1
+    },
+    {
+     "value": "80613538",
      "count": 1
     }
    ]
@@ -668,33 +702,30 @@
    "group": "Goods",
    "required": true,
    "origin": "either",
-   "hint": "The goods, in the desk's own words for them.",
+   "hint": "The desk's own name for these goods, as this customer's past orders on the same lane write it, the newest name when it changed. A general word in the mail names the kind of goods, not the desk's name for them.",
    "values": [],
    "table": null,
    "min": null,
    "max": null,
    "max_length": 100,
-   "value": "POLYPROPYLENE PP-H 450",
-   "model_value": "POLYPROPYLENE PP-H 450",
-   "source": "mail",
-   "quote": "POLYPROPYLENE PP-H 450",
-   "quote_span": [
-    553,
-    575
+   "value": "NPK FERTILIZER 15-15-15",
+   "model_value": "NPK FERTILIZER 15-15-15",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419063",
+    "SF419062",
+    "SF418754"
    ],
-   "past_orders": [],
-   "note": "",
+   "note": "Desk name for engrais on this customer/lane.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "PVC COMPOUND K67",
-     "count": 9
-    },
-    {
-     "value": "POLYPROPYLENE PP-H 450",
-     "count": 5
+     "value": "NPK FERTILIZER 15-15-15",
+     "count": 20
     }
    ]
   },
@@ -720,15 +751,14 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "CHEMICALS",
-   "model_value": "CHEMICALS",
+   "value": "AGRI",
+   "model_value": "AGRI",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF408732",
-    "SF408254",
-    "SF408015"
+    "SF419063",
+    "SF419062"
    ],
    "note": "",
    "flags": [],
@@ -736,8 +766,8 @@
    "master": null,
    "habit": [
     {
-     "value": "CHEMICALS",
-     "count": 14
+     "value": "AGRI",
+     "count": 20
     }
    ]
   },
@@ -765,15 +795,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "BAG",
-   "model_value": "BAG",
-   "source": "mail",
-   "quote": "sacchi",
-   "quote_span": [
-    582,
-    588
+   "value": "BIGBAG",
+   "model_value": "BIGBAG",
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419063",
+    "SF419062"
    ],
-   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
@@ -781,15 +811,11 @@
    "habit": [
     {
      "value": "BIGBAG",
-     "count": 7
+     "count": 19
     },
     {
-     "value": "PLT",
-     "count": 4
-    },
-    {
-     "value": "BAG",
-     "count": 3
+     "value": "LOAD",
+     "count": 1
     }
    ]
   },
@@ -806,31 +832,31 @@
    "min": 1.0,
    "max": 999.0,
    "max_length": null,
-   "value": 960,
-   "model_value": 960,
-   "source": "mail",
-   "quote": "960 sacchi",
-   "quote_span": [
-    578,
-    588
+   "value": 24,
+   "model_value": 24,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419063",
+    "SF419062"
    ],
-   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "20",
-     "count": 8
-    },
-    {
-     "value": "960",
-     "count": 2
-    },
-    {
      "value": "24",
-     "count": 2
+     "count": 16
+    },
+    {
+     "value": "22",
+     "count": 1
+    },
+    {
+     "value": "23",
+     "count": 1
     }
    ]
   },
@@ -847,30 +873,30 @@
    "min": 1.0,
    "max": 40000.0,
    "max_length": null,
-   "value": 23440,
-   "model_value": 23440,
-   "source": "mail",
-   "quote": "23.440 kg",
-   "quote_span": [
-    591,
-    600
+   "value": 24000,
+   "model_value": 24000,
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419063",
+    "SF419062"
    ],
-   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "20000",
-     "count": 5
+     "value": "24000",
+     "count": 11
     },
     {
-     "value": "19000",
+     "value": "23920",
      "count": 1
     },
     {
-     "value": "20150",
+     "value": "20000",
      "count": 1
     }
    ]
@@ -890,13 +916,13 @@
    "max_length": null,
    "value": 13.6,
    "model_value": 13.6,
-   "source": "mail",
-   "quote": "13,6 ldm",
-   "quote_span": [
-    603,
-    611
+   "source": "history",
+   "quote": "",
+   "quote_span": null,
+   "past_orders": [
+    "SF419063",
+    "SF419062"
    ],
-   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
@@ -904,177 +930,153 @@
    "habit": [
     {
      "value": "13.6",
-     "count": 14
+     "count": 20
     }
    ]
   }
  ],
  "evidence": {
-  "SF408015": {
-   "order_no": "SF408015",
-   "order_date": "2026-05-06",
-   "customer_code": "ADOZZCHEMIL01",
-   "invoice_party_code": "HARMACHEWAA01",
-   "customer_reference": "DEL0845332",
-   "office_code": "ANR",
+  "SF417995": {
+   "order_no": "SF417995",
+   "order_date": "2026-11-04",
+   "customer_code": "FONIGAGRRHE01",
+   "invoice_party_code": "FONIGAGRRHE01",
+   "customer_reference": "B2026-7147",
+   "office_code": "GNT",
    "department_code": "IMP",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "ITMIL026",
-   "load_date": "2026-05-25",
-   "load_time": "13:00",
-   "load_reference": "REL347688",
-   "unload_site_code": "BEZEE013",
-   "unload_date": "2026-05-28",
-   "unload_time": "10:00",
-   "unload_reference": null,
-   "goods_description": "POLYPROPYLENE PP-H 450",
-   "product_group": "CHEMICALS",
-   "package_type": "BAG",
-   "package_count": 960,
-   "gross_weight_kg": 24400,
+   "load_site_code": "FRRHE007",
+   "load_date": "2026-11-06",
+   "load_time": "11:00",
+   "load_reference": "FON-B2026-7147",
+   "unload_site_code": "BEKRT008",
+   "unload_date": "2026-11-09",
+   "unload_time": "07:00",
+   "unload_reference": "B2026-7147",
+   "goods_description": "NPK FERTILIZER 15-15-15",
+   "product_group": "AGRI",
+   "package_type": "BIGBAG",
+   "package_count": 24,
+   "gross_weight_kg": 24670,
    "loading_meters": 13.6
   },
-  "SF408254": {
-   "order_no": "SF408254",
-   "order_date": "2026-05-11",
-   "customer_code": "ADOZZCHEMIL01",
-   "invoice_party_code": "HARMACHEWAA01",
-   "customer_reference": "DEL0461505",
-   "office_code": "ANR",
+  "SF418754": {
+   "order_no": "SF418754",
+   "order_date": "2026-11-17",
+   "customer_code": "FONIGAGRRHE01",
+   "invoice_party_code": "FONIGAGRRHE01",
+   "customer_reference": "B2026-8556",
+   "office_code": "GNT",
    "department_code": "IMP",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "ITMIL026",
-   "load_date": "2026-05-13",
-   "load_time": "13:00",
-   "load_reference": "REL093135",
-   "unload_site_code": "BEMEC013",
-   "unload_date": "2026-05-18",
-   "unload_time": null,
-   "unload_reference": null,
-   "goods_description": "POLYPROPYLENE PP-H 450",
-   "product_group": "CHEMICALS",
-   "package_type": "BAG",
-   "package_count": 960,
-   "gross_weight_kg": 24350,
+   "load_site_code": "FRRHE007",
+   "load_date": "2026-11-19",
+   "load_time": "11:00",
+   "load_reference": "FON-B2026-8556",
+   "unload_site_code": "BEGNT019",
+   "unload_date": "2026-11-20",
+   "unload_time": "09:00",
+   "unload_reference": "B2026-8556",
+   "goods_description": "NPK FERTILIZER 15-15-15",
+   "product_group": "AGRI",
+   "package_type": "BIGBAG",
+   "package_count": 24,
+   "gross_weight_kg": 24000,
    "loading_meters": 13.6
   },
-  "SF408732": {
-   "order_no": "SF408732",
-   "order_date": "2026-05-19",
-   "customer_code": "ADOZZCHEMIL01",
-   "invoice_party_code": "HARMACHEWAA01",
-   "customer_reference": "DEL1554213",
-   "office_code": "ANR",
-   "department_code": "IMP",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "ITMIL026",
-   "load_date": "2026-05-29",
-   "load_time": "13:00",
-   "load_reference": "DEL1554213",
-   "unload_site_code": "BEHSL008",
-   "unload_date": "2026-06-01",
-   "unload_time": "08:00",
-   "unload_reference": null,
-   "goods_description": "POLYPROPYLENE PP-H 450",
-   "product_group": "CHEMICALS",
-   "package_type": "BAG",
-   "package_count": 720,
-   "gross_weight_kg": 17690,
-   "loading_meters": 13.6
-  },
-  "SF411491": {
-   "order_no": "SF411491",
-   "order_date": "2026-07-06",
-   "customer_code": "ADOZZCHEMIL01",
-   "invoice_party_code": "HARMACHEWAA01",
-   "customer_reference": null,
-   "office_code": "ANR",
+  "SF418973": {
+   "order_no": "SF418973",
+   "order_date": "2026-11-20",
+   "customer_code": "FONIGAGRRHE01",
+   "invoice_party_code": "FONIGAGRRHE01",
+   "customer_reference": "B2026-1829",
+   "office_code": "GNT",
    "department_code": "XTR",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "ITNVR014",
-   "load_date": "2026-07-07",
+   "load_site_code": "FRRHE007",
+   "load_date": "2026-11-24",
    "load_time": null,
-   "load_reference": "REL962815",
-   "unload_site_code": "ESVLC007",
-   "unload_date": "2026-07-10",
-   "unload_time": null,
-   "unload_reference": null,
-   "goods_description": "PVC COMPOUND K67",
-   "product_group": "CHEMICALS",
+   "load_reference": "FON-B2026-1829",
+   "unload_site_code": "DEDUI029",
+   "unload_date": "2026-11-25",
+   "unload_time": "09:00",
+   "unload_reference": "B2026-1829",
+   "goods_description": "NPK FERTILIZER 15-15-15",
+   "product_group": "AGRI",
    "package_type": "BIGBAG",
-   "package_count": 20,
-   "gross_weight_kg": 20150,
+   "package_count": 24,
+   "gross_weight_kg": 20000,
    "loading_meters": 13.6
   },
-  "SF414752": {
-   "order_no": "SF414752",
-   "order_date": "2026-09-09",
-   "customer_code": "ADOZZCHEMIL01",
-   "invoice_party_code": "HARMACHEWAA01",
+  "SF419062": {
+   "order_no": "SF419062",
+   "order_date": "2026-11-23",
+   "customer_code": "FONIGAGRRHE01",
+   "invoice_party_code": "FONIGAGRRHE01",
    "customer_reference": null,
-   "office_code": "ANR",
-   "department_code": "XTR",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "ITMIL026",
-   "load_date": "2026-09-10",
-   "load_time": "13:00",
-   "load_reference": null,
-   "unload_site_code": "PLWAW002",
-   "unload_date": "2026-09-14",
-   "unload_time": null,
-   "unload_reference": null,
-   "goods_description": "PVC COMPOUND K67",
-   "product_group": "CHEMICALS",
-   "package_type": "PLT",
-   "package_count": 20,
-   "gross_weight_kg": 19000,
-   "loading_meters": 13.6
-  },
-  "SF419268": {
-   "order_no": "SF419268",
-   "order_date": "2026-11-26",
-   "customer_code": "ADOZZCHEMIL01",
-   "invoice_party_code": "HARMACHEWAA01",
-   "customer_reference": "DEL7306202",
-   "office_code": "ANR",
+   "office_code": "GNT",
    "department_code": "IMP",
    "load_indicator": "FTL",
    "equipment_type": "13.6 TAUTLINER",
-   "load_site_code": "ITMIL026",
-   "load_date": "2026-11-27",
-   "load_time": "13:00",
+   "load_site_code": "FRRHE007",
+   "load_date": "2026-11-24",
+   "load_time": "10:00",
    "load_reference": null,
-   "unload_site_code": "BEZEE013",
-   "unload_date": "2026-11-30",
-   "unload_time": "10:00",
+   "unload_site_code": "BEKRT008",
+   "unload_date": "2026-11-25",
+   "unload_time": "07:00",
    "unload_reference": null,
-   "goods_description": "PVC COMPOUND K67",
-   "product_group": "CHEMICALS",
+   "goods_description": "NPK FERTILIZER 15-15-15",
+   "product_group": "AGRI",
    "package_type": "BIGBAG",
-   "package_count": 20,
-   "gross_weight_kg": 20000,
+   "package_count": 24,
+   "gross_weight_kg": 24000,
+   "loading_meters": 13.6
+  },
+  "SF419063": {
+   "order_no": "SF419063",
+   "order_date": "2026-11-23",
+   "customer_code": "FONIGAGRRHE01",
+   "invoice_party_code": "FONIGAGRRHE01",
+   "customer_reference": "B2026-2119",
+   "office_code": "GNT",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "FRRHE007",
+   "load_date": "2026-11-25",
+   "load_time": "11:00",
+   "load_reference": "FON-B2026-2119",
+   "unload_site_code": "BEKRT008",
+   "unload_date": "2026-11-26",
+   "unload_time": "07:00",
+   "unload_reference": "B2026-2119",
+   "goods_description": "NPK FERTILIZER 15-15-15",
+   "product_group": "AGRI",
+   "package_type": "BIGBAG",
+   "package_count": 24,
+   "gross_weight_kg": 23920,
    "loading_meters": 13.6
   }
  },
  "usage": {
-  "prompt_tokens": 2095529,
-  "cached_tokens": 2068096,
-  "completion_tokens": 7547,
-  "reasoning_tokens": 6288,
-  "latency_ms": 193584,
-  "latency_s": 193.6,
-  "cost_usd": 0.027198,
+  "prompt_tokens": 31208,
+  "cached_tokens": 12928,
+  "completion_tokens": 12355,
+  "reasoning_tokens": 5720,
+  "latency_ms": 92873,
+  "latency_s": 92.9,
+  "cost_usd": 0.008135,
   "attempts": 1,
   "model": "subq-savant-1.4",
   "effort": "low",
-  "cache_key": "cd-d6c7ace792f75eee11441ec1839fa26b",
+  "cache_key": "cd-0bf71c358459663a6c01781d599ee5d0",
   "replayed": true,
-  "shared_by": 1
+  "shared_by": 7,
+  "history_rows": 315
  },
  "outputs": [
   "json",
@@ -1082,17 +1084,11 @@
   "tms-xml",
   "iftmin"
  ],
- "started_at": "2026-12-12T20:18:40.470759Z",
+ "started_at": "2026-12-14T10:13:45.656102Z",
  "approved_at": null,
  "rerun_note": null,
- "triage": {
-  "decision": "order",
-  "category": "transport_order",
-  "confidence": 0.998358815908432,
-  "order_probability": 0.998882395302644,
-  "reason": "Asks the forwarder to transport goods: a new order, a booking or a transport order, also when the details are in an attachment.",
-  "model": "subq-snap-1.3",
-  "latency_ms": 619
- },
- "deliveries": []
+ "triage": null,
+ "deliveries": [],
+ "rule_alert": null,
+ "rulebook_id": 1
 }

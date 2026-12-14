@@ -4,150 +4,150 @@
     "name": "road-freight",
     "version": 1
   },
-  "created_at": "2026-12-12T20:18:41+00:00",
+  "created_at": "2026-12-14T10:13:51+00:00",
   "values": {
-    "customer_code": "LUANTCHEMIL01",
-    "invoice_party_code": "LUANTCHEMIL01",
-    "customer_reference": "ORD-71850",
+    "customer_code": "TORANCHEPDV01",
+    "invoice_party_code": "TORANCHEPDV01",
+    "customer_reference": "4558934198",
     "office_code": "ANR",
-    "department_code": "XTR",
+    "department_code": "KA1",
     "load_indicator": "FTL",
     "equipment_type": "13.6 TAUTLINER",
-    "load_site_code": "ITMIL029",
-    "load_date": "2026-12-09",
-    "load_time": "13:00",
-    "load_reference": "ORD-71850",
-    "unload_site_code": "DEDUS011",
+    "load_site_code": "ITPDV010",
+    "load_date": "2026-12-15",
+    "load_time": "08:00",
+    "load_reference": "4558934198",
+    "unload_site_code": "BEKRT004",
     "unload_date": null,
-    "unload_time": "06:30",
-    "unload_reference": "80805064",
-    "goods_description": "PVC COMPOUND K67",
+    "unload_time": "07:00",
+    "unload_reference": null,
+    "goods_description": "PET RESIN BG-80",
     "product_group": "CHEMICALS",
     "package_type": "BIGBAG",
-    "package_count": 20,
-    "gross_weight_kg": 20000,
+    "package_count": 22,
+    "gross_weight_kg": 22000,
     "loading_meters": 13.6
   },
   "master": {
     "customer_code": {
-      "name": "Luanti Chimica S.p.A.",
-      "street": "Via dell'Industria 218",
-      "postcode": "20151",
-      "city": "Milano",
+      "name": "Torani Chimica S.p.A.",
+      "street": "Via del Porto 52",
+      "postcode": "35127",
+      "city": "Padova",
       "country": "IT"
     },
     "invoice_party_code": {
-      "name": "Luanti Chimica S.p.A.",
-      "street": "Via dell'Industria 218",
-      "postcode": "20151",
-      "city": "Milano",
+      "name": "Torani Chimica S.p.A.",
+      "street": "Via del Porto 52",
+      "postcode": "35127",
+      "city": "Padova",
       "country": "IT"
     },
     "load_site_code": {
-      "name": "Luanti Chimica Stabilimento 1",
-      "street": "Via dell'Industria 218",
-      "postcode": "20151",
-      "city": "Milano",
+      "name": "Torani Chimica Stabilimento Padova",
+      "street": "Via del Porto 52",
+      "postcode": "35127",
+      "city": "Padova",
       "country": "IT"
     },
     "unload_site_code": {
-      "name": "Lahnhorst Großhandel",
-      "street": "Werkstraße 219",
-      "postcode": "40221",
-      "city": "Düsseldorf",
-      "country": "DE"
+      "name": "Korthove Retail DC",
+      "street": "Westkaai 106",
+      "postcode": "8500",
+      "city": "Kortrijk",
+      "country": "BE"
     }
   },
   "provenance": {
     "customer_code": {
       "source": "directory",
-      "quote": "luanti-chimica.example",
+      "quote": "torani-chimica.example",
       "past_orders": []
     },
     "invoice_party_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
+        "SF419489",
+        "SF419488",
+        "SF419416"
       ]
     },
     "customer_reference": {
       "source": "mail",
-      "quote": "ORD-71850",
+      "quote": "4558934198",
       "past_orders": []
     },
     "office_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
+        "SF419489",
+        "SF419488",
+        "SF419416"
       ]
     },
     "department_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF415946",
-        "SF408226"
+        "SF419489",
+        "SF419488",
+        "SF419416"
       ]
     },
     "load_indicator": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
+        "SF419489",
+        "SF419488",
+        "SF419416"
       ]
     },
     "equipment_type": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
+        "SF417710",
+        "SF417174",
+        "SF416387"
       ]
     },
     "load_site_code": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
-      ]
+      "source": "directory",
+      "quote": "Torani Chimica Stabilimento Padova",
+      "past_orders": []
     },
     "load_date": {
       "source": "mail",
-      "quote": "2026-12-09",
+      "quote": "15/12/2026",
       "past_orders": []
     },
     "load_time": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
+        "SF417710",
+        "SF417174",
+        "SF416387"
       ]
     },
     "load_reference": {
-      "source": "mail",
-      "quote": "ORD-71850",
-      "past_orders": []
-    },
-    "unload_site_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF415946",
-        "SF408226",
-        "SF404083"
+        "SF417710",
+        "SF417174"
+      ]
+    },
+    "unload_site_code": {
+      "source": "history",
+      "quote": "KRD",
+      "past_orders": [
+        "SF417710",
+        "SF417174",
+        "SF416387"
       ]
     },
     "unload_date": {
@@ -159,74 +159,63 @@
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF415946",
-        "SF408226"
+        "SF417710",
+        "SF417174",
+        "SF416387"
       ]
     },
     "unload_reference": {
-      "source": "mail",
-      "quote": "80805064",
-      "past_orders": []
-    },
-    "goods_description": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
+        "SF417710",
+        "SF417174",
+        "SF416387"
       ]
+    },
+    "goods_description": {
+      "source": "notice",
+      "quote": "our product PET RESIN BOTTLE GRADE is sold under its new name PET RESIN BG-80",
+      "past_orders": []
     },
     "product_group": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
+        "SF419489",
+        "SF419488",
+        "SF419416"
       ]
     },
     "package_type": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
-      ]
+      "source": "mail",
+      "quote": "big bag",
+      "past_orders": []
     },
     "package_count": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF417558",
-        "SF417482",
-        "SF417326"
-      ]
+      "source": "mail",
+      "quote": "22 big bag",
+      "past_orders": []
     },
     "gross_weight_kg": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF417558",
-        "SF417482",
-        "SF417326"
+        "SF417710",
+        "SF417174",
+        "SF414442"
       ]
     },
     "loading_meters": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF418991",
-        "SF417558",
-        "SF417245"
-      ]
+      "source": "mail",
+      "quote": "13,6 lm",
+      "past_orders": []
     }
   },
   "mail": {
-    "sender": "Silvia Russo <silvia.russo@luanti-chimica.example>",
-    "subject": "Carichi settimana 50",
-    "received_at": "2026-12-03T09:32:03+01:00",
-    "message_id": "<5d5d1f77e635315b4b6b@luanti-chimica.example>"
+    "sender": "Chiara Gallo <chiara.gallo@torani-chimica.example>",
+    "subject": "Piano trasporti settimana 51",
+    "received_at": "2026-12-08T10:50:25+01:00",
+    "message_id": "<ad06362522481551d968@torani-chimica.example>"
   }
 }

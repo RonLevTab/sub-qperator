@@ -4,139 +4,160 @@
     "name": "road-freight",
     "version": 1
   },
-  "created_at": "2026-12-12T20:18:42+00:00",
+  "created_at": "2026-12-14T10:13:52+00:00",
   "values": {
-    "customer_code": "VELBRAUTPUU01",
-    "invoice_party_code": "VELBRAUTPUU01",
-    "customer_reference": "PO-037752",
+    "customer_code": "GORTRSTEWAW01",
+    "invoice_party_code": "GORTRSTEWAW01",
+    "customer_reference": "4600669895",
     "office_code": "ANR",
-    "department_code": "KA1",
+    "department_code": "EXP",
     "load_indicator": "FTL",
-    "equipment_type": "13.6 MEGA",
-    "load_site_code": "BEGNT010",
-    "load_date": "2026-12-03",
-    "load_time": null,
-    "load_reference": "FR9523390",
-    "unload_site_code": "BEHSL007",
-    "unload_date": "2026-12-03",
+    "equipment_type": "COIL TRAILER",
+    "load_site_code": "BEANR012",
+    "load_date": "2026-12-07",
+    "load_time": "06:00",
+    "load_reference": "RLS-731524",
+    "unload_site_code": "PLWAW004",
+    "unload_date": null,
     "unload_time": null,
     "unload_reference": null,
-    "goods_description": "PASSENGER CAR TYRES",
-    "product_group": "AUTOMOTIVE",
-    "package_type": "PCS",
-    "package_count": 600,
-    "gross_weight_kg": 5000,
+    "goods_description": "COLD ROLLED COILS BIO",
+    "product_group": "STEEL",
+    "package_type": "COIL",
+    "package_count": 2,
+    "gross_weight_kg": 24780,
     "loading_meters": 13.6
   },
   "master": {
     "customer_code": {
-      "name": "Velbrug Components BV",
-      "street": "Zuidkaai 103",
-      "postcode": "2870",
-      "city": "Puurs",
-      "country": "BE"
+      "name": "Gortrans Steel Sp. z o.o.",
+      "street": "ul. Magazynowa 98",
+      "postcode": "02-285",
+      "city": "Warszawa",
+      "country": "PL"
     },
     "invoice_party_code": {
-      "name": "Velbrug Components BV",
-      "street": "Zuidkaai 103",
-      "postcode": "2870",
-      "city": "Puurs",
-      "country": "BE"
+      "name": "Gortrans Steel Sp. z o.o.",
+      "street": "ul. Magazynowa 98",
+      "postcode": "02-285",
+      "city": "Warszawa",
+      "country": "PL"
     },
     "load_site_code": {
-      "name": "Lomveld Opslag",
-      "street": "Distributieweg 157",
-      "postcode": "9000",
-      "city": "Gent",
+      "name": "Velkamp Logistics",
+      "street": "Fabrieksstraat 63",
+      "postcode": "2060",
+      "city": "Antwerpen",
       "country": "BE"
     },
     "unload_site_code": {
-      "name": "Bradonk Handelshuis",
-      "street": "Westkaai 95",
-      "postcode": "3500",
-      "city": "Hasselt",
-      "country": "BE"
+      "name": "Gortrans Steel",
+      "street": "ul. Magazynowa 98",
+      "postcode": "02-285",
+      "city": "Warszawa",
+      "country": "PL"
     }
   },
   "provenance": {
     "customer_code": {
       "source": "directory",
-      "quote": "dirk.verstraeten@velbrug.example",
+      "quote": "gortrans-steel.example",
       "past_orders": []
     },
     "invoice_party_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419492",
-        "SF419491"
+        "SF419459",
+        "SF419458",
+        "SF419310",
+        "SF419309",
+        "SF418414"
       ]
     },
     "customer_reference": {
       "source": "mail",
-      "quote": "PO-037752",
+      "quote": "4600669895",
       "past_orders": []
     },
     "office_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419492",
-        "SF419491"
+        "SF419459",
+        "SF419458",
+        "SF419310",
+        "SF419309",
+        "SF418414"
       ]
     },
     "department_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419492",
-        "SF419491"
+        "SF419459",
+        "SF419458",
+        "SF419310",
+        "SF419309",
+        "SF418414"
       ]
     },
     "load_indicator": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419492",
-        "SF419491"
+        "SF419459",
+        "SF419458",
+        "SF419310",
+        "SF419309",
+        "SF418414"
       ]
     },
     "equipment_type": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419491",
-        "SF419094"
+        "SF419459",
+        "SF419458",
+        "SF419310",
+        "SF419309",
+        "SF418414"
       ]
     },
     "load_site_code": {
       "source": "directory",
-      "quote": "Lomveld Opslag, Distributieweg 157, 9000 Gent",
+      "quote": "Velkamp Logistics",
       "past_orders": []
     },
     "load_date": {
       "source": "mail",
-      "quote": "03.12.2026",
+      "quote": "Mon 7 Dec",
       "past_orders": []
     },
     "load_time": {
-      "source": "empty",
+      "source": "history",
       "quote": "",
-      "past_orders": []
+      "past_orders": [
+        "SF419459",
+        "SF419458",
+        "SF419309",
+        "SF418414",
+        "SF418001"
+      ]
     },
     "load_reference": {
       "source": "mail",
-      "quote": "FR9523390",
+      "quote": "RLS-731524",
       "past_orders": []
     },
     "unload_site_code": {
       "source": "directory",
-      "quote": "Bradonk Handelshuis, Westkaai 95, 3500 Hasselt",
+      "quote": "Gortrans",
       "past_orders": []
     },
     "unload_date": {
-      "source": "mail",
-      "quote": "03.12.2026",
+      "source": "empty",
+      "quote": "",
       "past_orders": []
     },
     "unload_time": {
@@ -145,55 +166,81 @@
       "past_orders": []
     },
     "unload_reference": {
-      "source": "empty",
+      "source": "history",
       "quote": "",
-      "past_orders": []
+      "past_orders": [
+        "SF419459",
+        "SF419458",
+        "SF419310",
+        "SF419309",
+        "SF418414"
+      ]
     },
     "goods_description": {
-      "source": "mail",
-      "quote": "tyres",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419459",
+        "SF419458",
+        "SF419310",
+        "SF419309",
+        "SF418414"
+      ]
     },
     "product_group": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419491",
-        "SF419094"
+        "SF419459",
+        "SF419458",
+        "SF419310",
+        "SF419309",
+        "SF418414"
       ]
     },
     "package_type": {
-      "source": "mail",
-      "quote": "600 pieces",
-      "past_orders": []
-    },
-    "package_count": {
-      "source": "mail",
-      "quote": "600",
-      "past_orders": []
-    },
-    "gross_weight_kg": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419094",
-        "SF418862",
-        "SF400227"
+        "SF419459",
+        "SF419458",
+        "SF419310",
+        "SF419309",
+        "SF418414"
       ]
+    },
+    "package_count": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419459",
+        "SF419458",
+        "SF419310",
+        "SF419309",
+        "SF418414"
+      ]
+    },
+    "gross_weight_kg": {
+      "source": "mail",
+      "quote": "24.780 kg",
+      "past_orders": []
     },
     "loading_meters": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419491",
-        "SF419094"
+        "SF419459",
+        "SF419458",
+        "SF419310",
+        "SF419309",
+        "SF418414"
       ]
     }
   },
   "mail": {
-    "sender": "Dirk Verstraeten <dirk.verstraeten@velbrug.example>",
-    "subject": "Transport plan week 49",
-    "received_at": "2026-12-01T10:03:42+01:00",
-    "message_id": "<459821f2412a5c96ae10@velbrug.example>"
+    "sender": "Agnieszka Nowak <agnieszka.nowak@gortrans-steel.example>",
+    "subject": "Pick-up request 4600669895",
+    "received_at": "2026-12-04T10:41:38+01:00",
+    "message_id": "<a922cdee87038cd52552@gortrans-steel.example>"
   }
 }

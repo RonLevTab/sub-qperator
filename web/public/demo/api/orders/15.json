@@ -1,54 +1,58 @@
 {
  "id": 15,
  "order_index": 1,
- "order_count": 3,
- "label": "",
- "mail_summary": "Filled 3 orders from the planning PDF.",
+ "order_count": 5,
+ "label": "Order 2: VK171830",
+ "mail_summary": "5 transport orders from Adani Polimeri S.p.A., loading at Novara on 08-11 December 2026.",
  "siblings": [
   {
-   "id": 2,
+   "id": 4,
    "order_index": 0,
    "status": "review",
-   "label": ""
+   "label": "Order 1: 95356812"
   },
   {
    "id": 15,
    "order_index": 1,
    "status": "review",
-   "label": ""
+   "label": "Order 2: VK171830"
   },
   {
    "id": 16,
    "order_index": 2,
    "status": "review",
-   "label": ""
+   "label": "Order 3: 36611927"
+  },
+  {
+   "id": 17,
+   "order_index": 3,
+   "status": "review",
+   "label": "Order 4: 76971597"
+  },
+  {
+   "id": 18,
+   "order_index": 4,
+   "status": "review",
+   "label": "Order 5: VK949288"
   }
  ],
  "status": "review",
  "status_reason": null,
  "order_no": null,
- "summary": "Filled 3 orders from the planning PDF.",
- "customer_name": "Velbrug Components BV",
+ "summary": "5 transport orders from Adani Polimeri S.p.A., loading at Novara on 08-11 December 2026.",
+ "customer_name": "Adani Polimeri S.p.A.",
  "error": null,
  "mail": {
-  "id": "f4f21346e2c60c42",
-  "sender": "Dirk Verstraeten <dirk.verstraeten@velbrug.example>",
+  "id": "4942377141f5be53",
+  "sender": "Elena Costa <elena.costa@adani-polimeri.example>",
   "to": [
    "Scheldt Forwarding <orders@scheldt-forwarding.example>"
   ],
   "cc": [],
-  "subject": "Transport plan week 49",
-  "received_at": "2026-12-01T10:03:42+01:00",
-  "text": "From: Dirk Verstraeten <dirk.verstraeten@velbrug.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-01T10:03:42+01:00\nSubject: Transport plan week 49\n\nHi team,\n\nAttached the planning for next week, please confirm.\n\nThanks for planning.\n\nThanks,\nDirk Verstraeten\nCustomer Service\nVelbrug Components BV\nZuidkaai 103\n2870 Puurs\nTel. +32 3 300 63 35\nVAT BE 0229.761.700",
-  "attachments": [
-   {
-    "n": 0,
-    "filename": "planning_49.pdf",
-    "content_type": "application/pdf",
-    "size": 3795,
-    "to_model": true
-   }
-  ]
+  "subject": "Carichi settimana 50",
+  "received_at": "2026-12-04T14:53:14+01:00",
+  "text": "From: Elena Costa <elena.costa@adani-polimeri.example>\nTo: Scheldt Forwarding <orders@scheldt-forwarding.example>\nDate: 2026-12-04T14:53:14+01:00\nSubject: Carichi settimana 50\n\nSalve,\n\nDi seguito il nostro piano carichi per la settimana 50:\n\nN. ordine | Data di ritiro | Carico dalle | Luogo di carico                  | Destinatario                                          | Rif. consegna | Imballo    | Peso lordo | Metri di carico\n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n95356812  | 08/12/2026     | 10:00        | Via del Lavoro 203, 28100 Novara | DLC                                                   | DN4121681     | 800 sacchi | 19.730 kg  | 13,6 lm\nVK171830  | 10/12/2026     | 07:30        | Via del Lavoro 203, 28100 Novara | Zwalmere Bouwcenter, Westkaai 184, 2018 Anversa       |               | 20 pallet  | 21.210 kg  | 13,6 lm\n36611927  | 10/12/2026     | 08:00        | Via del Lavoro 203, 28100 Novara | Heirbaut Handelshuis NV, Distributieweg 71, 9042 Gent | DN7252668     | 800 sacchi | 19.850 kg  | 13,6 lm\n76971597  | 11/12/2026     | 08:30        | Via del Lavoro 203, 28100 Novara | Zwalmere Bouwcenter, Westkaai 184, 2018 Anversa       |               | 20 pallet  | 20.770 kg  | 13,6 lm\nVK949288  | 11/12/2026     | 10:30        | Via del Lavoro 203, 28100 Novara | Heirbaut Handelshuis NV, Distributieweg 71, 9042 Gent | DN9841281     | 800 sacchi | 19.310 kg  | 13,6 lm\n\nGrazie per la programmazione.\n\nCordiali saluti,\nElena Costa\nResponsabile supply chain\nAdani Polimeri S.p.A.\nVia del Lavoro 203\n28100 Novara\nItalia\nTelefono +39 0321 5421946",
+  "attachments": []
  },
  "fields": [
   {
@@ -64,30 +68,30 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "VELBRAUTPUU01",
-   "model_value": "VELBRAUTPUU01",
+   "value": "ADANICHENVR01",
+   "model_value": "ADANICHENVR01",
    "source": "directory",
-   "quote": "dirk.verstraeten@velbrug.example",
+   "quote": "adani-polimeri.example",
    "quote_span": [
-    24,
-    56
+    31,
+    53
    ],
    "past_orders": [],
-   "note": "Sender domain matches the customer directory.",
+   "note": "Sender domain matches Adani Polimeri S.p.A.",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "VELBRAUTPUU01",
-    "name": "Velbrug Components BV",
-    "email_domain": "velbrug.example",
-    "street": "Zuidkaai 103",
-    "postcode": "2870",
-    "city": "Puurs",
-    "country": "BE"
+    "code": "ADANICHENVR01",
+    "name": "Adani Polimeri S.p.A.",
+    "email_domain": "adani-polimeri.example",
+    "street": "Via del Lavoro 203",
+    "postcode": "28100",
+    "city": "Novara",
+    "country": "IT"
    },
    "habit": [
     {
-     "value": "VELBRAUTPUU01",
+     "value": "ADANICHENVR01",
      "count": 20
     }
    ]
@@ -105,30 +109,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "VELBRAUTPUU01",
-   "model_value": "VELBRAUTPUU01",
+   "value": "ADANICHENVR01",
+   "model_value": "ADANICHENVR01",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419492",
-    "SF419491"
+    "SF419424",
+    "SF419102",
+    "SF419025"
    ],
    "note": "",
    "flags": [],
    "edited": false,
    "master": {
-    "code": "VELBRAUTPUU01",
-    "name": "Velbrug Components BV",
-    "email_domain": "velbrug.example",
-    "street": "Zuidkaai 103",
-    "postcode": "2870",
-    "city": "Puurs",
-    "country": "BE"
+    "code": "ADANICHENVR01",
+    "name": "Adani Polimeri S.p.A.",
+    "email_domain": "adani-polimeri.example",
+    "street": "Via del Lavoro 203",
+    "postcode": "28100",
+    "city": "Novara",
+    "country": "IT"
    },
    "habit": [
     {
-     "value": "VELBRAUTPUU01",
+     "value": "ADANICHENVR01",
      "count": 20
     }
    ]
@@ -146,33 +151,30 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "PO-230466",
-   "model_value": "PO-230466",
+   "value": "VK171830",
+   "model_value": "VK171830",
    "source": "mail",
-   "quote": "PO-230466",
-   "quote_span": null,
+   "quote": "VK171830",
+   "quote_span": [
+    813,
+    821
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "PO-232805",
+     "value": "70139922",
      "count": 1
     },
     {
-     "value": "PO-135870",
+     "value": "00259777",
      "count": 1
     },
     {
-     "value": "PO-013234",
+     "value": "VK690413",
      "count": 1
     }
    ]
@@ -196,8 +198,9 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419492",
-    "SF419491"
+    "SF419424",
+    "SF419102",
+    "SF419025"
    ],
    "note": "",
    "flags": [],
@@ -223,23 +226,32 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "KA1",
-   "model_value": "KA1",
+   "value": "IMP",
+   "model_value": "IMP",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419492",
-    "SF419491"
+    "SF419102",
+    "SF413530",
+    "SF413308"
    ],
-   "note": "",
+   "note": "Load in Italy, unload in Belgium.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "KA1",
-     "count": 20
+     "value": "IMP",
+     "count": 11
+    },
+    {
+     "value": "XTR",
+     "count": 8
+    },
+    {
+     "value": "EXP",
+     "count": 1
     }
    ]
   },
@@ -265,8 +277,9 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF419492",
-    "SF419491"
+    "SF419424",
+    "SF419102",
+    "SF419025"
    ],
    "note": "",
    "flags": [],
@@ -301,14 +314,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "13.6 MEGA",
-   "model_value": "13.6 MEGA",
+   "value": "13.6 TAUTLINER",
+   "model_value": "13.6 TAUTLINER",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418206",
-    "SF400407"
+    "SF419102",
+    "SF413530",
+    "SF413308"
    ],
    "note": "",
    "flags": [],
@@ -316,7 +330,7 @@
    "master": null,
    "habit": [
     {
-     "value": "13.6 MEGA",
+     "value": "13.6 TAUTLINER",
      "count": 20
     }
    ]
@@ -334,42 +348,35 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "BEPUU009",
-   "model_value": "BEPUU009",
+   "value": "ITNVR015",
+   "model_value": "ITNVR015",
    "source": "directory",
-   "quote": "Velbrug Components, Puurs",
-   "quote_span": null,
+   "quote": "Via del Lavoro 203, 28100 Novara",
+   "quote_span": [
+    672,
+    704
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": {
-    "code": "BEPUU009",
-    "name": "Velbrug Components",
-    "street": "Zuidkaai 103",
-    "postcode": "2870",
-    "city": "Puurs",
-    "country": "BE",
+    "code": "ITNVR015",
+    "name": "Adani Polimeri",
+    "street": "Via del Lavoro 203",
+    "postcode": "28100",
+    "city": "Novara",
+    "country": "IT",
     "active": "Y"
    },
    "habit": [
     {
-     "value": "BEPUU009",
-     "count": 10
+     "value": "ITNVR015",
+     "count": 19
     },
     {
-     "value": "BEGNK018",
-     "count": 3
-    },
-    {
-     "value": "FRGNV008",
-     "count": 2
+     "value": "BEANR015",
+     "count": 1
     }
    ]
   },
@@ -386,34 +393,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-07",
-   "model_value": "2026-12-07",
+   "value": "2026-12-10",
+   "model_value": "2026-12-10",
    "source": "mail",
-   "quote": "07.12.2026",
-   "quote_span": null,
+   "quote": "10/12/2026",
+   "quote_span": [
+    825,
+    835
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "2026-11-30",
+     "value": "2026-10-01",
      "count": 2
     },
     {
-     "value": "2026-12-03",
+     "value": "2026-06-19",
      "count": 2
     },
     {
-     "value": "2026-11-26",
-     "count": 2
+     "value": "2026-12-01",
+     "count": 1
     }
    ]
   },
@@ -430,28 +434,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": null,
-   "model_value": null,
-   "source": "empty",
-   "quote": "",
-   "quote_span": null,
+   "value": "07:30",
+   "model_value": "07:30",
+   "source": "mail",
+   "quote": "07:30",
+   "quote_span": [
+    842,
+    847
+   ],
    "past_orders": [],
-   "note": "Mail gives no loading time; VELBRAUT history to this consignee has no consistent time.",
+   "note": "",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
+     "value": "10:00",
+     "count": 2
+    },
+    {
      "value": "13:00",
      "count": 2
     },
     {
-     "value": "08:30",
-     "count": 2
-    },
-    {
-     "value": "08:00",
-     "count": 2
+     "value": "07:30",
+     "count": 1
     }
    ]
   },
@@ -468,36 +475,32 @@
    "min": null,
    "max": null,
    "max_length": 50,
-   "value": "FR5538118",
-   "model_value": "FR5538118",
-   "source": "mail",
-   "quote": "FR5538118",
+   "value": null,
+   "model_value": null,
+   "source": "history",
+   "quote": "",
    "quote_span": null,
-   "past_orders": [],
-   "note": "",
+   "past_orders": [
+    "SF419102",
+    "SF413530",
+    "SF413308"
+   ],
+   "note": "Adani orders are keyed without a load reference.",
    "flags": [
     {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
+     "code": "empty_with_source",
+     "message": "Empty, though the source says history.",
      "level": "info"
+    },
+    {
+     "code": "required_empty",
+     "message": "A mandatory field is empty.",
+     "level": "warn"
     }
    ],
    "edited": false,
    "master": null,
-   "habit": [
-    {
-     "value": "FR5691382",
-     "count": 1
-    },
-    {
-     "value": "FR4578703",
-     "count": 1
-    },
-    {
-     "value": "FR0895279",
-     "count": 1
-    }
-   ]
+   "habit": []
   },
   {
    "key": "unload_site_code",
@@ -512,25 +515,22 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "BEANR039",
-   "model_value": "BEANR039",
+   "value": "BEANR045",
+   "model_value": "BEANR045",
    "source": "directory",
-   "quote": "Rupelmans Retail DC, Noorderlaan 119, 2018 Antwerpen",
-   "quote_span": null,
+   "quote": "Zwalmere Bouwcenter, Westkaai 184",
+   "quote_span": [
+    892,
+    925
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": {
-    "code": "BEANR039",
-    "name": "Rupelmans Retail DC",
-    "street": "Noorderlaan 119",
+    "code": "BEANR045",
+    "name": "Zwalmere Bouwcenter",
+    "street": "Westkaai 184",
     "postcode": "2018",
     "city": "Antwerpen",
     "country": "BE",
@@ -538,15 +538,15 @@
    },
    "habit": [
     {
-     "value": "NLVEN005",
-     "count": 5
-    },
-    {
-     "value": "BEANR039",
+     "value": "GBFXT008",
      "count": 4
     },
     {
-     "value": "BEGNT010",
+     "value": "BEZWD004",
+     "count": 4
+    },
+    {
+     "value": "BEANR045",
      "count": 3
     }
    ]
@@ -564,34 +564,34 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "2026-12-07",
-   "model_value": "2026-12-07",
-   "source": "mail",
-   "quote": "07.12.2026",
+   "value": null,
+   "model_value": null,
+   "source": "empty",
+   "quote": "",
    "quote_span": null,
    "past_orders": [],
-   "note": "",
+   "note": "The mail gives no delivery date.",
    "flags": [
     {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
-     "level": "info"
+     "code": "required_empty",
+     "message": "A mandatory field is empty.",
+     "level": "warn"
     }
    ],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "2026-11-30",
-     "count": 3
+     "value": "2026-10-05",
+     "count": 2
     },
     {
-     "value": "2026-11-18",
-     "count": 3
+     "value": "2026-06-22",
+     "count": 2
     },
     {
      "value": "2026-12-04",
-     "count": 2
+     "count": 1
     }
    ]
   },
@@ -610,26 +610,36 @@
    "max_length": null,
    "value": null,
    "model_value": null,
-   "source": "empty",
+   "source": "history",
    "quote": "",
    "quote_span": null,
-   "past_orders": [],
-   "note": "Mail gives no unloading time; VELBRAUT history to this consignee has no consistent time.",
-   "flags": [],
+   "past_orders": [
+    "SF419102",
+    "SF413530",
+    "SF413308"
+   ],
+   "note": "Recent orders to this site have no unload time.",
+   "flags": [
+    {
+     "code": "empty_with_source",
+     "message": "Empty, though the source says history.",
+     "level": "info"
+    }
+   ],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "07:00",
-     "count": 3
-    },
-    {
-     "value": "06:00",
+     "value": "09:00",
      "count": 2
     },
     {
-     "value": "08:00",
-     "count": 1
+     "value": "07:00",
+     "count": 2
+    },
+    {
+     "value": "08:30",
+     "count": 2
     }
    ]
   },
@@ -652,21 +662,21 @@
    "quote": "",
    "quote_span": null,
    "past_orders": [],
-   "note": "Mail leaves the delivery reference blank and VELBRAUT history does not settle it.",
+   "note": "The mail leaves it blank and history is mixed.",
    "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "PO-232805",
+     "value": "70139922",
      "count": 1
     },
     {
-     "value": "PO-135870",
+     "value": "00259777",
      "count": 1
     },
     {
-     "value": "PO-013234",
+     "value": "DN2023710",
      "count": 1
     }
    ]
@@ -678,40 +688,34 @@
    "group": "Goods",
    "required": true,
    "origin": "either",
-   "hint": "The goods, in the desk's own words for them.",
+   "hint": "The desk's own name for these goods, as this customer's past orders on the same lane write it, the newest name when it changed. A general word in the mail names the kind of goods, not the desk's name for them.",
    "values": [],
    "table": null,
    "min": null,
    "max": null,
    "max_length": 100,
-   "value": "CAR PARTS IN GITTERBOXES",
-   "model_value": "CAR PARTS IN GITTERBOXES",
-   "source": "mail",
-   "quote": "car parts",
+   "value": "IRON OXIDE PIGMENT",
+   "model_value": "IRON OXIDE PIGMENT",
+   "source": "history",
+   "quote": "",
    "quote_span": null,
-   "past_orders": [],
-   "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
+   "past_orders": [
+    "SF419102",
+    "SF413530",
+    "SF413308"
    ],
+   "note": "",
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "PASSENGER CAR TYRES",
-     "count": 12
+     "value": "IRON OXIDE PIGMENT",
+     "count": 19
     },
     {
-     "value": "EXHAUST SYSTEMS",
-     "count": 5
-    },
-    {
-     "value": "CAR SEATS",
-     "count": 3
+     "value": "CAUSTIC SODA 50%",
+     "count": 1
     }
    ]
   },
@@ -737,14 +741,15 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "AUTOMOTIVE",
-   "model_value": "AUTOMOTIVE",
+   "value": "CHEMICALS",
+   "model_value": "CHEMICALS",
    "source": "history",
    "quote": "",
    "quote_span": null,
    "past_orders": [
-    "SF418206",
-    "SF400407"
+    "SF419102",
+    "SF413530",
+    "SF413308"
    ],
    "note": "",
    "flags": [],
@@ -752,7 +757,7 @@
    "master": null,
    "habit": [
     {
-     "value": "AUTOMOTIVE",
+     "value": "CHEMICALS",
      "count": 20
     }
    ]
@@ -781,30 +786,31 @@
    "min": null,
    "max": null,
    "max_length": null,
-   "value": "CRATE",
-   "model_value": "CRATE",
+   "value": "PLT",
+   "model_value": "PLT",
    "source": "mail",
-   "quote": "29 gitterboxes",
-   "quote_span": null,
+   "quote": "pallet",
+   "quote_span": [
+    967,
+    973
+   ],
    "past_orders": [],
    "note": "",
-   "flags": [
-    {
-     "code": "quote_in_file",
-     "message": "Not in the mail's text; Savant read planning_49.pdf as a file, which is not searched here.",
-     "level": "info"
-    }
-   ],
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "PCS",
-     "count": 12
+     "value": "BAG",
+     "count": 16
     },
     {
-     "value": "CRATE",
-     "count": 8
+     "value": "PLT",
+     "count": 3
+    },
+    {
+     "value": "IBC",
+     "count": 1
     }
    ]
   },
@@ -821,13 +827,13 @@
    "min": 1.0,
    "max": 999.0,
    "max_length": null,
-   "value": 29,
-   "model_value": 29,
+   "value": 20,
+   "model_value": 20,
    "source": "mail",
-   "quote": "29",
+   "quote": "20",
    "quote_span": [
-    386,
-    388
+    120,
+    122
    ],
    "past_orders": [],
    "note": "",
@@ -836,16 +842,16 @@
    "master": null,
    "habit": [
     {
-     "value": "600",
-     "count": 9
+     "value": "800",
+     "count": 14
     },
     {
-     "value": "30",
-     "count": 4
-    },
-    {
-     "value": "36",
+     "value": "20",
      "count": 3
+    },
+    {
+     "value": "377",
+     "count": 1
     }
    ]
   },
@@ -862,36 +868,30 @@
    "min": 1.0,
    "max": 40000.0,
    "max_length": null,
-   "value": 8700,
-   "model_value": 8700,
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF402075",
-    "SF400407"
+   "value": 21210,
+   "model_value": 21210,
+   "source": "mail",
+   "quote": "21.210 kg",
+   "quote_span": [
+    977,
+    986
    ],
-   "note": "History habit is about 300 kg per gitterbox; extrapolated for 29 gitterboxes.",
-   "flags": [
-    {
-     "code": "orders_disagree",
-     "message": "None of the cited orders carries this value.",
-     "level": "warn"
-    }
-   ],
+   "past_orders": [],
+   "note": "",
+   "flags": [],
    "edited": false,
    "master": null,
    "habit": [
     {
-     "value": "5000",
-     "count": 8
+     "value": "20000",
+     "count": 12
     },
     {
-     "value": "6000",
-     "count": 3
+     "value": "9420",
+     "count": 1
     },
     {
-     "value": "3970",
+     "value": "19300",
      "count": 1
     }
    ]
@@ -911,13 +911,13 @@
    "max_length": null,
    "value": 13.6,
    "model_value": 13.6,
-   "source": "history",
-   "quote": "",
-   "quote_span": null,
-   "past_orders": [
-    "SF418206",
-    "SF400407"
+   "source": "mail",
+   "quote": "13,6 lm",
+   "quote_span": [
+    805,
+    812
    ],
+   "past_orders": [],
    "note": "",
    "flags": [],
    "edited": false,
@@ -931,146 +931,147 @@
   }
  ],
  "evidence": {
-  "SF400407": {
-   "order_no": "SF400407",
-   "order_date": "2025-12-08",
-   "customer_code": "TANNHAUTDUI01",
-   "invoice_party_code": "TANNHAUTDUI01",
-   "customer_reference": "VK736949",
-   "office_code": "GNK",
+  "SF413308": {
+   "order_no": "SF413308",
+   "order_date": "2026-08-06",
+   "customer_code": "ADANICHENVR01",
+   "invoice_party_code": "ADANICHENVR01",
+   "customer_reference": "70210921",
+   "office_code": "ANR",
    "department_code": "IMP",
    "load_indicator": "FTL",
-   "equipment_type": "13.6 MEGA",
-   "load_site_code": "DEDUI038",
-   "load_date": "2025-12-08",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITNVR015",
+   "load_date": "2026-08-10",
    "load_time": null,
-   "load_reference": "VK736949",
-   "unload_site_code": "BEANR042",
-   "unload_date": "2025-12-09",
-   "unload_time": "07:00",
-   "unload_reference": "80050092",
-   "goods_description": "CAR PARTS IN GITTERBOXES",
-   "product_group": "AUTOMOTIVE",
-   "package_type": "CRATE",
-   "package_count": 40,
-   "gross_weight_kg": 12000,
-   "loading_meters": 13.6
-  },
-  "SF402075": {
-   "order_no": "SF402075",
-   "order_date": "2026-01-16",
-   "customer_code": "TANNHAUTDUI01",
-   "invoice_party_code": "TANNHAUTDUI01",
-   "customer_reference": "SO/2026/19389",
-   "office_code": "GNK",
-   "department_code": "IMP",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 MEGA",
-   "load_site_code": "DEDUI038",
-   "load_date": "2026-01-19",
-   "load_time": "08:30",
-   "load_reference": "TAN-SO/2026/19389",
-   "unload_site_code": "BELGG019",
-   "unload_date": "2026-01-20",
-   "unload_time": "06:00",
-   "unload_reference": "80363263",
-   "goods_description": "CAR PARTS IN GITTERBOXES",
-   "product_group": "AUTOMOTIVE",
-   "package_type": "CRATE",
-   "package_count": 34,
-   "gross_weight_kg": 10200,
-   "loading_meters": 13.6
-  },
-  "SF418206": {
-   "order_no": "SF418206",
-   "order_date": "2026-11-06",
-   "customer_code": "VELBRAUTPUU01",
-   "invoice_party_code": "VELBRAUTPUU01",
-   "customer_reference": "ORD-87677",
-   "office_code": "ANR",
-   "department_code": "KA1",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 MEGA",
-   "load_site_code": "GBFXT009",
-   "load_date": "2026-11-10",
-   "load_time": "07:30",
-   "load_reference": "FR0423557",
-   "unload_site_code": "BEGNK018",
-   "unload_date": "2026-11-12",
-   "unload_time": "07:00",
-   "unload_reference": null,
-   "goods_description": "CAR SEATS",
-   "product_group": "AUTOMOTIVE",
-   "package_type": "CRATE",
-   "package_count": 36,
-   "gross_weight_kg": 5000,
-   "loading_meters": 13.6
-  },
-  "SF419491": {
-   "order_no": "SF419491",
-   "order_date": "2026-11-30",
-   "customer_code": "VELBRAUTPUU01",
-   "invoice_party_code": "VELBRAUTPUU01",
-   "customer_reference": "PO-135870",
-   "office_code": "ANR",
-   "department_code": "KA1",
-   "load_indicator": "FTL",
-   "equipment_type": "13.6 MEGA",
-   "load_site_code": "BEPUU009",
-   "load_date": "2026-12-03",
-   "load_time": null,
-   "load_reference": "FR4578703",
-   "unload_site_code": "NLVEN005",
-   "unload_date": "2026-12-04",
+   "load_reference": null,
+   "unload_site_code": "BEANR045",
+   "unload_date": "2026-08-13",
    "unload_time": null,
-   "unload_reference": "PO-135870",
-   "goods_description": "PASSENGER CAR TYRES",
-   "product_group": "AUTOMOTIVE",
-   "package_type": "PCS",
-   "package_count": 450,
-   "gross_weight_kg": 3970,
+   "unload_reference": "70210921",
+   "goods_description": "IRON OXIDE PIGMENT",
+   "product_group": "CHEMICALS",
+   "package_type": "PLT",
+   "package_count": 20,
+   "gross_weight_kg": 20000,
    "loading_meters": 13.6
   },
-  "SF419492": {
-   "order_no": "SF419492",
-   "order_date": "2026-11-30",
-   "customer_code": "VELBRAUTPUU01",
-   "invoice_party_code": "VELBRAUTPUU01",
-   "customer_reference": "PO-232805",
+  "SF413530": {
+   "order_no": "SF413530",
+   "order_date": "2026-08-12",
+   "customer_code": "ADANICHENVR01",
+   "invoice_party_code": "ADANICHENVR01",
+   "customer_reference": "33506870",
    "office_code": "ANR",
-   "department_code": "KA1",
+   "department_code": "IMP",
    "load_indicator": "FTL",
-   "equipment_type": "13.6 MEGA",
-   "load_site_code": "BEPUU009",
-   "load_date": "2026-11-30",
-   "load_time": "07:00",
-   "load_reference": "FR5691382",
-   "unload_site_code": "BEANR039",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITNVR015",
+   "load_date": "2026-08-14",
+   "load_time": null,
+   "load_reference": null,
+   "unload_site_code": "BEANR045",
+   "unload_date": "2026-08-17",
+   "unload_time": null,
+   "unload_reference": "33506870",
+   "goods_description": "IRON OXIDE PIGMENT",
+   "product_group": "CHEMICALS",
+   "package_type": "PLT",
+   "package_count": 20,
+   "gross_weight_kg": 20000,
+   "loading_meters": 13.6
+  },
+  "SF419025": {
+   "order_no": "SF419025",
+   "order_date": "2026-11-23",
+   "customer_code": "ADANICHENVR01",
+   "invoice_party_code": "ADANICHENVR01",
+   "customer_reference": "00259777",
+   "office_code": "ANR",
+   "department_code": "XTR",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITNVR015",
+   "load_date": "2026-11-26",
+   "load_time": null,
+   "load_reference": null,
+   "unload_site_code": "NLTIL007",
    "unload_date": "2026-11-30",
+   "unload_time": "07:00",
+   "unload_reference": "00259777",
+   "goods_description": "IRON OXIDE PIGMENT",
+   "product_group": "CHEMICALS",
+   "package_type": "BAG",
+   "package_count": 377,
+   "gross_weight_kg": 9420,
+   "loading_meters": 13.6
+  },
+  "SF419102": {
+   "order_no": "SF419102",
+   "order_date": "2026-11-24",
+   "customer_code": "ADANICHENVR01",
+   "invoice_party_code": "ADANICHENVR01",
+   "customer_reference": "70139922",
+   "office_code": "ANR",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITNVR015",
+   "load_date": "2026-11-24",
+   "load_time": null,
+   "load_reference": null,
+   "unload_site_code": "BEANR045",
+   "unload_date": "2026-11-27",
    "unload_time": null,
-   "unload_reference": "PO-232805",
-   "goods_description": "EXHAUST SYSTEMS",
-   "product_group": "AUTOMOTIVE",
-   "package_type": "CRATE",
-   "package_count": 30,
-   "gross_weight_kg": 6000,
+   "unload_reference": "70139922",
+   "goods_description": "IRON OXIDE PIGMENT",
+   "product_group": "CHEMICALS",
+   "package_type": "PLT",
+   "package_count": 20,
+   "gross_weight_kg": 20000,
+   "loading_meters": 13.6
+  },
+  "SF419424": {
+   "order_no": "SF419424",
+   "order_date": "2026-11-30",
+   "customer_code": "ADANICHENVR01",
+   "invoice_party_code": "ADANICHENVR01",
+   "customer_reference": null,
+   "office_code": "ANR",
+   "department_code": "IMP",
+   "load_indicator": "FTL",
+   "equipment_type": "13.6 TAUTLINER",
+   "load_site_code": "ITNVR015",
+   "load_date": "2026-12-01",
+   "load_time": "10:00",
+   "load_reference": null,
+   "unload_site_code": "BEANR016",
+   "unload_date": "2026-12-04",
+   "unload_time": "09:00",
+   "unload_reference": null,
+   "goods_description": "IRON OXIDE PIGMENT",
+   "product_group": "CHEMICALS",
+   "package_type": "BAG",
+   "package_count": 800,
+   "gross_weight_kg": 20000,
    "loading_meters": 13.6
   }
  },
  "usage": {
-  "prompt_tokens": 2095474,
-  "cached_tokens": 2068096,
-  "completion_tokens": 11244,
-  "reasoning_tokens": 8881,
-  "latency_ms": 238812,
-  "latency_s": 238.8,
-  "cost_usd": 0.029041,
-  "attempts": 1,
+  "prompt_tokens": 61932,
+  "cached_tokens": 61696,
+  "completion_tokens": 32870,
+  "reasoning_tokens": 23079,
+  "latency_ms": 1839555,
+  "latency_s": 1839.6,
+  "cost_usd": 0.017076,
+  "attempts": 3,
   "model": "subq-savant-1.4",
   "effort": "low",
-  "cache_key": "cd-d6c7ace792f75eee11441ec1839fa26b",
+  "cache_key": "cd-e60113328f8c1651627c5059b5f225f6",
   "replayed": true,
-  "shared_by": 3
+  "shared_by": 5,
+  "history_rows": 311
  },
  "outputs": [
   "json",
@@ -1082,5 +1083,7 @@
  "approved_at": null,
  "rerun_note": null,
  "triage": null,
- "deliveries": []
+ "deliveries": [],
+ "rule_alert": null,
+ "rulebook_id": 1
 }

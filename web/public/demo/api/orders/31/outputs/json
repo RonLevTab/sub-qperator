@@ -1,0 +1,211 @@
+{
+  "order_no": "CD-DRAFT-31",
+  "profile": {
+    "name": "road-freight",
+    "version": 1
+  },
+  "created_at": "2026-12-14T10:13:51+00:00",
+  "values": {
+    "customer_code": "FONIGAGRRHE01",
+    "invoice_party_code": "FONIGAGRRHE02",
+    "customer_reference": "B2026-9860",
+    "office_code": "GNT",
+    "department_code": "XTR",
+    "load_indicator": "FTL",
+    "equipment_type": "13.6 TAUTLINER",
+    "load_site_code": "FRRHE007",
+    "load_date": "2026-12-17",
+    "load_time": null,
+    "load_reference": "B2026-9860",
+    "unload_site_code": "ITVRN008",
+    "unload_date": null,
+    "unload_time": null,
+    "unload_reference": "B2026-9860",
+    "goods_description": "NPK FERTILIZER 15-15-15",
+    "product_group": "AGRI",
+    "package_type": "BIGBAG",
+    "package_count": 24,
+    "gross_weight_kg": 24000,
+    "loading_meters": 13.6
+  },
+  "master": {
+    "customer_code": {
+      "name": "Fonignac Engrais SAS",
+      "street": "44 Rue de l'Industrie",
+      "postcode": "51100",
+      "city": "Reims",
+      "country": "FR"
+    },
+    "invoice_party_code": {
+      "name": "Fonignac Holding SAS",
+      "street": "12 Boulevard de la Paix",
+      "postcode": "51100",
+      "city": "Reims",
+      "country": "FR"
+    },
+    "load_site_code": {
+      "name": "Fonignac Engrais",
+      "street": "44 Rue de l'Industrie",
+      "postcode": "51100",
+      "city": "Reims",
+      "country": "FR"
+    },
+    "unload_site_code": {
+      "name": "Rosiano Supermercati DC",
+      "street": "Via del Lavoro 164",
+      "postcode": "37135",
+      "city": "Verona",
+      "country": "IT"
+    }
+  },
+  "provenance": {
+    "customer_code": {
+      "source": "mail",
+      "quote": "Fonignac Engrais SAS",
+      "past_orders": []
+    },
+    "invoice_party_code": {
+      "source": "notice",
+      "quote": "adresser toutes les factures de transport à partir du 1er décembre 2026 à : Fonignac Holding SAS, 12 Boulevard de la Paix, 51100 Reims",
+      "past_orders": []
+    },
+    "customer_reference": {
+      "source": "mail",
+      "quote": "N° de commande: B2026-9860",
+      "past_orders": []
+    },
+    "office_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418676",
+        "SF418326"
+      ]
+    },
+    "department_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418676",
+        "SF418326",
+        "SF418084"
+      ]
+    },
+    "load_indicator": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418676",
+        "SF418326"
+      ]
+    },
+    "equipment_type": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418676",
+        "SF418326"
+      ]
+    },
+    "load_site_code": {
+      "source": "directory",
+      "quote": "notre site de Reims",
+      "past_orders": []
+    },
+    "load_date": {
+      "source": "mail",
+      "quote": "Date d'enlèvement: 17/12",
+      "past_orders": []
+    },
+    "load_time": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "load_reference": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418676",
+        "SF418326"
+      ]
+    },
+    "unload_site_code": {
+      "source": "directory",
+      "quote": "Verona",
+      "past_orders": []
+    },
+    "unload_date": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "unload_time": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "unload_reference": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418676",
+        "SF418326"
+      ]
+    },
+    "goods_description": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418676",
+        "SF418326"
+      ]
+    },
+    "product_group": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418676",
+        "SF418326"
+      ]
+    },
+    "package_type": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418676",
+        "SF418326"
+      ]
+    },
+    "package_count": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418676",
+        "SF418326"
+      ]
+    },
+    "gross_weight_kg": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418676",
+        "SF418326"
+      ]
+    },
+    "loading_meters": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF418676",
+        "SF418326"
+      ]
+    }
+  },
+  "mail": {
+    "sender": "Camille Dubois <camille.dubois@fonignac.example>",
+    "subject": "Planning transport semaine 51",
+    "received_at": "2026-12-08T11:44:00+01:00",
+    "message_id": "<d8d7ea2f9cd1cf8919fa@fonignac.example>"
+  }
+}

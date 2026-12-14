@@ -1,67 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+<TransportOrder xmlns="urn:qperator:transport-order:1" schemaVersion="1">
   <Header>
     <OrderNumber>CD-DRAFT-27</OrderNumber>
-    <CreatedAt>2026-12-12T20:18:41+00:00</CreatedAt>
-    <CustomerReference>ORD-25386</CustomerReference>
-    <Office code="ANR"/>
-    <Department code="XTR"/>
+    <CreatedAt>2026-12-14T10:13:50+00:00</CreatedAt>
+    <CustomerReference>B2026-7090</CustomerReference>
+    <Office code="GNT"/>
+    <Department code="IMP"/>
     <LoadIndicator>FTL</LoadIndicator>
     <Equipment>13.6 TAUTLINER</Equipment>
     <TransportMode>ROAD</TransportMode>
   </Header>
-  <Customer code="LUANTCHEMIL01">
-    <Name>Luanti Chimica S.p.A.</Name>
+  <Customer code="FONIGAGRRHE01">
+    <Name>Fonignac Engrais SAS</Name>
     <Address>
-      <Street>Via dell&#39;Industria 218</Street>
-      <PostalCode>20151</PostalCode>
-      <City>Milano</City>
-      <CountryCode>IT</CountryCode>
+      <Street>44 Rue de l&#39;Industrie</Street>
+      <PostalCode>51100</PostalCode>
+      <City>Reims</City>
+      <CountryCode>FR</CountryCode>
     </Address>
   </Customer>
-  <InvoiceParty code="LUANTCHEMIL01">
-    <Name>Luanti Chimica S.p.A.</Name>
+  <InvoiceParty code="FONIGAGRRHE02">
+    <Name>Fonignac Holding SAS</Name>
     <Address>
-      <Street>Via dell&#39;Industria 218</Street>
-      <PostalCode>20151</PostalCode>
-      <City>Milano</City>
-      <CountryCode>IT</CountryCode>
+      <Street>12 Boulevard de la Paix</Street>
+      <PostalCode>51100</PostalCode>
+      <City>Reims</City>
+      <CountryCode>FR</CountryCode>
     </Address>
   </InvoiceParty>
   <Stops>
     <Stop sequence="1" type="PICKUP">
-      <Location code="ITMIL029">
-        <Name>Luanti Chimica Stabilimento 1</Name>
+      <Location code="FRRHE007">
+        <Name>Fonignac Engrais</Name>
         <Address>
-          <Street>Via dell&#39;Industria 218</Street>
-          <PostalCode>20151</PostalCode>
-          <City>Milano</City>
-          <CountryCode>IT</CountryCode>
+          <Street>44 Rue de l&#39;Industrie</Street>
+          <PostalCode>51100</PostalCode>
+          <City>Reims</City>
+          <CountryCode>FR</CountryCode>
         </Address>
       </Location>
-      <Date>2026-12-11</Date>
+      <Date>2026-12-15</Date>
       <Time>13:00</Time>
-      <Reference>ORD-25386</Reference>
+      <Reference>FON-B2026-7090</Reference>
     </Stop>
     <Stop sequence="2" type="DELIVERY">
-      <Location code="PLWRO008">
-        <Name>Wispol Centrum Logistyczne</Name>
+      <Location code="BEANR056">
+        <Name>Verrode Groothandel</Name>
         <Address>
-          <Street>ul. Kolejowa 201</Street>
-          <PostalCode>54-614</PostalCode>
-          <City>Wrocław</City>
-          <CountryCode>PL</CountryCode>
+          <Street>Logistiekweg 38</Street>
+          <PostalCode>2018</PostalCode>
+          <City>Antwerpen</City>
+          <CountryCode>BE</CountryCode>
         </Address>
       </Location>
+      <Time>06:00</Time>
+      <Reference>B2026-7090</Reference>
     </Stop>
   </Stops>
   <Goods>
     <Item line="1">
-      <Description>PVC COMPOUND K67</Description>
-      <ProductGroup>CHEMICALS</ProductGroup>
+      <Description>NPK FERTILIZER 15-15-15</Description>
+      <ProductGroup>AGRI</ProductGroup>
       <PackageType>BIGBAG</PackageType>
-      <PackageCount>20</PackageCount>
-      <GrossWeight unit="KGM">20000</GrossWeight>
+      <PackageCount>24</PackageCount>
+      <GrossWeight unit="KGM">24000</GrossWeight>
       <LoadingMeters unit="MTR">13.6</LoadingMeters>
     </Item>
   </Goods>

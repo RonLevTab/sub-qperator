@@ -14,7 +14,7 @@ class Config:
     data: Path
     root: Path = ROOT
     demo: bool = False
-    demo_desk: str = "desk-v2"
+    demo_desk: str = "desk-v2r"
     free: bool = False
     web: Path = ROOT / "web" / "dist"
     replays: Path = ROOT / "data" / "replays"

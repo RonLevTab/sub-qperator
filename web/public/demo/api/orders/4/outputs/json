@@ -4,180 +4,205 @@
     "name": "road-freight",
     "version": 1
   },
-  "created_at": "2026-12-12T20:18:42+00:00",
+  "created_at": "2026-12-14T10:13:51+00:00",
   "values": {
-    "customer_code": "EDERHCONHAM01",
-    "invoice_party_code": "EDERHCONHAM01",
-    "customer_reference": "PO-119709",
-    "office_code": "GNK",
-    "department_code": "KA1",
+    "customer_code": "ADANICHENVR01",
+    "invoice_party_code": "ADANICHENVR01",
+    "customer_reference": "95356812",
+    "office_code": "ANR",
+    "department_code": "XTR",
     "load_indicator": "FTL",
     "equipment_type": "13.6 TAUTLINER",
-    "load_site_code": null,
-    "load_date": "2026-12-02",
-    "load_time": "07:00",
-    "load_reference": "PO-119709",
-    "unload_site_code": "DEHAM011",
-    "unload_date": "2026-12-03",
-    "unload_time": "13:00",
-    "unload_reference": "LS728262",
-    "goods_description": "BUILDING MATERIALS",
-    "product_group": "CONSTRUCT",
-    "package_type": "PLT",
-    "package_count": 26,
-    "gross_weight_kg": 26000,
+    "load_site_code": "ITNVR015",
+    "load_date": "2026-12-08",
+    "load_time": "10:00",
+    "load_reference": null,
+    "unload_site_code": "NLTIL007",
+    "unload_date": null,
+    "unload_time": "07:00",
+    "unload_reference": "DN4121681",
+    "goods_description": "IRON OXIDE PIGMENT",
+    "product_group": "CHEMICALS",
+    "package_type": "BAG",
+    "package_count": 800,
+    "gross_weight_kg": 19730,
     "loading_meters": 13.6
   },
   "master": {
     "customer_code": {
-      "name": "Ederhagen Keramik GmbH",
-      "street": "Am Kanal 153",
-      "postcode": "20457",
-      "city": "Hamburg",
-      "country": "DE"
+      "name": "Adani Polimeri S.p.A.",
+      "street": "Via del Lavoro 203",
+      "postcode": "28100",
+      "city": "Novara",
+      "country": "IT"
     },
     "invoice_party_code": {
-      "name": "Ederhagen Keramik GmbH",
-      "street": "Am Kanal 153",
-      "postcode": "20457",
-      "city": "Hamburg",
-      "country": "DE"
+      "name": "Adani Polimeri S.p.A.",
+      "street": "Via del Lavoro 203",
+      "postcode": "28100",
+      "city": "Novara",
+      "country": "IT"
     },
-    "load_site_code": {},
+    "load_site_code": {
+      "name": "Adani Polimeri",
+      "street": "Via del Lavoro 203",
+      "postcode": "28100",
+      "city": "Novara",
+      "country": "IT"
+    },
     "unload_site_code": {
-      "name": "Steinfeld Großhandel",
-      "street": "Zum Güterbahnhof 44",
-      "postcode": "20457",
-      "city": "Hamburg",
-      "country": "DE"
+      "name": "Demerbrug Logistiek Centrum",
+      "street": "Noorderlaan 190",
+      "postcode": "5048 AB",
+      "city": "Tilburg",
+      "country": "NL"
     }
   },
   "provenance": {
     "customer_code": {
       "source": "directory",
-      "quote": "ederhagen.example",
+      "quote": "adani-polimeri.example",
       "past_orders": []
     },
     "invoice_party_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419451",
-        "SF419450"
+        "SF419424",
+        "SF419102",
+        "SF419025"
       ]
     },
     "customer_reference": {
       "source": "mail",
-      "quote": "PO-119709",
+      "quote": "95356812",
       "past_orders": []
     },
     "office_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419451",
-        "SF419450"
+        "SF419424",
+        "SF419102",
+        "SF419025"
       ]
     },
     "department_code": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419451",
-        "SF419450"
+        "SF419025",
+        "SF402382"
       ]
     },
     "load_indicator": {
-      "source": "mail",
-      "quote": "FTL",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419424",
+        "SF419102",
+        "SF419025"
+      ]
     },
     "equipment_type": {
       "source": "history",
       "quote": "",
       "past_orders": [
-        "SF419450",
-        "SF419374"
+        "SF419025",
+        "SF402382",
+        "SF419424"
       ]
     },
     "load_site_code": {
-      "source": "empty",
-      "quote": "",
+      "source": "directory",
+      "quote": "Via del Lavoro 203, 28100 Novara",
       "past_orders": []
     },
     "load_date": {
       "source": "mail",
-      "quote": "02.12.2026",
+      "quote": "08/12/2026",
       "past_orders": []
     },
     "load_time": {
       "source": "mail",
-      "quote": "07:00 Uhr",
+      "quote": "10:00",
       "past_orders": []
     },
     "load_reference": {
-      "source": "mail",
-      "quote": "PO-119709",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419025",
+        "SF419102",
+        "SF419424"
+      ]
     },
     "unload_site_code": {
       "source": "directory",
-      "quote": "Steinfeld Großhandel",
+      "quote": "DLC",
       "past_orders": []
     },
     "unload_date": {
-      "source": "mail",
-      "quote": "03.12.2026",
+      "source": "empty",
+      "quote": "",
       "past_orders": []
     },
     "unload_time": {
-      "source": "mail",
-      "quote": "13 Uhr",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419025",
+        "SF402382"
+      ]
     },
     "unload_reference": {
       "source": "mail",
-      "quote": "LS728262",
+      "quote": "DN4121681",
       "past_orders": []
     },
     "goods_description": {
-      "source": "mail",
-      "quote": "Baustoffe",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419025",
+        "SF402382",
+        "SF419424"
+      ]
     },
     "product_group": {
-      "source": "mail",
-      "quote": "Baustoffe",
-      "past_orders": []
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF419025",
+        "SF402382",
+        "SF419424"
+      ]
     },
     "package_type": {
       "source": "mail",
-      "quote": "Europaletten",
+      "quote": "sacchi",
       "past_orders": []
     },
     "package_count": {
       "source": "mail",
-      "quote": "26",
+      "quote": "800",
       "past_orders": []
     },
     "gross_weight_kg": {
       "source": "mail",
-      "quote": "26 t",
+      "quote": "19.730 kg",
       "past_orders": []
     },
     "loading_meters": {
-      "source": "history",
-      "quote": "",
-      "past_orders": [
-        "SF419450",
-        "SF419374"
-      ]
+      "source": "mail",
+      "quote": "13,6 lm",
+      "past_orders": []
     }
   },
   "mail": {
-    "sender": "Katrin Klein <katrin.klein@ederhagen.example>",
-    "subject": "Re: LKW benötigt",
-    "received_at": "2026-12-01T11:50:42+01:00",
-    "message_id": "<215bf591110463154bfd@ederhagen.example>"
+    "sender": "Elena Costa <elena.costa@adani-polimeri.example>",
+    "subject": "Carichi settimana 50",
+    "received_at": "2026-12-04T14:53:14+01:00",
+    "message_id": "<6be1dcd864d20f45cd26@adani-polimeri.example>"
   }
 }

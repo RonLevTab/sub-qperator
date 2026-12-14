@@ -1,67 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+<TransportOrder xmlns="urn:qperator:transport-order:1" schemaVersion="1">
   <Header>
     <OrderNumber>CD-DRAFT-9</OrderNumber>
-    <CreatedAt>2026-12-12T20:18:41+00:00</CreatedAt>
-    <CustomerReference>ORD-21177</CustomerReference>
-    <Office code="ANR"/>
-    <Department code="IMP"/>
+    <CreatedAt>2026-12-14T10:13:50+00:00</CreatedAt>
+    <CustomerReference>TR753017</CustomerReference>
+    <Office code="GNT"/>
+    <Department code="EXP"/>
     <LoadIndicator>FTL</LoadIndicator>
     <Equipment>13.6 TAUTLINER</Equipment>
     <TransportMode>ROAD</TransportMode>
   </Header>
-  <Customer code="LUANTCHEMIL01">
-    <Name>Luanti Chimica S.p.A.</Name>
+  <Customer code="MERSTPAPAAL01">
+    <Name>Merstede Paper BV</Name>
     <Address>
-      <Street>Via dell&#39;Industria 218</Street>
-      <PostalCode>20151</PostalCode>
-      <City>Milano</City>
-      <CountryCode>IT</CountryCode>
+      <Street>Havenstraat 15</Street>
+      <PostalCode>9300</PostalCode>
+      <City>Aalst</City>
+      <CountryCode>BE</CountryCode>
     </Address>
   </Customer>
-  <InvoiceParty code="LUANTCHEMIL01">
-    <Name>Luanti Chimica S.p.A.</Name>
+  <InvoiceParty code="MERSTPAPAAL01">
+    <Name>Merstede Paper BV</Name>
     <Address>
-      <Street>Via dell&#39;Industria 218</Street>
-      <PostalCode>20151</PostalCode>
-      <City>Milano</City>
-      <CountryCode>IT</CountryCode>
+      <Street>Havenstraat 15</Street>
+      <PostalCode>9300</PostalCode>
+      <City>Aalst</City>
+      <CountryCode>BE</CountryCode>
     </Address>
   </InvoiceParty>
   <Stops>
     <Stop sequence="1" type="PICKUP">
-      <Location code="ITMIL029">
-        <Name>Luanti Chimica Stabilimento 1</Name>
+      <Location code="BEAAL008">
+        <Name>Merstede Paper</Name>
         <Address>
-          <Street>Via dell&#39;Industria 218</Street>
-          <PostalCode>20151</PostalCode>
-          <City>Milano</City>
-          <CountryCode>IT</CountryCode>
-        </Address>
-      </Location>
-      <Date>2026-12-07</Date>
-      <Time>13:00</Time>
-      <Reference>ORD-21177</Reference>
-    </Stop>
-    <Stop sequence="2" type="DELIVERY">
-      <Location code="BECRL012">
-        <Name>Brieière Distribution</Name>
-        <Address>
-          <Street>210 Quai des Usines</Street>
-          <PostalCode>6000</PostalCode>
-          <City>Charleroi</City>
+          <Street>Havenstraat 15</Street>
+          <PostalCode>9300</PostalCode>
+          <City>Aalst</City>
           <CountryCode>BE</CountryCode>
         </Address>
       </Location>
+      <Date>2026-12-14</Date>
+      <Time>09:00</Time>
+      <Reference>ABH-41206</Reference>
+    </Stop>
+    <Stop sequence="2" type="DELIVERY">
+      <Location code="FRETZ003">
+        <Name>Rosery Distribution</Name>
+        <Address>
+          <Street>239 Rue de l&#39;Industrie</Street>
+          <PostalCode>57050</PostalCode>
+          <City>Metz</City>
+          <CountryCode>FR</CountryCode>
+        </Address>
+      </Location>
+      <Date>2026-12-15</Date>
+      <Time>07:00</Time>
     </Stop>
   </Stops>
   <Goods>
     <Item line="1">
-      <Description>PVC COMPOUND K67</Description>
-      <ProductGroup>CHEMICALS</ProductGroup>
-      <PackageType>BIGBAG</PackageType>
-      <PackageCount>20</PackageCount>
-      <GrossWeight unit="KGM">20000</GrossWeight>
+      <Description>STRETCH FILM ECO 23MU</Description>
+      <ProductGroup>PAPER/PACK</ProductGroup>
+      <PackageType>PLT</PackageType>
+      <PackageCount>24</PackageCount>
+      <GrossWeight unit="KGM">18000</GrossWeight>
       <LoadingMeters unit="MTR">13.6</LoadingMeters>
     </Item>
   </Goods>

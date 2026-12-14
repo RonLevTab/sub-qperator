@@ -1,69 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<TransportOrder xmlns="urn:contextdesk:transport-order:1" schemaVersion="1">
+<TransportOrder xmlns="urn:qperator:transport-order:1" schemaVersion="1">
   <Header>
     <OrderNumber>CD-DRAFT-6</OrderNumber>
-    <CreatedAt>2026-12-12T20:18:42+00:00</CreatedAt>
-    <CustomerReference>TR365212</CustomerReference>
+    <CreatedAt>2026-12-14T10:13:51+00:00</CreatedAt>
+    <CustomerReference>4545100483</CustomerReference>
     <Office code="ANR"/>
-    <Department code="IMP"/>
+    <Department code="KA1"/>
     <LoadIndicator>FTL</LoadIndicator>
     <Equipment>13.6 TAUTLINER</Equipment>
     <TransportMode>ROAD</TransportMode>
   </Header>
-  <Customer code="MARERFOOLIL01">
-    <Name>Marery Foods SAS</Name>
+  <Customer code="TORANCHEPDV01">
+    <Name>Torani Chimica S.p.A.</Name>
     <Address>
-      <Street>11 Rue de l&#39;Industrie</Street>
-      <PostalCode>59000</PostalCode>
-      <City>Lille</City>
-      <CountryCode>FR</CountryCode>
+      <Street>Via del Porto 52</Street>
+      <PostalCode>35127</PostalCode>
+      <City>Padova</City>
+      <CountryCode>IT</CountryCode>
     </Address>
   </Customer>
-  <InvoiceParty code="MARERFOOLIL01">
-    <Name>Marery Foods SAS</Name>
+  <InvoiceParty code="TORANCHEPDV01">
+    <Name>Torani Chimica S.p.A.</Name>
     <Address>
-      <Street>11 Rue de l&#39;Industrie</Street>
-      <PostalCode>59000</PostalCode>
-      <City>Lille</City>
-      <CountryCode>FR</CountryCode>
+      <Street>Via del Porto 52</Street>
+      <PostalCode>35127</PostalCode>
+      <City>Padova</City>
+      <CountryCode>IT</CountryCode>
     </Address>
   </InvoiceParty>
   <Stops>
     <Stop sequence="1" type="PICKUP">
-      <Location code="FRLIL035">
-        <Name>Marery Foods Site 1</Name>
+      <Location code="ITPDV010">
+        <Name>Torani Chimica Stabilimento Padova</Name>
         <Address>
-          <Street>11 Rue de l&#39;Industrie</Street>
-          <PostalCode>59000</PostalCode>
-          <City>Lille</City>
-          <CountryCode>FR</CountryCode>
+          <Street>Via del Porto 52</Street>
+          <PostalCode>35127</PostalCode>
+          <City>Padova</City>
+          <CountryCode>IT</CountryCode>
         </Address>
       </Location>
-      <Date>2026-12-02</Date>
+      <Date>2026-12-14</Date>
       <Time>08:00</Time>
-      <Reference>FR6169689</Reference>
+      <Reference>4545100483</Reference>
     </Stop>
     <Stop sequence="2" type="DELIVERY">
-      <Location code="BEZEE017">
-        <Name>Brenlaar Bouwcenter</Name>
+      <Location code="BEMEC006">
+        <Name>Schelrode Distributie</Name>
         <Address>
-          <Street>Zuidkaai 181</Street>
-          <PostalCode>8380</PostalCode>
-          <City>Zeebrugge</City>
+          <Street>Nijverheidsstraat 11</Street>
+          <PostalCode>2800</PostalCode>
+          <City>Mechelen</City>
           <CountryCode>BE</CountryCode>
         </Address>
       </Location>
-      <Date>2026-12-03</Date>
-      <Time>08:00</Time>
-      <Reference>DN6070420</Reference>
+      <Reference>BL956761</Reference>
     </Stop>
   </Stops>
   <Goods>
     <Item line="1">
-      <Description>DRY PET FOOD</Description>
-      <ProductGroup>FOOD</ProductGroup>
-      <PackageType>PLT</PackageType>
-      <PackageCount>33</PackageCount>
+      <Description>PET RESIN BG-80</Description>
+      <ProductGroup>CHEMICALS</ProductGroup>
+      <PackageType>BIGBAG</PackageType>
+      <PackageCount>22</PackageCount>
       <GrossWeight unit="KGM">22000</GrossWeight>
       <LoadingMeters unit="MTR">13.6</LoadingMeters>
     </Item>

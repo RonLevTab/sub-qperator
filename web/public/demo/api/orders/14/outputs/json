@@ -4,41 +4,211 @@
     "name": "road-freight",
     "version": 1
   },
-  "created_at": "2026-12-12T20:18:41+00:00",
+  "created_at": "2026-12-14T10:13:52+00:00",
   "values": {
-    "customer_code": null,
-    "invoice_party_code": null,
+    "customer_code": "MERMERETANR01",
+    "invoice_party_code": "MERMERETANR01",
     "customer_reference": null,
-    "office_code": null,
-    "department_code": null,
-    "load_indicator": null,
-    "equipment_type": null,
-    "load_site_code": null,
-    "load_date": null,
+    "office_code": "ANR",
+    "department_code": "EXP",
+    "load_indicator": "FTL",
+    "equipment_type": "45FT BOX",
+    "load_site_code": "BEANR007",
+    "load_date": "2026-12-11",
     "load_time": null,
-    "load_reference": null,
-    "unload_site_code": null,
-    "unload_date": null,
+    "load_reference": "PK67005172",
+    "unload_site_code": "NLRTM020",
+    "unload_date": "2026-12-14",
     "unload_time": null,
-    "unload_reference": null,
-    "goods_description": null,
-    "product_group": null,
-    "package_type": null,
-    "package_count": null,
-    "gross_weight_kg": null,
-    "loading_meters": null
+    "unload_reference": "80876946",
+    "goods_description": "GARDEN FURNITURE",
+    "product_group": "RETAIL",
+    "package_type": "PLT",
+    "package_count": 33,
+    "gross_weight_kg": 7000,
+    "loading_meters": 13.6
   },
   "master": {
-    "customer_code": {},
-    "invoice_party_code": {},
-    "load_site_code": {},
-    "unload_site_code": {}
+    "customer_code": {
+      "name": "Mermere Retail BV",
+      "street": "Logistiekweg 6",
+      "postcode": "2060",
+      "city": "Antwerpen",
+      "country": "BE"
+    },
+    "invoice_party_code": {
+      "name": "Mermere Retail BV",
+      "street": "Logistiekweg 6",
+      "postcode": "2060",
+      "city": "Antwerpen",
+      "country": "BE"
+    },
+    "load_site_code": {
+      "name": "Rupelhout Opslag DC Antwerpen",
+      "street": "Oostkaai 182",
+      "postcode": "2030",
+      "city": "Antwerpen",
+      "country": "BE"
+    },
+    "unload_site_code": {
+      "name": "Schelbrug Handelshuis BV",
+      "street": "Europalaan 201",
+      "postcode": "3089 KM",
+      "city": "Rotterdam",
+      "country": "NL"
+    }
   },
-  "provenance": {},
+  "provenance": {
+    "customer_code": {
+      "source": "directory",
+      "quote": "Mermere Retail BV",
+      "past_orders": []
+    },
+    "invoice_party_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416371",
+        "SF414504",
+        "SF409526"
+      ]
+    },
+    "customer_reference": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "office_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416371",
+        "SF414504",
+        "SF409526"
+      ]
+    },
+    "department_code": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416371",
+        "SF414504",
+        "SF409526"
+      ]
+    },
+    "load_indicator": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416371",
+        "SF414504",
+        "SF409526"
+      ]
+    },
+    "equipment_type": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416371",
+        "SF414504",
+        "SF409526"
+      ]
+    },
+    "load_site_code": {
+      "source": "directory",
+      "quote": "Rupelhout Opslag DC Antwerpen, Oostkaai 182, 2030 Antwerpen",
+      "past_orders": []
+    },
+    "load_date": {
+      "source": "mail",
+      "quote": "2026-12-11",
+      "past_orders": []
+    },
+    "load_time": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "load_reference": {
+      "source": "mail",
+      "quote": "PK67005172",
+      "past_orders": []
+    },
+    "unload_site_code": {
+      "source": "directory",
+      "quote": "Schelbrug",
+      "past_orders": []
+    },
+    "unload_date": {
+      "source": "mail",
+      "quote": "2026-12-14",
+      "past_orders": []
+    },
+    "unload_time": {
+      "source": "empty",
+      "quote": "",
+      "past_orders": []
+    },
+    "unload_reference": {
+      "source": "mail",
+      "quote": "80876946",
+      "past_orders": []
+    },
+    "goods_description": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416371",
+        "SF414504",
+        "SF409526"
+      ]
+    },
+    "product_group": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416371",
+        "SF414504",
+        "SF409526"
+      ]
+    },
+    "package_type": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416371",
+        "SF414504",
+        "SF409526"
+      ]
+    },
+    "package_count": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416371",
+        "SF414504",
+        "SF409526"
+      ]
+    },
+    "gross_weight_kg": {
+      "source": "history",
+      "quote": "",
+      "past_orders": [
+        "SF416371",
+        "SF414504",
+        "SF409526"
+      ]
+    },
+    "loading_meters": {
+      "source": "mail",
+      "quote": "13,6",
+      "past_orders": []
+    }
+  },
   "mail": {
-    "sender": "Pieter Claes <pieter@nordhaven.example>",
-    "subject": "Logistics insights - December edition",
-    "received_at": "2026-12-06T13:21:00+00:00",
-    "message_id": "<179707482320.30700.8370222384068213892.triage34@nordhaven.example>"
+    "sender": "Katrien Van Damme <katrien.vandamme@mermere.example>",
+    "subject": "Planning week 50",
+    "received_at": "2026-12-04T09:43:53+01:00",
+    "message_id": "<f6ceb3981e5b08123de0@mermere.example>"
   }
 }
