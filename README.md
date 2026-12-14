@@ -163,3 +163,7 @@ Qperator is by Ron Lev Tabuchov: order entry for freight forwarders, where one S
 whole mailbox and writes down what the desk was told, so each order a customer mails in is filled from the
 customer's habit and the notices in force, each value with its source, for a person to check and approve. MIT
 licence.
+
+The demo film uses call-center footage by Yan Krukau from Pexels (free licence) and the track "Tech House Vibes"
+from Mixkit (free licence); neither the people filmed nor the musician endorse Qperator. Every company, person,
+address and mail in the film and in this repository is made up.
