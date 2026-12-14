@@ -13,6 +13,11 @@
   --src-soft: var(--directory-soft);
 }
 
+[data-source="notice"] {
+  --src: var(--notice);
+  --src-soft: var(--notice-soft);
+}
+
 [data-source="empty"] {
   --src: var(--empty);
   --src-soft: var(--empty-soft);

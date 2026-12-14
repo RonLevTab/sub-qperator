@@ -39,6 +39,7 @@
   --history: #8b6fd0;
   --directory: #23887a;
   --empty: #9399a3;
+  --notice: #b8327a;
   --success: #2d7a4b;
   --flag: #b26b00;
   --flag-ink: #8a5300;
@@ -78,6 +79,7 @@
   --history: #a08ce6;
   --directory: #4fb3a3;
   --empty: #6f7681;
+  --notice: #e57ab3;
   --success: #5cc48a;
   --flag: #e0a13a;
   --flag-ink: #f0b860;
@@ -100,6 +102,7 @@
   --history-soft: color-mix(in srgb, var(--history) var(--tint), var(--surface));
   --directory-soft: color-mix(in srgb, var(--directory) var(--tint), var(--surface));
   --empty-soft: color-mix(in srgb, var(--empty) var(--tint), var(--surface));
+  --notice-soft: color-mix(in srgb, var(--notice) var(--tint), var(--surface));
   --flag-soft: color-mix(in srgb, var(--flag) var(--tint), var(--surface));
   --danger-soft: color-mix(in srgb, var(--danger) var(--tint), var(--surface));
   --accent-soft: color-mix(in srgb, var(--accent) var(--tint), var(--surface));
