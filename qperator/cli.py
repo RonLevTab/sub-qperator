@@ -1,5 +1,5 @@
 """The command line, on the same services as the app: serve, extract, estimate, sync-tables, import-mailbox,
-import-replays, export-static, demo-check."""
+import-replays, import-notices, export-static, demo-check."""
 
 from __future__ import annotations
 
@@ -128,6 +128,20 @@ def change_replays(args: argparse.Namespace) -> None:
     print(f"{import_change_replays(args.run, profile, out)} answers recorded in {out}.")
 
 
+def import_notices(args: argparse.Namespace) -> None:
+    """A recorded build of the desk's notices, kept as the build in use, with no model call."""
+    from datetime import UTC, datetime
+
+    from qperator.types import Rulebook
+
+    services = build_services(Config.from_env(args.data))
+    book = Rulebook.model_validate_json(args.rulebook.read_text(encoding="utf-8"))
+    now = datetime.now(UTC)
+    repo = services.rules.rules
+    repo.finish(repo.start(book.method or "whole", now), book, now)
+    print(f"{len(book.rules)} notices kept ({sum(r.verified for r in book.rules)} checked), from {args.rulebook}.")
+
+
 def export(args: argparse.Namespace) -> None:
     services = build_services(Config.from_env(args.data))
     index = export_static(services, args.out, process=args.process)
@@ -162,6 +176,9 @@ def parser() -> argparse.ArgumentParser:
     cmd.add_argument("--run", type=Path, required=True)
     cmd.add_argument("--profile", type=Path)
     cmd.add_argument("--out", type=Path)
+    cmd = sub.add_parser("import-notices", help="a recorded build of the desk's notices, kept as the one in use")
+    cmd.add_argument("--rulebook", type=Path, required=True, help="a rulebook.json from bench/rulebook.py")
+    cmd.add_argument("--data", type=Path)
     cmd = sub.add_parser("export-static", help="the read-only demo's data as files")
     cmd.add_argument("--out", type=Path, default=Path("web/public/demo"))
     cmd.add_argument("--data", type=Path)
@@ -181,7 +198,7 @@ def check(args: argparse.Namespace) -> None:
 COMMANDS: dict[str, Callable[[argparse.Namespace], None]] = {
     "serve": serve, "extract": extract, "estimate": estimate, "sync-tables": sync_tables, "import-mailbox": import_mailbox,
     "import-replays": replays,
-    "import-changes": change_replays, "export-static": export, "demo-check": check,
+    "import-changes": change_replays, "import-notices": import_notices, "export-static": export, "demo-check": check,
 }
 
 
