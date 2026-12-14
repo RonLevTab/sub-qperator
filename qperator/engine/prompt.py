@@ -21,7 +21,7 @@ from qperator.engine.schema import Codes, listed_codes, value_form
 from qperator.fieldtypes import canonical
 from qperator.types import Attachment, Desk, Mail, Profile, Rule
 
-PROMPT_VERSION = "10"
+PROMPT_VERSION = "11"
 
 HistoryFormat = Literal["csv", "jsonl", "grouped"]
 
@@ -173,8 +173,13 @@ def stable_parts(profile: Profile, desk: Desk, fmt: HistoryFormat = "csv") -> li
 def mailbox_block(mails: list[dict[str, Any]]) -> str:
     title = (f"## The desk's mailbox: what it was sent besides orders ({len(mails)} mails, oldest first)\n"
              "Notices, questions, invoices and replies from customers, sites, carriers and the desk's own team.")
-    return "\n\n".join([title, *(f"### {m.get('date', '')} | From: {m.get('from', '')} | Subject: {m.get('subject', '')}\n"
-                                   f"{m.get('text', '')}" for m in mails)])
+    return "\n\n".join([title, *(f"### {mail_heading(m)}\n{m.get('text', '')}" for m in mails)])
+
+
+def mail_heading(m: dict[str, Any]) -> str:
+    """A mailbox mail's heading: its id in brackets when it has one, so an answer can cite it, then date, sender, subject."""
+    tag = f"[{m['id']}] " if m.get("id") else ""
+    return f"{tag}{m.get('date', '')} | From: {m.get('from', '')} | Subject: {m.get('subject', '')}"
 
 
 def rules_block(rules: list[Rule], day: date) -> str:

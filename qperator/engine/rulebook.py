@@ -19,12 +19,21 @@ from pydantic import ValidationError
 from qperator.engine import CUT_OFF, ask_until
 from qperator.engine.client import LLMClient, RawAnswer
 from qperator.engine.limits import BudgetGuard, TokenGate, estimate_tokens, worst_case_usd
-from qperator.engine.prompt import HistoryFormat, Request, field_list, joined, mailbox_block, rules_block, stable_parts
+from qperator.engine.prompt import (
+    HistoryFormat,
+    Request,
+    field_list,
+    joined,
+    mail_heading,
+    mailbox_block,
+    rules_block,
+    stable_parts,
+)
 from qperator.engine.shape import meta_of, usage_of
 from qperator.quotes import find_quote
 from qperator.types import Desk, Flag, Profile, Rule, Rulebook, Strict, Usage
 
-VERSION = "1"
+VERSION = "3"
 MAX_RULES = 200
 
 SYSTEM = """You keep the notices of a freight forwarder's order desk. You read every mail the desk was sent besides orders and write down each notice that changes how the desk keys orders from some day on: a site's equipment rules, an invoice address, a product's new name, a team or office taking over customers.
@@ -35,14 +44,20 @@ Most mail changes nothing: a new contact, a phone number, holiday hours, a surch
 
 Answer with the JSON object only."""
 
-WHOLE = "Write the desk's notices from the mailbox above: every notice that changes how orders are keyed, as it stands after the last mail about it."
+FORMS = ("Write each notice in the forms the order fields use: its new value is exactly one of the field's allowed values or a "
+         "code from its directory, as listed above, and a change with no such value is not one the desk keys; a notice "
+         "about the customers of a country covers \"countries\" with the country's two-letter code; a mail that names "
+         "several customers, sites or products gives one notice for each; the mail is the id in brackets before its "
+         "heading above, and the quote the notice's own words copied exactly, in the mail's own language.")
+WHOLE = ("Write the desk's notices from the mailbox above: every notice that changes how orders are keyed, as it stands "
+         "after the last mail about it. " + FORMS)
 PART = ("The mailbox above is part {n} of {total} of the desk's mailbox; the other parts are read on their own. Write every "
         "notice in this part that changes how orders are keyed, as it stands after the last mail about it in this part. "
-        "No directory is given here: write the sites, customers or countries as the mail names them.")
+        "No directory is given here: write the sites, customers or countries as the mail names them. " + FORMS)
 MERGE = ("The notices below were written from parts of the desk's mailbox, each part read on its own, oldest part first. "
          "Write the desk's notices from them: one per notice, with the codes from the directories above. Where a "
          "notice from a later part postpones, changes or withdraws an earlier one, write it as it stands after that. "
-         "Keep each notice's mail and quote as given.\n\n{rules}")
+         "Keep each notice's mail and quote as given. " + FORMS + "\n\n{rules}")
 
 
 # Savant writes keys in alphabetical order, so the letters put the mail and its words before the verdict.
@@ -103,8 +118,8 @@ def schema(profile: Profile) -> dict[str, Any]:
 
 
 def heading(m: dict[str, Any]) -> str:
-    """A mail's heading as ``mailbox_block`` prints it, so a rule's mail can be found again."""
-    return f"{m.get('date', '')} | From: {m.get('from', '')} | Subject: {m.get('subject', '')}"
+    """A mail's heading as ``mailbox_block`` prints it, so a notice's mail can be found again."""
+    return mail_heading(m)
 
 
 def material(profile: Profile, desk: Desk, *, history: bool = False, fmt: HistoryFormat = "csv") -> str:
@@ -180,14 +195,41 @@ def countries_of(profile: Profile, desk: Desk) -> dict[str, str]:
     return {str(r.get(table.key)): str(r.get(column) or "") for r in desk.directories.get(table.name, [])}
 
 
+def _holds(m: dict[str, Any], quote: str) -> bool:
+    return find_quote(quote, f"{m.get('subject', '')}\n{m.get('text', '')}") is not None
+
+
+def _cited(found: _Rule, mails: dict[str, dict[str, Any]]) -> dict[str, Any] | None:
+    """The mail the answer names: by its id in brackets, or by its whole heading."""
+    text = found.a_mail.strip()
+    by_id = {str(m["id"]): m for m in mails.values() if m.get("id")}
+    tag = text[1:text.index("]")] if text.startswith("[") and "]" in text else text
+    return by_id.get(tag.strip()) or mails.get(text)
+
+
+def source_mail(found: _Rule, mails: dict[str, dict[str, Any]]) -> dict[str, Any] | None:
+    """The mail a notice came from: the one it cites, else the oldest mail that holds its words (a later mail may
+    quote it). None when neither."""
+    named = _cited(found, mails)
+    if named is not None:
+        return named
+    quote = found.b_quote.strip()
+    if not quote:
+        return None
+    probe = " ".join(quote.split()[:3]).casefold()
+    hits = [m for m in mails.values() if probe in " ".join(f"{m.get('subject', '')} {m.get('text', '')}".split()).casefold()
+            and _holds(m, quote)]
+    return min(hits, key=lambda m: str(m.get("date", ""))) if hits else None
+
+
 def check(profile: Profile, desk: Desk, found: _Rule, n: int, mails: dict[str, dict[str, Any]]) -> Rule:
-    """The rule as typed, with a flag for each check it fails: its mail, its quote, its codes, its value, its days."""
+    """The notice as typed, with a flag for each check it fails: its words in a mail, its codes, its value, its days."""
     flags: list[Flag] = []
-    mail = mails.get(found.a_mail.strip())
+    mail = source_mail(found, mails)
     if mail is None:
-        flags.append(Flag(code="unknown_mail", message=f"No mail with the heading {found.a_mail[:120]}."))
-    elif not found.b_quote.strip() or find_quote(found.b_quote, f"{mail.get('subject', '')}\n{mail.get('text', '')}") is None:
-        flags.append(Flag(code="quote_not_found", message="The quote is not in that mail."))
+        flags.append(Flag(code="unknown_mail", message=f"No mail is {found.a_mail[:80]}, and none holds the quote."))
+    elif not found.b_quote.strip() or not _holds(mail, found.b_quote):  # reworded or translated: shown, not refused
+        flags.append(Flag(code="quote_not_found", level="info", message="The words are not in the mail as written."))
     codes = [c.strip() for c in found.e_codes if c.strip()]
     known = {"sites": _site_codes(profile, desk), "customers": set(countries_of(profile, desk)),
              "countries": set(countries_of(profile, desk).values())}.get(found.d_covers)
@@ -218,7 +260,7 @@ def check(profile: Profile, desk: Desk, found: _Rule, n: int, mails: dict[str, d
         flags.append(Flag(code="unknown_state", message=f"Not a state: {found.k_state}."))
     return Rule(id=f"N{n}", field=found.c_field, covers=covers, codes=codes,  # type: ignore[arg-type]
                 replaces=found.f_replaces.strip(), value=found.g_value.strip(), starts=starts, ends=ends,
-                state=state, mail=found.a_mail.strip(), mail_id=str((mail or {}).get("id", "")),  # type: ignore[arg-type]
+                state=state, mail=heading(mail) if mail else found.a_mail.strip(), mail_id=str((mail or {}).get("id", "")),  # type: ignore[arg-type]
                 quote=found.b_quote, later=found.j_later, note=found.l_note, flags=flags)
 
 
