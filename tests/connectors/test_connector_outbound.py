@@ -14,9 +14,9 @@ from pathlib import Path
 import httpx
 import pytest
 
-from qperator.connectors import ConnectorConfigError, DeliveryResult, deliver, outbound, send_reply
-from qperator.render import RenderedFile
-from qperator.types import ConnectorDef
+from sub_qperator.connectors import ConnectorConfigError, DeliveryResult, deliver, outbound, send_reply
+from sub_qperator.render import RenderedFile
+from sub_qperator.types import ConnectorDef
 
 XML = '<?xml version="1.0"?><order><no>CD-0042</no><city>Köln</city></order>'
 FILES = [
@@ -121,9 +121,9 @@ def test_http_posts_a_signed_order(monkeypatch: pytest.MonkeyPatch) -> None:
     [request] = seen
     body = request.content
     expected = "sha256=" + hmac.new(SIGNING_KEY.encode(), body, hashlib.sha256).hexdigest()
-    assert request.headers["X-Qperator-Signature"] == expected
+    assert request.headers["X-Sub-Qperator-Signature"] == expected
     assert request.headers["Authorization"] == "Bearer tms-bearer-99"
-    assert request.headers["X-Qperator-Event"] == "order.approved"
+    assert request.headers["X-Sub-Qperator-Event"] == "order.approved"
     document = json.loads(body)
     assert document["event"] == "order.approved" and document["order_no"] == "CD-0042"
     assert document["values"] == {"customer_code": "ACME01", "load_date": "2026-12-10", "weight": 18400.0}
@@ -139,7 +139,7 @@ def test_http_retries_server_errors_with_backoff(monkeypatch: pytest.MonkeyPatch
     assert result.ok and result.detail == "HTTP 201"
     assert len(seen) == 3
     assert sleeps == [1.0, 2.0]
-    assert len({r.headers["X-Qperator-Delivery"] for r in seen}) == 1
+    assert len({r.headers["X-Sub-Qperator-Delivery"] for r in seen}) == 1
 
 
 @pytest.mark.usefixtures("http_secrets")

@@ -9,9 +9,9 @@ import pytest
 from appkit import PASTED, FakeClient, bench_run, eml
 from fastapi.testclient import TestClient
 
-from qperator import cli
-from qperator.app.container import Services
-from qperator.types import Profile
+from sub_qperator import cli
+from sub_qperator.app.container import Services
+from sub_qperator.types import Profile
 
 
 @pytest.fixture(autouse=True)
@@ -63,7 +63,7 @@ def test_estimate_prints_the_desk_size(data_dir: Path, capsys: pytest.CaptureFix
 def test_extract_prints_the_typed_fields_with_their_sources(data_dir: Path, tmp_path: Path, fake: FakeClient,
                                                             monkeypatch: pytest.MonkeyPatch,
                                                             capsys: pytest.CaptureFixture[str]):
-    monkeypatch.setattr("qperator.app.main.choose_client", lambda config, client: ("live", fake))
+    monkeypatch.setattr("sub_qperator.app.main.choose_client", lambda config, client: ("live", fake))
     mail = tmp_path / "order.eml"
     mail.write_bytes(eml())
     cli.main(["extract", str(mail), "--data", str(data_dir)])

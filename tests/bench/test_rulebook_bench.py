@@ -14,9 +14,9 @@ from bench import run as bench_run
 from bench.names import run_id
 from bench.rulebook import folder, matches, narrowed, score
 from bench.run import ARMS, LEAN_ARMS, RULE_ARMS, Run, desk_for, parse_args, prepare
-from qperator.engine.pointer import BM25, Retriever, words
-from qperator.profile import load_profile
-from qperator.types import Desk, Flag, Mail, Profile, Rule, Rulebook
+from sub_qperator.engine.pointer import BM25, Retriever, words
+from sub_qperator.profile import load_profile
+from sub_qperator.types import Desk, Flag, Mail, Profile, Rule, Rulebook
 
 ROOT = Path(__file__).resolve().parents[2]
 DAY = "2026-12-01"

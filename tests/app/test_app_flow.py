@@ -8,12 +8,12 @@ import pytest
 from appkit import PASTED, FakeClient, eml, text_of, use
 from fastapi.testclient import TestClient
 
-from qperator.app.container import Services
-from qperator.app.schemas import UsageOut
-from qperator.app.services import health as health_module
-from qperator.app.services.reading import readable
-from qperator.engine.client import KEY_REFUSED, RATE_LIMITED, TIMED_OUT, http_error
-from qperator.engine.shape import NO_ORDER, SCHEMA_MISMATCH
+from sub_qperator.app.container import Services
+from sub_qperator.app.schemas import UsageOut
+from sub_qperator.app.services import health as health_module
+from sub_qperator.app.services.reading import readable
+from sub_qperator.engine.client import KEY_REFUSED, RATE_LIMITED, TIMED_OUT, http_error
+from sub_qperator.engine.shape import NO_ORDER, SCHEMA_MISMATCH
 
 
 def paste(api: TestClient, text: str = PASTED) -> int:

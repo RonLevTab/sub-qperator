@@ -1,4 +1,4 @@
-"""qperator import-mailbox: JSONL or a folder of .eml files into the data folder's mailbox, sorted by date."""
+"""sub-qperator import-mailbox: JSONL or a folder of .eml files into the data folder's mailbox, sorted by date."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from appkit import eml
 
-from qperator import cli
+from sub_qperator import cli
 
 
 @pytest.fixture(autouse=True)

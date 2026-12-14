@@ -12,9 +12,9 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from qperator.engine.client import load_env
-from qperator.engine.triage import SnapClassifier
-from qperator.mail import parse_mime
+from sub_qperator.engine.client import load_env
+from sub_qperator.engine.triage import SnapClassifier
+from sub_qperator.mail import parse_mime
 
 ROOT = Path(__file__).resolve().parents[1]
 

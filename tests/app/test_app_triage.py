@@ -5,7 +5,7 @@ from __future__ import annotations
 from appkit import FakeClassifier, FakeClient, eml
 from fastapi.testclient import TestClient
 
-from qperator.app.container import Services
+from sub_qperator.app.container import Services
 
 
 def upload(api: TestClient, subject: str, message_id: str) -> int:
@@ -25,7 +25,7 @@ def test_a_newsletter_is_not_read_until_an_operator_says_so(api: TestClient, ser
     assert api.post(f"/api/orders/{order_id}/read-anyway").json() == {"id": order_id, "status": "queued"}
     services.worker.drain()
     assert api.get(f"/api/orders/{order_id}").json()["status"] == "review"
-    from qperator.engine.rulebook import SYSTEM as NOTICES
+    from sub_qperator.engine.rulebook import SYSTEM as NOTICES
     assert len([c for c in fake.calls if c.messages[0]["content"] != NOTICES]) == 2  # keyed_rules: two calls
     assert api.post(f"/api/orders/{order_id}/read-anyway").status_code == 409
 

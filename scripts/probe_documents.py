@@ -15,11 +15,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from qperator.engine import read
-from qperator.engine.client import SubQClient, load_env
-from qperator.mail import parse_mime
-from qperator.profile import load_profile
 from scripts.probe import filler_desk
+from sub_qperator.engine import read
+from sub_qperator.engine.client import SubQClient, load_env
+from sub_qperator.mail import parse_mime
+from sub_qperator.profile import load_profile
 
 LINES = [
     ("Transport order", "PO-778812"),

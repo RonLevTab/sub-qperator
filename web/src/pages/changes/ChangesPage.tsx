@@ -60,7 +60,7 @@ function ChangesBody() {
             ? "Each field takes a few minutes; this page fills in when the answers are back."
             : live
               ? "Ask the desk to read its whole history."
-              : "Asking the desk needs your SubQ key: put it in .env and restart Qperator (see the README)."}
+              : "Asking the desk needs your SubQ key: put it in .env and restart SUB-Qperator (see the README)."}
         </Empty>
       )}
     </>

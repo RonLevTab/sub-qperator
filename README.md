@@ -1,6 +1,6 @@
-# Qperator
+# SUB-Qperator
 
-**Qperator automates a logistics desk's daily manual work, starting with order entry: customer mails in,
+**SUB-Qperator automates a logistics desk's daily manual work, starting with order entry: customer mails in,
 finished transport orders out, a person approving each one. One SubQ Savant request reads the desk's whole
 mailbox and writes down what the desk was told; every order after that is a small, cheap read.**
 
@@ -10,7 +10,7 @@ only mega trailers from 1 December. A customer bills its parent company from Jan
 British customer to the Gent office. These **notices** come from anyone, in any language, weeks before the order
 they change, and the order mail never mentions them.
 
-Qperator keeps them. Once a day, and again when a notice arrives, Savant reads the desk's whole mailbox (3,800
+SUB-Qperator keeps them. Once a day, and again when a notice arrives, Savant reads the desk's whole mailbox (3,800
 mails, 1.3M tokens) and its directories in one request, and writes down every notice: the orders it covers, the
 field, the new value, the day it starts, and whether a later mail postponed or withdrew it. Code checks each one
 against its mail and the directories. Each order mail is then a small read, about 33k tokens: the customer's own
@@ -69,7 +69,7 @@ past orders the same way; only what it is told about notices differs.
 
 Order entry alone does not need a long context, and we measured that too: on the same 80 mails a keyed 128k
 read of the customer's lanes fills 95.9% of the fields the mail leaves out, the whole 2.1M-token desk in every
-request 89.6%. So Qperator reads the whole mailbox once, where only a whole read works, and keeps each order
+request 89.6%. So SUB-Qperator reads the whole mailbox once, where only a whole read works, and keeps each order
 small. How the notices work: [docs/notices.md](docs/notices.md); the full report: [docs/report.md](docs/report.md).
 
 ## How it uses Savant
@@ -113,9 +113,9 @@ small. How the notices work: [docs/notices.md](docs/notices.md); the full report
 
 ## How it is built
 
-![How Qperator reads a mail](docs/architecture.svg)
+![How SUB-Qperator reads a mail](docs/architecture.svg)
 
-- **A pure core.** `qperator/engine` (prompt, schema, notices, client, checks, triage) uses no web framework
+- **A pure core.** `sub_qperator/engine` (prompt, schema, notices, client, checks, triage) uses no web framework
   and no database. Shaping an answer is pure, so stored answers are checked and scored again for free.
 - **One engine, four doors.** The API, the background worker, the command line and the benchmark all call the
   same engine.
@@ -131,7 +131,7 @@ cp .env.example .env         # put your SubQ key in SUBQ_API_KEY
 docker compose up            # http://localhost:8000; recorded Savant answers when .env has no key
 ```
 
-Your key stays in `.env` on your machine: the static demo (`qperator export-static`, then `npm run build:static` in
+Your key stays in `.env` on your machine: the static demo (`sub-qperator export-static`, then `npm run build:static` in
 `web`) shows the recorded readings only and never asks for one. With the key set, drop or paste a mail under New
 order, check the order, and download it as JSON, CSV, TMS XML or EDIFACT, or send it to an outbox folder or a
 webhook (Settings › Connectors). Add your own tables under Settings › Data and connect your mailbox under
@@ -159,11 +159,15 @@ uv run python -m bench.score --compare <run A> <run B> --data data/desk-v2r
 
 ## Credits
 
-Qperator is by Ron Lev Tabuchov: order entry for freight forwarders, where one Savant request reads the desk's
+SUB-Qperator is by Ron Lev Tabuchov: order entry for freight forwarders, where one Savant request reads the desk's
 whole mailbox and writes down what the desk was told, so each order a customer mails in is filled from the
 customer's habit and the notices in force, each value with its source, for a person to check and approve. MIT
 licence.
 
+SUB-Qperator is an independent entry to SubQ's Contextmaxxing contest, built on SubQ Savant through the SubQ API;
+it is not made or endorsed by SubQ. It was called Qperator until 14 December 2026: the pre-registration
+(`bench/PREREGISTRATION.md`) and the run records in `results/` keep the old name and paths as they were recorded.
+
 The demo film uses call-center footage by Yan Krukau from Pexels (free licence) and the track "Tech House Vibes"
-from Mixkit (free licence); neither the people filmed nor the musician endorse Qperator. Every company, person,
+from Mixkit (free licence); neither the people filmed nor the musician endorse SUB-Qperator. Every company, person,
 address and mail in the film and in this repository is made up.

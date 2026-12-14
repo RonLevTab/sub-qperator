@@ -6,11 +6,11 @@ from decimal import Decimal
 
 from _support import LABEL, SUMMARY, field_answer, order_dict, raw_answer, raw_json, raw_orders
 
-from qperator.engine import read
-from qperator.engine.limits import MAX_OUTPUT_TOKENS, cost_usd
-from qperator.engine.prompt import build_messages
-from qperator.engine.shape import shape
-from qperator.types import Attachment
+from sub_qperator.engine import read
+from sub_qperator.engine.limits import MAX_OUTPUT_TOKENS, cost_usd
+from sub_qperator.engine.prompt import build_messages
+from sub_qperator.engine.shape import shape
+from sub_qperator.types import Attachment
 
 
 def _read(profile, desk, mail, raw):

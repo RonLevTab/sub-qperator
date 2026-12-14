@@ -7,9 +7,9 @@ from typing import Any
 
 import pytest
 
-from qperator.engine.client import RawAnswer
-from qperator.profile import load_profile
-from qperator.types import Desk, Mail, Profile
+from sub_qperator.engine.client import RawAnswer
+from sub_qperator.profile import load_profile
+from sub_qperator.types import Desk, Mail, Profile
 
 ROOT = Path(__file__).resolve().parents[2]
 

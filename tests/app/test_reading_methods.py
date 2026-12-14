@@ -10,11 +10,11 @@ import pytest
 from appkit import PASTED, FakeClient, loads, text_of, use
 from fastapi.testclient import TestClient
 
-from qperator.app.container import Services
-from qperator.app.services import reading as reading_module
-from qperator.engine.client import RawAnswer
-from qperator.engine.pointer import SELECTION
-from qperator.types import Desk, Profile
+from sub_qperator.app.container import Services
+from sub_qperator.app.services import reading as reading_module
+from sub_qperator.engine.client import RawAnswer
+from sub_qperator.engine.pointer import SELECTION
+from sub_qperator.types import Desk, Profile
 
 LANE = [f"ON-{n}" for n in range(1028, 1000, -3)]  # ACME01's S001 to S004 orders, newest first
 

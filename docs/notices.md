@@ -5,7 +5,7 @@ orders yet: a site that takes mega trailers only from 1 December, a customer tha
 address from the 14th, a manager's memo that hands every British customer to the Gent office. They arrive by mail,
 from anyone, in any language, weeks before the order they change, and the order mail never mentions them.
 
-Qperator keeps them as **notices**. Savant reads the desk's whole mailbox in one request and writes down each notice
+SUB-Qperator keeps them as **notices**. Savant reads the desk's whole mailbox in one request and writes down each notice
 that changes how orders are keyed: the orders it covers (sites, customers, customers' countries, or every order),
 the field, the value it replaces, the new value, the days it holds, and whether a later mail postponed or withdrew
 it. Code checks each one: the mail it cites exists, its codes are in the directories, its value is one the field
@@ -41,8 +41,8 @@ is in [report.md](report.md).
 
 ## Where it lives
 
-- `qperator/engine/rulebook.py`: the request, the strict schema, the checks, the notices in force on a day, the
+- `sub_qperator/engine/rulebook.py`: the request, the strict schema, the checks, the notices in force on a day, the
   chunked rival.
-- `qperator/app/services/rulebook.py`: kept builds, a rebuild when triage sees a notice (at most every 15 minutes)
+- `sub_qperator/app/services/rulebook.py`: kept builds, a rebuild when triage sees a notice (at most every 15 minutes)
   and daily, and an alert on each order waiting for review that a new notice would change.
 - `bench/rulebook.py`, `bench/realmail.py`, `bench/run.py`: the test.

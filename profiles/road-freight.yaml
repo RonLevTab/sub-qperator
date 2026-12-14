@@ -101,4 +101,4 @@ outputs:
   - {name: json, kind: json, filename: "{order_no}.json"}
   - {name: csv, kind: csv, filename: "{order_no}.csv"}
   - {name: tms-xml, kind: tms_xml, filename: "{order_no}.xml"}
-  - {name: iftmin, kind: iftmin, filename: "{order_no}.edi", options: {sender: QPERATOR, recipient: TMS}}
+  - {name: iftmin, kind: iftmin, filename: "{order_no}.edi", options: {sender: SUB-QPERATOR, recipient: TMS}}

@@ -21,11 +21,11 @@ from typing import Any
 from bench.arms import CANDIDATES, window
 from bench.names import run_id
 from bench.truth import load_truth
-from qperator.desk import load_desk, load_mailbox
-from qperator.engine import read
-from qperator.engine.client import LLMClient, SubQClient, load_env
-from qperator.engine.limits import BudgetExceeded, BudgetGuard, TokenGate, cost_usd, estimate_tokens
-from qperator.engine.pointer import (
+from sub_qperator.desk import load_desk, load_mailbox
+from sub_qperator.engine import read
+from sub_qperator.engine.client import LLMClient, SubQClient, load_env
+from sub_qperator.engine.limits import BudgetExceeded, BudgetGuard, TokenGate, cost_usd, estimate_tokens
+from sub_qperator.engine.pointer import (
     BM25,
     POINTER_ROWS,
     WINDOW_TOKENS,
@@ -36,11 +36,11 @@ from qperator.engine.pointer import (
     with_pointer,
     words,
 )
-from qperator.engine.prompt import build_messages, mailbox_block, stable_block
-from qperator.engine.rulebook import in_force
-from qperator.mail import parse_mime
-from qperator.profile import load_profile
-from qperator.types import Desk, Mail, Profile, Rule, Rulebook
+from sub_qperator.engine.prompt import build_messages, mailbox_block, stable_block
+from sub_qperator.engine.rulebook import in_force
+from sub_qperator.mail import parse_mime
+from sub_qperator.profile import load_profile
+from sub_qperator.types import Desk, Mail, Profile, Rule, Rulebook
 
 ROOT = Path(__file__).resolve().parents[1]
 RETRIEVAL_TOKENS = WINDOW_TOKENS

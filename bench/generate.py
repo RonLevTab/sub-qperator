@@ -24,8 +24,8 @@ from bench.gen.setups import SETUPS, Setup
 from bench.gen.splits import make_split, write_split
 from bench.gen.tables import BIG_TOKENS, customer_tokens, write_directory, write_tables
 from bench.mailgen.lexicon import load_lexicons
-from qperator.engine.limits import CHARS_PER_TOKEN
-from qperator.profile import load_profile
+from sub_qperator.engine.limits import CHARS_PER_TOKEN
+from sub_qperator.profile import load_profile
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = ROOT / "profiles" / "road-freight.yaml"

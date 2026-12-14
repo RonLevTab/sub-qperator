@@ -13,10 +13,10 @@ import pytest
 from bench import run as bench_run
 from bench.names import run_id
 from bench.run import ARMS, MAILBOX_ARMS, RETRIEVED, Run, desk_for, keys_folder, lane_sites, searched_mails
-from qperator.engine.pointer import BM25, Retriever, words
-from qperator.engine.prompt import mailbox_block
-from qperator.profile import load_profile
-from qperator.types import Desk, Mail, Profile
+from sub_qperator.engine.pointer import BM25, Retriever, words
+from sub_qperator.engine.prompt import mailbox_block
+from sub_qperator.profile import load_profile
+from sub_qperator.types import Desk, Mail, Profile
 
 ROOT = Path(__file__).resolve().parents[2]
 KEYS = {"customer_code": "ACME01", "load_site_code": "GENK01", "unload_site_code": "MILAN02"}

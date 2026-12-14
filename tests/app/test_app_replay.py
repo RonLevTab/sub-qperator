@@ -8,12 +8,12 @@ from pathlib import Path
 from appkit import USAGE, bench_run, eml
 from fastapi.testclient import TestClient
 
-from qperator.app.main import create_app
-from qperator.app.replay import ReplayClassifier, ReplayClient, ReplayRecord, import_replays, key_of
-from qperator.engine.prompt import mail_block
-from qperator.engine.triage import Triage, state_of
-from qperator.mail import parse_mime
-from qperator.types import Profile
+from sub_qperator.app.main import create_app
+from sub_qperator.app.replay import ReplayClassifier, ReplayClient, ReplayRecord, import_replays, key_of
+from sub_qperator.engine.prompt import mail_block
+from sub_qperator.engine.triage import Triage, state_of
+from sub_qperator.mail import parse_mime
+from sub_qperator.types import Profile
 
 
 def test_import_writes_one_record_per_answered_mail(tmp_path: Path, profile: Profile):
@@ -66,7 +66,7 @@ def test_with_no_key_the_app_reads_from_the_recordings(tmp_path: Path, profile: 
                                                         monkeypatch):
     run, mails = bench_run(tmp_path, profile)
     import_replays(run, mails, tmp_path / "replays")
-    monkeypatch.setenv("QPERATOR_REPLAYS", str(tmp_path / "replays"))
+    monkeypatch.setenv("SUB_QPERATOR_REPLAYS", str(tmp_path / "replays"))
     app = create_app(data_dir, start_threads=False)
     with TestClient(app) as api:
         assert api.get("/api/health").json()["llm"] == "replay"

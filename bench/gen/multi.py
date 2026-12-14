@@ -33,7 +33,7 @@ from bench.mailgen import lists
 from bench.mailgen import styles as st
 from bench.mailgen import surfaces as sf
 from bench.mailgen.lexicon import Lexicon, Picker
-from qperator.mail import xlsx_to_text
+from sub_qperator.mail import xlsx_to_text
 
 LAYOUTS = {"lines": 0.35, "grid": 0.15, "xlsx": 0.30, "pdf": 0.20}
 LOAD_COUNTS = {2: 0.25, 3: 0.22, 4: 0.17, 5: 0.13, 6: 0.10, 7: 0.07, 8: 0.06}

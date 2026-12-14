@@ -24,14 +24,14 @@ from typing import Any
 
 from bench.run import ROOT, keys_from_run, load_mails, shared_desk
 from bench.truth import load_truth
-from qperator.desk import load_desk
-from qperator.engine.client import LLMClient, RawAnswer, SubQClient, load_env
-from qperator.engine.limits import BudgetGuard, TokenGate, estimate_tokens, worst_case_usd
-from qperator.engine.pointer import Keys, lane_fields
-from qperator.engine.prompt import PROMPT_VERSION, Request, file_parts, stable_block
-from qperator.engine.schema import listed_codes
-from qperator.profile import load_profile
-from qperator.types import Desk, Mail, Profile
+from sub_qperator.desk import load_desk
+from sub_qperator.engine.client import LLMClient, RawAnswer, SubQClient, load_env
+from sub_qperator.engine.limits import BudgetGuard, TokenGate, estimate_tokens, worst_case_usd
+from sub_qperator.engine.pointer import Keys, lane_fields
+from sub_qperator.engine.prompt import PROMPT_VERSION, Request, file_parts, stable_block
+from sub_qperator.engine.schema import listed_codes
+from sub_qperator.profile import load_profile
+from sub_qperator.types import Desk, Mail, Profile
 
 log = logging.getLogger(__name__)
 KEYS_MAX_TOKENS = 8000

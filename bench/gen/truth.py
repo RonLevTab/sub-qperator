@@ -16,7 +16,7 @@ from bench.gen.tags import challenge_tags
 from bench.mailgen import surfaces as sf
 from bench.mailgen.lexicon import Picker
 from bench.truth import FieldTruth
-from qperator.fieldtypes import canonical
+from sub_qperator.fieldtypes import canonical
 
 
 def ref_basis(rule: str, stated: bool, value: str | None) -> str:

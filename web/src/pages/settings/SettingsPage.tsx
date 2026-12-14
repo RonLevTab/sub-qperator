@@ -46,7 +46,7 @@ export function SettingsPage() {
         </nav>
         {STATIC && (
           <p className="settings__sample">
-            The sample desk's settings, read-only. Run Qperator with your own key (see the README) to add your tables
+            The sample desk's settings, read-only. Run SUB-Qperator with your own key (see the README) to add your tables
             under Data, connect your mailbox under Connectors, and send orders out as files or to a webhook.
           </p>
         )}

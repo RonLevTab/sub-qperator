@@ -9,8 +9,8 @@ import pytest
 from _support import make_mail
 from pydantic import ValidationError
 
-from qperator.profile import load_profile, profile_hash, to_yaml
-from qperator.types import Attachment, Mail, Profile
+from sub_qperator.profile import load_profile, profile_hash, to_yaml
+from sub_qperator.types import Attachment, Mail, Profile
 
 
 def test_road_freight_profile_loads(profile: Profile) -> None:

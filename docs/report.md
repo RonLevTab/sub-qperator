@@ -1,4 +1,4 @@
-# Qperator: what it does, how well, how fast, what it costs
+# SUB-Qperator: what it does, how well, how fast, what it costs
 
 Measured from 12 to 14 December 2026 with SubQ Savant (`subq-savant-1.4`) and SubQ Snap (`subq-snap-1.3`) on
 mock desks shaped like a freight forwarder's: 19,500 past orders from 300 customers (about 2.1M tokens), and a

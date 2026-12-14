@@ -6,7 +6,7 @@ from typing import get_args
 
 import pytest
 
-from qperator.fieldtypes import (
+from sub_qperator.fieldtypes import (
     TYPES,
     Unreadable,
     canonical,
@@ -18,7 +18,7 @@ from qperator.fieldtypes import (
     read_time,
     read_weight,
 )
-from qperator.types import FieldType
+from sub_qperator.types import FieldType
 
 REF = date(2026, 12, 1)
 

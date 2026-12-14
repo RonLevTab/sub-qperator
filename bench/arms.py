@@ -16,8 +16,8 @@ from __future__ import annotations
 from datetime import date, timedelta
 from typing import Any
 
-from qperator.engine.pointer import KEYED_CANDIDATES, Retriever
-from qperator.types import Desk
+from sub_qperator.engine.pointer import KEYED_CANDIDATES, Retriever
+from sub_qperator.types import Desk
 
 CANDIDATES = KEYED_CANDIDATES  # ranked rows offered; the runner keeps as many as fit a 128k model
 

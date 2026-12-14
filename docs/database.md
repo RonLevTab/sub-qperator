@@ -47,8 +47,8 @@ history after the cached block, so the desk stays current between copies.
 3. Copy the tables:
 
    ```
-   uv run qperator sync-tables                 # every table with a source
-   uv run qperator sync-tables --table orders  # one
+   uv run sub-qperator sync-tables                 # every table with a source
+   uv run sub-qperator sync-tables --table orders  # one
    ```
 
    or `POST /api/tables/orders/sync` from the app's API. Run it on a schedule (nightly is enough for most

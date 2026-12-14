@@ -6,10 +6,10 @@ import pytest
 from _support import history_row
 
 from bench.arms import keyed
-from qperator.engine.pointer import BM25, Retriever, with_pointer, words
-from qperator.engine.prompt import build_messages
-from qperator.profile import load_profile
-from qperator.types import Desk, Mail
+from sub_qperator.engine.pointer import BM25, Retriever, with_pointer, words
+from sub_qperator.engine.prompt import build_messages
+from sub_qperator.profile import load_profile
+from sub_qperator.types import Desk, Mail
 
 
 @pytest.fixture

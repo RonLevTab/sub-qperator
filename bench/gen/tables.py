@@ -11,8 +11,8 @@ from typing import Any
 from bench.desk.config import DEPARTMENTS, OFFICES
 from bench.desk.entities import Site, World
 from bench.desk.orders import OrderDraw
-from qperator.engine.limits import CHARS_PER_TOKEN
-from qperator.fieldtypes import canonical
+from sub_qperator.engine.limits import CHARS_PER_TOKEN
+from sub_qperator.fieldtypes import canonical
 
 BIG_TOKENS = 120_000  # a customer whose history alone does not fit a 128k model
 CUSTOMER_COLUMNS = ["code", "name", "email_domain", "street", "postcode", "city", "country"]

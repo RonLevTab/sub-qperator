@@ -5,8 +5,8 @@ from decimal import Decimal
 
 from _support import field_answer
 
-from qperator.engine.checks import Basis, cited, known_code, mail_only, parsed, quote, required, value_flags
-from qperator.types import FieldAnswer
+from sub_qperator.engine.checks import Basis, cited, known_code, mail_only, parsed, quote, required, value_flags
+from sub_qperator.types import FieldAnswer
 
 CODES = {"sites": {"genk01": "GENK01"}}
 

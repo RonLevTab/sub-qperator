@@ -12,7 +12,7 @@ from typing import Any
 
 from bench.score import HOURS, ROOT, RunScores, _by_mail, cell_rate, load_run
 from bench.stats import bootstrap, mcnemar_exact
-from qperator.profile import load_profile
+from sub_qperator.profile import load_profile
 
 Mails = dict[str, list[Any]]
 Stat = Callable[[Mails, list[str]], float]

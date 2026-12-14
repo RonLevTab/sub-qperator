@@ -11,9 +11,9 @@ from typing import Any
 
 from jsonschema import Draft202012Validator
 
-from qperator.engine.client import RawAnswer
-from qperator.engine.triage import Triage
-from qperator.types import Mail, Profile
+from sub_qperator.engine.client import RawAnswer
+from sub_qperator.engine.triage import Triage
+from sub_qperator.types import Mail, Profile
 
 TABLES = Path(__file__).parent / "fixtures" / "tables"
 SNAPSHOT = Path(__file__).resolve().parents[2] / "web" / "src" / "api" / "openapi.json"

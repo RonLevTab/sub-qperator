@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Button } from "../components/Button";
 
 type Theme = "light" | "dark";
-const KEY = "qperator-theme";
+const KEY = "sub-qperator-theme";
 
 export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem(KEY) === "dark" ? "dark" : "light"));

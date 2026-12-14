@@ -10,9 +10,9 @@ from pathlib import Path
 import pytest
 from sqlalchemy.exc import OperationalError
 
-from qperator.app.repositories import source_db
-from qperator.app.repositories.source_db import SourceError, _first_line, cell_text, fetch_rows
-from qperator.types import TableSource
+from sub_qperator.app.repositories import source_db
+from sub_qperator.app.repositories.source_db import SourceError, _first_line, cell_text, fetch_rows
+from sub_qperator.types import TableSource
 
 
 @pytest.fixture

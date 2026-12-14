@@ -6,7 +6,7 @@ from datetime import UTC, date, datetime
 import pytest
 from _support import history_row, make_mail
 
-from qperator.engine.prompt import (
+from sub_qperator.engine.prompt import (
     PROMPT_VERSION,
     SYSTEM,
     build_messages,
@@ -15,7 +15,7 @@ from qperator.engine.prompt import (
     stable_block,
     stable_parts,
 )
-from qperator.types import Attachment, Correction, Desk
+from sub_qperator.types import Attachment, Correction, Desk
 
 
 def test_message_order_without_moving_block(profile, desk, mail) -> None:

@@ -7,8 +7,8 @@ import httpx
 import openai
 import pytest
 
-from qperator.engine import client as client_module
-from qperator.engine.client import SubQClient, load_env
+from sub_qperator.engine import client as client_module
+from sub_qperator.engine.client import SubQClient, load_env
 
 OK_BODY = {
     "id": "c1",

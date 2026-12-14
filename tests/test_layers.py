@@ -8,10 +8,10 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-CORE = [ROOT / "qperator" / p for p in ("engine", "render", "connectors")] + [
-    ROOT / "qperator" / f"{m}.py" for m in ("mail", "types", "fieldtypes", "profile", "desk")
+CORE = [ROOT / "sub_qperator" / p for p in ("engine", "render", "connectors")] + [
+    ROOT / "sub_qperator" / f"{m}.py" for m in ("mail", "types", "fieldtypes", "profile", "desk")
 ]
-NOT_IN_CORE = ("qperator.app", "fastapi", "starlette", "uvicorn", "sqlite3")
+NOT_IN_CORE = ("sub_qperator.app", "fastapi", "starlette", "uvicorn", "sqlite3")
 
 
 def modules(path: Path) -> list[Path]:
@@ -39,4 +39,4 @@ def test_the_core_uses_no_web_framework_and_no_database(path: Path):
 
 @pytest.mark.parametrize("path", modules(ROOT / "bench"), ids=lambda p: str(p.relative_to(ROOT)))
 def test_the_benchmark_never_imports_the_app(path: Path):
-    assert offending(path, ("qperator.app",)) == []
+    assert offending(path, ("sub_qperator.app",)) == []

@@ -92,8 +92,8 @@ it("puts a resize handle on every data column but Hint, and none on the order an
   act(() => root.unmount());
 });
 
-it("draws the widths kept under qperator-field-columns, and keeps a resized one there", async () => {
-  localStorage.setItem("qperator-field-columns", JSON.stringify({ key: 240 }));
+it("draws the widths kept under sub-qperator-field-columns, and keeps a resized one there", async () => {
+  localStorage.setItem("sub-qperator-field-columns", JSON.stringify({ key: 240 }));
   const { host, root } = await show();
   const col = () => host.querySelectorAll<HTMLElement>("colgroup col")[1].style.width;
   expect(col()).toBe("240px");
@@ -101,14 +101,14 @@ it("draws the widths kept under qperator-field-columns, and keeps a resized one 
   grip.parentElement!.getBoundingClientRect = () => ({ width: 240 }) as DOMRect;
   act(() => void grip.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })));
   expect(col()).toBe("256px");
-  expect(JSON.parse(localStorage.getItem("qperator-field-columns") ?? "{}")).toEqual({ key: 256 });
+  expect(JSON.parse(localStorage.getItem("sub-qperator-field-columns") ?? "{}")).toEqual({ key: 256 });
   act(() => void grip.dispatchEvent(new MouseEvent("dblclick", { bubbles: true })));
   expect(col()).toBe("180px");
   act(() => root.unmount());
 });
 
 it("ignores a kept value that is not JSON", async () => {
-  localStorage.setItem("qperator-field-columns", "{oops");
+  localStorage.setItem("sub-qperator-field-columns", "{oops");
   const { host, root } = await show();
   expect(host.querySelectorAll<HTMLElement>("colgroup col")[1].style.width).toBe("180px");
   act(() => root.unmount());

@@ -23,14 +23,14 @@ from typing import Any
 
 from bench.arms import CANDIDATES
 from bench.run import RETRIEVAL_TOKENS, ROOT
-from qperator.desk import load_desk
-from qperator.engine.changes import VERSION, build_request, find_changes, question
-from qperator.engine.client import SubQClient, load_env
-from qperator.engine.limits import CHARS_PER_TOKEN, BudgetGuard, TokenGate
-from qperator.engine.pointer import Retriever, words
-from qperator.engine.prompt import sorted_history
-from qperator.profile import load_profile
-from qperator.types import Change, ChangeReport, Desk, Profile
+from sub_qperator.desk import load_desk
+from sub_qperator.engine.changes import VERSION, build_request, find_changes, question
+from sub_qperator.engine.client import SubQClient, load_env
+from sub_qperator.engine.limits import CHARS_PER_TOKEN, BudgetGuard, TokenGate
+from sub_qperator.engine.pointer import Retriever, words
+from sub_qperator.engine.prompt import sorted_history
+from sub_qperator.profile import load_profile
+from sub_qperator.types import Change, ChangeReport, Desk, Profile
 
 KINDS = {"goods_rename": {"goods_description"}, "equipment_switch": {"equipment_type"},
          "weight_change": {"gross_weight_kg"}, "site_migration": {"load_site_code", "unload_site_code"},

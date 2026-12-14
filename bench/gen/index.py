@@ -13,7 +13,7 @@ from bench.desk.lanes import crp_choice, new_lane
 from bench.desk.orders import OrderDraw
 from bench.desk.text import choose
 from bench.mailgen.lexicon import Lexicon
-from qperator.fieldtypes import canonical
+from sub_qperator.fieldtypes import canonical
 
 
 @dataclass

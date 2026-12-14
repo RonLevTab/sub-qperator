@@ -8,9 +8,9 @@ from typing import Any
 import pytest
 from _support import raw_answer
 
-from qperator.engine import worth_asking_again
-from qperator.engine.changes import _unreadable
-from qperator.engine.client import RUNAWAY, RUNAWAY_CHARS, RawAnswer, SubQClient
+from sub_qperator.engine import worth_asking_again
+from sub_qperator.engine.changes import _unreadable
+from sub_qperator.engine.client import RUNAWAY, RUNAWAY_CHARS, RawAnswer, SubQClient
 
 
 def chunk(content: str | None = None, reasoning: str | None = None, finish: str | None = None) -> SimpleNamespace:

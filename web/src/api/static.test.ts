@@ -20,7 +20,7 @@ describe("staticUrl", () => {
 
   it("accepts a path without the /api prefix and a base folder", () => {
     expect(staticUrl("/orders/1", "./")).toBe("./demo/api/orders/1.json");
-    expect(staticUrl("/health", "/qperator/")).toBe("/qperator/demo/api/health.json");
+    expect(staticUrl("/health", "/sub-qperator/")).toBe("/sub-qperator/demo/api/health.json");
   });
 });
 

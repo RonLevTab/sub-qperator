@@ -8,12 +8,12 @@ from datetime import date
 
 from _support import field_answer, raw_json
 
-from qperator.desk import load_mailbox
-from qperator.engine.checks import quote
-from qperator.engine.prompt import SYSTEM, build_messages, mailbox_block, stable_block, stable_parts
-from qperator.engine.schema import order_schema
-from qperator.engine.shape import shape
-from qperator.types import SOURCES, Desk, FieldAnswer
+from sub_qperator.desk import load_mailbox
+from sub_qperator.engine.checks import quote
+from sub_qperator.engine.prompt import SYSTEM, build_messages, mailbox_block, stable_block, stable_parts
+from sub_qperator.engine.schema import order_schema
+from sub_qperator.engine.shape import shape
+from sub_qperator.types import SOURCES, Desk, FieldAnswer
 
 BOX = [
     {"date": "2026-11-20T10:05", "from": "Ops <ops@desk.example>", "subject": "Key accounts", "text": "ACME01 is KA1 from 1 December."},

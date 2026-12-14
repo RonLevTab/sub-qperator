@@ -5,7 +5,7 @@ from typing import Any
 
 from bench import report
 from bench.names import desk_prefix, run_id
-from qperator.engine.prompt import PROMPT_VERSION
+from sub_qperator.engine.prompt import PROMPT_VERSION
 
 
 def scored(habit: float, ready: int, orders: int = 10, challenges: dict[str, float] | None = None, run: str = "r") -> dict[str, Any]:

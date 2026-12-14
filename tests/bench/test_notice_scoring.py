@@ -8,8 +8,8 @@ import pytest
 
 from bench.score import MailScore, RunScores, compare, print_summary, summarise
 from bench.truth import FieldTruth
-from qperator.profile import load_profile
-from qperator.types import Profile
+from sub_qperator.profile import load_profile
+from sub_qperator.types import Profile
 
 ROOT = Path(__file__).resolve().parents[2]
 

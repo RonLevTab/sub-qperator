@@ -28,10 +28,10 @@ from bench.generate import build, install
 from bench.mailgen.lexicon import load_lexicons
 from bench.mailgen.lists import XLSX, pdf_strings
 from bench.truth import TruthRecord, load_truth
-from qperator.engine.limits import CHARS_PER_TOKEN
-from qperator.fieldtypes import canonical, parse, read_surface
-from qperator.mail import xlsx_to_text
-from qperator.profile import load_profile
+from sub_qperator.engine.limits import CHARS_PER_TOKEN
+from sub_qperator.fieldtypes import canonical, parse, read_surface
+from sub_qperator.mail import xlsx_to_text
+from sub_qperator.profile import load_profile
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_ROOT = Path(os.environ.get("BENCH_DATA", ROOT / "data"))  # another folder of desks, e.g. a scratch build

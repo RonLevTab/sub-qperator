@@ -11,7 +11,7 @@ from bench.gen.index import DeskIndex, lane_history
 from bench.gen.render import Rendered
 from bench.mailgen.lexicon import Picker
 from bench.truth import CHALLENGES, FieldTruth
-from qperator.fieldtypes import canonical
+from sub_qperator.fieldtypes import canonical
 
 
 def names_customer(text: str, cust: Customer) -> bool:

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 {#
-  Qperator's generic transport order: one order per file.
+  SUB-Qperator's generic transport order: one order per file.
 
   A value is reached by its role, v("pickup.date"), so a profile with other field keys still maps.
   A party's name and address come from the directory record of its code, m("customer"), under the
@@ -43,7 +43,7 @@
 {% set delivery = v("delivery.site") ~ v("delivery.date") ~ v("delivery.time") ~ v("delivery.reference") %}
 {% set goods = v("goods.description") ~ v("goods.product_group") ~ v("goods.package_type")
    ~ v("goods.package_count") ~ v("goods.gross_weight_kg") ~ v("goods.loading_meters") %}
-<TransportOrder xmlns="urn:qperator:transport-order:1" schemaVersion="1">
+<TransportOrder xmlns="urn:sub-qperator:transport-order:1" schemaVersion="1">
   <Header>
     <OrderNumber>{{ order_no }}</OrderNumber>
     <CreatedAt>{{ created_at }}</CreatedAt>

@@ -5,9 +5,9 @@ from datetime import UTC, date, datetime
 import pytest
 from _support import history_row
 
-from qperator.engine.pointer import SELECTION, Retriever, fit_history, lane_fields, order_keys
-from qperator.engine.prompt import build_messages
-from qperator.types import Desk, Mail, Profile
+from sub_qperator.engine.pointer import SELECTION, Retriever, fit_history, lane_fields, order_keys
+from sub_qperator.engine.prompt import build_messages
+from sub_qperator.types import Desk, Mail, Profile
 
 
 @pytest.fixture

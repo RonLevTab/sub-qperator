@@ -1,6 +1,6 @@
 import type { OrderList, OrderQuery, TableRows } from "./types";
 
-// `qperator export-static` writes each page as its API path plus ".json", and each file at its API path.
+// `sub-qperator export-static` writes each page as its API path plus ".json", and each file at its API path.
 const FILES = /^\/(orders\/[^/]+\/outputs\/[^/]+|mails\/[^/]+\/(raw|attachments\/[^/]+)|profile\.yaml)$/;
 
 /** Where the static export keeps what an API path serves. */

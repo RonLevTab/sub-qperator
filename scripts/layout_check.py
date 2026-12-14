@@ -228,7 +228,7 @@ def main() -> None:
         browser = p.chromium.launch(headless=True)
         for theme in args.themes.split(","):
             context = browser.new_context(viewport={"width": widths[0], "height": 900}, color_scheme=theme)
-            context.add_init_script(f"localStorage.setItem('qperator-theme', '{theme}')")
+            context.add_init_script(f"localStorage.setItem('sub-qperator-theme', '{theme}')")
             page = context.new_page()
             for name, route, act in pages(site):
                 if not route:

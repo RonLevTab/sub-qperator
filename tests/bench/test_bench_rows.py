@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 
 from bench.changes import GROUPS, groups, tasks
-from qperator.profile import load_profile
-from qperator.types import Desk, Profile
+from sub_qperator.profile import load_profile
+from sub_qperator.types import Desk, Profile
 
 ROOT = Path(__file__).resolve().parents[2]
 

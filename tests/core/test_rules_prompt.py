@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 
-from qperator.engine.prompt import PROMPT_VERSION, SYSTEM, build_messages, moving_parts, rules_block, stable_block
-from qperator.types import Rule
+from sub_qperator.engine.prompt import PROMPT_VERSION, SYSTEM, build_messages, moving_parts, rules_block, stable_block
+from sub_qperator.types import Rule
 
 RULES = [
     Rule(id="R2", field="invoice_party_code", covers="customers", codes=["ACME01"], value="ACME02",

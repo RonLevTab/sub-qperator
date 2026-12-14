@@ -20,14 +20,14 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from qperator.desk import load_desk, load_mailbox
-from qperator.engine.client import RawAnswer, SubQClient, load_env
-from qperator.engine.limits import BudgetGuard, TokenGate
-from qperator.engine.pointer import BM25, words
-from qperator.engine.rulebook import _ask, build, build_chunked
-from qperator.fieldtypes import canonical
-from qperator.profile import load_profile
-from qperator.types import Desk, Rule, Rulebook
+from sub_qperator.desk import load_desk, load_mailbox
+from sub_qperator.engine.client import RawAnswer, SubQClient, load_env
+from sub_qperator.engine.limits import BudgetGuard, TokenGate
+from sub_qperator.engine.pointer import BM25, words
+from sub_qperator.engine.rulebook import _ask, build, build_chunked
+from sub_qperator.fieldtypes import canonical
+from sub_qperator.profile import load_profile
+from sub_qperator.types import Desk, Rule, Rulebook
 
 ROOT = Path(__file__).resolve().parents[1]
 PART_CHARS = 330_000  # about 92k tokens of mail (3.6 characters a token), so a part and its answer fit 128k

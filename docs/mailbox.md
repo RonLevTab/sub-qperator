@@ -86,5 +86,5 @@ uv run python -m bench.score v2n-keyed_mailbox-test-csv-low-r1-p9 --data data/de
 uv run python -m bench.score --compare v2n-keyed_search-test-csv-low-r1-p9 v2n-keyed_mailbox-test-csv-low-r1-p9 --data data/desk-v2n
 ```
 
-In the app, `qperator import-mailbox <file.jsonl | folder of .eml>` imports a desk's earlier mail, and Settings ›
+In the app, `sub-qperator import-mailbox <file.jsonl | folder of .eml>` imports a desk's earlier mail, and Settings ›
 Advanced › Model › Reading › "Keyed search + whole mailbox" reads every order with it and every mail received since.

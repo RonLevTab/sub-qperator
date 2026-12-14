@@ -29,7 +29,7 @@ HTML = (
     "(18.400 kg) ab.</p><p>Lieferung nach Genk.</p></body></html>"
 )
 PDF_NAME = "Auftrag 4711 Köln.pdf"
-BOUNDARY = "----QperatorTestBoundary7MA4YWxkTrZu0gW"
+BOUNDARY = "----SubQperatorTestBoundary7MA4YWxkTrZu0gW"
 
 
 def tiny_pdf(text: str = "Transportauftrag 4711") -> bytes:

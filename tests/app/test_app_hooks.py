@@ -6,7 +6,7 @@ import pytest
 from appkit import eml
 from fastapi.testclient import TestClient
 
-from qperator.app.container import Services
+from sub_qperator.app.container import Services
 
 HOOK = {"kind": "webhook", "name": "inbound", "settings": {"provider": "raw"}, "secret_env": {"token": "CD_TEST_HOOK"}}
 
@@ -21,7 +21,7 @@ def hook(api: TestClient, monkeypatch: pytest.MonkeyPatch) -> str:
 
 
 def post(api: TestClient, path: str, token: str) -> int:
-    headers = {"Content-Type": "message/rfc822", "X-Qperator-Token": token}
+    headers = {"Content-Type": "message/rfc822", "X-Sub-Qperator-Token": token}
     return api.post(path, content=eml(), headers=headers).status_code
 
 
@@ -35,7 +35,7 @@ def test_a_wrong_secret_is_refused(api: TestClient, hook: str, services: Service
 
 
 def test_a_signed_mail_is_queued_once(api: TestClient, hook: str, services: Services):
-    answer = api.post(hook, content=eml(), headers={"Content-Type": "message/rfc822", "X-Qperator-Token": "s3cret-token"})
+    answer = api.post(hook, content=eml(), headers={"Content-Type": "message/rfc822", "X-Sub-Qperator-Token": "s3cret-token"})
     assert answer.status_code == 202, answer.text
     assert answer.json()["duplicate"] is False
     assert post(api, hook, "s3cret-token") == 202

@@ -9,10 +9,10 @@ import pytest
 
 from bench import planted
 from bench.planted import Context
-from qperator.engine.checks import Basis
-from qperator.engine.shape import shape_field
-from qperator.profile import load_profile
-from qperator.types import Desk, FieldAnswer, Profile
+from sub_qperator.engine.checks import Basis
+from sub_qperator.engine.shape import shape_field
+from sub_qperator.profile import load_profile
+from sub_qperator.types import Desk, FieldAnswer, Profile
 
 ROOT = Path(__file__).resolve().parents[2]
 MAIL = "Please collect at Genk on 08.12.2026, 24000 kg, PO 4500012345."

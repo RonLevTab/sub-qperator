@@ -7,11 +7,11 @@ import time
 import httpx
 import pytest
 
-from qperator.connectors import ConnectorConfigError, ConnectorError, MailSource, build_source, oauth
-from qperator.connectors.base import secret
-from qperator.connectors.folder import FolderSource
-from qperator.connectors.imap import ImapSource, mailbox_name
-from qperator.types import ConnectorDef
+from sub_qperator.connectors import ConnectorConfigError, ConnectorError, MailSource, build_source, oauth
+from sub_qperator.connectors.base import secret
+from sub_qperator.connectors.folder import FolderSource
+from sub_qperator.connectors.imap import ImapSource, mailbox_name
+from sub_qperator.types import ConnectorDef
 
 
 def imap(**settings: object) -> ConnectorDef:

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<TransportOrder xmlns="urn:qperator:transport-order:1" schemaVersion="1">
+<TransportOrder xmlns="urn:sub-qperator:transport-order:1" schemaVersion="1">
   <Header>
     <OrderNumber>CD-DRAFT-18</OrderNumber>
     <CreatedAt>2026-12-14T10:13:52+00:00</CreatedAt>

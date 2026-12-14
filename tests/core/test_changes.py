@@ -9,7 +9,7 @@ from datetime import date
 import pytest
 from _support import history_row, raw_answer
 
-from qperator.engine.changes import (
+from sub_qperator.engine.changes import (
     SYSTEM,
     _Found,
     build_request,
@@ -21,9 +21,9 @@ from qperator.engine.changes import (
     question,
     shape_changes,
 )
-from qperator.engine.client import RawAnswer
-from qperator.engine.schema import documented_subset_problems
-from qperator.types import Change, Desk, Profile
+from sub_qperator.engine.client import RawAnswer
+from sub_qperator.engine.schema import documented_subset_problems
+from sub_qperator.types import Change, Desk, Profile
 
 
 class FakeClient:

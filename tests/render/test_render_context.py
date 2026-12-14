@@ -7,7 +7,7 @@ from datetime import UTC, date, datetime, timedelta
 import pytest
 from pydantic import ValidationError
 
-from qperator.render import build_context
+from sub_qperator.render import build_context
 
 
 def test_typed_values_canonical_strings_and_roles(context):

@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Any
 
 from bench.notices import CARRIERS, DISCLAIMERS, END, PEOPLE, START, customer_sender, read_csv, site_sender, slug
-from qperator.engine.client import SubQClient, load_env
+from sub_qperator.engine.client import SubQClient, load_env
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "data" / "desk-v2n"

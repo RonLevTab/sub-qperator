@@ -12,7 +12,7 @@ ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never UV_PROJECT
 WORKDIR /app
 COPY pyproject.toml uv.lock README.md ./
 RUN uv sync --frozen --no-dev --extra postgres --no-install-project
-COPY qperator ./qperator
+COPY sub_qperator ./sub_qperator
 COPY bench ./bench
 COPY profiles ./profiles
 COPY templates ./templates
@@ -22,11 +22,11 @@ RUN uv sync --frozen --no-dev --extra postgres
 COPY --from=web /web/dist ./web/dist
 
 ENV PATH="/opt/venv/bin:$PATH" PYTHONUNBUFFERED=1 \
-    QPERATOR_DATA=/data QPERATOR_WEB=/app/web/dist
+    SUB_QPERATOR_DATA=/data SUB_QPERATOR_WEB=/app/web/dist
 RUN useradd --create-home --uid 10001 desk && mkdir -p /data && chown desk /data
 USER desk
 VOLUME /data
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4)"
-CMD ["qperator", "serve", "--host", "0.0.0.0", "--port", "8000", "--data", "/data"]
+CMD ["sub-qperator", "serve", "--host", "0.0.0.0", "--port", "8000", "--data", "/data"]

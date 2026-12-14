@@ -9,9 +9,9 @@ from pathlib import Path
 from appkit import PASTED, PLAN, FakeClient, loads, text_of, use
 from fastapi.testclient import TestClient
 
-from qperator.app.container import Services
-from qperator.app.repositories.db import SCHEMA, SCHEMA_VERSION, Database
-from qperator.types import Profile
+from sub_qperator.app.container import Services
+from sub_qperator.app.repositories.db import SCHEMA, SCHEMA_VERSION, Database
+from sub_qperator.types import Profile
 
 
 def read_plan(api: TestClient, services: Services, fake: FakeClient, profile: Profile, n: int) -> list[dict]:

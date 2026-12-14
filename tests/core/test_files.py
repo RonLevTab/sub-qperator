@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from qperator.files import safe_name, write_atomic
+from sub_qperator.files import safe_name, write_atomic
 
 
 @pytest.mark.parametrize(

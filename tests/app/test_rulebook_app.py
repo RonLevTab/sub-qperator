@@ -15,17 +15,17 @@ from appkit import FakeClient, eml, text_of
 from fastapi.testclient import TestClient
 from test_reading_methods import all_text, paste_and_read, use
 
-from qperator.app.container import Services
-from qperator.app.main import create_app
-from qperator.app.repositories.db import SCHEMA, SCHEMA_VERSION, Database
-from qperator.app.repositories.rules import SqliteRules
-from qperator.app.services import rulebook as rulebook_service
-from qperator.app.services.rulebook import changes, signature
-from qperator.app.shared.errors import Held
-from qperator.app.worker import Worker
-from qperator.engine.rulebook import heading
-from qperator.engine.triage import Triage
-from qperator.types import Flag, Mail, Rule, Rulebook, Usage
+from sub_qperator.app.container import Services
+from sub_qperator.app.main import create_app
+from sub_qperator.app.repositories.db import SCHEMA, SCHEMA_VERSION, Database
+from sub_qperator.app.repositories.rules import SqliteRules
+from sub_qperator.app.services import rulebook as rulebook_service
+from sub_qperator.app.services.rulebook import changes, signature
+from sub_qperator.app.shared.errors import Held
+from sub_qperator.app.worker import Worker
+from sub_qperator.engine.rulebook import heading
+from sub_qperator.engine.triage import Triage
+from sub_qperator.types import Flag, Mail, Rule, Rulebook, Usage
 
 T0 = datetime(2026, 12, 1, 12, 0, tzinfo=UTC)
 SENDER = "Site <a@genk.example>"

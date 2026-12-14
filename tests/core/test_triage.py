@@ -5,9 +5,9 @@ from datetime import UTC, datetime
 import httpx
 import pytest
 
-from qperator.engine import triage as triage_module
-from qperator.engine.triage import SnapClassifier
-from qperator.types import Mail
+from sub_qperator.engine import triage as triage_module
+from sub_qperator.engine.triage import SnapClassifier
+from sub_qperator.types import Mail
 
 MAIL = Mail(id="m1", sender="a@b.c", subject="Transport", received_at=datetime(2026, 12, 1, tzinfo=UTC),
             body="Please load 24 t at Genk.")

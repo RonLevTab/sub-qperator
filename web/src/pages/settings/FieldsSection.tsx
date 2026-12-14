@@ -44,7 +44,7 @@ const saveProfile = async (profile: Parameters<typeof api.saveProfile>[0]) => {
 
 export function FieldsSection() {
   const draft = useDraft(api.profile, saveProfile);
-  const cols = useColumns("qperator-field-columns", COLUMNS);
+  const cols = useColumns("sub-qperator-field-columns", COLUMNS);
   const profile = draft.draft;
   if (!profile) return <SectionLoading error={draft.loadError} />;
 

@@ -13,8 +13,8 @@ from typing import Any
 import pytest
 
 from bench import linked
-from qperator.engine.rulebook import parts
-from qperator.profile import load_profile
+from sub_qperator.engine.rulebook import parts
+from sub_qperator.profile import load_profile
 
 ROOT = Path(__file__).resolve().parents[2]
 V2R, V2X = ROOT / "data" / "desk-v2r", ROOT / "data" / "desk-v2x"

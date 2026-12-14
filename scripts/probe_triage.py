@@ -12,9 +12,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from qperator.engine.client import load_env
-from qperator.engine.triage import SnapClassifier
-from qperator.types import Attachment, Mail
+from sub_qperator.engine.client import load_env
+from sub_qperator.engine.triage import SnapClassifier
+from sub_qperator.types import Attachment, Mail
 
 MAILS = [
     ("order", "Transport order 4500123", "Please book a truck from our plant in Geel to Novara, loading Monday 08:00, 24 t PVC on 26 pallets. PO 4500123.", []),

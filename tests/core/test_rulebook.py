@@ -10,9 +10,9 @@ from typing import Any
 import pytest
 from _support import raw_answer
 
-from qperator.engine import rulebook
-from qperator.engine.client import RawAnswer
-from qperator.engine.rulebook import (
+from sub_qperator.engine import rulebook
+from sub_qperator.engine.client import RawAnswer
+from sub_qperator.engine.rulebook import (
     _Rule,
     build_chunked,
     check,
@@ -25,7 +25,7 @@ from qperator.engine.rulebook import (
     shape,
     whole_request,
 )
-from qperator.types import Desk, Flag, Rule
+from sub_qperator.types import Desk, Flag, Rule
 
 MAILS = [
     {"id": "n1", "date": "2026-10-02T08:00", "from": "Site <a@genk.example>", "subject": "Mega only",

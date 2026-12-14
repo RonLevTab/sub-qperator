@@ -9,11 +9,11 @@ from pathlib import Path
 from appkit import PASTED, text_of
 from test_reading_methods import all_text, paste_and_read, use
 
-from qperator.app.container import Services
-from qperator.app.models import StoredMail
-from qperator.app.repositories.mails import as_entry
-from qperator.app.services import reading as reading_module
-from qperator.types import Attachment, Mail
+from sub_qperator.app.container import Services
+from sub_qperator.app.models import StoredMail
+from sub_qperator.app.repositories.mails import as_entry
+from sub_qperator.app.services import reading as reading_module
+from sub_qperator.types import Attachment, Mail
 
 HEADING = "## The desk's mailbox:"
 NOTICE = "From 1 December the Genk plant loads on mega trailers only."

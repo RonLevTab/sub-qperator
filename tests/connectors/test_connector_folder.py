@@ -8,10 +8,10 @@ from pathlib import Path
 import pytest
 from connector_samples import SUBJECT, canonical_raw
 
-from qperator.connectors import Incoming, MailSource, build_source
-from qperator.connectors.folder import FolderSource
-from qperator.mail import parse_mime
-from qperator.types import ConnectorDef
+from sub_qperator.connectors import Incoming, MailSource, build_source
+from sub_qperator.connectors.folder import FolderSource
+from sub_qperator.mail import parse_mime
+from sub_qperator.types import ConnectorDef
 
 
 def source(path: Path, **settings: object) -> FolderSource:

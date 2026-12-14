@@ -9,7 +9,7 @@ services:
       - path: .env
         required: false
     environment:
-      QPERATOR_DEMO: ${QPERATOR_DEMO:-1}
+      SUB_QPERATOR_DEMO: ${SUB_QPERATOR_DEMO:-1}
     volumes:
       - desk:/data
       - ./inbox:/data/inbox

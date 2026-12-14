@@ -8,9 +8,9 @@ from datetime import date
 import pytest
 from _support import history_row, raw_answer
 
-from qperator.engine.changes import _found_in_rows, build_request, find_changes, question, rows_schema
-from qperator.engine.client import RawAnswer
-from qperator.types import Desk, Profile
+from sub_qperator.engine.changes import _found_in_rows, build_request, find_changes, question, rows_schema
+from sub_qperator.engine.client import RawAnswer
+from sub_qperator.types import Desk, Profile
 
 
 class FakeClient:

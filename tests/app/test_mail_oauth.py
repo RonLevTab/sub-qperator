@@ -19,16 +19,16 @@ from appkit import FakeClassifier, FakeClient
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from qperator.app.container import Services
-from qperator.app.main import create_app
-from qperator.app.services.mail_oauth import STATE_TTL_S, SecretStore
-from qperator.types import ConnectorDef
+from sub_qperator.app.container import Services
+from sub_qperator.app.main import create_app
+from sub_qperator.app.services.mail_oauth import STATE_TTL_S, SecretStore
+from sub_qperator.types import ConnectorDef
 
 REFRESH = "rt-very-secret-refresh"
 CLIENT_SECRET = "cs-very-secret-client"
-ENV = ("QPERATOR_MS_CLIENT_ID", "QPERATOR_MS_CLIENT_SECRET", "QPERATOR_MS_TENANT", "QPERATOR_GOOGLE_CLIENT_ID",
-       "QPERATOR_GOOGLE_CLIENT_SECRET", "QPERATOR_OUTLOOK_REFRESH_TOKEN", "QPERATOR_GMAIL_REFRESH_TOKEN",
-       "QPERATOR_PUBLIC_URL", "QPERATOR_STORE_TEST")
+ENV = ("SUB_QPERATOR_MS_CLIENT_ID", "SUB_QPERATOR_MS_CLIENT_SECRET", "SUB_QPERATOR_MS_TENANT", "SUB_QPERATOR_GOOGLE_CLIENT_ID",
+       "SUB_QPERATOR_GOOGLE_CLIENT_SECRET", "SUB_QPERATOR_OUTLOOK_REFRESH_TOKEN", "SUB_QPERATOR_GMAIL_REFRESH_TOKEN",
+       "SUB_QPERATOR_PUBLIC_URL", "SUB_QPERATOR_STORE_TEST")
 
 
 @pytest.fixture(autouse=True)
@@ -109,7 +109,7 @@ def signed_in(data: Path) -> list[dict[str, Any]]:
 def nothing_written(data: Path) -> None:
     assert signed_in(data) == []
     assert not (data / "secrets.env").exists()
-    assert "QPERATOR_OUTLOOK_REFRESH_TOKEN" not in os.environ and "QPERATOR_GMAIL_REFRESH_TOKEN" not in os.environ
+    assert "SUB_QPERATOR_OUTLOOK_REFRESH_TOKEN" not in os.environ and "SUB_QPERATOR_GMAIL_REFRESH_TOKEN" not in os.environ
 
 
 def no_leak(seen: list[str]) -> None:
@@ -120,10 +120,10 @@ def test_accounts_follow_the_client_id_and_the_connection(api: TestClient, servi
                                                           monkeypatch: pytest.MonkeyPatch):
     listed = {a["provider"]: a for a in api.get("/api/oauth").json()}
     assert listed["microsoft"]["configured"] is False and listed["google"]["configured"] is False
-    assert listed["microsoft"]["client_id_env"] == "QPERATOR_MS_CLIENT_ID"
-    assert listed["google"]["client_id_env"] == "QPERATOR_GOOGLE_CLIENT_ID"
+    assert listed["microsoft"]["client_id_env"] == "SUB_QPERATOR_MS_CLIENT_ID"
+    assert listed["google"]["client_id_env"] == "SUB_QPERATOR_GOOGLE_CLIENT_ID"
 
-    monkeypatch.setenv("QPERATOR_MS_CLIENT_ID", "ms-app")
+    monkeypatch.setenv("SUB_QPERATOR_MS_CLIENT_ID", "ms-app")
     listed = {a["provider"]: a for a in api.get("/api/oauth").json()}
     assert listed["microsoft"]["configured"] is True and listed["google"]["configured"] is False
     assert listed["microsoft"]["connected"] is False and listed["microsoft"]["address"] is None
@@ -136,13 +136,13 @@ def test_accounts_follow_the_client_id_and_the_connection(api: TestClient, servi
 
 def test_start_needs_a_client_id(api: TestClient, services: Services):
     r = api.get("/api/oauth/google/start")
-    assert r.status_code == 422 and "QPERATOR_GOOGLE_CLIENT_ID" in r.text
+    assert r.status_code == 422 and "SUB_QPERATOR_GOOGLE_CLIENT_ID" in r.text
     assert api.get("/api/oauth/yahoo/start").status_code == 422
 
 
 def test_start_url_carries_pkce_state_scope_and_redirect(api: TestClient, services: Services, token: TokenEndpoint,
                                                          seen: list[str], monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setenv("QPERATOR_MS_CLIENT_ID", "ms-app")
+    monkeypatch.setenv("SUB_QPERATOR_MS_CLIENT_ID", "ms-app")
     q = begin(api, seen)
     assert q["url"].startswith("https://login.microsoftonline.com/common/oauth2/v2.0/authorize?")
     assert q["client_id"] == "ms-app" and q["response_type"] == "code" and q["code_challenge_method"] == "S256"
@@ -159,7 +159,7 @@ def test_start_url_carries_pkce_state_scope_and_redirect(api: TestClient, servic
 
 def test_google_asks_for_offline_access_and_consent(api: TestClient, services: Services, seen: list[str],
                                                      monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setenv("QPERATOR_GOOGLE_CLIENT_ID", "g-app")
+    monkeypatch.setenv("SUB_QPERATOR_GOOGLE_CLIENT_ID", "g-app")
     q = begin(api, seen, "google")
     assert q["url"].startswith("https://accounts.google.com/o/oauth2/v2/auth?")
     assert q["access_type"] == "offline" and q["prompt"] == "consent"
@@ -168,9 +168,9 @@ def test_google_asks_for_offline_access_and_consent(api: TestClient, services: S
 
 def test_public_url_and_tenant_change_the_urls(api: TestClient, services: Services, token: TokenEndpoint,
                                                seen: list[str], monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setenv("QPERATOR_MS_CLIENT_ID", "ms-app")
-    monkeypatch.setenv("QPERATOR_MS_TENANT", "contoso.example")
-    monkeypatch.setenv("QPERATOR_PUBLIC_URL", "https://desk.example/")
+    monkeypatch.setenv("SUB_QPERATOR_MS_CLIENT_ID", "ms-app")
+    monkeypatch.setenv("SUB_QPERATOR_MS_TENANT", "contoso.example")
+    monkeypatch.setenv("SUB_QPERATOR_PUBLIC_URL", "https://desk.example/")
     q = begin(api, seen)
     assert q["url"].startswith("https://login.microsoftonline.com/contoso.example/oauth2/v2.0/authorize?")
     assert q["redirect_uri"] == "https://desk.example/api/oauth/microsoft/callback"
@@ -180,7 +180,7 @@ def test_public_url_and_tenant_change_the_urls(api: TestClient, services: Servic
 
 def test_callback_writes_the_connector_and_the_secret(api: TestClient, services: Services, token: TokenEndpoint,
                                                       data_dir: Path, seen: list[str], monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setenv("QPERATOR_MS_CLIENT_ID", "ms-app")
+    monkeypatch.setenv("SUB_QPERATOR_MS_CLIENT_ID", "ms-app")
     q = begin(api, seen)
     location = callback(api, seen, "microsoft", code="the-code", state=q["state"])
     assert location == "/settings/connectors?connected=desk@acme.example"
@@ -193,9 +193,9 @@ def test_callback_writes_the_connector_and_the_secret(api: TestClient, services:
         "host": "outlook.office365.com", "username": "desk@acme.example", "oauth_provider": "microsoft",
         "oauth_token_url": "https://login.microsoftonline.com/common/oauth2/v2.0/token", "oauth_client_id": "ms-app",
         "oauth_scope": "https://outlook.office.com/IMAP.AccessAsUser.All offline_access"}
-    assert conn["secret_env"] == {"oauth_refresh_token": "QPERATOR_OUTLOOK_REFRESH_TOKEN"}
-    assert f"QPERATOR_OUTLOOK_REFRESH_TOKEN={REFRESH}" in (data_dir / "secrets.env").read_text(encoding="utf-8")
-    assert os.environ["QPERATOR_OUTLOOK_REFRESH_TOKEN"] == REFRESH
+    assert conn["secret_env"] == {"oauth_refresh_token": "SUB_QPERATOR_OUTLOOK_REFRESH_TOKEN"}
+    assert f"SUB_QPERATOR_OUTLOOK_REFRESH_TOKEN={REFRESH}" in (data_dir / "secrets.env").read_text(encoding="utf-8")
+    assert os.environ["SUB_QPERATOR_OUTLOOK_REFRESH_TOKEN"] == REFRESH
 
     shown = next(c for c in api.get("/api/connectors").json() if c["name"] == "outlook")
     assert shown["secrets_set"] == {"oauth_refresh_token": True}
@@ -221,8 +221,8 @@ def test_callback_writes_the_connector_and_the_secret(api: TestClient, services:
 
 def test_google_sends_the_client_secret_when_set(api: TestClient, services: Services, token: TokenEndpoint,
                                                  data_dir: Path, seen: list[str], monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setenv("QPERATOR_GOOGLE_CLIENT_ID", "g-app")
-    monkeypatch.setenv("QPERATOR_GOOGLE_CLIENT_SECRET", CLIENT_SECRET)
+    monkeypatch.setenv("SUB_QPERATOR_GOOGLE_CLIENT_ID", "g-app")
+    monkeypatch.setenv("SUB_QPERATOR_GOOGLE_CLIENT_SECRET", CLIENT_SECRET)
     token.reply["id_token"] = id_token({"email": "orders@gmail.example"})
     q = begin(api, seen, "google")
     assert "client_secret" not in q
@@ -232,8 +232,8 @@ def test_google_sends_the_client_secret_when_set(api: TestClient, services: Serv
     [conn] = signed_in(data_dir)
     assert conn["name"] == "gmail" and conn["settings"]["host"] == "imap.gmail.com"
     assert "oauth_scope" not in conn["settings"]
-    assert conn["secret_env"] == {"oauth_refresh_token": "QPERATOR_GMAIL_REFRESH_TOKEN",
-                                  "oauth_client_secret": "QPERATOR_GOOGLE_CLIENT_SECRET"}
+    assert conn["secret_env"] == {"oauth_refresh_token": "SUB_QPERATOR_GMAIL_REFRESH_TOKEN",
+                                  "oauth_client_secret": "SUB_QPERATOR_GOOGLE_CLIENT_SECRET"}
     assert CLIENT_SECRET not in (data_dir / "connectors.yaml").read_text(encoding="utf-8")
     seen.append(api.get("/api/connectors").text)
     seen.append(api.get("/api/oauth").text)
@@ -242,18 +242,18 @@ def test_google_sends_the_client_secret_when_set(api: TestClient, services: Serv
 
 def test_a_state_is_used_once(api: TestClient, services: Services, token: TokenEndpoint, data_dir: Path,
                               seen: list[str], monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setenv("QPERATOR_MS_CLIENT_ID", "ms-app")
+    monkeypatch.setenv("SUB_QPERATOR_MS_CLIENT_ID", "ms-app")
     q = begin(api, seen)
     callback(api, seen, "microsoft", code="c", state=q["state"])
     api.post("/api/oauth/microsoft/disconnect")
     assert "oauth_error=" in callback(api, seen, "microsoft", code="c", state=q["state"])
     assert len(token.forms) == 1
-    assert signed_in(data_dir) == [] and "QPERATOR_OUTLOOK_REFRESH_TOKEN" not in os.environ
+    assert signed_in(data_dir) == [] and "SUB_QPERATOR_OUTLOOK_REFRESH_TOKEN" not in os.environ
 
 
 def test_an_expired_state_is_refused(api: TestClient, services: Services, token: TokenEndpoint, data_dir: Path,
                                      seen: list[str], monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setenv("QPERATOR_MS_CLIENT_ID", "ms-app")
+    monkeypatch.setenv("SUB_QPERATOR_MS_CLIENT_ID", "ms-app")
     now = [1_000_000.0]
     services.mail_oauth.clock = lambda: now[0]
     q = begin(api, seen)
@@ -265,8 +265,8 @@ def test_an_expired_state_is_refused(api: TestClient, services: Services, token:
 
 def test_a_state_from_the_other_provider_is_refused(api: TestClient, services: Services, token: TokenEndpoint,
                                                     data_dir: Path, seen: list[str], monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setenv("QPERATOR_MS_CLIENT_ID", "ms-app")
-    monkeypatch.setenv("QPERATOR_GOOGLE_CLIENT_ID", "g-app")
+    monkeypatch.setenv("SUB_QPERATOR_MS_CLIENT_ID", "ms-app")
+    monkeypatch.setenv("SUB_QPERATOR_GOOGLE_CLIENT_ID", "g-app")
     q = begin(api, seen, "google")
     assert "oauth_error=" in callback(api, seen, "microsoft", code="c", state=q["state"])
     assert token.forms == []
@@ -275,7 +275,7 @@ def test_a_state_from_the_other_provider_is_refused(api: TestClient, services: S
 
 def test_an_error_from_the_provider_is_shown(api: TestClient, services: Services, token: TokenEndpoint,
                                              data_dir: Path, seen: list[str], monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setenv("QPERATOR_MS_CLIENT_ID", "ms-app")
+    monkeypatch.setenv("SUB_QPERATOR_MS_CLIENT_ID", "ms-app")
     q = begin(api, seen)
     location = callback(api, seen, "microsoft", error="access_denied", error_description="The%20user%20said%20no",
                         state=q["state"])
@@ -291,8 +291,8 @@ def test_an_error_from_the_provider_is_shown(api: TestClient, services: Services
 def test_a_token_without_refresh_or_address_writes_nothing(api: TestClient, services: Services, token: TokenEndpoint,
                                                            data_dir: Path, seen: list[str], missing: str,
                                                            monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setenv("QPERATOR_MS_CLIENT_ID", "ms-app")
-    monkeypatch.setenv("QPERATOR_MS_CLIENT_SECRET", CLIENT_SECRET)
+    monkeypatch.setenv("SUB_QPERATOR_MS_CLIENT_ID", "ms-app")
+    monkeypatch.setenv("SUB_QPERATOR_MS_CLIENT_SECRET", CLIENT_SECRET)
     del token.reply[missing]
     location = callback(api, seen, "microsoft", code="c", state=begin(api, seen)["state"])
     assert "oauth_error=" in location and "connected=" not in location
@@ -302,7 +302,7 @@ def test_a_token_without_refresh_or_address_writes_nothing(api: TestClient, serv
 
 def test_an_id_token_without_an_address_writes_nothing(api: TestClient, services: Services, token: TokenEndpoint,
                                                        data_dir: Path, seen: list[str], monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setenv("QPERATOR_MS_CLIENT_ID", "ms-app")
+    monkeypatch.setenv("SUB_QPERATOR_MS_CLIENT_ID", "ms-app")
     token.reply["id_token"] = id_token({"sub": "123", "name": "Desk"})
     assert "oauth_error=" in callback(api, seen, "microsoft", code="c", state=begin(api, seen)["state"])
     nothing_written(data_dir)
@@ -310,7 +310,7 @@ def test_an_id_token_without_an_address_writes_nothing(api: TestClient, services
 
 def test_disconnect_removes_the_connector_and_the_secret(api: TestClient, services: Services, data_dir: Path,
                                                          seen: list[str], monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setenv("QPERATOR_MS_CLIENT_ID", "ms-app")
+    monkeypatch.setenv("SUB_QPERATOR_MS_CLIENT_ID", "ms-app")
     callback(api, seen, "microsoft", code="c", state=begin(api, seen)["state"])
     r = api.post("/api/oauth/microsoft/disconnect")
     assert r.status_code == 200
@@ -318,13 +318,13 @@ def test_disconnect_removes_the_connector_and_the_secret(api: TestClient, servic
     assert ms["connected"] is False and ms["address"] is None
     before = connectors(data_dir)
     assert signed_in(data_dir) == [] and before and all(c["name"] != "outlook" for c in before)
-    assert "QPERATOR_OUTLOOK_REFRESH_TOKEN" not in (data_dir / "secrets.env").read_text(encoding="utf-8")
-    assert "QPERATOR_OUTLOOK_REFRESH_TOKEN" not in os.environ
+    assert "SUB_QPERATOR_OUTLOOK_REFRESH_TOKEN" not in (data_dir / "secrets.env").read_text(encoding="utf-8")
+    assert "SUB_QPERATOR_OUTLOOK_REFRESH_TOKEN" not in os.environ
 
 
 def test_a_users_own_connector_of_the_same_name_survives(api: TestClient, services: Services, data_dir: Path,
                                                          seen: list[str], monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setenv("QPERATOR_MS_CLIENT_ID", "ms-app")
+    monkeypatch.setenv("SUB_QPERATOR_MS_CLIENT_ID", "ms-app")
     own = ConnectorDef(kind="imap", name="outlook", settings={"host": "imap.own.example", "username": "me@own.example"},
                        secret_env={"password": "OWN_PASSWORD"})
     services.mail_oauth.files.save_connectors([own])
@@ -344,29 +344,29 @@ def test_a_users_own_connector_of_the_same_name_survives(api: TestClient, servic
 
 def test_secret_store_load_keeps_what_the_environment_has(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     store = SecretStore(tmp_path / "secrets.env")
-    store.put("QPERATOR_STORE_TEST", "from-file")
-    monkeypatch.setenv("QPERATOR_STORE_TEST", "from-env")
+    store.put("SUB_QPERATOR_STORE_TEST", "from-file")
+    monkeypatch.setenv("SUB_QPERATOR_STORE_TEST", "from-env")
     store.load()
-    assert os.environ["QPERATOR_STORE_TEST"] == "from-env"
-    monkeypatch.delenv("QPERATOR_STORE_TEST")
+    assert os.environ["SUB_QPERATOR_STORE_TEST"] == "from-env"
+    monkeypatch.delenv("SUB_QPERATOR_STORE_TEST")
     store.load()
-    assert os.environ["QPERATOR_STORE_TEST"] == "from-file"
-    store.drop("QPERATOR_STORE_TEST")
-    assert store.read() == {} and "QPERATOR_STORE_TEST" not in os.environ
+    assert os.environ["SUB_QPERATOR_STORE_TEST"] == "from-file"
+    store.drop("SUB_QPERATOR_STORE_TEST")
+    assert store.read() == {} and "SUB_QPERATOR_STORE_TEST" not in os.environ
 
 
 @pytest.mark.skipif(sys.platform == "win32", reason="Windows has no owner-only file mode")
 def test_secret_store_file_is_owner_only(tmp_path: Path):
     store = SecretStore(tmp_path / "secrets.env")
-    store.put("QPERATOR_STORE_TEST", "v")
+    store.put("SUB_QPERATOR_STORE_TEST", "v")
     assert (store.path.stat().st_mode & 0o777) == 0o600
 
 
 @pytest.fixture
 def started_app(data_dir: Path) -> Iterator[FastAPI]:
-    (data_dir / "secrets.env").write_text(f"QPERATOR_GMAIL_REFRESH_TOKEN={REFRESH}\n", encoding="utf-8")
+    (data_dir / "secrets.env").write_text(f"SUB_QPERATOR_GMAIL_REFRESH_TOKEN={REFRESH}\n", encoding="utf-8")
     yield create_app(data_dir, client=FakeClient(content="{}"), start_threads=False, classifier=FakeClassifier())
 
 
 def test_the_app_loads_secrets_at_start(started_app: FastAPI):
-    assert os.environ["QPERATOR_GMAIL_REFRESH_TOKEN"] == REFRESH
+    assert os.environ["SUB_QPERATOR_GMAIL_REFRESH_TOKEN"] == REFRESH

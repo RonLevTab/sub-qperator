@@ -11,12 +11,12 @@ import yaml
 from appkit import PASTED, TABLES, FakeClassifier, FakeClient, answer, eml, export_problems
 from fastapi.testclient import TestClient
 
-from qperator.app.main import build_services, create_app
-from qperator.app.replay import import_replays
-from qperator.app.services.export import export_static
-from qperator.app.services.seed import DEMO_MAILS, demo_mails, demo_notices
-from qperator.app.shared.config import ROOT, Config
-from qperator.types import Profile, Rule, Rulebook
+from sub_qperator.app.main import build_services, create_app
+from sub_qperator.app.replay import import_replays
+from sub_qperator.app.services.export import export_static
+from sub_qperator.app.services.seed import DEMO_MAILS, demo_mails, demo_notices
+from sub_qperator.app.shared.config import ROOT, Config
+from sub_qperator.types import Profile, Rule, Rulebook
 
 
 def test_a_demo_start_copies_the_desk_and_queues_its_mails_once(tmp_path: Path, fake: FakeClient):
@@ -39,7 +39,7 @@ def test_a_demo_start_copies_the_desk_and_queues_its_mails_once(tmp_path: Path, 
 
 def test_the_demo_desk_is_desk_v2r_unless_the_environment_names_another(tmp_path: Path, monkeypatch):
     assert Config.from_env(tmp_path).demo_folder == ROOT / "data" / "desk-v2r"
-    monkeypatch.setenv("QPERATOR_DEMO_DESK", "desk-v1")
+    monkeypatch.setenv("SUB_QPERATOR_DEMO_DESK", "desk-v1")
     assert Config.from_env(tmp_path).demo_folder == ROOT / "data" / "desk-v1"
 
 
@@ -89,12 +89,12 @@ def test_the_static_demo_of_desk_v2_reads_from_recordings_with_no_key(tmp_path: 
 def test_the_built_frontend_is_served_with_its_client_routes(data_dir: Path, tmp_path: Path, monkeypatch):
     web = tmp_path / "dist"
     (web / "assets").mkdir(parents=True)
-    (web / "index.html").write_text("<!doctype html><title>Qperator</title>", encoding="utf-8")
+    (web / "index.html").write_text("<!doctype html><title>SUB-Qperator</title>", encoding="utf-8")
     (web / "assets" / "app.js").write_text("console.log(1)", encoding="utf-8")
-    monkeypatch.setenv("QPERATOR_WEB", str(web))
+    monkeypatch.setenv("SUB_QPERATOR_WEB", str(web))
     with TestClient(create_app(data_dir, client=FakeClient(), start_threads=False)) as api:
-        assert "Qperator" in api.get("/").text
-        assert "Qperator" in api.get("/orders/3").text
+        assert "SUB-Qperator" in api.get("/").text
+        assert "SUB-Qperator" in api.get("/orders/3").text
         assert api.get("/assets/app.js").text == "console.log(1)"
         missing = api.get("/api/nothing")
         assert missing.status_code == 404 and missing.json()["message"] == "No API route /api/nothing."
@@ -108,7 +108,7 @@ def test_the_background_worker_reads_a_pasted_mail(data_dir: Path, fake: FakeCli
         while api.get(f"/api/orders/{order_id}").json()["status"] != "review" and time.monotonic() < deadline:
             time.sleep(0.05)
         assert api.get(f"/api/orders/{order_id}").json()["status"] == "review"
-    from qperator.engine.rulebook import SYSTEM as NOTICES  # the desk's first notices may build beside it
+    from sub_qperator.engine.rulebook import SYSTEM as NOTICES  # the desk's first notices may build beside it
     assert len([c for c in fake.calls if c.messages[0]["content"] != NOTICES]) == 2  # keyed_rules: two calls
 
 

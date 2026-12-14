@@ -13,9 +13,9 @@ import pytest
 from bench import changes
 from bench.changes import chunks, findings, group_of, score
 from bench.run import RETRIEVAL_TOKENS
-from qperator.engine.changes import build_request
-from qperator.profile import load_profile
-from qperator.types import Change, ChangeReport, Desk, Profile
+from sub_qperator.engine.changes import build_request
+from sub_qperator.profile import load_profile
+from sub_qperator.types import Change, ChangeReport, Desk, Profile
 
 ROOT = Path(__file__).resolve().parents[2]
 

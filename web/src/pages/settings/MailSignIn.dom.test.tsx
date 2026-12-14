@@ -10,7 +10,7 @@ import { MailSignIn } from "./MailSignIn";
 
 const account = (over: Partial<MailAccount> & Pick<MailAccount, "provider" | "label">): MailAccount => ({
   configured: true,
-  client_id_env: over.provider === "microsoft" ? "QPERATOR_MS_CLIENT_ID" : "QPERATOR_GOOGLE_CLIENT_ID",
+  client_id_env: over.provider === "microsoft" ? "SUB_QPERATOR_MS_CLIENT_ID" : "SUB_QPERATOR_GOOGLE_CLIENT_ID",
   connected: false,
   address: null,
   connector: null,
@@ -77,8 +77,8 @@ it("disables an unconfigured provider and names its client-id variable", async (
   expect(button(/Connect Outlook/)?.disabled).toBe(false);
   const hint = host.querySelector(".signin__hint")?.textContent ?? "";
   expect(hint).toContain("Gmail needs");
-  expect(hint).toContain("QPERATOR_GOOGLE_CLIENT_ID");
-  expect(hint).not.toContain("QPERATOR_MS_CLIENT_ID");
+  expect(hint).toContain("SUB_QPERATOR_GOOGLE_CLIENT_ID");
+  expect(hint).not.toContain("SUB_QPERATOR_MS_CLIENT_ID");
   act(() => root.unmount());
 });
 
