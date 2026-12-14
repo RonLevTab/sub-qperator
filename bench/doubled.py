@@ -7,6 +7,7 @@ date. The notices are the same; there is twice as much mail around them.
 
     uv run python -m bench.doubled            # writes the mail (SubQ calls), then builds data/desk-v2xx
     DOUBLED_BUILD_ONLY=1 uv run python -m bench.doubled
+    DOUBLED_BUILD_ONLY=1 DOUBLED_UPTO=130 DOUBLED_DST=desk-v2xx-130 uv run python -m bench.doubled   # the first 130 batches
 """
 
 from __future__ import annotations
@@ -33,12 +34,16 @@ def write_mail(workers: int) -> None:
     realmail.write_mail(workers)
 
 
-def build() -> None:
-    if DST.exists():
-        shutil.rmtree(DST)
-    shutil.copytree(SRC, DST, ignore=shutil.ignore_patterns("mailbox"))
+def build(dst: Path = DST, upto: int | None = None) -> None:
+    """Desk v2x plus the written batches, all of them or the first `upto` by number."""
+    if dst.exists():
+        shutil.rmtree(dst)
+    shutil.copytree(SRC, dst, ignore=shutil.ignore_patterns("mailbox"))
     old = [json.loads(line) for line in (SRC / "mailbox" / "mailbox.jsonl").read_text(encoding="utf-8").splitlines()]
-    written = [m for p in sorted(CACHE.glob("*.json")) for m in json.loads(p.read_text(encoding="utf-8"))]
+    files = sorted(CACHE.glob("*.json"))
+    if upto is not None:
+        files = [p for p in files if int(p.stem) < upto]
+    written = [m for p in files for m in json.loads(p.read_text(encoding="utf-8"))]
     rng, quotes = random.Random(SEED + 1), [dict(m) for m in written]
     for m in written:
         realmail.wrap(m, rng, quotes)
@@ -46,26 +51,27 @@ def build() -> None:
     ids = {m["id"]: f"r{i:05d}" for i, m in enumerate(box, 1) if "id" in m}
     for i, m in enumerate(box, 1):
         m["id"] = f"r{i:05d}"
-    (DST / "mailbox").mkdir(exist_ok=True)
-    (DST / "mailbox" / "mailbox.jsonl").write_text("".join(json.dumps(m, ensure_ascii=False) + "\n" for m in box),
+    (dst / "mailbox").mkdir(exist_ok=True)
+    (dst / "mailbox" / "mailbox.jsonl").write_text("".join(json.dumps(m, ensure_ascii=False) + "\n" for m in box),
                                                    encoding="utf-8")
-    latent = json.loads((DST / "latent" / "notices.json").read_text(encoding="utf-8"))
+    latent = json.loads((dst / "latent" / "notices.json").read_text(encoding="utf-8"))
     for r in latent["rules"]:
         r["mails"] = [ids[m] for m in r["mails"]]
-    (DST / "latent" / "notices.json").write_text(json.dumps(latent, ensure_ascii=False, indent=1), encoding="utf-8")
+    (dst / "latent" / "notices.json").write_text(json.dumps(latent, ensure_ascii=False, indent=1), encoding="utf-8")
     chars = sum(len(m["subject"]) + len(m["text"]) for m in box)
-    manifest = json.loads((DST / "manifest.json").read_text(encoding="utf-8"))
-    manifest.update(name=DST.name, built_from=SRC.name, doubled={"written": len(written), "seed": SEED, "chars": chars})
+    manifest = json.loads((dst / "manifest.json").read_text(encoding="utf-8"))
+    manifest.update(name=dst.name, built_from=SRC.name, doubled={"written": len(written), "batches": len(files), "seed": SEED, "chars": chars})
     manifest["counts"]["mailbox"] = len(box)
-    (DST / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"{DST.name}: {len(box)} mails ({len(written)} written), {chars:,} characters, {len(latent['rules'])} notices")
+    (dst / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{dst.name}: {len(box)} mails ({len(written)} written), {chars:,} characters, {len(latent['rules'])} notices")
 
 
 def main() -> None:
     load_env(ROOT / ".env")
     if os.environ.get("DOUBLED_BUILD_ONLY") != "1":
         write_mail(int(os.environ.get("DOUBLED_WORKERS", "6")))
-    build()
+    upto = os.environ.get("DOUBLED_UPTO")
+    build(ROOT / "data" / os.environ.get("DOUBLED_DST", DST.name), int(upto) if upto else None)
 
 
 if __name__ == "__main__":

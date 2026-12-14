@@ -352,3 +352,8 @@ before the build is asked:
   4 of that range on twice the mail (at least 14 of 27, linked at least 7 of 13). Whatever it gives is reported.
 - **Not run:** the 128k parts on v2xx (time); per-order reading on v2xx. Budget: under $3 at list price, inside the
   $15 cap.
+- **Amendment, 15 Dec, before any build is asked** (Ron: on a time limit, write some, test some): the whole read is
+  asked at three sizes as the batches arrive, each built by `DOUBLED_UPTO`: the first 130 batches (about 5,100
+  mails), the first 260 (about 6,400) and all 385 (about 7,650). Each is asked once (again once if it returns
+  nothing) and scored once. The expectation above is for the full size; the two smaller ones are reported as the
+  curve between v2x and v2xx.
