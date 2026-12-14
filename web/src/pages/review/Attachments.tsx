@@ -3,6 +3,7 @@ import { api } from "../../api/client";
 import type { MailAttachment, OrderField } from "../../api/types";
 import { Empty } from "../../components/Empty";
 import { Icon } from "../../components/Icon";
+import { attachmentOf } from "../../lib/attachments";
 import { bytes } from "../../lib/format";
 
 const PdfPages = lazy(() => import("./PdfPages"));
@@ -47,7 +48,7 @@ export function Attachments({ mailId, mailText, attachments, fields = [], lit = 
           attachment={current}
           href={href(current)}
           text={sentText(mailText, attachments, current)}
-          marks={fields.filter((f) => f.source === "mail" && f.quote && !f.quote_span)}
+          marks={fields.filter((f) => !f.quote_span && attachmentOf(f, mailText, attachments) === current.filename)}
           lit={lit}
         />
       )}

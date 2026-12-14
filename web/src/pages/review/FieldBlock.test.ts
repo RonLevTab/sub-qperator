@@ -115,3 +115,24 @@ describe("sourceLabel", () => {
     for (const label of labels) expect(label).not.toMatch(/^(Mail|History|Directory|Notice ·)/);
   });
 });
+
+describe("sourceLabel with an attachment", () => {
+  it("names the attachment a mail value was read from", () => {
+    expect(sourceLabel(field({ source: "mail" }), "loads.pdf")).toBe("Attachment · loads.pdf");
+  });
+
+  it("says This mail when there is no attachment", () => {
+    expect(sourceLabel(field({ source: "mail" }), null)).toBe("This mail");
+    expect(sourceLabel(field({ source: "mail" }), undefined)).toBe("This mail");
+    expect(sourceLabel(field({ source: "mail" }), "")).toBe("This mail");
+  });
+
+  it("leaves every other source's label as it is", () => {
+    expect(sourceLabel(field({ source: "history", past_orders: ["a"] as never }), "loads.pdf")).toBe("Past orders · 1 approved");
+    expect(sourceLabel(field({ source: "directory", table: "sites" }), "loads.pdf")).toBe("Site list");
+    expect(sourceLabel(field({ source: "notice", note: NOTE }), "loads.pdf")).toBe(
+      "Notice from an old mail · Scheldt Forwarding, 17 Nov",
+    );
+    expect(sourceLabel(field({ source: "empty" }), "loads.pdf")).toBe("Empty");
+  });
+});
