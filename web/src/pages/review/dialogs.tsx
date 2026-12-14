@@ -47,18 +47,24 @@ interface ApproveProps {
   onApprove: () => void;
 }
 
+/** A mandatory field left empty blocks the approval (the server refuses it); any other flag only asks. */
 export function ApproveDialog({ warnings, onClose, onApprove }: ApproveProps) {
+  const empty = warnings.filter((w) => w.flag.code === "required_empty").length;
   return (
     <Dialog
       open={warnings.length > 0}
-      title={`Approve with ${plural(warnings.length, "open flag")}?`}
+      title={empty ? `Fill ${plural(empty, "mandatory field")} first` : `Approve with ${plural(warnings.length, "open flag")}?`}
       onClose={onClose}
       actions={
         <>
-          <Button onClick={onClose}>Keep reviewing</Button>
-          <Button variant="primary" write onClick={onApprove}>
-            Approve anyway
+          <Button variant={empty ? "primary" : undefined} onClick={onClose}>
+            Keep reviewing
           </Button>
+          {!empty && (
+            <Button variant="primary" write onClick={onApprove}>
+              Approve anyway
+            </Button>
+          )}
         </>
       }
     >

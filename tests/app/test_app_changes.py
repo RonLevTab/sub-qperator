@@ -97,12 +97,50 @@ def test_a_replayed_run_records_no_cost(tmp_path: Path, profile: Profile, data_d
         assert api.get("/api/health").json()["budget"]["spent"] == 0
 
 
-def test_the_static_export_runs_the_question_once_and_writes_it(data_dir: Path, tmp_path: Path, profile: Profile):
+def test_the_static_export_writes_the_latest_report_and_asks_nothing(data_dir: Path, tmp_path: Path, profile: Profile):
     fake = FakeClient(content=ANSWER)
     services = build_services(Config.from_env(data_dir), fake)
     index = export_static(services, tmp_path / "demo")
     page = json.loads((tmp_path / "demo" / index["/api/changes"]).read_text(encoding="utf-8"))
     assert index["/api/changes"] == "api/changes.json"
-    assert len(page["reports"]) == len(profile.watch) and len(fake.calls) == len(profile.watch)
-    export_static(services, tmp_path / "again")
-    assert len(fake.calls) == len(profile.watch)  # a report already there is not asked again
+    assert page["reports"] == [] and page["at"] is None and fake.calls == []
+    services.changes.run()  # a report asked for on its own is what the next export writes
+    asked = len(fake.calls)
+    index = export_static(services, tmp_path / "again")
+    page = json.loads((tmp_path / "again" / index["/api/changes"]).read_text(encoding="utf-8"))
+    assert [r["field"] for r in page["reports"]] == profile.watch and page["at"] is not None
+    assert len(fake.calls) == asked
+
+
+def test_a_fresh_demo_folder_with_no_key_exports_no_changes_and_asks_nothing(data_dir: Path, tmp_path: Path,
+                                                                            monkeypatch):
+    # No key, but recorded mail readings: the replay client is there, and it holds no answer to a changes question.
+    monkeypatch.setenv("SUBQ_API_KEY", "")
+    replays = tmp_path / "replays"
+    replays.mkdir()
+    record = {"key": "k", "mail_id": "dev-001", "run_id": "r", "content": "{}", "usage": {}, "model": "subq-savant-1.4"}
+    (replays / "k.json").write_text(json.dumps(record), encoding="utf-8")
+    monkeypatch.setenv("QPERATOR_REPLAYS", str(replays))
+    services = build_services(Config.from_env(data_dir))
+    assert isinstance(services.changes.client, ReplayClient)
+
+    def no_run():
+        raise AssertionError("the export asked the desk what changed")
+
+    monkeypatch.setattr(services.changes, "run", no_run)
+    asked = []
+    monkeypatch.setattr(ReplayClient, "complete", lambda self, *a, **k: asked.append(a) or None)
+    out = tmp_path / "demo"
+    index = export_static(services, out)
+    page = json.loads((out / index["/api/changes"]).read_text(encoding="utf-8"))
+    assert page["reports"] == [] and page["at"] is None and page["running"] is False
+    assert asked == []
+    assert "No recorded reading" not in (out / index["/api/changes"]).read_text(encoding="utf-8")
+
+
+def test_the_committed_static_demo_carries_no_failed_reading():
+    demo = Path(__file__).resolve().parents[2] / "web" / "public" / "demo"
+    pages = list(demo.rglob("*.json"))
+    assert pages, f"no static demo under {demo}"
+    bad = [str(p.relative_to(demo)) for p in pages if "No recorded reading" in p.read_text(encoding="utf-8")]
+    assert bad == []

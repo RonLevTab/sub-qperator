@@ -1,4 +1,5 @@
 import { api } from "../../api/client";
+import { useHealth } from "../../app/health";
 import type { Change, ChangeReport, ChangesOut } from "../../api/types";
 import { Button } from "../../components/Button";
 import { Empty } from "../../components/Empty";
@@ -22,6 +23,7 @@ export function ChangesPage() {
 function ChangesBody() {
   const report = useResource(api.changes, []);
   const profile = useResource(profileOnce, []);
+  const live = useHealth()?.llm === "live";
   useInterval(() => void report.reload(), report.data?.running ? 5000 : null);
   const ask = async () => report.set(await api.askChanges());
   if (!report.data) return report.error ? <p className="alert">{report.error.message}</p> : <Loader text="Loading what changed" />;
@@ -38,7 +40,14 @@ function ChangesBody() {
             once. Each change names the last order before it and the first after, and code checks both.
           </p>
         </div>
-        <Button variant="secondary" icon="refresh" write disabled={running} onClick={() => void ask()}>
+        <Button
+          variant="secondary"
+          icon="refresh"
+          write
+          disabled={running || !live}
+          title={live ? undefined : "Needs your SubQ key in .env"}
+          onClick={() => void ask()}
+        >
           {running ? "Asking the desk" : "Ask the desk"}
         </Button>
       </header>
@@ -47,7 +56,11 @@ function ChangesBody() {
         reports.map((r) => <FieldChanges key={r.field} report={r} label={label(r.field)} />)
       ) : (
         <Empty title={running ? "Asking the desk." : "Not asked yet."}>
-          {running ? "Each field takes a few minutes; this page fills in when the answers are back." : "Ask the desk to read its whole history."}
+          {running
+            ? "Each field takes a few minutes; this page fills in when the answers are back."
+            : live
+              ? "Ask the desk to read its whole history."
+              : "Asking the desk needs your SubQ key: put it in .env and restart Qperator (see the README)."}
         </Empty>
       )}
     </>
