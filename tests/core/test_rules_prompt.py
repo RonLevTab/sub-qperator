@@ -17,7 +17,7 @@ RULES = [
 
 
 def test_version_and_system_name_the_rules() -> None:
-    assert PROMPT_VERSION == "10"
+    assert PROMPT_VERSION == "11"
     assert "the desk's notices" in SYSTEM and "give its id in the note" in SYSTEM
 
 

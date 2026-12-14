@@ -123,8 +123,18 @@ def test_the_quote_is_found_across_spacing_and_case(profile, rdesk) -> None:
 
 
 def test_an_unknown_mail(profile, rdesk) -> None:
-    rule = checked(profile, rdesk, a_mail="2026-01-01 | From: x | Subject: y")
+    rule = checked(profile, rdesk, a_mail="2026-01-01 | From: x | Subject: y", b_quote="words no mail holds")
     assert codes(rule) == ["unknown_mail"] and rule.mail_id == "" and not rule.verified
+
+
+def test_a_mail_is_found_by_its_words_when_its_heading_is_unknown(profile, rdesk) -> None:
+    rule = checked(profile, rdesk, a_mail="the mail of 20 November")
+    assert codes(rule) == [] and rule.mail_id == "n1" and rule.verified
+
+
+def test_a_mail_is_cited_by_its_id(profile, rdesk) -> None:
+    rule = checked(profile, rdesk, a_mail="[n1]", b_quote="reworded in English")
+    assert rule.mail_id == "n1" and codes(rule) == ["quote_not_found"] and rule.verified  # a reworded quote is a note
 
 
 @pytest.mark.parametrize("quote", ["mega trailers on every dock", ""])
@@ -255,7 +265,7 @@ def _book_json(*rules: dict[str, Any]) -> str:
 
 
 def test_shape_checks_every_rule(profile, rdesk) -> None:
-    raw = raw_answer(_book_json(wire(), wire(a_mail="nowhere")))
+    raw = raw_answer(_book_json(wire(), wire(a_mail="nowhere", b_quote="no such words")))
     book = shape(profile, rdesk, raw, whole_request(profile, rdesk), effort="low", method="whole")
     assert book.error is None and book.summary == "Two notices."
     assert [r.id for r in book.rules] == ["N1", "N2"]
