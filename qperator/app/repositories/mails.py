@@ -25,7 +25,7 @@ def as_entry(mail: Mail) -> dict[str, Any]:
     for a in mail.attachments:
         if a.text:
             text += f"\n\n=== Attachment: {a.filename} ===\n{a.text.strip()}"
-    return {"date": mail.received_at.isoformat(timespec="minutes"), "from": mail.sender, "subject": mail.subject,
+    return {"id": mail.id, "date": mail.received_at.isoformat(timespec="minutes"), "from": mail.sender, "subject": mail.subject,
             "text": text}
 
 

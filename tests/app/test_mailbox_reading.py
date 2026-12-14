@@ -45,7 +45,7 @@ def test_as_entry_gives_minute_date_and_attachment_text():
         Attachment(filename="a.txt", content_type="text/plain", size=1, sha256="h", text=" sheet "),
         Attachment(filename="logo.png", content_type="image/png", size=1, sha256="i")])
     e = as_entry(m)
-    assert e == {"date": "2026-12-01T09:05+00:00", "from": "s1@example.com", "subject": "Subject 1",
+    assert e == {"id": m.id, "date": "2026-12-01T09:05+00:00", "from": "s1@example.com", "subject": "Subject 1",
                  "text": "Hello\n\n=== Attachment: a.txt ===\nsheet"}
 
 
