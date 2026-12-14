@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { api } from "../../api/client";
 import type { ApproveResult, OrderDetail } from "../../api/types";
 import { useHealth } from "../../app/health";
 import { Empty } from "../../components/Empty";
 import { Loader } from "../../components/Loader";
 import { WAITING, isReading, waitOf } from "../../components/StatusChip";
+import { attachmentsOf } from "../../lib/attachments";
 import { STATIC } from "../../lib/env";
 import { clock, plural } from "../../lib/format";
 import { scrollMotion, useGlobalKey, useNow } from "../../lib/hooks";
@@ -35,6 +36,7 @@ export function ReviewView({ order, reload, replace }: Props) {
   const [dialog, setDialog] = useState<"rerun" | "approve" | null>(null);
   const [result, setResult] = useState<ApproveResult | null>(null);
 
+  const docs = useMemo(() => attachmentsOf(order.fields, order.mail.text, order.mail.attachments), [order]);
   const reading = isReading(order.status);
   const editable = (order.status === "review" || order.status === "held") && order.fields.length > 0;
   const unsaved = editable && form.dirty;
@@ -127,6 +129,7 @@ export function ReviewView({ order, reload, replace }: Props) {
               }}
               onHover={setHovered}
               onShow={setTab}
+              docs={docs}
             />
           ) : (
             <Empty title={order.status === "failed" ? "Savant could not read this mail." : "There is nothing to review yet."}>

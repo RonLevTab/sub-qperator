@@ -25,6 +25,8 @@ interface Props {
   onHover: (inside: boolean) => void;
   // Opens where the value came from; without a mail beside the form there is no source to show.
   onShow?: (tab: MailTab) => void;
+  // The attachment the value was read from, when it was read from one.
+  doc?: string | null;
 }
 
 export function FieldBlock(props: Props) {
@@ -61,7 +63,7 @@ export function FieldBlock(props: Props) {
         </p>
       )}
       <div className="fb__meta">
-        {onShow && <SourceChip field={field} onShow={onShow} />}
+        {onShow && <SourceChip field={field} doc={props.doc} onShow={onShow} />}
         {master && <span className="fb__master">{describe(master)}</span>}
         <FlagMarks flags={openFlags(field, value)} />
         {edited && (
@@ -98,12 +100,13 @@ export function noticeOrigin(note: string | null | undefined): string | null {
   return sender ? `${sender}, ${day}` : day;
 }
 
-/** The three sources an operator reads: this mail, the customer's past (approved) orders, a notice from an old mail. */
-export function sourceLabel(field: OrderField): string {
+/** The sources an operator reads: this mail (or its attachment), the customer's past (approved) orders, a list,
+ * a notice from an old mail. */
+export function sourceLabel(field: OrderField, doc?: string | null): string {
   const cited = field.past_orders.length;
   switch (field.source) {
     case "mail":
-      return "This mail";
+      return doc ? `Attachment · ${doc}` : "This mail";
     case "history":
       return cited ? `Past orders · ${cited} approved` : "Past orders";
     case "directory":
@@ -117,10 +120,11 @@ export function sourceLabel(field: OrderField): string {
   }
 }
 
-function SourceChip({ field, onShow }: { field: OrderField; onShow: (tab: MailTab) => void }) {
-  const label = sourceLabel(field);
+function SourceChip({ field, doc, onShow }: { field: OrderField; doc?: string | null; onShow: (tab: MailTab) => void }) {
+  const label = sourceLabel(field, doc);
   const cited = field.past_orders.length;
-  const tab: MailTab | null = field.source === "history" && cited ? "past" : field.quote_span ? "email" : null;
+  const tab: MailTab | null =
+    field.source === "history" && cited ? "past" : field.quote_span ? "email" : doc ? "attachments" : null;
   const title = field.note || undefined;
   const rule = field.source === "notice" ? ruleOf(field.note) : null;
   if (rule)  // a notice the desk holds: it opens with the mail that set it and its words

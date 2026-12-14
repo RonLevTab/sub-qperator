@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState } from "react";
 import { api } from "../../api/client";
-import type { MailAttachment } from "../../api/types";
+import type { MailAttachment, OrderField } from "../../api/types";
 import { Empty } from "../../components/Empty";
 import { Icon } from "../../components/Icon";
 import { bytes } from "../../lib/format";
@@ -14,9 +14,12 @@ interface Props {
   mailId: string;
   mailText: string;
   attachments: MailAttachment[];
+  // The order's values, to mark where a file shows them, and the one to light.
+  fields?: OrderField[];
+  lit?: string | null;
 }
 
-export function Attachments({ mailId, mailText, attachments }: Props) {
+export function Attachments({ mailId, mailText, attachments, fields = [], lit = null }: Props) {
   const [open, setOpen] = useState(() => (attachments.find((a) => isPdf(a) || isImage(a)) ?? attachments[0])?.n);
   if (!attachments.length) return <Empty title="No attachments." />;
   const current = attachments.find((a) => a.n === open);
@@ -38,13 +41,30 @@ export function Attachments({ mailId, mailText, attachments }: Props) {
           </li>
         ))}
       </ul>
-      {current && <Preview key={current.n} attachment={current} href={href(current)} text={sentText(mailText, attachments, current)} />}
+      {current && (
+        <Preview
+          key={current.n}
+          attachment={current}
+          href={href(current)}
+          text={sentText(mailText, attachments, current)}
+          marks={fields.filter((f) => f.source === "mail" && f.quote && !f.quote_span)}
+          lit={lit}
+        />
+      )}
     </div>
   );
 }
 
 /** A PDF as its pages, an image as itself, else the text Savant was sent, else the file to download. */
-function Preview({ attachment: a, href, text }: { attachment: MailAttachment; href: string; text: string | null }) {
+interface PreviewProps {
+  attachment: MailAttachment;
+  href: string;
+  text: string | null;
+  marks: OrderField[];
+  lit: string | null;
+}
+
+function Preview({ attachment: a, href, text, marks, lit }: PreviewProps) {
   const file = (
     <div className="atts__file">
       <Icon name="file" size={28} />
@@ -58,7 +78,7 @@ function Preview({ attachment: a, href, text }: { attachment: MailAttachment; hr
   if (isPdf(a))
     return (
       <Suspense fallback={null}>
-        <PdfPages href={href} filename={a.filename} fallback={file} />
+        <PdfPages href={href} filename={a.filename} fallback={file} marks={marks} lit={lit} />
       </Suspense>
     );
   if (isImage(a)) return <img className="atts__img" src={href} alt={a.filename} />;

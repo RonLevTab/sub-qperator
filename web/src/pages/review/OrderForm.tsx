@@ -17,6 +17,8 @@ interface Props {
   lit?: string | null;
   onHover?: (key: string | null) => void;
   onShow?: (tab: MailTab) => void;
+  // Which attachment each value was read from, for the values read from one.
+  docs?: Record<string, string>;
   children?: ReactNode;
 }
 
@@ -27,7 +29,7 @@ const byGroup = (fields: OrderField[]) => {
 };
 
 export function OrderForm(props: Props) {
-  const { fields, refDate, form, readOnly, shownErrors, entry, onFocus, lit, onHover, onShow, children } = props;
+  const { fields, refDate, form, readOnly, shownErrors, entry, onFocus, lit, onHover, onShow, docs, children } = props;
   return (
     <div className="oform">
       {byGroup(fields).map(([group, list]) => (
@@ -50,6 +52,7 @@ export function OrderForm(props: Props) {
                 onBlur={() => onFocus(null)}
                 onHover={(inside) => onHover?.(inside ? f.key : null)}
                 onShow={onShow}
+                doc={docs?.[f.key]}
               />
             ))}
           </div>
