@@ -14,6 +14,7 @@ const { OrdersPage } = await import("./orders/OrdersPage");
 const { NewOrderDialog } = await import("./orders/NewOrderDialog");
 const { SettingsPage } = await import("./settings/SettingsPage");
 const { ReviewPage } = await import("./review/ReviewPage");
+const { AnalyticsPage } = await import("./analytics/AnalyticsPage");
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -132,3 +133,15 @@ for (const id of ["1", "13", "14"]) {
     act(() => root.unmount());
   });
 }
+
+it("the static Analytics page shows its figures and has no key box", async () => {
+  const { host, root } = await show("/analytics", [{ path: "/analytics", element: <AnalyticsPage /> }]);
+  expect(host.querySelector(".alert")).toBeNull();
+  expect(host.querySelector(".loader")).toBeNull();
+  expect(host.querySelectorAll(".tile")).toHaveLength(6);
+  expect(host.querySelectorAll(".hbars__row").length).toBeGreaterThan(0);
+  expect(keyBoxes(host)).toEqual([]);
+  expect(requested.length).toBeGreaterThan(0);
+  expect(requested.every((u) => u.startsWith("/demo/"))).toBe(true);
+  act(() => root.unmount());
+});

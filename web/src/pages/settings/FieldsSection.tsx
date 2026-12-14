@@ -3,6 +3,7 @@ import type { FieldDef } from "../../api/types";
 import { Button } from "../../components/Button";
 import { Icon } from "../../components/Icon";
 import { forgetProfile } from "../../lib/profile";
+import { ColumnGrip, useColumns, type Column } from "./columns";
 import { FieldRow } from "./FieldRow";
 import { SaveButton, Section, SectionLoading } from "./Section";
 import { useDraft } from "./useDraft";
@@ -22,6 +23,20 @@ export function profileErrors(error: Error | null) {
   return { rows, general };
 }
 
+const COLUMNS: Column[] = [
+  { key: "order", label: "Order", width: 68 },
+  { key: "key", label: "Key", width: 180 },
+  { key: "label", label: "Label", width: 160 },
+  { key: "type", label: "Type", width: 112 },
+  { key: "group", label: "Group", width: 100 },
+  { key: "required", label: "Mandatory", width: 92 },
+  { key: "origin", label: "Comes from", width: 172 },
+  { key: "values", label: "Values or table", width: 190 },
+  { key: "hint", label: "Hint" },
+  { key: "actions", label: "Actions", width: 104 },
+];
+const FIXED = new Set(["order", "actions"]);
+
 const saveProfile = async (profile: Parameters<typeof api.saveProfile>[0]) => {
   await api.saveProfile(profile);
   forgetProfile();
@@ -29,6 +44,7 @@ const saveProfile = async (profile: Parameters<typeof api.saveProfile>[0]) => {
 
 export function FieldsSection() {
   const draft = useDraft(api.profile, saveProfile);
+  const cols = useColumns("qperator-field-columns", COLUMNS);
   const profile = draft.draft;
   if (!profile) return <SectionLoading error={draft.loadError} />;
 
@@ -72,19 +88,26 @@ export function FieldsSection() {
         </p>
       ))}
       <div className="card sect__scroll">
-        <table className="ftable">
+        <table className="ftable" style={{ minWidth: cols.minWidth }}>
+          <colgroup>
+            {COLUMNS.map((c) => (
+              <col key={c.key} style={{ width: cols.width(c) }} />
+            ))}
+          </colgroup>
           <thead>
             <tr>
-              <th aria-label="Order" />
-              <th>Key</th>
-              <th>Label</th>
-              <th>Type</th>
-              <th>Group</th>
-              <th>Mandatory</th>
-              <th>Comes from</th>
-              <th>Values or table</th>
-              <th>Hint</th>
-              <th aria-label="Actions" />
+              {COLUMNS.map((c) =>
+                FIXED.has(c.key) ? (
+                  <th key={c.key} aria-label={c.label} />
+                ) : (
+                  <th key={c.key}>
+                    {c.label}
+                    {c.width !== undefined && (
+                      <ColumnGrip label={c.label} onResize={(px) => cols.resize(c.key, px)} onReset={() => cols.reset(c.key)} />
+                    )}
+                  </th>
+                ),
+              )}
             </tr>
           </thead>
           <tbody>

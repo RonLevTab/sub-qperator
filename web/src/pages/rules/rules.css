@@ -1,61 +1,174 @@
+/* One card holding the notices, laid out as What changed and Results are. */
+.rules {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 16px;
+  min-height: 0;
+  overflow: auto;
+  padding: 20px 24px 40px;
+}
+
+.rules:has(> .loader) {
+  align-content: center;
+}
+
 .rules__head {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: var(--space-4, 16px);
+  gap: 12px 24px;
 }
+
+.rules__head h1 {
+  margin-bottom: 6px;
+}
+
 .rules__lead {
-  max-width: 70ch;
-  color: var(--text-muted);
+  max-width: 72ch;
+  color: var(--text-2);
 }
+
+.tile__value--sm {
+  font-size: 18px;
+  line-height: 32px;
+}
+
+/* Which field's notices to show */
+.rules__filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rules__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+.rules__chip:hover {
+  border-color: var(--text-3);
+  color: var(--text);
+}
+
+.rules__chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.rules__chipn {
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
 .rules__scroll {
   overflow-x: auto;
-  margin-top: var(--space-4, 16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
+
+.rules__table {
+  min-width: 1000px;
+  table-layout: fixed;
+}
+
+.rules__c-id { width: 64px; }
+.rules__c-covers { width: 160px; }
+.rules__c-field { width: 110px; }
+.rules__c-value { width: 190px; }
+.rules__c-from { width: 112px; }
+.rules__c-state { width: 120px; }
+
+.grid.rules__table td {
+  height: auto;
+  padding: 10px 12px;
+  vertical-align: top;
+  white-space: normal;
+}
+
+.grid.rules__table th {
+  padding: 0 12px;
+}
+
 .rules__id {
   font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
+  color: var(--text-2);
 }
-.rules__old {
-  text-decoration: line-through;
-  color: var(--text-muted);
+
+.rules__kind,
+.rules__until {
+  display: block;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
 }
-.rules__new {
-  font-weight: 600;
+
+.rules__codes {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  overflow-wrap: anywhere;
 }
-.rules__state {
-  display: inline-block;
+
+.rules__date {
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.rules__state--postponed,
-.rules__state--withdrawn {
-  color: var(--text-muted);
+
+.rules__old {
+  display: block;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  text-decoration: line-through;
 }
+
+.rules__new {
+  display: block;
+  font-weight: 600;
+}
+
+.status.rules__state--in_force::before {
+  background: var(--success);
+}
+
 .rules__flag,
 .rules__later {
   display: block;
-  font-size: 0.85em;
-  color: var(--text-muted);
+  margin-top: 4px;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
 }
+
 .rules__flag {
-  color: var(--warn, #b45309);
+  color: var(--flag);
 }
+
 .rules__row--off td {
   opacity: 0.6;
 }
-.grid td.rules__source {
-  min-width: 30ch;
-  max-width: 44ch;
-  white-space: normal;
+
+.rules__quote {
+  display: block;
+  line-height: 1.45;
 }
+
 .rules__from {
   display: block;
-  font-size: 0.85em;
-  color: var(--text-muted);
+  margin-top: 4px;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  overflow-wrap: anywhere;
 }
-.rules__quote {
-  font-style: italic;
-}
+
 tr:target td {
   background: var(--accent-soft, rgba(59, 130, 246, 0.12));
 }

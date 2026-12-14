@@ -437,6 +437,11 @@
   font-size: var(--fs-md);
 }
 
+/* The box shows focus on its own border; the base outline would sit inside it, 2px in. */
+.fbox__input:focus-visible {
+  outline: none;
+}
+
 .fbox__input[readonly],
 .fbox__input:disabled {
   color: var(--text-2);

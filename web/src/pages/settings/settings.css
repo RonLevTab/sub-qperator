@@ -62,15 +62,21 @@
 
 /* Fields */
 
+/* The Fields table takes the card's whole width; its columns are resized from their headers. */
+.sect:has(.ftable) {
+  max-width: none;
+}
+
 .ftable {
   width: 100%;
-  min-width: 1180px;
+  table-layout: fixed;
   font-size: var(--fs-sm);
 }
 
 .ftable th {
-  height: 32px;
-  padding: 0 6px;
+  position: relative;
+  height: 34px;
+  padding: 0 10px;
   border-bottom: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--text-2);
@@ -80,9 +86,55 @@
 }
 
 .ftable td {
-  padding: 4px 6px;
+  padding: 6px 10px;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
+}
+
+.ftable td > .btn {
+  vertical-align: top;
+}
+
+.ftable__grip {
+  position: absolute;
+  top: 0;
+  right: -5px;
+  z-index: 2;
+  width: 10px;
+  height: 100%;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.ftable__grip::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 4px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--border-strong);
+}
+
+.ftable__grip:hover::after,
+.ftable__grip:focus-visible::after {
+  background: var(--accent);
+}
+
+.ftable__grip:focus-visible {
+  outline: none;
+}
+
+/* The hint grows with its text and can be pulled taller. */
+.ftable textarea.ftable__hint {
+  display: block;
+  height: auto;
+  min-height: 28px;
+  padding: 4px 10px;
+  line-height: 1.45;
+  field-sizing: content;
+  resize: vertical;
 }
 
 .ftable .input,
@@ -91,26 +143,14 @@
   font-size: var(--fs-sm);
 }
 
-/* A select is as wide as its longest choice, so none is cut. */
-.ftable .select {
-  min-width: max-content;
-}
-
-.ftable th:nth-child(2) { width: 15%; }
-.ftable th:nth-child(3) { width: 13%; }
-.ftable th:nth-child(4) { width: 100px; }
-.ftable th:nth-child(5) { width: 90px; }
-.ftable th:nth-child(6) { width: 76px; }
-.ftable th:nth-child(7) { width: 150px; }
-.ftable th:nth-child(8) { width: 15%; }
 
 .ftable__order {
   white-space: nowrap;
 }
 
 .ftable td.ftable__center {
+  padding-top: 12px;
   text-align: center;
-  vertical-align: middle;
 }
 
 .ftable__check {

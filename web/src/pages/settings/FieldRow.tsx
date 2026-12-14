@@ -100,7 +100,10 @@ export function FieldRow({ field: f, index, count, directories, errors = {}, onC
               </select>,
             )
           : cell("values", f.type === "enum" && <ListInput values={f.values ?? []} onChange={(values) => set({ values })} />)}
-        {cell("hint", <input className="input" aria-label="Hint" value={f.hint ?? ""} onChange={(e) => set({ hint: e.target.value })} />)}
+        {cell(
+          "hint",
+          <textarea className="input ftable__hint" rows={1} aria-label="Hint" value={f.hint ?? ""} onChange={(e) => set({ hint: e.target.value })} />,
+        )}
         <td className="ftable__end">
           <Button variant="ghost" size="sm" aria-expanded={more} onClick={() => setMore(!more)}>
             Limits

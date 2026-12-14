@@ -2,7 +2,7 @@
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider, createMemoryRouter } from "react-router-dom";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Rule, RulesOut } from "../../api/types";
 import { RulesPage } from "./RulesPage";
 
@@ -141,4 +141,64 @@ it("dates a rule from its mail heading, past the mail id in front of it", async 
   expect(from).toContain("05-09-2026");
   expect(from).not.toContain("[r00649]");
   act(() => root.unmount());
+});
+
+it("shows the source as the quote first, then the sender; the covers cell as a kind line and a codes line", async () => {
+  const { host, root } = await show(book([rule({ codes: ["S001", "S002"], ends: "2026-12-31" })]));
+  const row = host.querySelector("tbody tr")!;
+  const source = row.querySelector(".rules__source")!;
+  expect([...source.children].map((c) => c.className)).toEqual(["rules__quote", "rules__from"]);
+  expect(row.querySelector(".rules__kind")?.textContent).toBe("Orders at");
+  expect(row.querySelector(".rules__codes")?.textContent).toBe("S001, S002");
+  const value = row.querySelector(".rules__old")!.parentElement!;
+  expect([...value.children].map((c) => c.className)).toEqual(["rules__old", "rules__new"]);
+  expect(row.querySelector(".rules__state")?.classList.contains("status")).toBe(true);
+  expect(row.querySelector(".rules__state")?.classList.contains("rules__state--in_force")).toBe(true);
+  expect(row.querySelector(".rules__until")?.textContent).toBe("to 31-12-2026");
+  act(() => root.unmount());
+});
+
+it("names a rule with no state in force on its chip", async () => {
+  const { host, root } = await show(book([rule({ state: undefined as unknown as Rule["state"] })]));
+  const state = host.querySelector(".rules__state");
+  expect(state?.textContent).toBe("In force");
+  expect(state?.classList.contains("rules__state--in_force")).toBe(true);
+  act(() => root.unmount());
+});
+
+describe("the filter chips", () => {
+  const rules = () => [
+    rule({ id: "R1" }),
+    rule({ id: "R2", field: "load_window" }),
+    rule({ id: "R3", field: "load_window" }),
+  ];
+  const chips = (host: HTMLElement) => [...host.querySelectorAll<HTMLButtonElement>('[role="group"][aria-label="Show notices for"] button')];
+  const ids = (host: HTMLElement) => [...host.querySelectorAll("tbody .rules__id")].map((c) => c.textContent);
+
+  it("offer All with the count, then one chip per field with its count, All pressed", async () => {
+    const { host, root } = await show(book(rules()));
+    const [all, ...rest] = chips(host);
+    expect(all.textContent).toBe("All 3");
+    expect(all.getAttribute("aria-pressed")).toBe("true");
+    expect(rest.map((c) => c.textContent)).toEqual(["Equipment type 1", "load_window 2"]);
+    expect(rest.every((c) => c.getAttribute("aria-pressed") === "false")).toBe(true);
+    expect(ids(host)).toEqual(["R1", "R2", "R3"]);
+    act(() => root.unmount());
+  });
+
+  it("show only the pressed field's notices, and All shows every one again", async () => {
+    const { host, root } = await show(book(rules()));
+    act(() => chips(host)[2].click());
+    expect(ids(host)).toEqual(["R2", "R3"]);
+    expect(chips(host)[2].getAttribute("aria-pressed")).toBe("true");
+    expect(chips(host)[0].getAttribute("aria-pressed")).toBe("false");
+    // the counts stay those of every notice
+    expect(chips(host).map((c) => c.textContent)).toEqual(["All 3", "Equipment type 1", "load_window 2"]);
+    act(() => chips(host)[1].click());
+    expect(ids(host)).toEqual(["R1"]);
+    act(() => chips(host)[0].click());
+    expect(ids(host)).toEqual(["R1", "R2", "R3"]);
+    expect(chips(host)[0].getAttribute("aria-pressed")).toBe("true");
+    act(() => root.unmount());
+  });
 });

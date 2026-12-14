@@ -5,7 +5,7 @@ import { useHealth } from "../../app/health";
 import { Icon } from "../../components/Icon";
 import { StatusChip, WAITING, isReading, waitOf } from "../../components/StatusChip";
 import { cx } from "../../lib/cx";
-import { clock, compact, received, seconds, senderName, share, usd } from "../../lib/format";
+import { clock, compact, received, senderName } from "../../lib/format";
 import { useNow } from "../../lib/hooks";
 
 export function OrdersTable({ items, fresh }: { items: OrderListItem[]; fresh: number[] }) {
@@ -31,15 +31,7 @@ export function OrdersTable({ items, fresh }: { items: OrderListItem[]; fresh: n
           <th scope="col">Customer</th>
           <th scope="col">Status</th>
           <th scope="col" className="num">Fields</th>
-          <th scope="col" className="num" title="Fields filled from the desk's habit">
-            Habit
-          </th>
           <th scope="col" className="num">Flags</th>
-          <th scope="col" className="num" title="Prompt tokens, and the share read from the cache">
-            Tokens
-          </th>
-          <th scope="col" className="num">Time</th>
-          <th scope="col" className="num">Cost</th>
         </tr>
       </thead>
       <tbody onKeyDown={step}>
@@ -94,7 +86,7 @@ function ReadingCell({ order, now, health }: Omit<RowProps, "fresh">) {
   const wait = waitOf(order.status, health?.llm);
   const tokens = health?.desk.est_tokens;
   return (
-    <td colSpan={6} className="orow__reading">
+    <td colSpan={2} className="orow__reading">
       {wait === "reading" ? `Savant is reading ${tokens ? `${compact(tokens)} tokens` : "the whole desk"}` : WAITING[wait]}
       {(wait === "reading" || wait === "queue") && <span className="num faint">{clock(now - since)}</span>}
     </td>
@@ -113,7 +105,6 @@ function Metrics({ order: o }: { order: OrderListItem }) {
           </span>
         )}
       </td>
-      <td className="num">{read && o.habit_fields}</td>
       <td className="num">
         {o.flags > 0 && (
           <span className="flagcount" title={`${o.flags} open flags`}>
@@ -122,16 +113,6 @@ function Metrics({ order: o }: { order: OrderListItem }) {
           </span>
         )}
       </td>
-      <td className="num">
-        {o.prompt_tokens != null && (
-          <>
-            {compact(o.prompt_tokens)}
-            {o.prompt_tokens > 0 && <span className="faint"> {share((o.cached_tokens ?? 0) / o.prompt_tokens)}</span>}
-          </>
-        )}
-      </td>
-      <td className="num">{o.latency_s != null && seconds(o.latency_s)}</td>
-      <td className="num">{o.cost_usd != null && usd(o.cost_usd)}</td>
     </>
   );
 }
