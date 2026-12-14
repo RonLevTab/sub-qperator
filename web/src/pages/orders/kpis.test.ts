@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { OrderListItem } from "../../api/types";
-import { figures } from "./analytics";
+import { figures } from "./kpis";
 
 let next = 1;
 const order = (over: Partial<OrderListItem> = {}): OrderListItem => ({

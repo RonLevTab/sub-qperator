@@ -12,9 +12,6 @@ export function TopBar() {
     <header className="topbar strip">
       <span className="topbar__brand">Qperator</span>
       <nav className="ctabs" aria-label="Main">
-        <TabLink to="/analytics" icon="pulse">
-          Analytics
-        </TabLink>
         <TabLink to="/" end icon="inbox" active={Boolean(reviewing)}>
           Orders
         </TabLink>

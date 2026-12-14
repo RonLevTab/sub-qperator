@@ -14,7 +14,6 @@ const { OrdersPage } = await import("./orders/OrdersPage");
 const { NewOrderDialog } = await import("./orders/NewOrderDialog");
 const { SettingsPage } = await import("./settings/SettingsPage");
 const { ReviewPage } = await import("./review/ReviewPage");
-const { AnalyticsPage } = await import("./analytics/AnalyticsPage");
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -102,6 +101,17 @@ it("the static Orders page, with its New order dialog, has no key box", async ()
     },
   ]);
   expect(host.querySelectorAll("tbody tr").length).toBeGreaterThan(0);
+  const tiles = [...host.querySelectorAll('section[aria-label="This desk at a glance"] .kpi')].map((t) =>
+    [".kpi__label", ".kpi__value", ".kpi__note"].map((c) => t.querySelector(c)?.textContent),
+  );
+  expect(tiles).toEqual([
+    ["Orders", "40", "from 13 mails"],
+    ["To review", "40", "0 approved"],
+    ["Fields filled", "91%", "52% from the desk's habit"],
+    ["Tokens per mail", "38K", "58% from the cache"],
+    ["Time per mail", "393 s", "one Savant request"],
+    ["Cost per order", "$0.003", "$0.12 in all"],
+  ]);
   expect(host.querySelector("dialog[open]")).not.toBeNull();
   expect(host.querySelector("input")).not.toBeNull();
   expect(keyBoxes(host)).toEqual([]);
@@ -133,15 +143,3 @@ for (const id of ["1", "13", "14"]) {
     act(() => root.unmount());
   });
 }
-
-it("the static Analytics page shows its figures and has no key box", async () => {
-  const { host, root } = await show("/analytics", [{ path: "/analytics", element: <AnalyticsPage /> }]);
-  expect(host.querySelector(".alert")).toBeNull();
-  expect(host.querySelector(".loader")).toBeNull();
-  expect(host.querySelectorAll(".tile")).toHaveLength(6);
-  expect(host.querySelectorAll(".hbars__row").length).toBeGreaterThan(0);
-  expect(keyBoxes(host)).toEqual([]);
-  expect(requested.length).toBeGreaterThan(0);
-  expect(requested.every((u) => u.startsWith("/demo/"))).toBe(true);
-  act(() => root.unmount());
-});

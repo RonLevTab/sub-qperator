@@ -27,17 +27,16 @@ function show(path: string) {
 
 const tabs = (host: HTMLElement) => [...host.querySelectorAll<HTMLAnchorElement>('nav[aria-label="Main"] a')];
 
-it("lists Analytics first, before Orders", () => {
+it("lists Orders, Notices, What changed, Settings and Results, with no Analytics tab", () => {
   const { host, root } = show("/");
-  expect(tabs(host).map((a) => a.textContent?.trim())).toEqual(["Analytics", "Orders", "Notices", "What changed", "Settings", "Results"]);
-  expect(tabs(host)[0].getAttribute("href")).toBe("/analytics");
+  expect(tabs(host).map((a) => a.textContent?.trim())).toEqual(["Orders", "Notices", "What changed", "Settings", "Results"]);
+  expect(tabs(host)[0].getAttribute("href")).toBe("/");
+  expect(tabs(host).some((a) => a.getAttribute("href") === "/analytics")).toBe(false);
   act(() => root.unmount());
 });
 
-it("marks Analytics, not Orders, as the page shown on /analytics", () => {
-  const { host, root } = show("/analytics");
-  const [analytics, orders] = tabs(host);
-  expect(analytics.getAttribute("aria-current")).toBe("page");
-  expect(orders.getAttribute("aria-current")).toBeNull();
+it("marks Orders as the page shown on /", () => {
+  const { host, root } = show("/");
+  expect(tabs(host)[0].getAttribute("aria-current")).toBe("page");
   act(() => root.unmount());
 });

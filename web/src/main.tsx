@@ -2,7 +2,6 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { Navigate, RouterProvider, createBrowserRouter, createHashRouter, type RouteObject } from "react-router-dom";
 import { AppShell } from "./app/AppShell";
-import { AnalyticsPage } from "./pages/analytics/AnalyticsPage";
 import { STATIC } from "./lib/env";
 import { ChangesPage } from "./pages/changes/ChangesPage";
 import { RulesPage } from "./pages/rules/RulesPage";
@@ -19,7 +18,6 @@ const routes: RouteObject[] = [
     element: <AppShell />,
     children: [
       { index: true, element: <OrdersPage /> },
-      { path: "analytics", element: <AnalyticsPage /> },
       { path: "orders/new", element: <TypedOrderPage /> },
       { path: "orders/:id", element: <ReviewPage /> },
       { path: "settings", element: <Navigate to="/settings/fields" replace /> },

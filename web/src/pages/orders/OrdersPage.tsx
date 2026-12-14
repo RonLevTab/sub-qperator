@@ -11,6 +11,7 @@ import { plural } from "../../lib/format";
 import { useDebounced, useInterval, useResource } from "../../lib/hooks";
 import { DemoGuide } from "./DemoGuide";
 import { NewOrderDialog } from "./NewOrderDialog";
+import { OrdersKpis } from "./OrdersKpis";
 import { OrdersTable } from "./OrdersTable";
 import { OrdersToolbar } from "./OrdersToolbar";
 import { sendMails, useMailDrop } from "./mailDrop";
@@ -62,6 +63,7 @@ export function OrdersPage() {
   return (
     <div className="page orders" {...drop.handlers}>
       {STATIC && <DemoGuide />}
+      <OrdersKpis version={list.data} />
       <OrdersToolbar
         counts={list.data?.counts}
         status={status}
