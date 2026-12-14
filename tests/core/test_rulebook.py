@@ -372,3 +372,24 @@ def test_an_off_schema_rule_is_marked_not_fatal(profile) -> None:
     rule = rulebook.check(profile, Desk(history=[], directories={}), bad, 1, {})
     assert {"unknown_field", "unknown_cover", "unknown_state"} <= {f.code for f in rule.flags}
     assert not rule.verified and rule.covers == "all"
+
+
+# --- the merge's words ----------------------------------------------------------------------------
+
+
+def test_the_merge_keeps_mail_and_quote_and_cites_no_bracketed_id() -> None:
+    bracket = "the mail is the id in brackets"
+    assert bracket not in rulebook.MERGE and "kept as given" in rulebook.MERGE
+    assert rulebook.VALUES in rulebook.MERGE
+    assert rulebook.FORMS.startswith(rulebook.VALUES) and bracket in rulebook.FORMS
+    assert rulebook.WHOLE.endswith(rulebook.FORMS) and rulebook.PART.endswith(rulebook.FORMS)
+
+
+def test_merge_request_lists_the_candidates_as_json_lines(profile, rdesk) -> None:
+    found = [wire(), wire(c_field="invoice_party_code", e_codes=["Acme"], g_value="ACME02")]
+    request = rulebook.merge_request(profile, rdesk, found)
+    ask = request.messages[-1]["content"]
+    assert ask.startswith(rulebook.MERGE.split("{rules}")[0])
+    assert ask.split("\n\n")[-1].splitlines() == [json.dumps(r, ensure_ascii=False) for r in found]
+    assert "Mega only" not in request.messages[1]["content"]  # the merge is shown no mailbox
+    assert "## Directory: sites" in request.messages[1]["content"]

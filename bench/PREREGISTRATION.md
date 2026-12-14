@@ -208,6 +208,43 @@ exists. Desk v1's test split stays unread.
   first chunked build was stopped mid-way (its parts had the same fault). Both builds and every arm run again from
   a worktree frozen at 099864f, in the order and with the measures pre-registered at 00:52; the first build's
   answer is kept in `runs/rulebook-v2r-whole-low-v1/`.
+- Operational, 14 Dec, 01:45: the high-effort build runs after the four arms instead of beside them, and the arms
+  keep to 8 requests, so two of SubQ's 10 slots stay free for two other sessions sharing the account (they saw
+  their requests hang). Nothing else changes.
+- Deviation, 14 Dec, 01:52, after reading the chunked build's result (0 notices): its 13 parts wrote 43 candidate
+  notices (names, not codes, as they were given no directory), and its one merge call returned none ("I can only keep
+  notices that map to a field value or directory code"). A rival lost to one bad call is no fair comparison, so the
+  merge is run again from the stored parts, four times: twice as registered (the 300 sites one search over all the
+  candidates finds), twice with each candidate's names looked up on their own (8 sites each). Both can only help the
+  rival. The registered single build stays the primary result and is reported as it is; the chunked arm runs on the
+  best of the four merges, said so.
+- Deviation, 14 Dec, about 02:05, after reading the first merge retry: the merge text told the merge to cite "the id
+  in brackets before its heading above", and the merge is shown no mailbox (the clause came with the 01:20 fix and
+  belongs to the whole read and the parts). Two merges with that text returned no notices. The clause is corrected
+  for the merge alone ("the mail and the quote are each notice's own, kept as given"); the whole read and the parts
+  are unchanged. The four retries run with it; the first returned 13 of 14 right. Committed in 046d150.
+- The linked-mails test (desk v2x), pre-registered 14 Dec, 02:17, code at commit 046d150, before any call on desk v2x.
+  - Why: on desk v2r finding notices is a tie (the whole read 12 of 14, the chunked rival 13 of 14 once its merge
+    text was fixed), because each notice there sits in one mail. This asks whether that holds when a notice needs
+    two mails weeks apart.
+  - Data: desk v2x is desk v2r with 21 mails in 10 chains making 13 notices, written by hand before any call
+    (`bench/linked.py`, in English, German, Dutch, French and Italian): a site named in its later mail only by the
+    nickname an earlier mail gave it (3), a restriction that starts "once the new building is open" with the day in
+    an earlier mail (2), a letter withdrawn by its date while another of the same week stands (2 notices), a customer
+    that later writes under the new name an earlier mail announced (2), a project's customer list with its start
+    day in a later mail (4 notices). Each chain's mails fall in different parts of the chunked read. Each mail has a
+    signature and often a legal footer, never the other mail of its chain quoted.
+  - Methods, the same code: the whole read, low effort, one request with the mailbox and the directories; the
+    chunked rival, low effort, 13 parts of 330k characters read on their own, then one merge with every customer
+    and the 300 sites one search over the candidates finds, with the merge text as corrected above.
+  - Primary measure: linked notices right, of 13 (in force from the right day, on the right codes, with the right
+    value; the withdrawn one right when nothing in force covers it). Secondary: the 14 single notices on desk v2x;
+    the extra notices, counted and then read: real look-alikes, notices that change nothing, wrong ones.
+  - Runs: one build of each (r1), then a second (r2) of each if time allows before 08:30; every build is reported.
+    A merge or a whole read that returns no notices at all is asked again once, and both are reported.
+  - Hypothesis: the whole read gets more linked notices right than the chunked rival. A gap of 3 or more of 13 in
+    every run counts as a clear result; a gap of 2 or less, or runs that disagree, is reported as a tie or a lean.
+  - Not run on desk v2x: the per-order arms.
 
 ## Hypotheses (desk v2 test)
 

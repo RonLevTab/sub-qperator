@@ -1,0 +1,1185 @@
+{
+ "name": "desk-v2x",
+ "seed": 11,
+ "profile": "road-freight",
+ "history": {
+  "start": "2025-12-01",
+  "end": "2026-11-30"
+ },
+ "chars_per_token": 1.77,
+ "crp_multiplier": 7.8472,
+ "counts": {
+  "customers": 304,
+  "ordering_customers": 300,
+  "sites": 1494,
+  "orders": 19500,
+  "drift_events": 119,
+  "typos": 87,
+  "big_customers": 3,
+  "dev_mails": 30,
+  "dev_orders": 57,
+  "test_mails": 80,
+  "test_orders": 152,
+  "mailbox": 3825
+ },
+ "tokens": {
+  "core_history": 2099038,
+  "core_tables": 2173810,
+  "distractors": 0
+ },
+ "files": {
+  "latent/habits.json": {
+   "sha256": "5af8478e2eddb118914ae2a136fb24315eb24d7ecf268f7b0fd4ef4c3192c8f8",
+   "chars": 3909463,
+   "est_tokens": 2208736
+  },
+  "latent/test_modes.json": {
+   "sha256": "b068c7aa0cdaa1e6e9b15a7ba5f50e3fc0d269dd20d677e2562a4a5e714240ce",
+   "chars": 846088,
+   "est_tokens": 478016
+  },
+  "mails/dev/dev-001.eml": {
+   "sha256": "0ac2ab0b390deba10b6fb33f567dec83b7aad35eadf4e94edc03ccc76013077e",
+   "chars": 2071,
+   "est_tokens": 1170
+  },
+  "mails/dev/dev-002.eml": {
+   "sha256": "f4f21346e2c60c427b37f4d2c9c4b6bb3e80d272dfc6b035548edace9f0ad2ab",
+   "chars": 5993,
+   "est_tokens": 3386
+  },
+  "mails/dev/dev-003.eml": {
+   "sha256": "49c0d1a4bdf9472de0990e6dbf28a6ed41257495e22525e97d2bddf3a9e84bd3",
+   "chars": 2286,
+   "est_tokens": 1292
+  },
+  "mails/dev/dev-004.eml": {
+   "sha256": "d6e7f459217e86712cc871eb61f1587ea3f2b1f7e930fa569e3c41074f552419",
+   "chars": 2087,
+   "est_tokens": 1179
+  },
+  "mails/dev/dev-005.eml": {
+   "sha256": "1e7054e83ebc2a310d448d97e2197cdcf2ccbb8c1b355fd7a72cadcf04bd259f",
+   "chars": 836,
+   "est_tokens": 472
+  },
+  "mails/dev/dev-006.eml": {
+   "sha256": "de954b3dfe567d729fa66413531642507b268b0f8e50a3d9d79e9cae166dec71",
+   "chars": 826,
+   "est_tokens": 467
+  },
+  "mails/dev/dev-007.eml": {
+   "sha256": "a235e0ae3c1f8a293727d14726ee342bad022962a3f4e114cc267b288cdb7f2c",
+   "chars": 1541,
+   "est_tokens": 871
+  },
+  "mails/dev/dev-008.eml": {
+   "sha256": "7e2593d4f1767187b07644cd665f97ccb3404d5421a2f58977f0163c3ea404b1",
+   "chars": 1169,
+   "est_tokens": 660
+  },
+  "mails/dev/dev-009.eml": {
+   "sha256": "e15c380e075b06f29d6f86b27736324e8dbd8f652cb9e408a94249e1996f7d3a",
+   "chars": 8025,
+   "est_tokens": 4534
+  },
+  "mails/dev/dev-010.eml": {
+   "sha256": "5c1ed17ed771551b3fe1ff5c420fdbd557a103fda6f51e67219d04c1941b38d4",
+   "chars": 987,
+   "est_tokens": 558
+  },
+  "mails/dev/dev-011.eml": {
+   "sha256": "a117f9ea625ac39e6a483704f1264561ef28894ecbbbef2a62b4483e48f39eb6",
+   "chars": 2014,
+   "est_tokens": 1138
+  },
+  "mails/dev/dev-012.eml": {
+   "sha256": "7356697e32063d15d0e2c586f59d34ce0a84d1ecafc628ab832f253e8a958c85",
+   "chars": 995,
+   "est_tokens": 562
+  },
+  "mails/dev/dev-013.eml": {
+   "sha256": "e8df39bca196828978fdc51c178c48a2cceeef6f36a4561585045142416c9c42",
+   "chars": 1272,
+   "est_tokens": 719
+  },
+  "mails/dev/dev-014.eml": {
+   "sha256": "c35ca651403b80559a4a5676f810754921645fe23c5d820a6477cc9a24345bea",
+   "chars": 838,
+   "est_tokens": 473
+  },
+  "mails/dev/dev-015.eml": {
+   "sha256": "856e67f3f52a7e136779c3178428abbaed259db84f261168cfaee5955610dbf4",
+   "chars": 1808,
+   "est_tokens": 1021
+  },
+  "mails/dev/dev-016.eml": {
+   "sha256": "84cc3c8a82c56af3e0974639db5982693e31d581ab418ce83bca19ca4e777d69",
+   "chars": 932,
+   "est_tokens": 527
+  },
+  "mails/dev/dev-017.eml": {
+   "sha256": "ced81c5a05cc23bb5a28f78a07a668f5d48ca5217b7bfe50de93877df562044a",
+   "chars": 1541,
+   "est_tokens": 871
+  },
+  "mails/dev/dev-018.eml": {
+   "sha256": "45947c8078222b8a2e743647dd5f6ceef0b9c089e6b0a94cb71cc0f1c8843cc8",
+   "chars": 1820,
+   "est_tokens": 1028
+  },
+  "mails/dev/dev-019.eml": {
+   "sha256": "f53728b1968261621585d01bde7f1331694baa207dab9e86004d90fd51ef9658",
+   "chars": 596,
+   "est_tokens": 337
+  },
+  "mails/dev/dev-020.eml": {
+   "sha256": "5dd2cee4c9b54a15df1d500125032d6af37ea09e35d00a007d62121fe83d0a13",
+   "chars": 1032,
+   "est_tokens": 583
+  },
+  "mails/dev/dev-021.eml": {
+   "sha256": "162223f9dacc405055fb8564648e77c32ce6a2d6130224453c9827dbf49c9c44",
+   "chars": 7236,
+   "est_tokens": 4088
+  },
+  "mails/dev/dev-022.eml": {
+   "sha256": "0f321400dd787f59fbc1f6fcaea914ed6116b67e9d8eb5cff6a02a891447d23b",
+   "chars": 8326,
+   "est_tokens": 4704
+  },
+  "mails/dev/dev-023.eml": {
+   "sha256": "4f79c0a4fe5495cd083ac3e52b00dc8a8f9a4edeca2bbebf02988fd473714adb",
+   "chars": 693,
+   "est_tokens": 392
+  },
+  "mails/dev/dev-024.eml": {
+   "sha256": "89a103e474e4d2a501a7cdc05feacf6f28160f32f3b80329386aa543e2b630d0",
+   "chars": 1017,
+   "est_tokens": 575
+  },
+  "mails/dev/dev-025.eml": {
+   "sha256": "004866389c96a690d21fba763d14722e8ee8fd8593fe07503a6d49a8247650fa",
+   "chars": 1603,
+   "est_tokens": 906
+  },
+  "mails/dev/dev-026.eml": {
+   "sha256": "a56b4f92ffd44d6a85ae7170099e955b250db7fbfc0638e47460fc8af3498489",
+   "chars": 670,
+   "est_tokens": 379
+  },
+  "mails/dev/dev-027.eml": {
+   "sha256": "6e0c142c9ef28eb27a81cfb84150526947cec9e25911ca06e00279ac1f763a5c",
+   "chars": 2239,
+   "est_tokens": 1265
+  },
+  "mails/dev/dev-028.eml": {
+   "sha256": "68c8e7219765ef52feed819ab4dcca431da5a4fc85ff81912756becc045db669",
+   "chars": 1504,
+   "est_tokens": 850
+  },
+  "mails/dev/dev-029.eml": {
+   "sha256": "b93c0600a3744a754d2278179947efb9c3dfb60c2ceaee14fabdfdad14ee9e2e",
+   "chars": 1021,
+   "est_tokens": 577
+  },
+  "mails/dev/dev-030.eml": {
+   "sha256": "c8506f507101e8a8a695e9c0c14afa6f0047c1eb4a2761a3b4f8809c9f7ce374",
+   "chars": 900,
+   "est_tokens": 508
+  },
+  "mails/test/test-001.eml": {
+   "sha256": "73096e6c87f52a1e9dd674147849053ce644066e1e5662f866063890174d48a9",
+   "chars": 1080,
+   "est_tokens": 610
+  },
+  "mails/test/test-002.eml": {
+   "sha256": "5647f5d162027ea61246a55cfaf7bb51d89412bc2bc11c452a91705582bcc69a",
+   "chars": 2171,
+   "est_tokens": 1227
+  },
+  "mails/test/test-003.eml": {
+   "sha256": "4b34ff5f4d1e5ff77c6d3ff0244cd84d98a376551fdb3df9eeeead4d0ec8a53d",
+   "chars": 1221,
+   "est_tokens": 690
+  },
+  "mails/test/test-004.eml": {
+   "sha256": "b58e8359e97438173b9117afc3c8395d1b9be53db622372de808710522b6a0cc",
+   "chars": 8263,
+   "est_tokens": 4668
+  },
+  "mails/test/test-005.eml": {
+   "sha256": "8741fa998e76610f20f79f7c341e135732e45b2cc35ccb8f2ecfe9d8fa9cc05e",
+   "chars": 7982,
+   "est_tokens": 4510
+  },
+  "mails/test/test-006.eml": {
+   "sha256": "1dfc87cdd6b4cccc462bae46e404a25157daed4419f05310b4004cefc2f1285f",
+   "chars": 901,
+   "est_tokens": 509
+  },
+  "mails/test/test-007.eml": {
+   "sha256": "427895ca927364baa8b28ab21fcfe3b6b79a79df973c0a4c0348a9502aa3ded7",
+   "chars": 2263,
+   "est_tokens": 1279
+  },
+  "mails/test/test-008.eml": {
+   "sha256": "6a12082039ab0305d3a5efc7b26cde6d7885b93c0e4b3f11408b6bb9c2deb9a0",
+   "chars": 561,
+   "est_tokens": 317
+  },
+  "mails/test/test-009.eml": {
+   "sha256": "474ae2614938f2cf9cb13b95b8f958f3e89ec8f9c1ce45ba17d8ddbad5686b90",
+   "chars": 949,
+   "est_tokens": 536
+  },
+  "mails/test/test-010.eml": {
+   "sha256": "823b786db72c1cc099a8ea4addd7926bce8b78097516eb50a382a1bc0a6f9de7",
+   "chars": 8258,
+   "est_tokens": 4666
+  },
+  "mails/test/test-011.eml": {
+   "sha256": "781198cc79b50c0be5c0e4b8cae03d51a794cd15e2e0da607938b8b2490d8866",
+   "chars": 1301,
+   "est_tokens": 735
+  },
+  "mails/test/test-012.eml": {
+   "sha256": "01d3e4cece20bd323e4ac4eb1aeb93c08b52501805ea372ebf1455f47bb7f0a7",
+   "chars": 1706,
+   "est_tokens": 964
+  },
+  "mails/test/test-013.eml": {
+   "sha256": "82604fbaef4222a438843cf042f97c790dc7a8df329a8ce4cf461955ec8bbc54",
+   "chars": 2256,
+   "est_tokens": 1275
+  },
+  "mails/test/test-014.eml": {
+   "sha256": "4942377141f5be5322c7daf5072b8459d7ca4b5e7622fd07336c97bc1df906cb",
+   "chars": 1883,
+   "est_tokens": 1064
+  },
+  "mails/test/test-015.eml": {
+   "sha256": "78893d6fb9e4c77bb697fa9bdc679989bee87a1a329d31afd4abdcf210698752",
+   "chars": 1336,
+   "est_tokens": 755
+  },
+  "mails/test/test-016.eml": {
+   "sha256": "8c5d17838b894281cbdb4b10a5d88d4100eda372126491162321a52198e8ac21",
+   "chars": 1492,
+   "est_tokens": 843
+  },
+  "mails/test/test-017.eml": {
+   "sha256": "b5a82ae9239eba25bb82b1404b959f8ad5a41871c32f0a3f0c0f457a1c5310ed",
+   "chars": 1312,
+   "est_tokens": 741
+  },
+  "mails/test/test-018.eml": {
+   "sha256": "6435dddc88d02f499ce05b8590c50bc5c99e539d484a505c492f515da08ea5ce",
+   "chars": 1127,
+   "est_tokens": 637
+  },
+  "mails/test/test-019.eml": {
+   "sha256": "9e5c3f1ddd9f1a3d99fec60d4b771d3f5bc8a9eccc1cd64aa8f7424788eec13d",
+   "chars": 960,
+   "est_tokens": 542
+  },
+  "mails/test/test-020.eml": {
+   "sha256": "8090c7e79511c72a01d132d452b6f41533ea16e41fbfa478a56d24147d911537",
+   "chars": 1709,
+   "est_tokens": 966
+  },
+  "mails/test/test-021.eml": {
+   "sha256": "5a5cea3e62db140912ae157706e9239b85ea08ff4ea443d932fcd685cac9f3cf",
+   "chars": 1311,
+   "est_tokens": 741
+  },
+  "mails/test/test-022.eml": {
+   "sha256": "f88f338b859d1aac803b2c8b57fc8c1c8e777007d6feb78e4bbccde8400f03c4",
+   "chars": 1492,
+   "est_tokens": 843
+  },
+  "mails/test/test-023.eml": {
+   "sha256": "5545aff2d4e42024eebe016bfd2d629fadaa335ee9b49fd4bc21957cb9e37a6e",
+   "chars": 1455,
+   "est_tokens": 822
+  },
+  "mails/test/test-024.eml": {
+   "sha256": "ffc4cf7f0926e07be6630750fcf9b6d797db6bba6343e21056ff2d50fd343c33",
+   "chars": 1033,
+   "est_tokens": 584
+  },
+  "mails/test/test-025.eml": {
+   "sha256": "4ca3acbfc33131d638c4c8bb7039391af4c66b8d35a3414dbce450ddf4a57d83",
+   "chars": 1238,
+   "est_tokens": 699
+  },
+  "mails/test/test-026.eml": {
+   "sha256": "e9b818f41e7696b62ee5cd3b609f3e9413b21c71a88fe6e959e846e20f0dc3d5",
+   "chars": 9246,
+   "est_tokens": 5224
+  },
+  "mails/test/test-027.eml": {
+   "sha256": "8746ec5aee51c185f59f22fc25cfd1644c296b12710d2f55a21f29cf6a8ada23",
+   "chars": 1280,
+   "est_tokens": 723
+  },
+  "mails/test/test-028.eml": {
+   "sha256": "5e48a23f669f36a010b01db47215bfb2ee00c75cbc33a13215abdf6e2eba6591",
+   "chars": 1256,
+   "est_tokens": 710
+  },
+  "mails/test/test-029.eml": {
+   "sha256": "246a21b7f285330cb29ca24b9e2cbede97260386b3127619bebbb037944bca2d",
+   "chars": 1892,
+   "est_tokens": 1069
+  },
+  "mails/test/test-030.eml": {
+   "sha256": "90b12d2129b820da4c966a35ef818387b2381140c11ab7116de2492fb43b663e",
+   "chars": 551,
+   "est_tokens": 311
+  },
+  "mails/test/test-031.eml": {
+   "sha256": "8c4538006a0c83c579d98d8f583e6255cc8431e2ec7bbe1c3ba643cbc5dfa911",
+   "chars": 549,
+   "est_tokens": 310
+  },
+  "mails/test/test-032.eml": {
+   "sha256": "9f08d8df995f9b7dba330c0f1fa65de09e00a81cabf57287bef97fc0ebcdb203",
+   "chars": 8114,
+   "est_tokens": 4584
+  },
+  "mails/test/test-033.eml": {
+   "sha256": "512370e6dc8ee3d67867e961afdf99269cc06186c3e8df840911ac3755e1790a",
+   "chars": 557,
+   "est_tokens": 315
+  },
+  "mails/test/test-034.eml": {
+   "sha256": "bbea61c5c2b5b5b0ea314b07dc7abb4f34390f6faf393494032bc48d6a9c2b9b",
+   "chars": 521,
+   "est_tokens": 294
+  },
+  "mails/test/test-035.eml": {
+   "sha256": "03034933f12b4f096f555342ebf61ce0b5dbe2132613e5ce30552e8885416f12",
+   "chars": 2689,
+   "est_tokens": 1519
+  },
+  "mails/test/test-036.eml": {
+   "sha256": "3a3d685e8417df82c89bf8c3ef1d74dfdd74113b6b6621ad13e0b88dc90c6c4a",
+   "chars": 1212,
+   "est_tokens": 685
+  },
+  "mails/test/test-037.eml": {
+   "sha256": "79a5bf0a8ce5204a2df8bf7b1a61acd4b95c41c0533aa1badd27a02ce49bf37c",
+   "chars": 7979,
+   "est_tokens": 4508
+  },
+  "mails/test/test-038.eml": {
+   "sha256": "bf8c70e69f640ea3075442e29deb2edfba64b3b1ca1cc1fd17ca24b5012188ee",
+   "chars": 1568,
+   "est_tokens": 886
+  },
+  "mails/test/test-039.eml": {
+   "sha256": "8a9e3e9fcb8c2f6a585f2369e198271ce15ed23f95ecabce3db91f61bd9d94cc",
+   "chars": 523,
+   "est_tokens": 295
+  },
+  "mails/test/test-040.eml": {
+   "sha256": "b4b51155f1b60d7beeac9107983878b6f00abdb79f7d83413bfcd12b590e9951",
+   "chars": 1799,
+   "est_tokens": 1016
+  },
+  "mails/test/test-041.eml": {
+   "sha256": "8137e91471619dc8ee34b9d6b65fa8ec8cb85106443b8a60ff952acf2b106aee",
+   "chars": 1745,
+   "est_tokens": 986
+  },
+  "mails/test/test-042.eml": {
+   "sha256": "32c31df67051ec900d6cc97f3ee8936eb38928039be3051d68193350d5cba8b8",
+   "chars": 1037,
+   "est_tokens": 586
+  },
+  "mails/test/test-043.eml": {
+   "sha256": "1504da81ff2eb7a9803d82aa229fa62865ef20c5051518cbf8de3255b6147ae9",
+   "chars": 1089,
+   "est_tokens": 615
+  },
+  "mails/test/test-044.eml": {
+   "sha256": "5353fbddb54aca72eef1866a386b45d395bc58c0cc30b204c409a1289f8d8112",
+   "chars": 641,
+   "est_tokens": 362
+  },
+  "mails/test/test-045.eml": {
+   "sha256": "583c1fbefa3edc82e002c52585974e3d063935639fc1d943110c1b86942b2cbe",
+   "chars": 550,
+   "est_tokens": 311
+  },
+  "mails/test/test-046.eml": {
+   "sha256": "4d0525a3ba190155e5c54487ab23ebfc659e12cdc9f433ea291c53c6f1e53c6b",
+   "chars": 823,
+   "est_tokens": 465
+  },
+  "mails/test/test-047.eml": {
+   "sha256": "d6f97019f136301ce44e4ab6db6d5ad9b56681e0b18d2d90880a135fda269334",
+   "chars": 980,
+   "est_tokens": 554
+  },
+  "mails/test/test-048.eml": {
+   "sha256": "e34c56fbe3f689f3ea6cfc93062c483bdc26b88082fa7c26994d02a37294d44c",
+   "chars": 532,
+   "est_tokens": 301
+  },
+  "mails/test/test-049.eml": {
+   "sha256": "e0a60f152e980d090ee382e17afaa875d4a65d8d268254500efeecb459d793ec",
+   "chars": 1001,
+   "est_tokens": 566
+  },
+  "mails/test/test-050.eml": {
+   "sha256": "f3ae986898392d910e1bf7df75f4567875367aa614c341c409e6e7983a25c171",
+   "chars": 1232,
+   "est_tokens": 696
+  },
+  "mails/test/test-051.eml": {
+   "sha256": "e379d35da85c67db282f20aae7bb582324397e4a8afb1f3b0a95ac4d1a350614",
+   "chars": 568,
+   "est_tokens": 321
+  },
+  "mails/test/test-052.eml": {
+   "sha256": "260416cb25bbf8e04b5962262062e9b7a8110e1704b1a04f4e3c3f42a8cf0597",
+   "chars": 8359,
+   "est_tokens": 4723
+  },
+  "mails/test/test-053.eml": {
+   "sha256": "ed68bf94b592d1f2ff5a1e75f8035fd6ebe756f290fb50e2f2d438439a1240f6",
+   "chars": 980,
+   "est_tokens": 554
+  },
+  "mails/test/test-054.eml": {
+   "sha256": "39a049e38d36a3dc91cbe22a17f4a6b3df06dd6aa29f09292b9f464792b5432e",
+   "chars": 1295,
+   "est_tokens": 732
+  },
+  "mails/test/test-055.eml": {
+   "sha256": "f82fdcd1819ce33648fb2364bd45d048821a25bbf99d55a48b9789c4dbefb493",
+   "chars": 2244,
+   "est_tokens": 1268
+  },
+  "mails/test/test-056.eml": {
+   "sha256": "989c5d4e1ed6f081764b82da115f7d02498a4896fb7d5cfe711d21815aba7082",
+   "chars": 8099,
+   "est_tokens": 4576
+  },
+  "mails/test/test-057.eml": {
+   "sha256": "b5c67a85a54bd8ebbb7eba31d5652b7b971be192a221c27f53ed679e6652c3bb",
+   "chars": 523,
+   "est_tokens": 295
+  },
+  "mails/test/test-058.eml": {
+   "sha256": "30afff97d0a7cfc6e482beabbc64ad2a0b575edefede7ce5e5a4eb0b8bf79d7f",
+   "chars": 666,
+   "est_tokens": 376
+  },
+  "mails/test/test-059.eml": {
+   "sha256": "013c7bd4fbbc346c211a651a7f88146c2f93df6589fabc69c27a6c64731fb2ba",
+   "chars": 1147,
+   "est_tokens": 648
+  },
+  "mails/test/test-060.eml": {
+   "sha256": "e56a905a664614ad35d22d01a16279ac8519f5bfbb5dfb6a2add003d8833acad",
+   "chars": 6651,
+   "est_tokens": 3758
+  },
+  "mails/test/test-061.eml": {
+   "sha256": "cb46a7f920395d1c8d32ca8673060b0a2bff41e99d2752a344a42f580332e8c6",
+   "chars": 604,
+   "est_tokens": 341
+  },
+  "mails/test/test-062.eml": {
+   "sha256": "e8b4cbd3146baf2d23d5210ab9b6048c6197364d36ad5bc82a2e0a1e184c56f5",
+   "chars": 899,
+   "est_tokens": 508
+  },
+  "mails/test/test-063.eml": {
+   "sha256": "762dc4f9a533457b1746d562679ed3868be9ee4f3ad6cea6de36d3c6d8cf9ba5",
+   "chars": 1120,
+   "est_tokens": 633
+  },
+  "mails/test/test-064.eml": {
+   "sha256": "ed1af93a169fd3187b1c5d97d9cfc828fa0aaa4fbf6583473cace5d5ab99a9b2",
+   "chars": 1470,
+   "est_tokens": 831
+  },
+  "mails/test/test-065.eml": {
+   "sha256": "ced5445daec78c663a1128d1f840d7b1052e1e6e2a1b458eabebe4870d7e40cf",
+   "chars": 1549,
+   "est_tokens": 875
+  },
+  "mails/test/test-066.eml": {
+   "sha256": "a3789dcf54d3d53b643c993d52a49dc9244eb40ccf93df0fdb50d9e842748e73",
+   "chars": 8145,
+   "est_tokens": 4602
+  },
+  "mails/test/test-067.eml": {
+   "sha256": "f84d413c914e42b783cbfa3cf1085fd65d7f471cb75913f3e574b1598b8bbc6a",
+   "chars": 790,
+   "est_tokens": 446
+  },
+  "mails/test/test-068.eml": {
+   "sha256": "7a74493e807349cc6ca93006fc781a0fb65e652e13eeeb732f1e37b1dacbb61f",
+   "chars": 1535,
+   "est_tokens": 867
+  },
+  "mails/test/test-069.eml": {
+   "sha256": "d6252f22b02e6347cd00639ed903a7111fa79b5c348ed9843848a79cfe7f0adb",
+   "chars": 706,
+   "est_tokens": 399
+  },
+  "mails/test/test-070.eml": {
+   "sha256": "158e9a4143cbc165edf428e4600cbfad8480b5a2c6892f486d72bb30ca935f07",
+   "chars": 1663,
+   "est_tokens": 940
+  },
+  "mails/test/test-071.eml": {
+   "sha256": "110f3a64fe8b5b5927f7f0c918eacab366a6128c479fde7c7281dab76330f826",
+   "chars": 5157,
+   "est_tokens": 2914
+  },
+  "mails/test/test-072.eml": {
+   "sha256": "56c6ab53a6923784afd45bb90d28a2dfad09d18f8cbe38e00a42a5d2139d4b4f",
+   "chars": 637,
+   "est_tokens": 360
+  },
+  "mails/test/test-073.eml": {
+   "sha256": "93fae96f9225ac3b71d3b16431ddbf3c33d9711208a04dd4b6d70adb16bae155",
+   "chars": 1201,
+   "est_tokens": 679
+  },
+  "mails/test/test-074.eml": {
+   "sha256": "dc712115b456712583b17692c878b871c185f8153e690e1ffe18332ab5a49633",
+   "chars": 1137,
+   "est_tokens": 642
+  },
+  "mails/test/test-075.eml": {
+   "sha256": "687ff0474dbf5e13a5da1c09abcebca00784517c3516cbac9a000c73cde6229e",
+   "chars": 834,
+   "est_tokens": 471
+  },
+  "mails/test/test-076.eml": {
+   "sha256": "ca8e29c98195d7692aee4a875a023c60fdfaff9e8642cca5a3d5e2df17d4b572",
+   "chars": 634,
+   "est_tokens": 358
+  },
+  "mails/test/test-077.eml": {
+   "sha256": "94866ff6b1f02098cfb3a922626b724955c910bdcb437dd64b3c1c49f3f6f159",
+   "chars": 838,
+   "est_tokens": 473
+  },
+  "mails/test/test-078.eml": {
+   "sha256": "b44bcb3822db7b3b1137e024c1a1af6631b969613dd5cc4c71aabb1351871d50",
+   "chars": 794,
+   "est_tokens": 449
+  },
+  "mails/test/test-079.eml": {
+   "sha256": "809e1dba8abfc6b3e5db1c051c0254b712cbb4ac0be547c46efb93367e739941",
+   "chars": 1710,
+   "est_tokens": 966
+  },
+  "mails/test/test-080.eml": {
+   "sha256": "07f639545c26c5aac7a3ba980e688887ebf5f01c601d34826a0e31f967751080",
+   "chars": 1147,
+   "est_tokens": 648
+  },
+  "tables/customers.csv": {
+   "sha256": "15d20cd8702ac544cf472af2e7ae7b87671b42dd7a2f83fe3abec6a5caf7f2d4",
+   "chars": 28278,
+   "est_tokens": 15976,
+   "rows": 304
+  },
+  "tables/departments.csv": {
+   "sha256": "14ff99d2f430f7a1ed7fee570db1b0747cc272cdf43bea96897630ed33b4799f",
+   "chars": 311,
+   "est_tokens": 176,
+   "rows": 5
+  },
+  "tables/offices.csv": {
+   "sha256": "919ccc380eeda9a60f0893fbd6ffece248c045aa4a5f293be65148a51130d966",
+   "chars": 394,
+   "est_tokens": 223,
+   "rows": 3
+  },
+  "tables/orders.csv": {
+   "sha256": "271582abf57fd78f79c8b4ba303e1ae9110b6d5a5df8bf54f7cf0471a03de5c6",
+   "chars": 3715298,
+   "est_tokens": 2099038,
+   "rows": 19500
+  },
+  "tables/sites.csv": {
+   "sha256": "9798d78169a7ecf77dc1a1347dbd48eebafd05d6811cc905ee87b2f437220581",
+   "chars": 103363,
+   "est_tokens": 58397,
+   "rows": 1494
+  },
+  "truth/dev/dev-001.json": {
+   "sha256": "82a522ca0a5535587d93a8c38b6da112f8782dcd7703b5ded841c5a3e923911b",
+   "chars": 4757,
+   "est_tokens": 2688
+  },
+  "truth/dev/dev-002.json": {
+   "sha256": "15dc0219f4d9d07fec2cffc0a80cc800f67577adae7e124b1b4df186e250541c",
+   "chars": 14200,
+   "est_tokens": 8023
+  },
+  "truth/dev/dev-003.json": {
+   "sha256": "9eea02fda318aa4ae488b3f518924d62ad491b731fc3a250a8c598f7b5e18a58",
+   "chars": 4726,
+   "est_tokens": 2670
+  },
+  "truth/dev/dev-004.json": {
+   "sha256": "1fa38cb9f5584da12efea734e20ece5542bd904a4db47901102a89b0e3ff9476",
+   "chars": 4621,
+   "est_tokens": 2611
+  },
+  "truth/dev/dev-005.json": {
+   "sha256": "ad6205123e9c39d98519275ae6ee5feef68190e1b4c999062172759a2edaf2b4",
+   "chars": 4745,
+   "est_tokens": 2681
+  },
+  "truth/dev/dev-006.json": {
+   "sha256": "33e445b5116a5538304a2ace82791ed89ad219e0c0d7382e4934d0642d3a6e6c",
+   "chars": 4486,
+   "est_tokens": 2534
+  },
+  "truth/dev/dev-007.json": {
+   "sha256": "907447f2e831325152a39e32a2113981a933845677fdb5b3330bb6fee0be8616",
+   "chars": 4655,
+   "est_tokens": 2630
+  },
+  "truth/dev/dev-008.json": {
+   "sha256": "db4b63e8f7f738fbc10229672a0cb5ccc9378dd4f9eebc4f25d1b4c33ccec50f",
+   "chars": 4944,
+   "est_tokens": 2793
+  },
+  "truth/dev/dev-009.json": {
+   "sha256": "436aa49a1e3f9717fc35f5ab807cc9a18c29acd4f2c1f6fd811ac6db5347e579",
+   "chars": 9872,
+   "est_tokens": 5577
+  },
+  "truth/dev/dev-010.json": {
+   "sha256": "b020b7e3e21b22a85d01d03b944cdcaef4355c3e9ba3e06375c23853765fed1f",
+   "chars": 4416,
+   "est_tokens": 2495
+  },
+  "truth/dev/dev-011.json": {
+   "sha256": "613f13178e85ebcbf5c14e40d89fa310071c9788e6158fa1d1a1928c0b384999",
+   "chars": 4970,
+   "est_tokens": 2808
+  },
+  "truth/dev/dev-012.json": {
+   "sha256": "c48be915744fe40eca00bce7e55db8ea031758414b5f87b59b8af9c21b298828",
+   "chars": 4885,
+   "est_tokens": 2760
+  },
+  "truth/dev/dev-013.json": {
+   "sha256": "487dfe708196a1e1cc548a59c05b1f828845488d12120ea46776da06d0c136bd",
+   "chars": 4955,
+   "est_tokens": 2799
+  },
+  "truth/dev/dev-014.json": {
+   "sha256": "b67512497c70287f201ed07f320bff6400aac3be3017818839a2ac04bb489528",
+   "chars": 4401,
+   "est_tokens": 2486
+  },
+  "truth/dev/dev-015.json": {
+   "sha256": "aa9e7f2a02f3a2d89ab459f37c3879a2ba35951924fd295385c931562f61656d",
+   "chars": 30410,
+   "est_tokens": 17181
+  },
+  "truth/dev/dev-016.json": {
+   "sha256": "8ebc862da1a580e25fc5d535b98bf10baa8c7c0431ca1592fd84ff6a6f172527",
+   "chars": 4639,
+   "est_tokens": 2621
+  },
+  "truth/dev/dev-017.json": {
+   "sha256": "188933da2406e81e7396f39c667974b0aa66f05a490f7d4405238c9b18e1636a",
+   "chars": 5263,
+   "est_tokens": 2973
+  },
+  "truth/dev/dev-018.json": {
+   "sha256": "9e1039135f4953fc7482e6280941db76d2df8194b57f34775c151a1ab60dbf55",
+   "chars": 4211,
+   "est_tokens": 2379
+  },
+  "truth/dev/dev-019.json": {
+   "sha256": "48b155fe224d4e75392b5d5005dc3438071b7f1d5cd38bee25013bd1d17975a0",
+   "chars": 4208,
+   "est_tokens": 2377
+  },
+  "truth/dev/dev-020.json": {
+   "sha256": "052b534c37b5d9929377e8e9e1b2c85f0cd65b2258797a0ee6526407a7bcc1cb",
+   "chars": 4957,
+   "est_tokens": 2801
+  },
+  "truth/dev/dev-021.json": {
+   "sha256": "9abe7da2c000501611ea317ce8ce1845219fd9b9be1d3c0322260d94afe01a6d",
+   "chars": 20287,
+   "est_tokens": 11462
+  },
+  "truth/dev/dev-022.json": {
+   "sha256": "0a1bd7cc07f19ce14d64e277c45bc46878e599342ab04db58643822879c3d133",
+   "chars": 37629,
+   "est_tokens": 21259
+  },
+  "truth/dev/dev-023.json": {
+   "sha256": "e1f56a5ff286af928a20c552cea72a791b94f69ff978843c06035033753a0c46",
+   "chars": 4270,
+   "est_tokens": 2412
+  },
+  "truth/dev/dev-024.json": {
+   "sha256": "dfbf5a256c449a25016db1e832a01e74f4e9b1a86597dfbd55ac9efb57e6969b",
+   "chars": 4762,
+   "est_tokens": 2690
+  },
+  "truth/dev/dev-025.json": {
+   "sha256": "c360672a8ea6bf5490a4608f6ddf47cbae597a7531d0ff6b1388405b84668a35",
+   "chars": 4666,
+   "est_tokens": 2636
+  },
+  "truth/dev/dev-026.json": {
+   "sha256": "552bdb2e2db0596a108fefea6da3e4a8b7c23a38a93075a9103767361068aae8",
+   "chars": 4718,
+   "est_tokens": 2666
+  },
+  "truth/dev/dev-027.json": {
+   "sha256": "afd799dc771e07652ff25cb6206a2002b71981b0aa46f054a0ea5bb71b876c28",
+   "chars": 33789,
+   "est_tokens": 19090
+  },
+  "truth/dev/dev-028.json": {
+   "sha256": "9522475f3b8b8e25a96d19f5bb7b29acafe0b16250de214050e423d591ded937",
+   "chars": 14828,
+   "est_tokens": 8377
+  },
+  "truth/dev/dev-029.json": {
+   "sha256": "5d35019a8dd6770e7c70bddd6ab8dc400db02eb94c8858491963ec94700993d0",
+   "chars": 4986,
+   "est_tokens": 2817
+  },
+  "truth/dev/dev-030.json": {
+   "sha256": "ae450234ee99033ae003b25e745cfbdb7d1517e434d1227765da19c17067f531",
+   "chars": 8723,
+   "est_tokens": 4928
+  },
+  "truth/test/test-001.json": {
+   "sha256": "4eee862f24b149f710251848bf6a7302dd109f849d07d23a244f90e324c68607",
+   "chars": 4780,
+   "est_tokens": 2701
+  },
+  "truth/test/test-002.json": {
+   "sha256": "770bcb14fb6679eafa7e62bdfd1440ea86e98afbe3f223067c61e8a1726f2fcd",
+   "chars": 28712,
+   "est_tokens": 16221
+  },
+  "truth/test/test-003.json": {
+   "sha256": "e45cc4987aae358da68e343317d040587fda2884955fe9eca9a9c43523f09cf1",
+   "chars": 4955,
+   "est_tokens": 2799
+  },
+  "truth/test/test-004.json": {
+   "sha256": "6bd014cf3dd861a86e138b7c0d236398281ace5292388aad9b8bca7a21c8d555",
+   "chars": 29322,
+   "est_tokens": 16566
+  },
+  "truth/test/test-005.json": {
+   "sha256": "50201105fd74dafe1c681f2f1a5972b59b3537e393d9c3860074d1385cfebc34",
+   "chars": 9275,
+   "est_tokens": 5240
+  },
+  "truth/test/test-006.json": {
+   "sha256": "a6264e5a768e30588ccbadbc37d46587de9fcc71b64dcf11ed6df6c2b8a1b376",
+   "chars": 5088,
+   "est_tokens": 2875
+  },
+  "truth/test/test-007.json": {
+   "sha256": "66112073304570e655c294259842e1a0195ac8b237d9cf672ad112d04e2f0b61",
+   "chars": 30336,
+   "est_tokens": 17139
+  },
+  "truth/test/test-008.json": {
+   "sha256": "a8692757da64c130bbb7a62135463cb85b2133015178ac504e541468cc83aa54",
+   "chars": 4385,
+   "est_tokens": 2477
+  },
+  "truth/test/test-009.json": {
+   "sha256": "b8664fc272abf270c825010073e9a5f633f48aee7ecfe2a75e995546bf42e895",
+   "chars": 4674,
+   "est_tokens": 2641
+  },
+  "truth/test/test-010.json": {
+   "sha256": "bc15f17e6fe0cf2e40a9fffc72f3d84237bedf829c72f6e7ef37c64b2e83de29",
+   "chars": 19578,
+   "est_tokens": 11061
+  },
+  "truth/test/test-011.json": {
+   "sha256": "81c40000ba1dd350a4033ae5abb3d265fc6e7cd0034f58d0ccdda7016bc866e0",
+   "chars": 5505,
+   "est_tokens": 3110
+  },
+  "truth/test/test-012.json": {
+   "sha256": "450ffe9fefe79b7aa3219272c14e1092b9d6bab22a94b52d1db766887512f43b",
+   "chars": 4700,
+   "est_tokens": 2655
+  },
+  "truth/test/test-013.json": {
+   "sha256": "aa5fc3826a0769f46991e1a87cafdf9ddb421423999d5495efc605bb77a2b386",
+   "chars": 4638,
+   "est_tokens": 2620
+  },
+  "truth/test/test-014.json": {
+   "sha256": "7cdb6e7abc2a41bcd69d8aaca2339fc6b37cfa22f93bcf765793fbb954881645",
+   "chars": 22792,
+   "est_tokens": 12877
+  },
+  "truth/test/test-015.json": {
+   "sha256": "baa729e5722782565789883f1985e0dc283e0344d87b5c291b6ceb10585aa5a5",
+   "chars": 4657,
+   "est_tokens": 2631
+  },
+  "truth/test/test-016.json": {
+   "sha256": "db697a07da54dcd5e48b9d96f3cea9bd9b6897e3f5d190ab03a6049f18f107b7",
+   "chars": 4959,
+   "est_tokens": 2802
+  },
+  "truth/test/test-017.json": {
+   "sha256": "b0912938d3e76a81741a1aae12788ada354301b99d7c24b7c869a4e0ba04653e",
+   "chars": 4703,
+   "est_tokens": 2657
+  },
+  "truth/test/test-018.json": {
+   "sha256": "b11a6ddc7f4a7e3f90e3d8cd6be44cf4a18521841dd1adeb9209ebcf5d276d1e",
+   "chars": 4741,
+   "est_tokens": 2679
+  },
+  "truth/test/test-019.json": {
+   "sha256": "a98fde574ac234e6ec02c42ab136b7ab1ec7c057a74a004830350a7a1d209ecb",
+   "chars": 9212,
+   "est_tokens": 5205
+  },
+  "truth/test/test-020.json": {
+   "sha256": "c55d2f14c0a61baec5b92c5ced334e179fe462e9e5b91010cac67c3f0a27ceca",
+   "chars": 4397,
+   "est_tokens": 2484
+  },
+  "truth/test/test-021.json": {
+   "sha256": "331ade4a54819ce0b5c21f8e3d2e9d9bdc7dfcb8fe06b878734af50b9c4b22cd",
+   "chars": 4920,
+   "est_tokens": 2780
+  },
+  "truth/test/test-022.json": {
+   "sha256": "6266fd1299872444ac08285d8da60b7bc455094692c0319dfcc8a01fe92f111b",
+   "chars": 5057,
+   "est_tokens": 2857
+  },
+  "truth/test/test-023.json": {
+   "sha256": "d150aaca7226cb53141738bbe7e7e59a65bcf15cd165c029cddc2979f031caf9",
+   "chars": 4974,
+   "est_tokens": 2810
+  },
+  "truth/test/test-024.json": {
+   "sha256": "a41bdd5252f92eef84cfb082c0a066f34cbd7de689b01a6934adfa1cec890e49",
+   "chars": 4636,
+   "est_tokens": 2619
+  },
+  "truth/test/test-025.json": {
+   "sha256": "82be43185bfe52d096f972d28b5713dc41d5b013bf7a125af26ea052b906e4b3",
+   "chars": 4973,
+   "est_tokens": 2810
+  },
+  "truth/test/test-026.json": {
+   "sha256": "9ee9f0cb9818a6d9ba19f55de93c9ffc34ec2ac99688f776499b32fa7bf2a129",
+   "chars": 37822,
+   "est_tokens": 21368
+  },
+  "truth/test/test-027.json": {
+   "sha256": "ff95bf3467354d26f29e51fea477e5f8a72ee841d572d556c5e9beb86238ad25",
+   "chars": 4675,
+   "est_tokens": 2641
+  },
+  "truth/test/test-028.json": {
+   "sha256": "e472d9c263c77a665db7a488c74f8f0e2014962749e9f5fd307327e918193118",
+   "chars": 5259,
+   "est_tokens": 2971
+  },
+  "truth/test/test-029.json": {
+   "sha256": "d5a44e29d85910de37ab91c9c899dcc26257736ad9f1e037312e8bac95c25736",
+   "chars": 4505,
+   "est_tokens": 2545
+  },
+  "truth/test/test-030.json": {
+   "sha256": "e02e72d7ac4af041c404737ce7e2c78467fc6e1c2d56f8880fcbaf3c0e0f9933",
+   "chars": 4371,
+   "est_tokens": 2469
+  },
+  "truth/test/test-031.json": {
+   "sha256": "19e041c148c840abec5e1a464601617ae272c6d4280638f627a606d73f4dfd8c",
+   "chars": 4226,
+   "est_tokens": 2388
+  },
+  "truth/test/test-032.json": {
+   "sha256": "6c4da93fd3b0969ba73ee9e2057ba34fc025b88299d6d3d66b84821400064d53",
+   "chars": 18585,
+   "est_tokens": 10500
+  },
+  "truth/test/test-033.json": {
+   "sha256": "ffe0db05d537b9999fda01cab067a33ad27d382b112684f9014d8a2a308c7f66",
+   "chars": 4144,
+   "est_tokens": 2341
+  },
+  "truth/test/test-034.json": {
+   "sha256": "27a4483c856c1e84638c7f6398dcc3b5dc8e47d30cc9058b5562dd0c7dd333ef",
+   "chars": 4115,
+   "est_tokens": 2325
+  },
+  "truth/test/test-035.json": {
+   "sha256": "080568d33867298b0c51420d2978119571c22a449d80f7ab32e8a3e96b3d1a51",
+   "chars": 38959,
+   "est_tokens": 22011
+  },
+  "truth/test/test-036.json": {
+   "sha256": "9d70a0fcca67b3a8db66ed56f4297ea5fbbb20a92a0248f008469fa892cf43e4",
+   "chars": 4781,
+   "est_tokens": 2701
+  },
+  "truth/test/test-037.json": {
+   "sha256": "849eb31e4eb3a273aac70afee8bac304fa0b154c44a124ad06162e2a68a403d2",
+   "chars": 9635,
+   "est_tokens": 5444
+  },
+  "truth/test/test-038.json": {
+   "sha256": "f6e07dbb76d3c37c32947da79b733ca7ba141d97606d81c9258884696d2ed7c2",
+   "chars": 4410,
+   "est_tokens": 2492
+  },
+  "truth/test/test-039.json": {
+   "sha256": "d172153feb92118575b7a7ea610e9b44067440682d75e26143ef5daaed22c93e",
+   "chars": 4392,
+   "est_tokens": 2481
+  },
+  "truth/test/test-040.json": {
+   "sha256": "40edfa2e371295f96f7ebadf112196269d254110634669fa8654c74b1d0d611c",
+   "chars": 31572,
+   "est_tokens": 17837
+  },
+  "truth/test/test-041.json": {
+   "sha256": "d100a2c1af342fe8c30173e3b9a592cd33d4727034f85d12d5f69de0f301f10e",
+   "chars": 24762,
+   "est_tokens": 13990
+  },
+  "truth/test/test-042.json": {
+   "sha256": "3a68a40f7c8c061bf19954f2337ad1551690c66d70222055f7128daf4d4de5ea",
+   "chars": 4717,
+   "est_tokens": 2665
+  },
+  "truth/test/test-043.json": {
+   "sha256": "dd3b05f69e5fdb52cddce531e16f057add6a548045970983ff13beac4394830b",
+   "chars": 5061,
+   "est_tokens": 2859
+  },
+  "truth/test/test-044.json": {
+   "sha256": "bac4c24f2f8345ed6983b2080ad78500929e63ecf61fd228ae0a8fb317b9fe1d",
+   "chars": 4596,
+   "est_tokens": 2597
+  },
+  "truth/test/test-045.json": {
+   "sha256": "2f2f02b9365616b6be3abbab37def5028f328a2a41c267143d8c749a13dfd18d",
+   "chars": 4231,
+   "est_tokens": 2390
+  },
+  "truth/test/test-046.json": {
+   "sha256": "6b6857e2d2cae26bd6db074becc7e5e87d16670f31e7b53ab2296728b0f23fe3",
+   "chars": 4351,
+   "est_tokens": 2458
+  },
+  "truth/test/test-047.json": {
+   "sha256": "ff293bb1438c3d89ae62e3e2b260067d7b98fe56cd37be5de51043107c354327",
+   "chars": 13163,
+   "est_tokens": 7437
+  },
+  "truth/test/test-048.json": {
+   "sha256": "b495316c4a888636535d4ad9dcb2927baac7105dae2514533b0e428bb9f1a66f",
+   "chars": 4263,
+   "est_tokens": 2408
+  },
+  "truth/test/test-049.json": {
+   "sha256": "aa4388036e4069f0b3a2018b71d5cbb0b16674dae2e3f4eb3fba94331118b2c2",
+   "chars": 4583,
+   "est_tokens": 2589
+  },
+  "truth/test/test-050.json": {
+   "sha256": "568dd282f4514eb8f8ff8066c529b79b9c0f9bacad1b797073fbb7940678bf02",
+   "chars": 4861,
+   "est_tokens": 2746
+  },
+  "truth/test/test-051.json": {
+   "sha256": "4481b2af26778834fb5f8e499b2ff96ca4066a672dbfe0b0c5bc8b87ff573b0a",
+   "chars": 4584,
+   "est_tokens": 2590
+  },
+  "truth/test/test-052.json": {
+   "sha256": "61ed35949a875c488b6bcbd63a4e8c01d31b92211460c85a590f1dca6c145b84",
+   "chars": 25562,
+   "est_tokens": 14442
+  },
+  "truth/test/test-053.json": {
+   "sha256": "2fb3415703873cc30ef2ae63c4bcb87ae78d70798d45035f1ce63ff1f7a32f4a",
+   "chars": 4547,
+   "est_tokens": 2569
+  },
+  "truth/test/test-054.json": {
+   "sha256": "59bb972524fd560a4e2440a644fde903d0dac4f0a18e9309f844b515119f81d2",
+   "chars": 5103,
+   "est_tokens": 2883
+  },
+  "truth/test/test-055.json": {
+   "sha256": "94cceee26b037d293f27c4d253e0bd0c8e216655897f571f814daa5a6fc9deb2",
+   "chars": 5110,
+   "est_tokens": 2887
+  },
+  "truth/test/test-056.json": {
+   "sha256": "3f770a8996804650ba13819d1b2d629fdda3ca9c5538470a8131b93b0a0a0472",
+   "chars": 14014,
+   "est_tokens": 7918
+  },
+  "truth/test/test-057.json": {
+   "sha256": "fc4e5cdaadb201c38774328f4a7099cd37ae656134e2780e858719afb5f6aa95",
+   "chars": 4142,
+   "est_tokens": 2340
+  },
+  "truth/test/test-058.json": {
+   "sha256": "04aed2be633e8fec7c1cee5aec99393aaa6479f8cffd911df61b4ff63078c5ec",
+   "chars": 4555,
+   "est_tokens": 2573
+  },
+  "truth/test/test-059.json": {
+   "sha256": "4a6107936a9dd211cbf9a2fba183644d49260dc1c7bbda652e7338f96d798c21",
+   "chars": 5071,
+   "est_tokens": 2865
+  },
+  "truth/test/test-060.json": {
+   "sha256": "3e30d7dbf8138e78914e770e38ca9f38b2650d371ec5936c98d951f5df309f4c",
+   "chars": 22667,
+   "est_tokens": 12806
+  },
+  "truth/test/test-061.json": {
+   "sha256": "bc36df7cf72b470822b3d8224767a59388146ec38b68599a5992a0e68ddfac35",
+   "chars": 4288,
+   "est_tokens": 2423
+  },
+  "truth/test/test-062.json": {
+   "sha256": "bf0a07be955d69a0e24b643c01f8d2a68296a9e6835071bbd79efb52b0bbd14d",
+   "chars": 4338,
+   "est_tokens": 2451
+  },
+  "truth/test/test-063.json": {
+   "sha256": "c43ab93961c94dd1c3b496a202e8d3a0b8108676ae1330a112b7702903ae947a",
+   "chars": 4983,
+   "est_tokens": 2815
+  },
+  "truth/test/test-064.json": {
+   "sha256": "fc3a6b42757007687bb88f255eaf7a3ee94c09cf70d1b3aaa70607c0e455e84e",
+   "chars": 15011,
+   "est_tokens": 8481
+  },
+  "truth/test/test-065.json": {
+   "sha256": "86b6592b7af35b7e7b1abddb7caa4f9b67aff37002c24bf63dc3e7fb5f03d3ab",
+   "chars": 5168,
+   "est_tokens": 2920
+  },
+  "truth/test/test-066.json": {
+   "sha256": "5796422799ee90156b97e7cd44bad32867611d4c09dfc784dcf85528f2d669e1",
+   "chars": 26014,
+   "est_tokens": 14697
+  },
+  "truth/test/test-067.json": {
+   "sha256": "af63b39e2ec876c4e7e717073f3f3bea2f3d2f9ab37d3bd67ecbe37859e4a42d",
+   "chars": 4807,
+   "est_tokens": 2716
+  },
+  "truth/test/test-068.json": {
+   "sha256": "c0a99cf38fda4dd33831cc6589abd59a64149e19c900d0ba14e7b945cbdf51ab",
+   "chars": 4012,
+   "est_tokens": 2267
+  },
+  "truth/test/test-069.json": {
+   "sha256": "a0030a147fa83e6df2bc0518d6234b066021bb109c487822bfd58e520a0d23a7",
+   "chars": 4811,
+   "est_tokens": 2718
+  },
+  "truth/test/test-070.json": {
+   "sha256": "e5d69fc7c16e1debf0c17dad669c80dc76a67f1e27c3f80e79bcb415f49e01f1",
+   "chars": 5295,
+   "est_tokens": 2992
+  },
+  "truth/test/test-071.json": {
+   "sha256": "0c37c7f0e46a7f056e425ec16a0599ec98652e6b6b403ade29bb3eeafb2c6a58",
+   "chars": 13943,
+   "est_tokens": 7877
+  },
+  "truth/test/test-072.json": {
+   "sha256": "3896d1643eceead9a2c9267fd1fe372fc4e96c9c75431733bf9a4bd5355ba47d",
+   "chars": 4340,
+   "est_tokens": 2452
+  },
+  "truth/test/test-073.json": {
+   "sha256": "70c1a80031f1d0aa4aba85d05e2528b9c37fd4d7f672827d3c12f098a96c8bc8",
+   "chars": 5075,
+   "est_tokens": 2867
+  },
+  "truth/test/test-074.json": {
+   "sha256": "2e5d47a3f806f5289d4e6198ab5498f9b443f5ce7f40f6a2a92e3484cd111f9e",
+   "chars": 4576,
+   "est_tokens": 2585
+  },
+  "truth/test/test-075.json": {
+   "sha256": "0d8839aaec5d031812c5cbaec4e1da76e49567b70eee897d8b99a9e760d6da1d",
+   "chars": 4383,
+   "est_tokens": 2476
+  },
+  "truth/test/test-076.json": {
+   "sha256": "503643448633814b4a366cd6d9bc417cff0b39c4b67f8f5e199e9553eacb81e0",
+   "chars": 4652,
+   "est_tokens": 2628
+  },
+  "truth/test/test-077.json": {
+   "sha256": "ede377b878b74d102e567d7fa713481e51abcfe93176c77d1b8a6410da23bfd5",
+   "chars": 4440,
+   "est_tokens": 2508
+  },
+  "truth/test/test-078.json": {
+   "sha256": "db8ba1a25ff65707e086aab896ca6dfcd93beb962d5f7188c7b211ff0282e192",
+   "chars": 4487,
+   "est_tokens": 2535
+  },
+  "truth/test/test-079.json": {
+   "sha256": "f81ce5677c3ce44f624e93b42b96dae52d7405bc6043c763148a7e1519051532",
+   "chars": 4628,
+   "est_tokens": 2615
+  },
+  "truth/test/test-080.json": {
+   "sha256": "678dc5e00a7ab4364cdce2e968931649dfd874b1ab59b8839d0637bac430d06c",
+   "chars": 4680,
+   "est_tokens": 2644
+  }
+ },
+ "mailbox": {
+  "mails": 3804,
+  "notices": 14,
+  "look_alikes": 52,
+  "written": 3738,
+  "chars": 4117501
+ },
+ "built_from": "desk-v2r",
+ "linked": {
+  "mails": 21,
+  "notices": 13,
+  "seed": 29
+ }
+}
