@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 
 import pytest
-from appkit import PASTED, FakeClient, eml, text_of
+from appkit import PASTED, FakeClient, eml, text_of, use
 from fastapi.testclient import TestClient
 
 from qperator.app.container import Services
@@ -111,6 +111,7 @@ def test_approve_refuses_an_empty_mandatory_field_and_an_unknown_code(api: TestC
 
 def test_the_next_request_carries_the_approved_row_and_correction_after_the_cached_prefix(
         api: TestClient, services: Services, fake: FakeClient):
+    use(api, "pointer")  # one request per mail, the whole desk as its cached prefix
     order_id = paste(api)
     services.worker.drain()
     api.post(f"/api/orders/{order_id}/approve", json={"values": {"gross_weight_kg": 23500}})
@@ -161,11 +162,12 @@ def test_a_failed_reading_is_failed_with_a_readable_reason(api: TestClient, serv
     detail = api.get(f"/api/orders/{order_id}").json()
     assert (detail["status"], detail["status_reason"]) == ("failed", "SubQ refused the API key.")
     usage = api.get("/api/usage").json()
-    assert (usage["calls"], usage["failed_calls"]) == (1, 1)
+    assert (usage["calls"], usage["failed_calls"]) == (2, 2)  # keyed_rules: the first reading and the order's
 
 
 def test_an_empty_answer_is_asked_again_once_and_recorded_as_one_reading(api: TestClient, services: Services,
                                                                        fake: FakeClient):
+    use(api, "pointer")  # one reading per mail
     fake.content = json.dumps({"summary": "A newsletter.", "orders": []})
     order_id = paste(api)
     services.worker.drain()
@@ -219,7 +221,7 @@ def test_health_and_usage(api: TestClient, services: Services):
     assert blocks["recent"] > 0 and blocks["corrections"] > 0 and blocks["mail"] > empty_mail
     assert blocks["focus"] > blocks["recent"]  # the sender's own orders and the best matches, up to 250 rows
     usage = api.get("/api/usage").json()
-    assert (usage["calls"], usage["triage_calls"], usage["replayed_calls"]) == (1, 0, 0)
+    assert (usage["calls"], usage["triage_calls"], usage["replayed_calls"]) == (2, 0, 0)  # keyed_rules: two calls
     assert usage["cached_share"] == round(58_000 / 61_000, 4)
     assert api.get("/api/results").json() == {}
 

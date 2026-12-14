@@ -106,4 +106,4 @@ def test_the_background_worker_reads_a_pasted_mail(data_dir: Path, fake: FakeCli
             time.sleep(0.05)
         assert api.get(f"/api/orders/{order_id}").json()["status"] == "review"
     from qperator.engine.rulebook import SYSTEM as NOTICES  # the desk's first notices may build beside it
-    assert len([c for c in fake.calls if c.messages[0]["content"] != NOTICES]) == 1
+    assert len([c for c in fake.calls if c.messages[0]["content"] != NOTICES]) == 2  # keyed_rules: two calls

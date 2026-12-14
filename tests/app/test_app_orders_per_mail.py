@@ -6,7 +6,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-from appkit import PASTED, PLAN, FakeClient, loads, text_of
+from appkit import PASTED, PLAN, FakeClient, loads, text_of, use
 from fastapi.testclient import TestClient
 
 from qperator.app.container import Services
@@ -24,6 +24,7 @@ def read_plan(api: TestClient, services: Services, fake: FakeClient, profile: Pr
 
 def test_two_loads_become_two_orders_from_one_call(api: TestClient, services: Services, fake: FakeClient,
                                                    profile: Profile):
+    use(api, "pointer")  # one request for the whole mail
     first, second = read_plan(api, services, fake, profile, 2)
     assert [(s["order_index"], s["status"]) for s in (first, second)] == [(0, "review"), (1, "review")]
     assert second["label"] == "Load 2: Genk to Milan, 09 Dec"
@@ -71,7 +72,7 @@ def test_a_run_again_maps_the_orders_by_index_and_never_touches_an_approved_one(
     kept = api.get(f"/api/orders/{second['id']}").json()
     assert kept["order_no"] == "CD-1001" and kept["label"] == second["label"]
     assert next(f for f in kept["fields"] if f["key"] == "unload_reference")["value"] == "MIL-2"
-    assert api.get("/api/usage").json()["calls"] == 3
+    assert api.get("/api/usage").json()["calls"] == 6  # three readings, two calls each under keyed_rules
 
 
 def test_one_run_again_at_a_time_and_a_failed_one_keeps_every_order(
@@ -89,6 +90,7 @@ def test_one_run_again_at_a_time_and_a_failed_one_keeps_every_order(
 
 def test_the_past_orders_most_like_the_mail_follow_the_cached_prefix(api: TestClient, services: Services,
                                                                      fake: FakeClient):
+    use(api, "pointer")  # the past orders like the mail are pointer's block
     api.post("/api/mails", json={"text": PASTED})
     services.worker.drain()
     settings = api.get("/api/settings").json()

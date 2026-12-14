@@ -26,13 +26,12 @@ class AppSettings(BaseModel):
     poll_seconds: int = Field(default=30, ge=5, le=3600)
     triage_enabled: bool = True
     focus_rows: int = Field(default=POINTER_ROWS, ge=0, le=2000, description="Past orders most like the mail; 0 = off.")
-    method: ReadingMethod = Field(default="pointer", description=(
-        "pointer: the whole desk and the past orders most like the mail. keyed_pointer: a first reading of the mail "
-        "alone finds the customer and lane, then the whole desk with that lane's orders as the pointer. keyed: the "
-        "same first reading, then only the lane's orders that fit a 128k window. keyed_mailbox: those orders and the "
-        "desk's whole mailbox (imported and received mail before this one), so a notice from anyone applies. keyed_rules: "
-        "those orders and the desk's notices, written down by Savant from one read of the whole mailbox, in force on the "
-        "mail's day."))
+    method: ReadingMethod = Field(default="keyed_rules", description=(
+        "keyed_rules (the default): a first reading of the mail alone finds the customer and lane, then the lane's "
+        "past orders and the desk's notices in force on the mail's day, written down by Savant from one read of the "
+        "whole mailbox. keyed: the same, without the notices. pointer: the whole desk and the past orders most like "
+        "the mail. keyed_pointer: the whole desk with the lane's orders as the pointer. keyed_mailbox: the lane's "
+        "orders and the whole mailbox on every mail (measured, not offered in Settings)."))
 
 
 class StoredMail(BaseModel):

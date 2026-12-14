@@ -70,4 +70,4 @@ def test_extract_prints_the_typed_fields_with_their_sources(data_dir: Path, tmp_
     printed = capsys.readouterr().out
     assert "load_date" in printed and "2026-12-08" in printed and '"08.12.2026"' in printed
     assert "no_evidence" in printed and "61,000 prompt tokens" in printed
-    assert len(fake.calls) == 1
+    assert len(fake.calls) == 2  # the default, keyed_rules: the mail alone, then the order

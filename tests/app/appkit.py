@@ -186,6 +186,12 @@ def export_problems(folder: Path) -> list[str]:
     return problems
 
 
+def use(api: Any, method: str) -> None:
+    """Read with ``method`` from now on (the default is keyed_rules: the mail alone, then the order)."""
+    settings = api.get("/api/settings").json()
+    assert api.put("/api/settings", json={**settings, "method": method}).status_code == 200
+
+
 def text_of(message: dict[str, Any]) -> str:
     content = message["content"]
     return content if isinstance(content, str) else next(p["text"] for p in content if p.get("type") == "text")

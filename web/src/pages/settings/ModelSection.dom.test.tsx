@@ -15,7 +15,7 @@ const settings: Settings = {
   poll_seconds: 30,
   triage_enabled: true,
   focus_rows: 250,
-  method: "pointer",
+  method: "keyed_rules",
 };
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -46,15 +46,15 @@ async function show() {
 it("offers the four reading methods and a pick enables Save", async () => {
   const host = await show();
   const radios = [...host.querySelectorAll<HTMLInputElement>('input[name="Reading"]')];
-  expect(radios.map((r) => r.value)).toEqual(["pointer", "keyed_pointer", "keyed", "keyed_mailbox", "keyed_rules"]);
-  expect(radios.find((r) => r.checked)?.value).toBe("pointer");
+  expect(radios.map((r) => r.value)).toEqual(["keyed_rules", "keyed", "pointer", "keyed_pointer"]);
+  expect(radios.find((r) => r.checked)?.value).toBe("keyed_rules");
   const save = [...host.querySelectorAll("button")].find((b) => b.textContent === "Save")!;
   expect(save.disabled).toBe(true);
 
   await act(async () => {
-    radios[3].click();
+    radios[2].click();
     await tick();
   });
-  expect(host.querySelector<HTMLInputElement>('input[name="Reading"][value="keyed_mailbox"]')!.checked).toBe(true);
+  expect(host.querySelector<HTMLInputElement>('input[name="Reading"][value="pointer"]')!.checked).toBe(true);
   expect(save.disabled).toBe(false);
 });

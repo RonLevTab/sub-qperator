@@ -61,13 +61,12 @@ export function ModelSection() {
           label="Reading"
           value={s.method}
           options={[
+            ["keyed_rules", "Keyed search + notices"],
+            ["keyed", "Keyed search, 128k"],
             ["pointer", "Whole desk + pointer"],
             ["keyed_pointer", "Whole desk + keyed pointer"],
-            ["keyed", "Keyed search, 128k"],
-            ["keyed_mailbox", "Keyed search + whole mailbox"],
-            ["keyed_rules", "Keyed search + notices"],
           ]}
-          hint="Keyed: a first reading of the mail alone finds the customer and lane, then that lane's orders lead the request."
+          hint="Notices: Savant reads the whole mailbox once and writes down what mail told the desk; each order is then a small read of the customer's past orders and the notices in force on its day."
           onChange={(v) => set("method", v)}
         />
         <Choice

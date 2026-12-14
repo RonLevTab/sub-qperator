@@ -74,7 +74,11 @@ def test_with_no_key_the_app_reads_from_the_recordings(tmp_path: Path, profile: 
         app.state.services.worker.drain()
         detail = api.get(f"/api/orders/{order_id}").json()
         assert detail["status"] == "review" and detail["usage"]["replayed"] is True
-        assert api.get("/api/usage").json()["replayed_calls"] == 1
+        assert api.get("/api/settings").json()["method"] == "keyed_rules"
+        # the first reading and the order's, both answered from the one recording of the mail
+        assert api.get("/api/usage").json()["replayed_calls"] == 2
+        runs = [r for r in app.state.services.reader.runs.all() if r.order_id == order_id]
+        assert len(runs) == 2 and all(r.replayed and r.ok for r in runs)
         assert api.get("/api/health").json()["budget"]["spent"] == 0
 
 

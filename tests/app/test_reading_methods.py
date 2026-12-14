@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 import pytest
-from appkit import PASTED, FakeClient, loads, text_of
+from appkit import PASTED, FakeClient, loads, text_of, use
 from fastapi.testclient import TestClient
 
 from qperator.app.container import Services
@@ -43,11 +43,6 @@ def desks(monkeypatch: pytest.MonkeyPatch) -> list[Desk]:
 
     monkeypatch.setattr(reading_module, "read", spy)
     return seen
-
-
-def use(api: TestClient, method: str) -> None:
-    settings = api.get("/api/settings").json()
-    assert api.put("/api/settings", json={**settings, "method": method}).status_code == 200
 
 
 def paste_and_read(api: TestClient, services: Services) -> int:
@@ -128,15 +123,20 @@ def test_keyed_reads_only_the_fitted_lane_rows(api, services, fake, desks, monke
     assert f"## History: orders, {SELECTION}" in text_of(fake.calls[1].messages[1])
 
 
-def test_the_pointer_method_is_the_default_and_unchanged(api, services, fake):
+def test_keyed_rules_is_the_default_and_pointer_is_unchanged_when_chosen(api, services, fake, desks):
+    assert api.get("/api/settings").json()["method"] == "keyed_rules"
     order_id = paste_and_read(api, services)
+    first, second = fake.calls  # the mail alone, then the order with the lane's past orders
+    assert desks[0].history == [] and "No past orders are given for this mail." in text_of(first.messages[1])
+    assert desks[1].history_scope == SELECTION and first.cache_key != second.cache_key
+
     use(api, "pointer")
     read_again(api, services, order_id)
-    default, explicit = fake.calls
-    assert default.messages == explicit.messages and default.cache_key == explicit.cache_key
+    pointer = fake.calls[2]
+    assert len(fake.calls) == 3  # pointer: one request
     profile = services.reader.setup.profile()
-    assert default.messages[1]["content"] == services.reader.desk.stable(profile, "csv")
-    assert "## Other past orders like this mail" in text_of(default.messages[2])
+    assert pointer.messages[1]["content"] == services.reader.desk.stable(profile, "csv")
+    assert "## Other past orders like this mail" in text_of(pointer.messages[2])
 
 
 @pytest.mark.parametrize("method", ["keyed_pointer", "keyed"])
@@ -168,8 +168,8 @@ def test_a_rerun_note_goes_to_the_second_request_only(api, services, fake, metho
 
 def test_the_method_round_trips_and_an_unknown_one_is_refused(api):
     settings = api.get("/api/settings").json()
-    assert settings["method"] == "pointer"
-    for method in ("keyed_pointer", "keyed", "pointer"):
+    assert settings["method"] == "keyed_rules"
+    for method in ("keyed_pointer", "keyed", "pointer", "keyed_mailbox", "keyed_rules"):
         assert api.put("/api/settings", json={**settings, "method": method}).json()["method"] == method
         assert api.get("/api/settings").json()["method"] == method
     refused = api.put("/api/settings", json={**settings, "method": "vector"})
