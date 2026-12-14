@@ -133,7 +133,7 @@ def score(book: Rulebook, data: Path) -> dict[str, Any]:
         else:
             ok = not live
         right += ok
-        rows.append({"notice": n["name"], "in_force": n["in_force"], "since": n["since"], "found": bool(hits),
+        rows.append({"notice": n["name"], "group": n.get("group", "single"), "in_force": n["in_force"], "since": n["since"], "found": bool(hits),
                      "right": ok, "rules": [f"{r.id} {r.state} {r.starts} {'verified' if r.verified else 'unverified'}" for r in hits]})
     false = [r for r in shown if not any(matches(r, n) for n in notices)]
     return {
@@ -141,6 +141,8 @@ def score(book: Rulebook, data: Path) -> dict[str, Any]:
         "rules": len(book.rules),
         "verified": sum(r.verified for r in book.rules),
         "notices_right": f"{right} of {len(notices)}",
+        "by_group": {g: f"{sum(r['right'] for r in rows if r['group'] == g)} of {sum(r['group'] == g for r in rows)}"
+                     for g in sorted({r["group"] for r in rows})},
         "notices_found": f"{sum(r['found'] for r in rows)} of {len(notices)}",
         "false_rules": len(false),
         "false": [f"{r.id} {r.field} {r.covers} {' '.join(r.codes)} -> {r.value} from {r.starts} ({r.mail[:60]})" for r in false],

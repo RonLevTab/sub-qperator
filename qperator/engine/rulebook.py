@@ -33,7 +33,7 @@ from qperator.engine.shape import meta_of, usage_of
 from qperator.quotes import find_quote
 from qperator.types import Desk, Flag, Profile, Rule, Rulebook, Strict, Usage
 
-VERSION = "3"
+VERSION = "4"
 MAX_RULES = 200
 
 SYSTEM = """You keep the notices of a freight forwarder's order desk. You read every mail the desk was sent besides orders and write down each notice that changes how the desk keys orders from some day on: a site's equipment rules, an invoice address, a product's new name, a team or office taking over customers.
@@ -44,11 +44,12 @@ Most mail changes nothing: a new contact, a phone number, holiday hours, a surch
 
 Answer with the JSON object only."""
 
-FORMS = ("Write each notice in the forms the order fields use: its new value is exactly one of the field's allowed values or a "
-         "code from its directory, as listed above, and a change with no such value is not one the desk keys; a notice "
-         "about the customers of a country covers \"countries\" with the country's two-letter code; a mail that names "
-         "several customers, sites or products gives one notice for each; the mail is the id in brackets before its "
-         "heading above, and the quote the notice's own words copied exactly, in the mail's own language.")
+VALUES = ("Write each notice in the forms the order fields use: its new value is exactly one of the field's allowed values or "
+          "a code from its directory, as listed above, and a change with no such value is not one the desk keys; a notice "
+          "about the customers of a country covers \"countries\" with the country's two-letter code; a mail that names "
+          "several customers, sites or products gives one notice for each; ")
+FORMS = VALUES + ("the mail is the id in brackets before its heading above, and the quote the notice's own words copied "
+                  "exactly, in the mail's own language.")
 WHOLE = ("Write the desk's notices from the mailbox above: every notice that changes how orders are keyed, as it stands "
          "after the last mail about it. " + FORMS)
 PART = ("The mailbox above is part {n} of {total} of the desk's mailbox; the other parts are read on their own. Write every "
@@ -57,7 +58,7 @@ PART = ("The mailbox above is part {n} of {total} of the desk's mailbox; the oth
 MERGE = ("The notices below were written from parts of the desk's mailbox, each part read on its own, oldest part first. "
          "Write the desk's notices from them: one per notice, with the codes from the directories above. Where a "
          "notice from a later part postpones, changes or withdraws an earlier one, write it as it stands after that. "
-         "Keep each notice's mail and quote as given. " + FORMS + "\n\n{rules}")
+         "Keep each notice's mail and quote as given. " + VALUES + "the mail and the quote are each notice's own, kept as given.\n\n{rules}")
 
 
 # Savant writes keys in alphabetical order, so the letters put the mail and its words before the verdict.

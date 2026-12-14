@@ -1,0 +1,6 @@
+code,name,description
+EXP,Export,"Loading in Belgium, unloading abroad."
+IMP,Import,"Loading abroad, unloading in Belgium."
+DOM,Domestic,Loading and unloading in Belgium.
+XTR,Cross-trade,Neither loading nor unloading in Belgium.
+KA1,Key accounts,"Every order of a key-account customer, whatever the direction."
