@@ -195,6 +195,19 @@ exists. Desk v1's test split stays unread.
   - **Order of runs:** the whole read (low) beside the chunked build; then the four arms in parallel, with the
     high-effort build beside them; then the build with past orders, alone. If time remains before 08:30, a
     second run (r2) of the three main arms.
+- Post-hoc fix, 14 Dec, 01:20, code at commit 099864f, after reading the first whole build (01:17) and before any
+  other call: the whole read (low, 1,316,763 tokens, 24 minutes, $0.14) wrote 32 notices and found all 14 in
+  substance (the postponement and the 2027 days included), but every one failed the checks, so no arm would have
+  seen any: it named each mail in its own words instead of copying the heading, reworded or translated its quotes,
+  wrote equipment as constants (MEGA_TRAILERS_ONLY) and the countries as "GB customers". The checks were right to
+  refuse them as written. The fix, the same for every build: each mailbox mail shows a short id that a notice
+  cites; a notice's mail is the one it cites, else the oldest mail that holds its words; a quote not found word for
+  word is a note, not a refusal (the mail, codes, value and days are still checked); the question spells out the
+  forms (an allowed value or a directory code, a country's two-letter code, one notice per customer, site or
+  product). Prompt version 11 (the mailbox block now prints the id, which the search arm's mails show too). The
+  first chunked build was stopped mid-way (its parts had the same fault). Both builds and every arm run again from
+  a worktree frozen at 099864f, in the order and with the measures pre-registered at 00:52; the first build's
+  answer is kept in `runs/rulebook-v2r-whole-low-v1/`.
 
 ## Hypotheses (desk v2 test)
 
