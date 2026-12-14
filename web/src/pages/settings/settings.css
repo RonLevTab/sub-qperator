@@ -649,3 +649,8 @@
   max-width: 80ch;
   font-size: var(--fs-sm);
 }
+
+.settings__sample {
+  margin: 12px 20px 0;
+  color: var(--text-2);
+}

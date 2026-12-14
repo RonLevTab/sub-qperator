@@ -9,6 +9,7 @@ import { isReading } from "../../components/StatusChip";
 import { STATIC } from "../../lib/env";
 import { plural } from "../../lib/format";
 import { useDebounced, useInterval, useResource } from "../../lib/hooks";
+import { DemoGuide } from "./DemoGuide";
 import { NewOrderDialog } from "./NewOrderDialog";
 import { OrdersTable } from "./OrdersTable";
 import { OrdersToolbar } from "./OrdersToolbar";
@@ -60,6 +61,7 @@ export function OrdersPage() {
   const total = Object.values(counts).reduce((sum, n) => sum + (n ?? 0), 0);
   return (
     <div className="page orders" {...drop.handlers}>
+      {STATIC && <DemoGuide />}
       <OrdersToolbar
         counts={list.data?.counts}
         status={status}

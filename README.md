@@ -124,9 +124,15 @@ small. How the notices work: [docs/notices.md](docs/notices.md); the full report
 ## Run it
 
 ```
+cp .env.example .env         # put your SubQ key in SUBQ_API_KEY
 docker compose up            # http://localhost:8000; recorded Savant answers when .env has no key
-cp .env.example .env         # add SUBQ_API_KEY to read your own mail live
 ```
+
+Your key stays in `.env` on your machine: the static demo (`qperator export-static`, then `npm run build:static` in
+`web`) shows the recorded readings only and never asks for one. With the key set, drop or paste a mail under New
+order, check the order, and download it as JSON, CSV, TMS XML or EDIFACT, or send it to an outbox folder or a
+webhook (Settings › Connectors). Add your own tables under Settings › Data and connect your mailbox under
+Settings › Connectors.
 
 The notices test, from the desk to the numbers:
 

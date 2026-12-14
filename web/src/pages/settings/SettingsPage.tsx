@@ -1,5 +1,6 @@
 import { Navigate, useParams } from "react-router-dom";
 import { TabLink } from "../../components/Tabs";
+import { STATIC } from "../../lib/env";
 import { ConnectorsSection } from "./ConnectorsSection";
 import { DataSection } from "./DataSection";
 import { FieldsSection } from "./FieldsSection";
@@ -31,6 +32,12 @@ export function SettingsPage() {
             ))}
           </div>
         </nav>
+        {STATIC && (
+          <p className="settings__sample">
+            The sample desk's settings, read-only. Run Qperator with your own key (see the README) to add your tables
+            under Data, connect your mailbox under Connectors, and send orders out as files or to a webhook.
+          </p>
+        )}
         <div className="settings__body">
           <current.Page key={current.id} />
         </div>
