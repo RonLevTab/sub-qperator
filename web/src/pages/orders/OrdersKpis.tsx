@@ -19,23 +19,15 @@ export function OrdersKpis({ version }: { version: unknown }) {
     ["Time per mail", seconds(per(f.seconds, f.readings)), "one Savant request"],
     ["Cost per order", usd(per(f.cost, f.costed)), `${usd(f.cost)} in all`],
   ];
-  const tile = ([label, value, note]: [string, string, string]) => (
-    <div key={label} className="kpi">
-      <p className="kpi__label">{label}</p>
-      <p className="kpi__value">{value}</p>
-      <p className="kpi__note">{note}</p>
-    </div>
-  );
   return (
-    <section className="kpis card" aria-label="This desk at a glance">
-      <div className="kpis__group">
-        <p className="kpis__head">The desk</p>
-        <div className="kpis__tiles">{tiles.slice(0, 3).map(tile)}</div>
-      </div>
-      <div className="kpis__group">
-        <p className="kpis__head">SubQ Savant, per mail</p>
-        <div className="kpis__tiles">{tiles.slice(3).map(tile)}</div>
-      </div>
+    <section className="kpis" aria-label="This desk at a glance">
+      {tiles.map(([label, value, note]) => (
+        <div key={label} className="card kpi">
+          <p className="kpi__label">{label}</p>
+          <p className="kpi__value">{value}</p>
+          <p className="kpi__note">{note}</p>
+        </div>
+      ))}
     </section>
   );
 }

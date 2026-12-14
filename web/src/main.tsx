@@ -10,15 +10,6 @@ import { ResultsPage } from "./pages/results/ResultsPage";
 import { ReviewPage } from "./pages/review/ReviewPage";
 import { TypedOrderPage } from "./pages/review/TypedOrderPage";
 import { SettingsPage } from "./pages/settings/SettingsPage";
-import "@fontsource/barlow/400.css";
-import "@fontsource/barlow/500.css";
-import "@fontsource/barlow/600.css";
-import "@fontsource/barlow-condensed/500.css";
-import "@fontsource/barlow-condensed/600.css";
-import "@fontsource/barlow-condensed/700.css";
-import "@fontsource/jetbrains-mono/400.css";
-import "@fontsource/jetbrains-mono/500.css";
-import "@fontsource/jetbrains-mono/600.css";
 import "./styles/tokens.css";
 import "./styles/base.css";
 

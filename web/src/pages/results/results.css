@@ -17,50 +17,32 @@
   margin: 0;
 }
 
-/* Figures stamped side by side on one plate, ruled apart. */
 .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  border: var(--plate-edge) solid var(--rule);
-  border-radius: var(--radius-card);
-  background: var(--surface-2);
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
 }
 
-.tile,
-.tiles > .tile.card {
+.tile {
   display: grid;
-  align-content: start;
   gap: 2px;
-  padding: 12px 16px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-}
-
-.tiles > .tile + .tile {
-  border-left: 1px solid var(--border-strong);
+  padding: 12px 14px;
 }
 
 .tile__label {
   color: var(--text-2);
-  font-family: var(--cond);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: var(--track);
-  text-transform: uppercase;
+  font-size: var(--fs-sm);
 }
 
 .tile__value {
-  font-family: var(--cond);
-  font-size: 34px;
-  font-weight: 700;
-  line-height: 1.05;
-  font-variant-numeric: tabular-nums;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .tile__note {
   color: var(--text-2);
-  font-size: 12.5px;
+  font-size: var(--fs-xs);
 }
 
 .charts {

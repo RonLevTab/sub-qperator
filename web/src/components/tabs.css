@@ -1,21 +1,21 @@
-/* Tabs are engraved labels along a rule; the chosen one carries a bar under its name. */
+/* Tabs as Chrome draws them: stacked folders on a tinted strip, the chosen one opening into the panel below. */
 
 .strip {
-  --tab-bar: var(--rule);
+  --tab-surface: var(--surface);
+  --tab-hover: color-mix(in srgb, var(--tab-surface) 55%, var(--tab-back));
   display: flex;
   flex-shrink: 0;
-  align-items: stretch;
+  align-items: flex-end;
   gap: 10px;
   min-width: 0;
-  padding: 0 12px;
-  background: transparent;
-  border-bottom: var(--plate-edge) solid var(--rule);
+  padding: 8px 12px 0;
+  background: var(--strip);
 }
 
 .ctabs {
   display: flex;
-  align-items: stretch;
-  gap: 0;
+  align-items: flex-end;
+  gap: 2px;
   min-width: 0;
 }
 
@@ -24,33 +24,54 @@
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  gap: 8px;
-  height: 44px;
+  gap: 7px;
+  height: 34px;
   padding: 0 14px;
   border: 0;
-  border-radius: 0;
-  background: transparent;
+  border-radius: var(--radius-tab) var(--radius-tab) 0 0;
+  background: var(--tab-back);
   color: var(--text-2);
-  font-family: var(--cond);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: var(--track);
-  text-transform: uppercase;
+  font-size: var(--fs-md);
+  font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
 }
 
 .ctab:hover {
-  background: var(--hover);
+  background: var(--tab-hover);
   color: var(--text);
 }
 
 .ctab--on,
 .ctab--on:hover {
-  background: transparent;
+  z-index: 1;
+  background: var(--tab-surface);
   color: var(--text);
-  box-shadow: inset 0 -3px 0 var(--tab-bar);
+}
+
+.ctab--on > svg {
+  color: var(--accent);
+}
+
+.ctab--on::before,
+.ctab--on::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: var(--radius-tab);
+  height: var(--radius-tab);
+  pointer-events: none;
+}
+
+.ctab--on::before {
+  left: calc(-1 * var(--radius-tab));
+  background: radial-gradient(circle at 0 0, transparent var(--radius-tab), var(--tab-surface) calc(var(--radius-tab) + 0.5px));
+}
+
+.ctab--on::after {
+  right: calc(-1 * var(--radius-tab));
+  background: radial-gradient(circle at 100% 0, transparent var(--radius-tab), var(--tab-surface) calc(var(--radius-tab) + 0.5px));
 }
 
 .ctab:focus-visible {
@@ -58,17 +79,13 @@
 }
 
 .ctab__count {
-  min-width: 20px;
+  min-width: 18px;
   padding: 0 5px;
-  border: 1px solid currentColor;
-  border-radius: var(--radius-sm);
-  color: inherit;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0;
+  border-radius: 999px;
+  background: var(--hover);
+  color: var(--text-2);
+  font-size: var(--fs-xs);
   font-variant-numeric: tabular-nums;
   line-height: 16px;
   text-align: center;
-  opacity: 0.85;
 }

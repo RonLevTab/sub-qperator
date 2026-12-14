@@ -171,6 +171,3 @@ it is not made or endorsed by SubQ. It was called Qperator until 14 December 202
 The demo film uses call-center footage by Yan Krukau from Pexels (free licence) and the track "Tech House Vibes"
 from Mixkit (free licence); neither the people filmed nor the musician endorse SUB-Qperator. Every company, person,
 address and mail in the film and in this repository is made up.
-
-The app is set in Barlow, Barlow Condensed and JetBrains Mono (SIL Open Font License), served from the app itself
-through the Fontsource packages.

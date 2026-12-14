@@ -1,63 +1,50 @@
-/* The plate: a light steel ground, aluminium plates ruled in near-black, a dark rail, engraved condensed labels,
-   one safety-orange action. A value's colour says where it came from, always beside its words. */
+/* Calm neutrals, one cobalt accent, ink for the primary action; a field's colour says where its value came from. */
 :root {
   color-scheme: light;
-  --font: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --cond: "Barlow Condensed", "Barlow", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
 
-  --fs-xs: 12px;
-  --fs-sm: 13px;
-  --fs-md: 14.5px;
-  --fs-lg: 16px;
-  --fs-xl: 20px;
+  --fs-xs: 11.5px;
+  --fs-sm: 12.5px;
+  --fs-md: 13.5px;
+  --fs-lg: 15px;
+  --fs-xl: 18px;
   --lh: 1.45;
-  --track: 0.09em;
 
-  --radius-sm: 2px;
-  --radius: 2px;
-  --radius-card: 3px;
-  --radius-tab: 2px;
-  --control-h: 34px;
-  --topbar-h: 54px;
-  --plate-edge: 1.5px;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-card: 12px;
+  --radius-tab: 10px;
+  --control-h: 32px;
+  --topbar-h: 52px;
 
-  --page: #d3d8d5;
-  --surface: #f4f5f3;
-  --surface-2: #e9ecea;
-  --strip: #c9cfcc;
-  --border: #c5cbc8;
-  --border-strong: #8f9893;
-  --rule: #1c211f;
-  --text: #1c211f;
-  --text-2: #4a524e;
-  --text-3: #636b67;
-  --hover: rgb(28 33 31 / 0.06);
-  --tab-back: transparent;
+  --page: #f6f7f8;
+  --surface: #ffffff;
+  --surface-2: #f3f4f6;
+  --strip: #eceef1;
+  --border: #e4e6ea;
+  --border-strong: #d2d6dc;
+  --text: #15171a;
+  --text-2: #555b65;
+  --text-3: #868c96;
+  --hover: rgb(21 23 26 / 0.05);
+  --tab-back: color-mix(in srgb, var(--strip) 94%, var(--text));
 
-  --rail: #1c211f;
-  --rail-2: #2a302d;
-  --on-rail: #eef0ee;
-  --on-rail-2: #a9b0ac;
-
-  --accent: #c2410c;
-  --action: #d9480f;
-  --action-hover: #b93d0c;
-  --on-action: #ffffff;
-  --ink: #1c211f;
-  --ink-hover: #363d39;
+  --accent: #2f5bd3;
+  --ink: #15171a;
+  --ink-hover: #30343a;
   --on-ink: #ffffff;
 
   --mail: #3d64a8;
-  --history: #6a4fb8;
-  --directory: #1f7a6d;
-  --empty: #7d8581;
+  --history: #8b6fd0;
+  --directory: #23887a;
+  --empty: #9399a3;
   --notice: #b8327a;
   --success: #2d7a4b;
   --flag: #b26b00;
-  --flag-ink: #7f4c00;
+  --flag-ink: #8a5300;
   --danger: #b4362a;
-  --tint: 13%;
+  --tint: 12%;
 
   --series-1: #257de0;
   --series-2: #f47230;
@@ -69,45 +56,35 @@
   --series-8: #ec4647;
 }
 
-/* The same plate at night. */
 [data-theme="dark"] {
   color-scheme: dark;
-  --page: #0f1312;
-  --surface: #191e1c;
-  --surface-2: #212725;
-  --strip: #0a0c0b;
-  --border: #323a36;
-  --border-strong: #56605b;
-  --rule: #7c8681;
-  --text: #e8ebe9;
-  --text-2: #adb4b0;
-  --text-3: #8b938f;
-  --hover: rgb(232 235 233 / 0.06);
+  --page: #111316;
+  --surface: #181b1f;
+  --surface-2: #1e2227;
+  --strip: #0b0d0f;
+  --border: #2a2e35;
+  --border-strong: #3a3f47;
+  --text: #e6e8eb;
+  --text-2: #a3a9b3;
+  --text-3: #7a808a;
+  --hover: rgb(230 232 235 / 0.06);
   --tab-back: transparent;
 
-  --rail: #070908;
-  --rail-2: #151917;
-  --on-rail: #eef0ee;
-  --on-rail-2: #9aa29e;
-
-  --accent: #ff8a4c;
-  --action: #e8590c;
-  --action-hover: #ff6d24;
-  --on-action: #ffffff;
-  --ink: #e8ebe9;
+  --accent: #7b9cff;
+  --ink: #e6e8eb;
   --ink-hover: #ffffff;
-  --on-ink: #0f1312;
+  --on-ink: #111316;
 
-  --mail: #84a3e3;
-  --history: #ab97ec;
-  --directory: #55bba9;
-  --empty: #737b77;
-  --notice: #ea82b9;
+  --mail: #7f9fe0;
+  --history: #a08ce6;
+  --directory: #4fb3a3;
+  --empty: #6f7681;
+  --notice: #e57ab3;
   --success: #5cc48a;
   --flag: #e0a13a;
   --flag-ink: #f0b860;
   --danger: #ef7a6b;
-  --tint: 20%;
+  --tint: 22%;
 
   --series-1: #338ced;
   --series-2: #e76624;
