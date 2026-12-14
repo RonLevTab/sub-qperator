@@ -31,10 +31,10 @@ def rows(name: str) -> dict[str, dict[str, str]]:
         return {r["code"]: r for r in csv.DictReader(f)}
 
 
-def rule(name: str, kind: str, since: str, new: str, *, site: str = "", customers: tuple[str, ...] = (),
+def rule(chain: str, name: str, kind: str, since: str, new: str, *, site: str = "", customers: tuple[str, ...] = (),
          old: str = "", in_force: bool = True) -> dict[str, Any]:
     return {"name": name, "kind": kind, "since": since, "in_force": in_force, "site": site, "countries": [],
-            "customers": list(customers), "old": old, "new": new, "mails": [], "group": "linked"}
+            "customers": list(customers), "old": old, "new": new, "mails": [], "group": "linked", "chain": chain}
 
 
 def chains(sites: dict[str, dict[str, str]], cust: dict[str, dict[str, str]],
@@ -231,19 +231,19 @@ De Delta-klanten gaan op maandag 4 januari 2027 over naar kantoor Antwerpen.
 Operations""", "p2")
 
     rules = [
-        rule("linked_halle_nord", "dock", "2026-12-07", "13.6 MEGA", site="DEHAM010"),
-        rule("linked_rheinhafen", "dock", "2026-12-14", "45FT BOX", site="DEDUI003"),
-        rule("linked_hal_oost", "dock", "2026-12-11", "13.6 MEGA", site="NLEIN002"),
-        rule("linked_neubau", "dock", "2026-11-30", "45FT BOX", site="DEMUC005"),
-        rule("linked_cold_store", "dock", "2026-12-09", "13.6 REEFER", site="FRVAL002"),
-        rule("linked_withdrawn", "dock", "2026-12-01", "13.6 MEGA", site="DELEV011", in_force=False),
-        rule("linked_letter_stands", "dock", "2026-12-01", "45FT BOX", site="DELEV012"),
-        rule("linked_arvenne", "invoice", "2026-12-01", "BELVISTELEH01", customers=("BRAVESTELEU01",)),
-        rule("linked_valcasa", "invoice", "2027-01-01", "BERINFOOMIL01", customers=("CASELFOOBLQ01",)),
-        rule("linked_kestrel_bialmax", "office", "2026-12-14", "GNK", customers=("BIALMPAPWRO01",), old="ANR"),
-        rule("linked_kestrel_berone", "office", "2026-12-14", "GNK", customers=("BERONFOOSAS01",), old="ANR"),
-        rule("linked_delta_beauois", "office", "2027-01-04", "ANR", customers=("BEAUOAUTSXB01",), old="GNT"),
-        rule("linked_delta_ardoville", "office", "2027-01-04", "ANR", customers=("ARDOVPAPDKK01",), old="GNT"),
+        rule("s1", "linked_halle_nord", "dock", "2026-12-07", "13.6 MEGA", site="DEHAM010"),
+        rule("s2", "linked_rheinhafen", "dock", "2026-12-14", "45FT BOX", site="DEDUI003"),
+        rule("s3", "linked_hal_oost", "dock", "2026-12-11", "13.6 MEGA", site="NLEIN002"),
+        rule("e1", "linked_neubau", "dock", "2026-11-30", "45FT BOX", site="DEMUC005"),
+        rule("e2", "linked_cold_store", "dock", "2026-12-09", "13.6 REEFER", site="FRVAL002"),
+        rule("w", "linked_withdrawn", "dock", "2026-12-01", "13.6 MEGA", site="DELEV011", in_force=False),
+        rule("w", "linked_letter_stands", "dock", "2026-12-01", "45FT BOX", site="DELEV012"),
+        rule("r1", "linked_arvenne", "invoice", "2026-12-01", "BELVISTELEH01", customers=("BRAVESTELEU01",)),
+        rule("r2", "linked_valcasa", "invoice", "2027-01-01", "BERINFOOMIL01", customers=("CASELFOOBLQ01",)),
+        rule("p1", "linked_kestrel_bialmax", "office", "2026-12-14", "GNK", customers=("BIALMPAPWRO01",), old="ANR"),
+        rule("p1", "linked_kestrel_berone", "office", "2026-12-14", "GNK", customers=("BERONFOOSAS01",), old="ANR"),
+        rule("p2", "linked_delta_beauois", "office", "2027-01-04", "ANR", customers=("BEAUOAUTSXB01",), old="GNT"),
+        rule("p2", "linked_delta_ardoville", "office", "2027-01-04", "ANR", customers=("ARDOVPAPDKK01",), old="GNT"),
     ]
     return out, rules
 
@@ -261,15 +261,16 @@ def build() -> None:
     latent = json.loads((SRC / "latent" / "notices.json").read_text(encoding="utf-8"))
     for r in latent["rules"]:
         r["mails"], r["group"] = [ids.get(m, m) for m in r["mails"]], "single"
-    by_chain = {"s1": "linked_halle_nord", "s2": "linked_rheinhafen", "s3": "linked_hal_oost", "e1": "linked_neubau",
-                "e2": "linked_cold_store", "r1": "linked_arvenne", "r2": "linked_valcasa"}
     for r in rules:
-        chain = next((k for k, v in by_chain.items() if v == r["name"]),
-                     "w" if "withdrawn" in r["name"] or "letter" in r["name"] else "p1" if "kestrel" in r["name"] else "p2")
+        chain = r.pop("chain")
         r["mails"] = [m["id"] for m in new if m["chain"] == chain]
     for m in new:
         del m["chain"]
     latent["rules"] += rules
+    manifest = json.loads((SRC / "manifest.json").read_text(encoding="utf-8"))
+    manifest.update(name=DST.name, built_from=SRC.name, linked={"mails": len(new), "notices": len(rules), "seed": SEED})
+    manifest["counts"]["mailbox"] = len(box)
+    (DST / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
     (DST / "latent" / "notices.json").write_text(json.dumps(latent, ensure_ascii=False, indent=1), encoding="utf-8")
     (DST / "mailbox").mkdir(exist_ok=True)
     (DST / "mailbox" / "mailbox.jsonl").write_text("".join(json.dumps(m, ensure_ascii=False) + "\n" for m in box),

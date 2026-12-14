@@ -1,5 +1,5 @@
 {
- "name": "desk-v2r",
+ "name": "desk-v2x",
  "seed": 11,
  "profile": "road-freight",
  "history": {
@@ -19,7 +19,8 @@
   "dev_mails": 30,
   "dev_orders": 57,
   "test_mails": 80,
-  "test_orders": 152
+  "test_orders": 152,
+  "mailbox": 3825
  },
  "tokens": {
   "core_history": 2099038,
@@ -1174,5 +1175,11 @@
   "look_alikes": 52,
   "written": 3738,
   "chars": 4117501
+ },
+ "built_from": "desk-v2r",
+ "linked": {
+  "mails": 21,
+  "notices": 13,
+  "seed": 29
  }
 }

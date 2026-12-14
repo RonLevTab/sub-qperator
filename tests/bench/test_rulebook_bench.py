@@ -195,3 +195,22 @@ def test_prepare_reads_the_rulebook_for_rule_arms_only(profile, desk, monkeypatc
     assert [r.id for r in run.rules] == [r.id for r in BOOK]
     assert run.mailbox == [] and run.site_index is not None and run.retriever is not None
     assert prepare(_args("keyed_nomail", str(path))).rules == []
+
+
+# --- groups ---------------------------------------------------------------------------------------
+
+
+def test_score_counts_each_group(tmp_path: Path) -> None:
+    (tmp_path / "latent").mkdir()
+    grouped = [NOTICES[0] | {"group": "single"}, NOTICES[1] | {"group": "linked"}]
+    (tmp_path / "latent" / "notices.json").write_text(json.dumps({"rules": grouped}), encoding="utf-8")
+    out = score(Rulebook(rules=[rule("R1", "equipment_type", "sites", ["SITE2"], "13.6 MEGA")]), tmp_path)
+    assert [(r["notice"], r["group"], r["right"]) for r in out["by_notice"]] == [
+        ("dock", "single", True), ("invoice", "linked", False)]
+    assert out["by_group"] == {"linked": "0 of 1", "single": "1 of 1"}
+
+
+def test_notices_without_a_group_are_single(data) -> None:
+    out = score(Rulebook(rules=[rule("R1", "equipment_type", "sites", ["SITE2"], "13.6 MEGA")]), data)
+    assert {r["group"] for r in out["by_notice"]} == {"single"}
+    assert out["by_group"] == {"single": "3 of 5"}  # dock, and the two postponed notices with no rule in force
