@@ -11,13 +11,14 @@ COPY --from=ghcr.io/astral-sh/uv:0.10 /uv /bin/uv
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never UV_PROJECT_ENVIRONMENT=/opt/venv
 WORKDIR /app
 COPY pyproject.toml uv.lock README.md ./
-RUN uv sync --frozen --no-dev --no-install-project
+RUN uv sync --frozen --no-dev --extra postgres --no-install-project
 COPY qperator ./qperator
 COPY bench ./bench
 COPY profiles ./profiles
 COPY templates ./templates
 COPY data ./data
-RUN uv sync --frozen --no-dev
+COPY results/summary.json ./results/summary.json
+RUN uv sync --frozen --no-dev --extra postgres
 COPY --from=web /web/dist ./web/dist
 
 ENV PATH="/opt/venv/bin:$PATH" PYTHONUNBUFFERED=1 \

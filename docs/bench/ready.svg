@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 194" font-family="system-ui, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="white"/>
+<text x="10" y="24" font-size="15" font-weight="600">Orders ready as they are</text>
+<text x="200" y="57" text-anchor="end">Keyed search + mail search, 128k</text>
+<rect x="210" y="40" width="259.9" height="26" rx="4" fill="#2563eb"/>
+<text x="475.9" y="57">52%</text>
+<text x="200" y="93" text-anchor="end">Keyed search, no mail, 128k</text>
+<rect x="210" y="76" width="87.0" height="26" rx="4" fill="#2563eb"/>
+<text x="303.0" y="93">17%</text>
+<text x="200" y="129" text-anchor="end">Keyed search + notices from 128k parts</text>
+<rect x="210" y="112" width="250.0" height="26" rx="4" fill="#2563eb"/>
+<text x="466.0" y="129">50%</text>
+<text x="200" y="165" text-anchor="end">Keyed search + notices from the whole mailbox</text>
+<rect x="210" y="148" width="319.1" height="26" rx="4" fill="#2563eb"/>
+<text x="535.1" y="165">64%</text>
+</svg>

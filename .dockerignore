@@ -6,7 +6,8 @@
 .pytest_cache
 .ruff_cache
 runs
-results
+results/runs
+results/compare
 var
 web/node_modules
 web/dist

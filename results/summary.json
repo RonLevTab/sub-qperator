@@ -1,0 +1,633 @@
+{
+ "headline": [
+  {
+   "label": "Notices that need two mails weeks apart, written down right (whole mailbox, one request)",
+   "value": "10 and 11 of 13",
+   "note": "read in 128k parts: 2 and 5"
+  },
+  {
+   "label": "Fields the mail leaves out, filled right (keyed search + notices from the whole mailbox)",
+   "value": "95%",
+   "note": "95% interval 93% to 97%"
+  },
+  {
+   "label": "Orders ready as they are",
+   "value": "64%",
+   "note": "97 of 152"
+  },
+  {
+   "label": "Tokens Savant reads per mail",
+   "value": "33k",
+   "note": "plus one read of the whole mailbox for the notices"
+  },
+  {
+   "label": "Habit changes found, one request per field",
+   "value": "23 of 119",
+   "note": "7 requests; 128k pieces: 81; search: 7"
+  }
+ ],
+ "charts": [
+  {
+   "id": "depth",
+   "kind": "line",
+   "title": "Accuracy on the fields the mail leaves out, by how much history Savant sees",
+   "y_format": "percent",
+   "x_scale": "log",
+   "series": [
+    {
+     "name": "Fields the mail leaves out, right",
+     "points": [
+      [
+       145476.25,
+       0.8184319119669876
+      ],
+      [
+       34022.23333333333,
+       0.9297423887587822
+      ],
+      [
+       42484.5,
+       0.8817330210772834
+      ],
+      [
+       33366.9125,
+       0.952544704264099
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ready",
+   "kind": "bar",
+   "title": "Orders ready as they are",
+   "y_format": "percent",
+   "categories": [
+    "Keyed search + mail search, 128k",
+    "Keyed search, no mail, 128k",
+    "Keyed search + notices from 128k parts",
+    "Keyed search + notices from the whole mailbox"
+   ],
+   "series": [
+    {
+     "name": "ready",
+     "values": [
+      0.5197368421052632,
+      0.17391304347826086,
+      0.5,
+      0.6381578947368421
+     ]
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "notices",
+   "title": "Every build of the notices: right, of the notices the test orders depend on",
+   "columns": [
+    "Build",
+    "In one mail",
+    "Needing two mails",
+    "Written",
+    "Extra",
+    "Calls",
+    "Seconds"
+   ],
+   "rows": [
+    [
+     "v2r whole low, prompt 10 (checks refused all)",
+     "1 of 14",
+     "-",
+     32,
+     0,
+     2,
+     1457
+    ],
+    [
+     "v2r whole low",
+     "12 of 14",
+     "-",
+     27,
+     14,
+     1,
+     256
+    ],
+    [
+     "v2r whole high, run 1 (collapsed)",
+     "1 of 14",
+     "-",
+     0,
+     0,
+     2,
+     1475
+    ],
+    [
+     "v2r chunked as registered (merge text bug)",
+     "1 of 14",
+     "-",
+     0,
+     0,
+     16,
+     1406
+    ],
+    [
+     "v2r chunked, merge text fixed, try 1",
+     "13 of 14",
+     "-",
+     41,
+     27,
+     1,
+     187
+    ],
+    [
+     "v2r chunked, merge text fixed, try 2",
+     "9 of 14",
+     "-",
+     41,
+     16,
+     2,
+     1463
+    ],
+    [
+     "v2r chunked, per-notice lookup, try 1",
+     "14 of 14",
+     "-",
+     31,
+     16,
+     2,
+     1490
+    ],
+    [
+     "v2r chunked, per-notice lookup, try 2",
+     "14 of 14",
+     "-",
+     42,
+     23,
+     1,
+     205
+    ],
+    [
+     "v2x whole low, run 1",
+     "8 of 14",
+     "10 of 13",
+     32,
+     13,
+     1,
+     259
+    ],
+    [
+     "v2x whole low, run 2 (collapsed)",
+     "1 of 14",
+     "1 of 13",
+     1,
+     0,
+     1,
+     208
+    ],
+    [
+     "v2x whole low, run 2 asked again",
+     "11 of 14",
+     "11 of 13",
+     37,
+     11,
+     1,
+     299
+    ],
+    [
+     "v2x chunked, run 1",
+     "4 of 14",
+     "2 of 13",
+     19,
+     14,
+     17,
+     1236
+    ],
+    [
+     "v2x chunked, run 2 (merge returned nothing)",
+     "1 of 14",
+     "1 of 13",
+     0,
+     0,
+     16,
+     344
+    ],
+    [
+     "v2x chunked, run 2 merge asked again",
+     "11 of 14",
+     "5 of 13",
+     37,
+     20,
+     2,
+     526
+    ]
+   ]
+  },
+  {
+   "id": "arms",
+   "title": "Every arm",
+   "columns": [
+    "Arm",
+    "Mails",
+    "Tokens",
+    "Habit fields",
+    "Stated fields",
+    "Ready",
+    "Mandatory right",
+    "Wrong fills /100",
+    "p50",
+    "Cost / order"
+   ],
+   "rows": [
+    [
+     "Keyed search + mail search, 128k",
+     80,
+     145476,
+     "81.8%",
+     "89.7%",
+     "52.0%",
+     "56.6%",
+     "42.8",
+     "96s",
+     "$0.0097"
+    ],
+    [
+     "Keyed search, no mail, 128k",
+     30,
+     34022,
+     "93.0%",
+     "99.1%",
+     "17.4%",
+     "23.9%",
+     "131.5",
+     "155s",
+     "$0.0029"
+    ],
+    [
+     "Keyed search + notices from 128k parts",
+     30,
+     42484,
+     "88.2%",
+     "92.5%",
+     "50.0%",
+     "56.5%",
+     "100.0",
+     "168s",
+     "$0.0033"
+    ],
+    [
+     "Keyed search + notices from the whole mailbox",
+     80,
+     33367,
+     "95.3%",
+     "98.6%",
+     "63.8%",
+     "65.8%",
+     "51.3",
+     "145s",
+     "$0.0042"
+    ]
+   ]
+  },
+  {
+   "id": "paired",
+   "title": "Keyed search + notices from the whole mailbox against each arm, paired by mail",
+   "columns": [
+    "Against",
+    "Habit points",
+    "95% interval",
+    "Ready only it / only other",
+    "McNemar p"
+   ],
+   "rows": [
+    [
+     "Keyed search + mail search, 128k",
+     "+13.4",
+     "+2.9 to +25.3",
+     "29 / 11",
+     "0.006"
+    ]
+   ]
+  },
+  {
+   "id": "challenges",
+   "title": "Habit fields right, by what makes an order hard",
+   "columns": [
+    "Tag",
+    "Orders",
+    "Keyed search + notices from the whole mailbox"
+   ],
+   "rows": [
+    [
+     "ambiguous_site",
+     44,
+     "96%"
+    ],
+    [
+     "big_customer",
+     35,
+     "99%"
+    ],
+    [
+     "date_is_week",
+     5,
+     "81%"
+    ],
+    [
+     "drifted_habit",
+     41,
+     "98%"
+    ],
+    [
+     "mail_overrides_habit",
+     30,
+     "95%"
+    ],
+    [
+     "multi_load",
+     92,
+     "96%"
+    ],
+    [
+     "multi_principal",
+     16,
+     "100%"
+    ],
+    [
+     "new_lane",
+     15,
+     "90%"
+    ],
+    [
+     "notice",
+     78,
+     "94%"
+    ],
+    [
+     "old_lane",
+     42,
+     "93%"
+    ],
+    [
+     "pdf_only",
+     16,
+     "95%"
+    ],
+    [
+     "principal_unnamed",
+     14,
+     "96%"
+    ],
+    [
+     "quoted_stale_order",
+     6,
+     "100%"
+    ],
+    [
+     "reference_shape",
+     16,
+     "94%"
+    ],
+    [
+     "relative_date",
+     8,
+     "94%"
+    ],
+    [
+     "sender_not_customer",
+     40,
+     "97%"
+    ],
+    [
+     "unseen_template",
+     56,
+     "97%"
+    ]
+   ]
+  },
+  {
+   "id": "fields",
+   "title": "Keyed search + notices from the whole mailbox, field by field (* mandatory)",
+   "columns": [
+    "Field",
+    "Right",
+    "Wrong",
+    "Empty",
+    "Spurious",
+    "Rate"
+   ],
+   "rows": [
+    [
+     "* customer_code",
+     151,
+     0,
+     1,
+     0,
+     "99%"
+    ],
+    [
+     "* customer_reference",
+     134,
+     0,
+     1,
+     0,
+     "99%"
+    ],
+    [
+     "* department_code",
+     144,
+     7,
+     1,
+     0,
+     "95%"
+    ],
+    [
+     "* equipment_type",
+     135,
+     16,
+     1,
+     0,
+     "89%"
+    ],
+    [
+     "* goods_description",
+     150,
+     1,
+     1,
+     0,
+     "99%"
+    ],
+    [
+     "* gross_weight_kg",
+     128,
+     22,
+     2,
+     0,
+     "84%"
+    ],
+    [
+     "* invoice_party_code",
+     151,
+     0,
+     1,
+     0,
+     "99%"
+    ],
+    [
+     "* load_date",
+     147,
+     0,
+     0,
+     0,
+     "100%"
+    ],
+    [
+     "* load_indicator",
+     151,
+     0,
+     1,
+     0,
+     "99%"
+    ],
+    [
+     "* load_reference",
+     128,
+     0,
+     1,
+     5,
+     "99%"
+    ],
+    [
+     "* load_site_code",
+     148,
+     3,
+     1,
+     0,
+     "97%"
+    ],
+    [
+     "* office_code",
+     151,
+     0,
+     1,
+     0,
+     "99%"
+    ],
+    [
+     "* unload_date",
+     72,
+     0,
+     1,
+     0,
+     "99%"
+    ],
+    [
+     "* unload_site_code",
+     140,
+     11,
+     1,
+     0,
+     "92%"
+    ],
+    [
+     "load_time",
+     96,
+     1,
+     1,
+     13,
+     "98%"
+    ],
+    [
+     "loading_meters",
+     151,
+     0,
+     1,
+     0,
+     "99%"
+    ],
+    [
+     "package_count",
+     140,
+     10,
+     2,
+     0,
+     "92%"
+    ],
+    [
+     "package_type",
+     148,
+     3,
+     1,
+     0,
+     "97%"
+    ],
+    [
+     "product_group",
+     151,
+     0,
+     1,
+     0,
+     "99%"
+    ],
+    [
+     "unload_reference",
+     82,
+     0,
+     5,
+     0,
+     "94%"
+    ],
+    [
+     "unload_time",
+     84,
+     5,
+     4,
+     12,
+     "90%"
+    ]
+   ]
+  },
+  {
+   "id": "changes",
+   "title": "What changed: the 119 habit changes planted in the desk, found",
+   "columns": [
+    "Savant reads",
+    "Requests",
+    "Found",
+    "Precision",
+    "New value right",
+    "Day within 14 days",
+    "Cost at list price"
+   ],
+   "rows": [
+    [
+     "The whole desk, one request per field",
+     7,
+     "23 of 119 (19%)",
+     "100%",
+     "100%",
+     "87%",
+     "$0.60"
+    ],
+    [
+     "128k pieces, customers kept whole",
+     154,
+     "81 of 119 (68%)",
+     "77%",
+     "100%",
+     "79%",
+     "$1.30"
+    ],
+    [
+     "Search, filled to 128k",
+     7,
+     "7 of 119 (6%)",
+     "78%",
+     "100%",
+     "57%",
+     "$0.10"
+    ]
+   ]
+  }
+ ]
+}

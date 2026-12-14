@@ -126,6 +126,28 @@ CHANGE_ARMS = {"whole": "The whole desk, one request per field", "chunks": "128k
                "bm25": "Search, filled to 128k"}
 
 
+def notices_results() -> list[dict[str, Any]]:
+    path = ROOT / "results" / "notices.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+
+
+def notices_tile(builds: list[dict[str, Any]]) -> dict[str, str]:
+    """Notices that need two mails, whole read against 128k parts, every run that gave notices."""
+    def runs(prefix: str) -> str:
+        got = [b["by_group"]["linked"].split(" of ")[0] for b in builds
+               if b["build"].startswith(prefix) and "linked" in b["by_group"] and b["notices"] > 1]
+        return " and ".join(got)
+    return {"label": "Notices that need two mails weeks apart, written down right (whole mailbox, one request)",
+            "value": f"{runs('v2x whole')} of 13", "note": f"read in 128k parts: {runs('v2x chunked')}"}
+
+
+def notices_table(builds: list[dict[str, Any]]) -> dict[str, Any]:
+    rows = [[b["build"], b["by_group"].get("single", "-"), b["by_group"].get("linked", "-"), b["notices"], b["extra"],
+             b["calls"], b["seconds"]] for b in builds]
+    return {"id": "notices", "title": "Every build of the notices: right, of the notices the test orders depend on",
+            "columns": ["Build", "In one mail", "Needing two mails", "Written", "Extra", "Calls", "Seconds"], "rows": rows}
+
+
 def changes_results() -> dict[str, Any] | None:
     path = ROOT / "results" / "changes.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
@@ -157,7 +179,7 @@ def summary(runs: dict[str, dict[str, Any]], tokens: dict[str, float], method: s
     present = [arm for arm, _ in ARMS if arm in runs]
     line = [{"name": "Fields the mail leaves out, right", "points": [[tokens[a], runs[a]["habit_accuracy"]["value"]] for a in present if tokens.get(a)]}]
     def arm_row(label: str, s: dict[str, Any]) -> list[Any]:
-        return [label, round(s.get("mean_prompt_tokens", 0)), f"{s['habit_accuracy']['value']:.1%}", f"{s['stated_accuracy']['value']:.1%}",
+        return [label, s.get("mails", 0), round(s.get("mean_prompt_tokens", 0)), f"{s['habit_accuracy']['value']:.1%}", f"{s['stated_accuracy']['value']:.1%}",
                 f"{s['ready']['rate']:.1%}", f"{s['pushable']['rate']:.1%}", f"{s['wrong_fills_per_100']:.1f}",
                 f"{s.get('latency_s', {}).get('p50', 0):.0f}s", f"${s.get('cost_usd_per_order', 0):.4f}"]
 
@@ -170,7 +192,8 @@ def summary(runs: dict[str, dict[str, Any]], tokens: dict[str, float], method: s
         headline.append({"label": f"Fields the mail leaves out, filled right ({names[method].lower()})", "value": f"{f['habit_accuracy']['value']:.0%}",
                          "note": f"95% interval {f['habit_accuracy']['lo']:.0%} to {f['habit_accuracy']['hi']:.0%}"})
         headline.append({"label": "Orders ready as they are", "value": f"{f['ready']['rate']:.0%}", "note": f"{f['ready']['count']} of {f['orders']}"})
-        headline.append({"label": "Tokens Savant reads per mail", "value": f"{tokens.get(method, 0) / 1e6:.2f}M", "note": "the whole desk, one request"})
+        whole_read = "plus one read of the whole mailbox for the notices" if method.startswith("keyed_rules") else "the whole desk, one request"
+        headline.append({"label": "Tokens Savant reads per mail", "value": f"{tokens.get(method, 0) / 1e3:.0f}k" if tokens.get(method, 0) < 1e6 else f"{tokens.get(method, 0) / 1e6:.2f}M", "note": whole_read})
         if "keyed" in runs:
             k = runs["keyed"]
             headline.append({"label": "Best retrieval under 128k (same model)", "value": f"{k['habit_accuracy']['value']:.0%}", "note": "fields the mail leaves out"})
@@ -184,17 +207,21 @@ def summary(runs: dict[str, dict[str, Any]], tokens: dict[str, float], method: s
     else:
         shown = []
     tables = [
-        {"id": "arms", "title": "Every arm on the same mails", "columns": ["Arm", "Tokens", "Habit fields", "Stated fields", "Ready", "Mandatory right", "Wrong fills /100", "p50", "Cost / order"], "rows": overview_rows},
+        {"id": "arms", "title": "Every arm", "columns": ["Arm", "Mails", "Tokens", "Habit fields", "Stated fields", "Ready", "Mandatory right", "Wrong fills /100", "p50", "Cost / order"], "rows": overview_rows},
         {"id": "paired", "title": f"{names.get(method, method)} against each arm, paired by mail", "columns": ["Against", "Habit points", "95% interval", "Ready only it / only other", "McNemar p"], "rows": paired_rows},
         {"id": "challenges", "title": "Habit fields right, by what makes an order hard", "columns": ["Tag", "Orders", *(names[a] for a in shown)], "rows": tag_rows},
         {"id": "fields", "title": f"{names.get(method, method)}, field by field (* mandatory)", "columns": ["Field", "Right", "Wrong", "Empty", "Spurious", "Rate"], "rows": field_rows},
     ]
     changes = changes_results()
     if changes is not None:
-        tables.insert(0, changes_table(changes))
+        tables.append(changes_table(changes))
         tile = changes_tile(changes)
         if tile:
-            headline.insert(1, tile)
+            headline.append(tile)
+    builds = notices_results()
+    if builds:
+        tables.insert(0, notices_table(builds))
+        headline.insert(0, notices_tile(builds))
     return {
         "headline": headline,
         "charts": [

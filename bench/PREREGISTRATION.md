@@ -245,6 +245,13 @@ exists. Desk v1's test split stays unread.
   - Hypothesis: the whole read gets more linked notices right than the chunked rival. A gap of 3 or more of 13 in
     every run counts as a clear result; a gap of 2 or less, or runs that disagree, is reported as a tie or a lean.
   - Not run on desk v2x: the per-order arms.
+- Change, 14 Dec, 03:00 (Ron): the build with every past order (3.8M tokens) is dropped: SubQ answered one order
+  read in 20 to 30 minutes and not everything fit before 09:00. The high-effort build runs after the arms.
+- Change, 14 Dec, about 03:10 (Ron), before either arm had read any of the other 50 test mails: the 128k search arm
+  and the whole-notices arm grow to all 80 test mails, so the habit guard covers orders no notice touches. The
+  no-mail and chunked arms stay at the 30 notice mails.
+- Retries, 14 Dec, about 10:30 (Ron, at list price): the high-effort build and the chunked rival's second linked
+  merge returned no notices and are asked again once, as registered; both answers are reported.
 
 ## Hypotheses (desk v2 test)
 
@@ -276,3 +283,54 @@ output; runs made while the API was free were not billed).
   with the same model and prompt (+D points, 95% interval [lo, hi])."
 - H1 fails: "On a desk shaped like a real one, a well-keyed retrieval under 128k matched the whole desk
   (D points, [lo, hi])", followed only by the pre-registered slices (H3, H4) where they hold.
+
+## Outcome (13 Dec, from `results/hypotheses.json`)
+
+The test was read once, at tag `v2-test-freeze`, with the method and hypotheses above. P is the whole desk
+with its pointer; 95% intervals are the paired bootstrap above.
+
+- **H1 fails:** -3.4 points [-11.0, +1.7]. The README carries the sentence written for this case.
+- **H2 fails:** -2.8 points [-11.4, +6.0]; 66 against 68 orders ready, McNemar p 0.87.
+- **Guard G is not met:** +1.3 wrong fills per 100 orders [-17.9, +20.5]; the README says so beside H1.
+- **H3 fails:** -11.7 points [-40.2, +6.2] on big customers.
+- **H4 fails:** -4.8 points [-17.0, +4.0] on mails with several loads; the number of orders right on 19 of
+  20 mails for both.
+- **H5 fails:** +0.5 points [-9.2, +9.6] against keyword search.
+
+Not pre-registered, reported apart:
+
+- **Version 6 (post-hoc, amendment above):** on the 80 test mails the whole desk scored 89.6% (88.9% before) with 52.6 wrong fills per 100 orders (73.7 before), and keyed search 95.9% with 48.0. Keyed search stayed ahead.
+- **What changed** was designed after the test: one request per watched field over the whole history,
+  scored against the 119 habit changes the generator planted when it made desk v2. Its instructions were
+  tried on one customer's change before the run, then every arm was run once and scored once:
+  the whole year in one request per field found 23 of 119 changes at 100% precision; 128k pieces of it found 81 at 77%; keyword search 7. The pieces won.
+
+## Outcome of the notices tests (14 Dec, `results/notices.json`, `results/runs/v2r-*`, `results/compare/v2r-*`)
+
+Every build and arm above was run once, from worktrees frozen at the commits named, and scored once. A build
+with no notices still scores 1, because a postponed or withdrawn notice counts as right when nothing covers it.
+
+Finding the notices:
+
+| Build | Desk v2r, notices in one mail (14) | Desk v2x, notices that need two mails (13) |
+|---|---|---|
+| Whole read, low effort | 12 | 10 and 11 (a third run collapsed, asked again) |
+| Whole read, high effort | collapsed (asked again: see below) | not run |
+| 128k parts, merge as registered | 0 (the merge text asked for ids it was not shown) | |
+| 128k parts, merge text fixed | 13 and 9 | 2 and 5 (one merge returned nothing, asked again) |
+| 128k parts, each name looked up on its own | 14 and 14 | not run |
+
+- Notices in one mail: a tie, the rival ahead once its merge looks each name up.
+- Notices that need two mails (the hypothesis of the linked test): the whole read ahead by 8 and 6 of 13, 3 or
+  more in every run as registered, so a clear result. The 128k parts saw "Halle Nord" or "Arvenne Steel" but
+  not the earlier mail that says what they are, and an earlier mail alone looked like nothing to write down.
+
+Reading orders (each arm keys the customer's past orders the same way; only the notice evidence differs):
+
+- On the 30 notice mails (92 orders), notice fields right: no mail 25.8%, 128k search 70.8%, 128k-part notices
+  85.4%, whole-read notices 87.6%. The primary measure, whole minus parts +2.2 points [-11.4, +18.4] and whole
+  minus search +16.9 [-2.2, +41.0], shows no difference beyond the noise of 30 mails.
+- Habit fields (the guard): whole-read notices 94.8%, no mail 93.0%, parts 88.2%, search 77.0%; whole minus no
+  mail +1.9 [+0.7, +3.0], so notices cost the habit nothing. The search and parts arms left 10 and 4 orders out.
+- Orders ready: 52, 46, 43 and 16 of 92. On all 80 test mails, whole-read notices 97 of 152 against 79 for the
+  search (McNemar p 0.006), habit +13.4 [+2.9, +25.3], at $0.0081 a mail against $0.0185.

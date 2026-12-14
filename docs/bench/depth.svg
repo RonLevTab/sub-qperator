@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="system-ui, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="white"/>
+<text x="60" y="24" font-size="15" font-weight="600">Fields the mail leaves out, filled right</text>
+<line x1="60" x2="730" y1="300" y2="300" stroke="#e5e7eb"/>
+<text x="52" y="304" text-anchor="end" fill="#6b7280">0%</text>
+<line x1="60" x2="730" y1="240.0" y2="240.0" stroke="#e5e7eb"/>
+<text x="52" y="244.0" text-anchor="end" fill="#6b7280">25%</text>
+<line x1="60" x2="730" y1="180.0" y2="180.0" stroke="#e5e7eb"/>
+<text x="52" y="184.0" text-anchor="end" fill="#6b7280">50%</text>
+<line x1="60" x2="730" y1="120.0" y2="120.0" stroke="#e5e7eb"/>
+<text x="52" y="124.0" text-anchor="end" fill="#6b7280">75%</text>
+<line x1="60" x2="730" y1="60.0" y2="60.0" stroke="#e5e7eb"/>
+<text x="52" y="64.0" text-anchor="end" fill="#6b7280">100%</text>
+<text x="501.03828829643635" y="322" text-anchor="middle" fill="#6b7280">100k</text>
+<text x="380.0" y="345" text-anchor="middle" fill="#6b7280">tokens in the request (log scale)</text>
+<line x1="611.0264496489023" x2="611.0264496489023" y1="134.21487603305786" y2="77.51600512163893" stroke="#2563eb" stroke-width="2"/>
+<circle cx="611.0264496489023" cy="103.57634112792297" r="5" fill="#2563eb"/>
+<text x="619.0264496489023" y="95.57634112792297" fill="#111827">Keyed search + mail search, 128k 82%</text>
+<line x1="184.6805079178249" x2="184.6805079178249" y1="83.72093023255812" y2="70.78260869565219" stroke="#2563eb" stroke-width="2"/>
+<circle cx="184.6805079178249" cy="76.86182669789227" r="5" fill="#2563eb"/>
+<text x="192.6805079178249" y="68.86182669789227" fill="#111827">Keyed search, no mail, 128k 93%</text>
+<line x1="249.85753005113833" x2="249.85753005113833" y1="111.26400000000001" y2="71.25" stroke="#2563eb" stroke-width="2"/>
+<circle cx="249.85753005113833" cy="88.38407494145198" r="5" fill="#2563eb"/>
+<text x="257.8575300511383" y="80.38407494145198" fill="#111827">Keyed search + notices from 128k parts 88%</text>
+<line x1="178.97355035109712" x2="178.97355035109712" y1="76.33270321361059" y2="67.40631888317412" stroke="#2563eb" stroke-width="2"/>
+<circle cx="178.97355035109712" cy="71.38927097661625" r="5" fill="#2563eb"/>
+<text x="186.97355035109712" y="63.389270976616245" fill="#111827">Keyed search + notices from the whole mailbox 95%</text>
+</svg>

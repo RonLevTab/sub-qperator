@@ -1,116 +1,153 @@
 # Qperator
 
-**Order entry that reads the whole desk.** Built on SubQ Savant.
+**One Savant request reads a freight desk's whole mailbox and writes down what the desk was told. Every order
+after that is a small, cheap read.**
 
-A freight forwarder's order desk turns customer mails into transport orders. The mail says where and when.
-About half of the order is not in it: the office, the department, the equipment, who pays, which of two
-look-alike sites, the goods name the desk uses, the lane's usual weight. A clerk knows those by habit.
+A freight forwarder's order desk turns customer mails into transport orders. The mail says where and when. The
+rest the desk knows: by habit, from the customer's past orders, and from what it was told by mail. A site takes
+only mega trailers from 1 December. A customer bills its parent company from January. A memo hands every
+British customer to the Gent office. These **notices** come from anyone, in any language, weeks before the order
+they change, and the order mail never mentions them.
 
-Qperator gives Savant the habit itself. Every order the desk keyed in the last year, about TBD orders and
-TBD tokens, goes into one request, with the mail last. Savant fills the order, or every order when the mail
-lists several loads. For each value it says where the value came from: a quote from the mail, or the past
-orders it followed. Code checks every value. An operator reviews, edits and approves. The approved order goes
-out as the TMS's file and becomes part of the desk the next mail is read with.
+Qperator keeps them. Once a day, and again when a notice arrives, Savant reads the desk's whole mailbox (3,800
+mails, 1.3M tokens) and its directories in one request, and writes down every notice: the orders it covers, the
+field, the new value, the day it starts, and whether a later mail postponed or withdrew it. Code checks each one
+against its mail and the directories. Each order mail is then a small read, about 33k tokens: the customer's own
+past orders and the notices in force on the mail's day. Every value says where it came from, and a value set by a
+notice links to the notice and the mail it came from.
 
 ![Review screen](docs/screenshots/review.png)
 
-## What we measured
+## Why it takes one request
 
-TBD: headline from desk v2, the chart, the table of arms.
+A search needs a question, and a notice often answers a question no single mail asks. A warehouse writes in
+September that its new hall in Hamburg is called Halle Nord, and in November, in German, that Halle Nord takes
+only mega trailers from 7 December. A customer announces its new name in September and in November asks to bill
+"Arvenne Steel" to its parent. A memo lists the Kestrel customers; weeks later another says when Kestrel goes
+live. Read in 128k parts, each half means nothing on its own. Read whole, they fit together.
+
+We tested exactly that. Every test was [pre-registered](bench/PREREGISTRATION.md) before its first call and
+run from a frozen copy of the code, and every run is reported, ties and failures included
+([results/notices.json](results/notices.json)).
+
+| Savant reads | Notices that need two mails weeks apart | Notices in one mail |
+|---|---|---|
+| **The whole mailbox, one request** | **10 and 11 of 13** | 12 of 14 |
+| 13 parts of 128k, then a merge | 2 and 5 of 13 | 13 and 9 of 14 |
+| 13 parts, each name looked up on its own | | 14 and 14 of 14 |
+
+Notices that sit in one mail are a tie: read in parts, a 128k model finds them as well, once its merge looks
+each name up. Notices that need two mails are not. The parts see "Halle Nord" and "Arvenne Steel" but not the
+earlier mail that says what they are, and that earlier mail, alone, changes nothing worth writing down.
+
+## What it does to the orders
+
+80 held-out test mails (152 orders), 30 of them touched by a notice (92 orders). Every arm keys the customer's
+past orders the same way; only what it is told about notices differs.
+
+| Each order is read with | Ready as they are, notice mails | Notice fields right | Ready as they are, all 80 mails | Cost per mail |
+|---|---|---|---|---|
+| **Notices from the whole mailbox** | **52 of 92** | **87.6%** | **97 of 152** | **0.8 ct** |
+| Notices from 128k parts | 46 of 92 | 85.4% | | |
+| Mails a search finds, 128k | 43 of 92 | 70.8% | 79 of 152 | 1.9 ct |
+| No mail, past orders only | 16 of 92 | 25.8% | | |
+
+- Over all 80 mails, notices from the whole mailbox left 97 orders ready against 79 for a 128k search over the
+  mailbox (McNemar p = 0.006), at less than half the cost per mail. The search's long context of mail made it
+  drop whole orders (11 of 152); the notices table is small.
+- The notices cost the habit nothing: 94.8% of the fields the mail leaves out are right, against 93.0% with
+  no mail at all.
+- On the notice fields alone, the leads over the 128k parts (+2.2 points) and over search (+16.9) are within
+  the noise of 30 mails.
+- A full read of the mailbox costs about 14 ct and four minutes; the next one reuses the cached mailbox.
+
+Order entry alone does not need a long context, and we measured that too: on the same 80 mails a keyed 128k
+read of the customer's lanes fills 95.9% of the fields the mail leaves out, the whole 2.1M-token desk in every
+request 89.6%. So Qperator reads the whole mailbox once, where only a whole read works, and keeps each order
+small. The full report: [docs/report.md](docs/report.md).
 
 ## How it uses Savant
 
-- **One request per mail, the whole desk in it.** The request is ordered for the cache: instructions, then
-  the field list, the directories and the full order history sorted by customer and date (the stable block,
-  byte-identical across mails), then what moved since (orders approved in the app, operator corrections, and
-  a pointer to the 250 past orders most like this mail), then the mail and its attachments.
-- **Prompt caching.** `prompt_cache_key` is a hash of the stable block. From the second mail on, 99.98% of the
-  1.12M-token prefix was cached: about 2 cents an order at list price. The cache cools after a quiet spell;
-  the first mail after it pays the full read.
-- **Structured output.** The answer is strict `json_schema` built from the operator's own field definitions:
-  a list of orders, each field a small object (value, source, quote, past orders, note), inside the subset
-  SubQ documents. Pydantic types each value right after.
-- **Documents.** PDFs, Word files and images go to Savant inline as file parts. A text PDF, a scanned PDF, a
-  Word table, an Excel sheet and a photo of an order each gave 5 of 5 fields right. SubQ reads no Excel, so
-  sheets are converted to CSV text first.
-- **SubQ Snap decides first whether a mail is an order at all.** One `choice` question on the Decisions API,
-  about 0.2 to 1.5 seconds. On 116 mails it sent every one of the 56 orders on and set aside 59 of 60
-  invoices, quotes, status questions, newsletters and out-of-office replies. Only the chance of an order
-  counts, so a doubtful mail is read rather than dropped.
-- **Within SubQ's limits.** A token gate keeps the input tokens in flight under 5M (cached tokens count too),
-  and a budget guard keeps a ledger at list price.
+- **The notices: one request over the whole mailbox.** The mails oldest first, each with its id, then the
+  field list and the directories, then the question. A strict `json_schema` answer: per notice the mail it came
+  from, the words it rests on, the field, the orders it covers (sites, customers, customers' countries or all),
+  the value it replaces, the new value, the day it starts and ends, and its state (in force, postponed,
+  withdrawn). Code then checks every notice: the mail exists, its codes are in the directories, its value is
+  one the field allows, its days read. A notice that fails stays on the Notices page, flagged, and reaches no
+  order. Code, not the model, picks the notices in force on an order's day.
+- **Prompt caching.** The mailbox only grows at the end, so a refresh reuses the cached prefix:
+  `prompt_cache_key` hashes the stable block.
+- **Each order: two small reads.** The mail alone first, to find the customer and lane; then the customer's
+  past orders on that lane, fitted to 128k, and the notices in force, with the mail and its attachments.
+  Structured output again: a list of orders, each field with its value, source (mail, past orders, directory or
+  notice), the quote, the past orders it followed and a note. Pydantic types each value.
+- **Documents.** PDFs, Word files and images go to Savant inline as file parts; Excel is converted to CSV text.
+- **SubQ Snap decides first whether a mail is an order, a notice, or neither.** One `choice` question on the
+  Decisions API, about 1.5 seconds. A notice refreshes the notices; a doubtful mail is read, never dropped.
+- **Within SubQ's limits.** A token gate keeps the input tokens in flight under 5M, and a budget guard keeps a
+  ledger at list price.
 
 ## The app
 
-- **Define the fields** in Settings or in a YAML profile: key, type (text, reference, code, enum, date, time,
-  integer, weight, decimal), mandatory or not, and whether it comes from the mail or from habit. The answer
-  schema, the typed order model and the form follow from it.
-- **Connect the mail** of any setup: a forwarding rule to CloudMailin, Mailgun, SendGrid or Postmark (each
-  provider's signature or token is checked), IMAP for Microsoft 365, Google Workspace or any host (password
-  or OAuth2), a folder, or upload and paste. Every source becomes raw MIME for one parser.
-- **Connect the data:** the order history and directories as CSV or JSONL tables.
-- **Review:** the mail with each value's quote lit, the past orders a value followed, the customer's recent
-  habit for the field, and the checks' flags. Edit, approve, or send it back with a note.
-- **Outputs:** JSON, CSV, a generic TMS order XML, EDIFACT IFTMIN, or your own Jinja template, delivered to an
-  outbox folder or a signed HTTP webhook, with an optional reply to the sender.
-- **Memory:** an approved order joins the history and every edit is kept as a correction; both go after the
-  cached block, so the next mail sees them at no cache cost.
+- **Notices:** what the desk was told, written down by AI, each with its mail and the words it rests on; in
+  force, scheduled, postponed or withdrawn; a rebuild button. When a new build changes a field on an order still
+  waiting for review, that order is flagged, with no model call.
+- **Review:** the mail with each value's quote lit, the past orders a value followed, the notice that set it, and
+  the checks' flags. Edit, approve, or send it back with a note. Values and notices are marked as written by AI.
+- **Define the fields** in Settings or in a YAML profile: key, type, mandatory or not, and whether it comes from
+  the mail or from habit. The answer schema, the typed order model and the form follow from it.
+- **Connect the mail** of any setup, or none: **Connect Outlook** or **Connect Gmail**
+  ([docs/connect-mail.md](docs/connect-mail.md)); a forwarding rule to CloudMailin, Mailgun, SendGrid or Postmark;
+  IMAP; a folder; or upload, drag and paste.
+- **Connect the data:** the order history and directories as CSV or JSONL tables, or copied read-only from the
+  desk's own database ([docs/database.md](docs/database.md)).
+- **Outputs:** JSON, CSV, a generic TMS order XML, EDIFACT IFTMIN, or your own template, to an outbox folder or
+  a signed webhook.
+- **Memory:** an approved order joins the history and every edit is kept as a correction.
 
 ## How it is built
 
-```mermaid
-flowchart LR
-  W[Webhooks, IMAP, folder,<br/>upload, typed by hand] --> P[MIME parser]
-  P --> T{Snap: an order?}
-  T -- no --> X[Set aside]
-  T -- yes --> E[One Savant request:<br/>whole desk + pointer + mail]
-  E --> S[shape: typed values,<br/>sources, checks, flags]
-  S --> V[Review and approve]
-  V --> O[JSON, CSV, TMS XML,<br/>IFTMIN, your template]
-  O --> D[Outbox, webhook, reply]
-  V --> M[Desk memory:<br/>approved orders, corrections]
-  M --> E
-```
+![How Qperator reads a mail](docs/architecture.svg)
 
-- **A pure core.** `qperator/engine` (prompt, schema, pointer, client, shape, checks, triage), `render`,
-  `connectors`, the mail parser and the typed models use no web framework and no database. Reading a mail is
-  one function: build the request, call Savant, shape the answer. `shape` is pure, so stored answers are
-  checked and scored again for free.
+- **A pure core.** `qperator/engine` (prompt, schema, notices, client, checks, triage) uses no web framework
+  and no database. Shaping an answer is pure, so stored answers are checked and scored again for free.
 - **One engine, four doors.** The API, the background worker, the command line and the benchmark all call the
-  same engine. The benchmark imports the engine, never the app.
-- **A layered app.** Routes are thin FastAPI adapters, services hold the rules with no HTTP and no SQL,
-  repositories hold SQLite, and one map turns domain errors into status codes.
-- **Typed end to end.** Pydantic models are the one source of truth: the answer schema, the API and the
-  web app's TypeScript types are generated from them.
-- Tests hold each of these rules, and a fingerprint of every request and every shaped answer proves a
-  refactor changed neither.
-
-## Where the whole desk matters
-
-We asked the judges' question ourselves before building the benchmark. On a small first desk, where every
-customer had about 90 past orders, a well-keyed retrieval that fits 128k tokens held everything Savant needed
-and matched the whole desk (92.3% against 90.7% of habit fields, 40 mails). The whole desk wins where a real
-desk differs from that: big customers whose history alone is larger than 128k, and mails that list several
-loads over several lanes, or for several customers, so no single retrieval key fits them. Desk v2 is built
-that way, and its test split was scored once, after the hypotheses were written down
-([pre-registration](bench/PREREGISTRATION.md)).
+  same engine.
+- **A layered app.** Thin FastAPI routes, services with the rules, SQLite repositories. The app keeps each build
+  of the notices and its notices, and each order records the build it was read with.
+- **Typed end to end.** Pydantic models are the one source of truth for the answer schema, the API and the web
+  app's TypeScript types.
 
 ## Run it
 
 ```
 docker compose up            # http://localhost:8000; recorded Savant answers when .env has no key
-cp .env.example .env         # add SUBQ_API_KEY to read your own mails live
+cp .env.example .env         # add SUBQ_API_KEY to read your own mail live
 ```
 
-The benchmark: `uv run python -m bench.generate --out data/desk-v2 --config v2 --verify`, then
-`uv run python -m bench.run --arm full_focus --split test`, `bench.score`, `bench.report`.
+The notices test, from the desk to the numbers:
+
+```
+uv run python -m bench.linked                                     # desk v2x: v2r plus the linked mails
+uv run python -m bench.rulebook --data data/desk-v2x --method whole
+uv run python -m bench.rulebook --data data/desk-v2x --method chunked
+uv run python -m bench.run --arm keyed_rules_whole --split test --data data/desk-v2r --rulebook <rulebook.json>
+uv run python -m bench.score --compare <run A> <run B> --data data/desk-v2r
+```
 
 ## Honest limits
 
-- The desks are synthetic, built to resemble a real one; no client data is in this repository.
-- One model, one prompt; the arms differ only in the history they show.
-- TBD.
+- The desks and mails are mock data, written to look like a freight desk's; no client data is in this
+  repository. The linked mails were written after we saw notices in one mail tie, to test where a whole read
+  should matter; they were pre-registered before any call.
+- One or two runs per build, and SubQ's answers vary between runs: the same whole read found 8 and 11 of the 14
+  single notices on two runs, and three builds returned no notice that passed the checks until asked again.
+- The chunked rival is ours. Its first merge had a bug of our own making, reported as it ran; with each name
+  looked up on its own it beat the whole read on notices in one mail.
 
 ## Credits
 
-Built for SubQ's Contextmaxxing contest, from what we learned building Petaron. #BuiltWithSavant
+Qperator is by Ron Lev Tabuchov: order entry for freight forwarders, where one Savant request reads the desk's
+whole mailbox and writes down what the desk was told, so each order a customer mails in is filled from the
+customer's habit and the notices in force, each value with its source, for a person to check and approve. MIT
+licence.
