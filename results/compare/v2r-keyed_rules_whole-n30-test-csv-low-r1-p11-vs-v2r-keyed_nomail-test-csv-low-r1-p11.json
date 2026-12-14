@@ -1,0 +1,22 @@
+{
+ "notice_accuracy_diff": {
+  "value": 0.6179775280898876,
+  "lo": 0.44660194174757284,
+  "hi": 0.8260869565217391
+ },
+ "mails": 30,
+ "habit_accuracy_diff": {
+  "value": 0.0187353629976581,
+  "lo": 0.007117437722419906,
+  "hi": 0.030344827586206935
+ },
+ "ready": {
+  "a": 16,
+  "b": 52,
+  "only_a": 0,
+  "only_b": 36,
+  "mcnemar_p": 2.9103830456733704e-11
+ },
+ "a": "v2r-keyed_nomail-test-csv-low-r1-p11",
+ "b": "v2r-keyed_rules_whole-n30-test-csv-low-r1-p11"
+}

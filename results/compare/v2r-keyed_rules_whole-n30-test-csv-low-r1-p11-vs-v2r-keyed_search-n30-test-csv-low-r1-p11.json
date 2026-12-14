@@ -1,0 +1,22 @@
+{
+ "notice_accuracy_diff": {
+  "value": 0.1685393258426967,
+  "lo": -0.022471910112359605,
+  "hi": 0.40963855421686746
+ },
+ "mails": 30,
+ "habit_accuracy_diff": {
+  "value": 0.17798594847775184,
+  "lo": 0.006393861892583175,
+  "hi": 0.3621794871794872
+ },
+ "ready": {
+  "a": 43,
+  "b": 52,
+  "only_a": 9,
+  "only_b": 18,
+  "mcnemar_p": 0.12207812070846558
+ },
+ "a": "v2r-keyed_search-n30-test-csv-low-r1-p11",
+ "b": "v2r-keyed_rules_whole-n30-test-csv-low-r1-p11"
+}
