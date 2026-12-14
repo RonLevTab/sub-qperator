@@ -17,7 +17,9 @@ against its mail and the directories. Each order mail is then a small read, abou
 past orders and the notices in force on the mail's day. Every value says where it came from, in three plain
 words: **this mail**, **past orders** (the customer's approved orders, with how many) or a **notice from an old
 mail** (who sent it, and when), which links to the notice and its mail. A code looked up in the desk's lists says
-which list: the customer list, the site list.
+which list: the customer list, the site list. A value read from an attachment names the file
+(**Attachment · planning_50.pdf**), and the PDF viewer marks it on the page, on the order's own line when one plan
+lists several loads.
 
 ![Review screen](docs/screenshots/review.png)
 
