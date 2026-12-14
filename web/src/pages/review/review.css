@@ -722,3 +722,8 @@ button.src:hover {
     grid-template-columns: 1fr;
   }
 }
+
+.rhead__ai {
+  font-size: 0.85em;
+  color: var(--text-muted);
+}

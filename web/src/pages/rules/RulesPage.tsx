@@ -44,7 +44,7 @@ function RulesBody() {
         <div>
           <h1>Notices</h1>
           <p className="rules__lead">
-            What the desk was told by mail: Savant reads every mail in one request and writes down each notice that
+            What the desk was told by mail, written down by AI: Savant reads every mail in one request and writes down each notice that
             changes how orders are keyed, from which day, and what a later mail postponed or withdrew. Code checks each
             notice against its mail and the directories; a reading uses the checked notices in force on the mail's day,
             beside the customer's habit.
