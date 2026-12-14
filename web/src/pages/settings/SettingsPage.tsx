@@ -8,18 +8,30 @@ import { ModelSection } from "./ModelSection";
 import { OutputsSection } from "./OutputsSection";
 import "./settings.css";
 
+/** What the outputs look like and which model reads: set once, so they sit together under Advanced. */
+function AdvancedSection() {
+  return (
+    <>
+      <OutputsSection />
+      <ModelSection />
+    </>
+  );
+}
+
 const SECTIONS = [
   { id: "fields", label: "Fields", icon: "list", Page: FieldsSection },
   { id: "data", label: "Data", icon: "database", Page: DataSection },
   { id: "connectors", label: "Connectors", icon: "plug", Page: ConnectorsSection },
-  { id: "outputs", label: "Outputs", icon: "outputs", Page: OutputsSection },
-  { id: "model", label: "Model", icon: "cpu", Page: ModelSection },
+  { id: "advanced", label: "Advanced", icon: "gear", Page: AdvancedSection },
 ] as const;
+
+/** Addresses from before Advanced existed still open the right place. */
+const MOVED: Record<string, string> = { outputs: "advanced", model: "advanced" };
 
 export function SettingsPage() {
   const { section } = useParams();
   const current = SECTIONS.find((s) => s.id === section);
-  if (!current) return <Navigate to="/settings/fields" replace />;
+  if (!current) return <Navigate to={`/settings/${MOVED[section ?? ""] ?? "fields"}`} replace />;
   return (
     <div className="page">
       <div className="card settings">

@@ -119,7 +119,7 @@ it("the static Orders page, with its New order dialog, has no key box", async ()
   act(() => root.unmount());
 });
 
-for (const section of ["fields", "data", "connectors", "outputs", "model"]) {
+for (const section of ["fields", "data", "connectors", "advanced"]) {
   it(`the static Settings page, ${section}, has no key box`, async () => {
     const { host, root } = await show(`/settings/${section}`, [
       { path: "/settings/:section", element: <SettingsPage /> },
@@ -143,3 +143,27 @@ for (const id of ["1", "13", "14"]) {
     act(() => root.unmount());
   });
 }
+
+it("the static Settings page, advanced, shows Outputs and Model together", async () => {
+  const { host, root } = await show("/settings/advanced", [{ path: "/settings/:section", element: <SettingsPage /> }]);
+  const titles = [...host.querySelectorAll(".settings__body .sect__head h1")].map((h) => h.textContent);
+  expect(titles).toEqual(["Outputs", "Model"]);
+  act(() => root.unmount());
+});
+
+it("the static Settings page, data, names each table's role as Past orders or List", async () => {
+  const { host, root } = await show("/settings/data", [{ path: "/settings/:section", element: <SettingsPage /> }]);
+  const roles = [...host.querySelectorAll(".dtable tbody tr")].map((tr) => [
+    tr.querySelector(".dtable__name")?.textContent,
+    tr.children[1]?.textContent,
+  ]);
+  expect(roles).toEqual([
+    ["orders", "Past orders"],
+    ["customers", "List"],
+    ["sites", "List"],
+    ["offices", "List"],
+    ["departments", "List"],
+  ]);
+  expect(host.querySelector(".dtable")?.textContent).not.toMatch(/History|Directory/);
+  act(() => root.unmount());
+});

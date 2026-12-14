@@ -7,7 +7,7 @@ export function DemoGuide() {
       </p>
       <ol className="guide__steps">
         <li>
-          <strong>Look.</strong> Open an order: each value says where it came from, the mail, a past order or a notice.
+          <strong>Look.</strong> Open an order. Each value says where it came from: this mail, the customer's past orders, or a notice from an old mail.
         </li>
         <li>
           <strong>Read your own mail.</strong> Clone the repo, put your SubQ key in <code>.env</code>, run{" "}

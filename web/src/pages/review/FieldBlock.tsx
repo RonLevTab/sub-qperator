@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import type { Flag, HabitCount, OrderField, Value } from "../../api/types";
 import { Icon } from "../../components/Icon";
 import { cx } from "../../lib/cx";
-import { plural } from "../../lib/format";
 import { sameValue, type Parsed } from "../../lib/values";
 import { describe, seenCode } from "./codes";
 import { FieldInput } from "./FieldInput";
@@ -81,22 +80,53 @@ export function FieldBlock(props: Props) {
   );
 }
 
-function SourceChip({ field, onShow }: { field: OrderField; onShow: (tab: MailTab) => void }) {
+/** A directory by its table, in plain words: customers is the "Customer list". */
+export function listName(table: string | null | undefined): string {
+  if (!table) return "A list";
+  const one = table.endsWith("ies") ? `${table.slice(0, -3)}y` : table.endsWith("ss") ? table : table.replace(/s$/, "");
+  return `${one.charAt(0).toUpperCase()}${one.slice(1).replace(/_/g, " ")} list`;
+}
+
+/** Where a notice came from, read off its note ("Notice N23, 2026-11-17, Scheldt Forwarding, Operations <ops@...>"). */
+export function noticeOrigin(note: string | null | undefined): string | null {
+  const m = /^Notice N\d+,\s*(\d{4})-(\d{2})-(\d{2}),\s*(.+)$/.exec(note ?? "");
+  if (!m) return null;
+  const sender = m[4].replace(/\s*<[^>]*>\s*$/, "").split(",")[0].trim();
+  const month = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(m[2]) - 1];
+  if (!month) return sender || null;
+  const day = `${Number(m[3])} ${month}`;
+  return sender ? `${sender}, ${day}` : day;
+}
+
+/** The three sources an operator reads: this mail, the customer's past (approved) orders, a notice from an old mail. */
+export function sourceLabel(field: OrderField): string {
   const cited = field.past_orders.length;
-  const label = {
-    mail: "Mail",
-    directory: "Directory",
-    empty: "Empty",
-    notice: "Notice",
-    history: cited ? `History · ${plural(cited, "order")}` : "History",
-  }[field.source];
+  switch (field.source) {
+    case "mail":
+      return "This mail";
+    case "history":
+      return cited ? `Past orders · ${cited} approved` : "Past orders";
+    case "directory":
+      return listName(field.table);
+    case "notice": {
+      const origin = noticeOrigin(field.note);
+      return origin ? `Notice from an old mail · ${origin}` : "Notice from an old mail";
+    }
+    default:
+      return "Empty";
+  }
+}
+
+function SourceChip({ field, onShow }: { field: OrderField; onShow: (tab: MailTab) => void }) {
+  const label = sourceLabel(field);
+  const cited = field.past_orders.length;
   const tab: MailTab | null = field.source === "history" && cited ? "past" : field.quote_span ? "email" : null;
   const title = field.note || undefined;
   const rule = field.source === "notice" ? ruleOf(field.note) : null;
   if (rule)  // a notice the desk holds: it opens with the mail that set it and its words
     return (
       <Link className="src" to={`/notices#${rule}`} title={[field.quote && `"${field.quote}"`, field.note].filter(Boolean).join("\n")}>
-        {label} · {rule}
+        {label}
       </Link>
     );
   if (!tab)

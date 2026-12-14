@@ -66,7 +66,7 @@ export function DataSection() {
             {tables.data.map((t) => (
               <tr key={t.name}>
                 <td className="dtable__name">{t.name}</td>
-                <td>{t.role === "history" ? "History" : "Directory"}</td>
+                <td>{t.role === "history" ? "Past orders" : "List"}</td>
                 <td>
                   <code>{t.file}</code>
                 </td>

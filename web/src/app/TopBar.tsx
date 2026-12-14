@@ -18,14 +18,8 @@ export function TopBar() {
         <TabLink to="/notices" icon="list">
           Notices
         </TabLink>
-        <TabLink to="/changes" icon="clock">
-          What changed
-        </TabLink>
         <TabLink to="/settings" icon="gear">
           Settings
-        </TabLink>
-        <TabLink to="/results" icon="chart">
-          Results
         </TabLink>
       </nav>
       <div className="topbar__end">

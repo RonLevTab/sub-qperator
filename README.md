@@ -1,7 +1,8 @@
 # Qperator
 
-**One Savant request reads a freight desk's whole mailbox and writes down what the desk was told. Every order
-after that is a small, cheap read.**
+**Qperator automates a logistics desk's daily manual work, starting with order entry: customer mails in,
+finished transport orders out, a person approving each one. One SubQ Savant request reads the desk's whole
+mailbox and writes down what the desk was told; every order after that is a small, cheap read.**
 
 A freight forwarder's order desk turns customer mails into transport orders. The mail says where and when. The
 rest the desk knows: by habit, from the customer's past orders, and from what it was told by mail. A site takes
@@ -13,8 +14,10 @@ Qperator keeps them. Once a day, and again when a notice arrives, Savant reads t
 mails, 1.3M tokens) and its directories in one request, and writes down every notice: the orders it covers, the
 field, the new value, the day it starts, and whether a later mail postponed or withdrew it. Code checks each one
 against its mail and the directories. Each order mail is then a small read, about 33k tokens: the customer's own
-past orders and the notices in force on the mail's day. Every value says where it came from, and a value set by a
-notice links to the notice and the mail it came from.
+past orders and the notices in force on the mail's day. Every value says where it came from, in three plain
+words: **this mail**, **past orders** (the customer's approved orders, with how many) or a **notice from an old
+mail** (who sent it, and when), which links to the notice and its mail. A code looked up in the desk's lists says
+which list: the customer list, the site list.
 
 ![Review screen](docs/screenshots/review.png)
 
