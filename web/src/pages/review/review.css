@@ -23,10 +23,10 @@
   --src-soft: var(--empty-soft);
 }
 
-/* Two cards side by side, the height of the window. */
+/* Two plates side by side, the height of the window: the mail, and the order. */
 .review {
   display: grid;
-  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   grid-template-rows: minmax(0, 1fr);
   gap: 14px;
 }
@@ -60,9 +60,9 @@
 
 .mailtext {
   margin: 0;
-  padding: 16px 20px 48px;
-  font-size: 12.5px;
-  line-height: 1.65;
+  padding: 18px 22px 48px;
+  font-size: 13.5px;
+  line-height: 1.7;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -254,10 +254,24 @@
   text-overflow: ellipsis;
 }
 
+/* The marking: the reference stencilled large, the route beside it; the figures plate at its right. */
 .rhead {
   display: grid;
-  gap: 3px;
-  padding: 16px 20px 4px;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  align-items: end;
+  gap: 10px 20px;
+  padding: 16px 20px 16px;
+  border-bottom: var(--plate-edge) solid var(--rule);
+}
+
+.rhead > :not(.rhead__mark, .figs) {
+  grid-column: 1 / -1;
+}
+
+.rhead__mark {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
 }
 
 .rhead__line {
@@ -269,32 +283,51 @@
 
 .rhead__title {
   min-width: 0;
-  overflow: hidden;
-  font-size: var(--fs-lg);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-family: var(--cond);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.rhead__stencil {
+  display: block;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.035em;
+}
+
+.rhead__route {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .rhead__no {
   flex-shrink: 0;
-  margin-left: auto;
   color: var(--text-2);
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
   white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
 }
 
 .rhead__load,
 .rhead__fact,
 .rhead__note,
-.rhead__reason {
+.rhead__reason,
+.rhead__ai {
   color: var(--text-2);
   font-size: var(--fs-sm);
 }
 
 .rhead__load {
   color: var(--text);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .rhead__fact strong {
@@ -307,15 +340,98 @@
   color: var(--danger);
 }
 
+.rhead__alert {
+  padding: 8px 12px;
+  background: var(--notice-soft);
+  color: var(--text);
+}
+
+/* The figures plate: filled, to check, read in, then the order's sources as one bar. */
+.figs {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border: var(--plate-edge) solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.figs__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, auto));
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0;
+}
+
+.figs__row dt {
+  font-size: 12px;
+}
+
+.figs__row dd {
+  margin: 2px 0 0;
+}
+
+.figs__big {
+  font-family: var(--cond);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.figs__big--flag {
+  color: var(--flag-ink);
+}
+
+.figs__bar {
+  display: flex;
+  gap: 2px;
+  height: 9px;
+}
+
+.figs__bar span {
+  flex-basis: 0;
+  background: var(--src);
+}
+
+.figs__bar [data-source="empty"] {
+  background: var(--border);
+}
+
+.figs__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-family: var(--cond);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.figs__legend span {
+  color: var(--src);
+}
+
+.figs__legend [data-source="empty"] {
+  color: var(--text-3);
+}
+
+.figs .rhead__fact {
+  font-size: 12.5px;
+}
+
 .wmeter {
   display: inline-block;
-  width: 72px;
-  height: 5px;
-  margin-left: 10px;
+  width: 64px;
+  height: 6px;
+  margin-left: 8px;
   overflow: hidden;
-  border-radius: 3px;
-  background: var(--border);
-  vertical-align: 1px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  vertical-align: 0;
 }
 
 .wmeter span {
@@ -333,36 +449,81 @@
 }
 
 .oform {
-  padding: 0 20px 28px;
-}
-
-.oform__block {
-  padding: 20px 0 22px;
+  padding: 0 0 24px;
 }
 
 .oform__block + .oform__block {
-  border-top: 1px solid var(--border);
+  margin-top: 6px;
 }
 
+/* A section heading is engraved on the plate, over a heavy rule. */
 .oform__title {
-  margin: 0 0 16px;
-  font-size: var(--fs-lg);
-  font-weight: 650;
+  margin: 0;
+  padding: 16px 20px 7px;
+  border-bottom: 2px solid var(--rule);
+  color: var(--text);
+  font-size: 13.5px;
+  letter-spacing: 0.18em;
 }
 
 .oform__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 16px;
 }
 
-/* One field: an outlined box with its label in the top border, then where the value came from. */
+/* One field is one row of the plate: label, value, where it came from. Rows never move; a state restyles the row. */
 
 .fb {
   position: relative;
   display: grid;
-  align-content: start;
-  gap: 5px;
+  grid-template-columns: 148px minmax(0, 1fr) minmax(180px, 270px);
+  align-items: center;
+  gap: 4px 16px;
+  min-height: 50px;
+  padding: 6px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 140ms ease-out;
+}
+
+.fb--bare {
+  grid-template-columns: 148px minmax(0, 1fr);
+}
+
+.fb--warn {
+  background: var(--flag-soft);
+}
+
+.fb--notice {
+  background: var(--notice-soft);
+}
+
+.fb--lit {
+  background: var(--src-soft);
+}
+
+.fb__label {
+  min-width: 0;
+  color: var(--text-2);
+  font-family: var(--cond);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: var(--track);
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.fb--lit .fb__label {
+  color: var(--text);
+}
+
+.fb__req {
+  margin-left: 3px;
+  color: var(--text-3);
+}
+
+.fb__value {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
 }
 
 .fbox {
@@ -371,28 +532,27 @@
   display: flex;
   align-items: center;
   gap: 2px;
-  height: 40px;
-  padding: 0 6px 0 12px;
+  height: 38px;
+  padding: 0 6px 0 11px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   background: var(--box);
 }
 
 .fbox:hover {
-  border-color: var(--text-3);
+  border-color: var(--rule);
 }
 
 .fbox:focus-within {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
-
-.fbox--code {
-  border-style: dashed;
+  border-color: var(--rule);
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
 
 .fbox--ro {
-  --box: var(--surface-2);
+  --box: transparent;
+  border-color: transparent;
+  padding-left: 0;
 }
 
 .fbox--bad,
@@ -402,32 +562,6 @@
 
 .fb--lit .fbox {
   border-color: var(--src);
-  box-shadow: 0 0 0 3px var(--src-soft);
-}
-
-.fbox__label {
-  position: absolute;
-  top: -8px;
-  left: 8px;
-  max-width: calc(100% - 20px);
-  padding: 0 4px;
-  overflow: hidden;
-  background: linear-gradient(var(--surface) 50%, var(--box) 50%);
-  color: var(--text-2);
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  line-height: 15px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.fb--lit .fbox__label {
-  color: var(--src);
-}
-
-.fb__req {
-  margin-left: 2px;
-  color: var(--text-3);
 }
 
 .fbox__input {
@@ -439,17 +573,18 @@
   outline: none;
   background: transparent;
   color: var(--text);
-  font-size: var(--fs-md);
+  font-size: 17px;
+  font-weight: 600;
 }
 
-/* The box shows focus on its own border; the base outline would sit inside it, 2px in. */
+/* The box shows focus on its own border; the base outline would sit inside it. */
 .fbox__input:focus-visible {
   outline: none;
 }
 
 .fbox__input[readonly],
 .fbox__input:disabled {
-  color: var(--text-2);
+  color: var(--text);
   opacity: 1;
 }
 
@@ -459,7 +594,8 @@
 
 .fbox__input--code {
   font-family: var(--mono);
-  font-size: var(--fs-sm);
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .fbox__input--code::-webkit-calendar-picker-indicator {
@@ -475,8 +611,8 @@
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   padding: 0;
   border: 0;
   border-radius: var(--radius-sm);
@@ -516,14 +652,17 @@ button.fbox__tool:hover {
   right: 0;
   left: 0;
   z-index: 5;
-  padding: 7px 9px;
+  padding: 8px 10px;
   border-radius: var(--radius);
-  background: var(--ink);
-  color: var(--on-ink);
+  background: var(--rail);
+  color: var(--on-rail);
+  font-family: var(--font);
   font-size: var(--fs-sm);
   font-weight: 400;
+  letter-spacing: 0;
   line-height: 1.4;
   text-align: left;
+  text-transform: none;
   white-space: pre-line;
   opacity: 0;
   pointer-events: none;
@@ -545,9 +684,8 @@ button.fbox__tool:hover {
   align-items: center;
   gap: 8px;
   min-width: 0;
-  min-height: 18px;
   color: var(--text-2);
-  font-size: var(--fs-xs);
+  font-size: 12.5px;
 }
 
 .fb__master {
@@ -564,47 +702,85 @@ button.fbox__tool:hover {
   white-space: nowrap;
 }
 
+/* Where the value came from: a square in the source's colour, then its words in engraved capitals. */
+.fb__src {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
 .fb__habit {
-  color: var(--text-3);
-  font-size: var(--fs-xs);
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: 12.5px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fb__habit--bare {
+  grid-column: 2;
 }
 
 .src {
   display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 5px;
+  align-items: flex-start;
+  gap: 7px;
+  justify-self: start;
+  max-width: 100%;
   padding: 0;
   border: 0;
   background: none;
-  color: var(--text-2);
-  font-size: var(--fs-xs);
-  white-space: nowrap;
+  color: var(--src);
+  font-family: var(--cond);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-align: left;
+  text-decoration: none;
+  text-transform: uppercase;
 }
 
 .src::before {
   content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  margin-top: 2px;
   background: var(--src);
 }
 
-button.src {
+button.src,
+a.src {
   cursor: pointer;
 }
 
-button.src:hover {
-  color: var(--text);
+button.src:hover,
+a.src:hover {
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
+}
+
+/* The notice behind a value, in its own words, under its row. */
+.fb__quote {
+  grid-column: 2 / -1;
+  margin: 2px 0 4px;
+  color: color-mix(in srgb, var(--notice) 55%, var(--text));
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.fb--bare .fb__quote {
+  grid-column: 2;
 }
 
 .flagmark {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding: 1px 4px;
+  gap: 3px;
+  padding: 1px 5px;
   border-radius: var(--radius-sm);
   font-size: var(--fs-xs);
   font-weight: 600;
@@ -612,8 +788,10 @@ button.src:hover {
 }
 
 .flagmark--warn {
+  position: relative;
   background: var(--flag-soft);
   color: var(--flag-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--flag) 45%, transparent);
 }
 
 .flagmark--warn svg {
@@ -621,10 +799,11 @@ button.src:hover {
 }
 
 .flagmark--info {
+  position: relative;
   color: var(--text-3);
 }
 
-/* The action bar at the card's foot; on a narrow card the decision wraps to a second row. */
+/* The action bar is the plate's dark foot: walk the queue on the left, the decision on the right. */
 
 .abar {
   display: flex;
@@ -633,8 +812,31 @@ button.src:hover {
   align-items: center;
   gap: 8px 12px;
   padding: 10px 14px;
-  border-top: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--rail);
+  color: var(--on-rail);
+}
+
+.abar .btn:not(.btn--primary) {
+  border-color: #4a524e;
+  background: transparent;
+  color: var(--on-rail);
+}
+
+.abar .btn:not(.btn--primary):hover:not(:disabled) {
+  background: var(--rail-2);
+}
+
+.abar .btn--primary:disabled {
+  border-color: var(--action);
+  background: transparent;
+  color: #ff9a62;
+  opacity: 0.9;
+}
+
+.abar .btn--primary {
+  height: 42px;
+  padding: 0 20px;
+  font-size: 16px;
 }
 
 .abar__tools,
@@ -658,7 +860,7 @@ button.src:hover {
 .abar__note {
   min-width: 0;
   overflow: hidden;
-  color: var(--text-2);
+  color: var(--on-rail-2);
   font-size: var(--fs-sm);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -678,7 +880,7 @@ button.src:hover {
 
 .abar__done svg {
   margin-right: 5px;
-  color: var(--success);
+  color: #5cc48a;
   vertical-align: -3px;
 }
 
@@ -727,13 +929,24 @@ button.src:hover {
   }
 }
 
-@media (max-width: 640px) {
-  .oform__grid {
+@media (max-width: 760px) {
+  .rhead {
     grid-template-columns: 1fr;
   }
-}
 
-.rhead__ai {
-  font-size: 0.85em;
-  color: var(--text-muted);
+  .fb,
+  .fb--bare {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 10px 16px;
+  }
+
+  .fb__quote,
+  .fb__habit--bare {
+    grid-column: 1;
+  }
+
+  .rhead__stencil {
+    font-size: 44px;
+  }
 }

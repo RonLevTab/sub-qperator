@@ -30,8 +30,9 @@
 }
 
 .tile__value--sm {
-  font-size: 18px;
-  line-height: 32px;
+  font-size: 24px;
+  line-height: 36px;
+  white-space: nowrap;
 }
 
 /* Which field's notices to show */
@@ -48,10 +49,14 @@
   height: 28px;
   padding: 0 10px;
   border: 1px solid var(--border-strong);
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--surface);
   color: var(--text-2);
-  font-size: var(--fs-sm);
+  font-family: var(--cond);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   cursor: pointer;
 }
 
@@ -61,13 +66,16 @@
 }
 
 .rules__chip[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--text);
+  border-color: var(--rule);
+  background: var(--rule);
+  color: var(--surface);
 }
 
 .rules__chipn {
-  color: var(--text-3);
+  color: inherit;
+  opacity: 0.75;
+  font-family: var(--mono);
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -156,8 +164,12 @@
   opacity: 0.6;
 }
 
+/* The notice in its own words: the evidence leads the row. */
 .rules__quote {
   display: block;
+  color: color-mix(in srgb, var(--notice) 50%, var(--text));
+  font-size: 15px;
+  font-weight: 500;
   line-height: 1.45;
 }
 

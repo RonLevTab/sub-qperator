@@ -30,52 +30,70 @@ interface Props {
 export function FieldBlock(props: Props) {
   const { field, value, error, edited, lit, readOnly, refDate, onChange, onReset, onShow } = props;
   const master = sameValue(value, field.value) ? field.master : seenCode(field.table, value)?.master;
+  const flags = openFlags(field, value);
+  const quote = field.source === "notice" && field.quote ? field.quote : null;
   return (
     <div
-      className={cx("fb", lit && "fb--lit")}
+      className={cx(
+        "fb",
+        lit && "fb--lit",
+        !onShow && "fb--bare",
+        flags.some((f) => f.level === "warn") && "fb--warn",
+        quote && "fb--notice",
+      )}
       data-source={field.source}
       onMouseEnter={() => props.onHover(true)}
       onMouseLeave={() => props.onHover(false)}
       onFocus={props.onFocus}
       onBlur={props.onBlur}
     >
-      <div className={cx("fbox", field.type === "code" && "fbox--code", readOnly && "fbox--ro", error && "fbox--bad")}>
-        <label htmlFor={fieldId(field.key)} className="fbox__label">
-          {field.label}
-          {field.required && (
-            <span className="fb__req" title="Mandatory">
-              *
+      <label htmlFor={fieldId(field.key)} className="fb__label">
+        {field.label}
+        {field.required && (
+          <span className="fb__req" title="Mandatory">
+            *
+          </span>
+        )}
+      </label>
+      <div className="fb__value">
+        <div className={cx("fbox", field.type === "code" && "fbox--code", readOnly && "fbox--ro", error && "fbox--bad")}>
+          <FieldInput id={fieldId(field.key)} field={field} value={value} refDate={refDate} readOnly={readOnly} onChange={onChange} />
+          {field.hint && (
+            <span className="fbox__tool fbox__info" tabIndex={0} role="note" aria-label={field.hint} data-tip={field.hint}>
+              <Icon name="info" size={14} />
             </span>
           )}
-        </label>
-        <FieldInput id={fieldId(field.key)} field={field} value={value} refDate={refDate} readOnly={readOnly} onChange={onChange} />
-        {field.hint && (
-          <span className="fbox__tool fbox__info" tabIndex={0} role="note" aria-label={field.hint} data-tip={field.hint}>
-            <Icon name="info" size={14} />
-          </span>
+        </div>
+        {error && (
+          <p className="fb__error" role="alert">
+            {error}
+          </p>
         )}
-      </div>
-      {error && (
-        <p className="fb__error" role="alert">
-          {error}
-        </p>
-      )}
-      <div className="fb__meta">
-        {onShow && <SourceChip field={field} onShow={onShow} />}
-        {master && <span className="fb__master">{describe(master)}</span>}
-        <FlagMarks flags={openFlags(field, value)} />
-        {edited && (
-          <span className="fb__edited">
-            Edited
-            {!readOnly && (
-              <button type="button" className="link" onClick={onReset}>
-                Reset to Savant's value
-              </button>
+        {(master || flags.length > 0 || edited) && (
+          <div className="fb__meta">
+            {master && <span className="fb__master">{describe(master)}</span>}
+            <FlagMarks flags={flags} />
+            {edited && (
+              <span className="fb__edited">
+                Edited
+                {!readOnly && (
+                  <button type="button" className="link" onClick={onReset}>
+                    Reset to Savant's value
+                  </button>
+                )}
+              </span>
             )}
-          </span>
+          </div>
         )}
       </div>
-      {field.habit.length > 0 && <p className="fb__habit">{habitLine(field.habit)}</p>}
+      {onShow && (
+        <div className="fb__src">
+          <SourceChip field={field} onShow={onShow} />
+          {field.habit.length > 0 && <p className="fb__habit">{habitLine(field.habit)}</p>}
+        </div>
+      )}
+      {!onShow && field.habit.length > 0 && <p className="fb__habit fb__habit--bare">{habitLine(field.habit)}</p>}
+      {quote && <blockquote className="fb__quote">“{quote}”</blockquote>}
     </div>
   );
 }

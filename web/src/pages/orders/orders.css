@@ -131,12 +131,15 @@
   z-index: 1;
   height: 40px;
   padding: 0 12px;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text-2);
-  font-size: var(--fs-sm);
-  font-weight: 500;
+  border-bottom: 2px solid var(--rule);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--cond);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-align: left;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -152,7 +155,7 @@
 .otable th:nth-child(7) { width: 72px; }
 
 .orow td {
-  height: 44px;
+  height: 46px;
   padding: 0 12px;
   border-bottom: 1px solid var(--border);
   white-space: nowrap;
@@ -168,6 +171,11 @@
 
 .orow:focus-within td {
   background: var(--accent-soft);
+}
+
+.orow td:first-child {
+  font-family: var(--mono);
+  font-size: 12.5px;
 }
 
 .orow__clip {
@@ -232,17 +240,18 @@
   }
 }
 
+/* The order's sources as a strip: read from the mail, then from the desk's habit, the rest empty. */
 .meter {
   display: inline-flex;
-  width: 32px;
-  height: 6px;
+  gap: 1px;
+  width: 56px;
+  height: 8px;
   overflow: hidden;
-  border-radius: 3px;
   background: var(--border);
 }
 
 .meter__read {
-  background: var(--text-2);
+  background: var(--mail);
 }
 
 .meter__habit {
@@ -294,8 +303,8 @@
 
 .guide {
   display: grid;
-  gap: 6px;
-  padding: 12px 16px;
+  gap: 8px;
+  padding: 14px 18px;
 }
 
 .guide__lead {
@@ -316,37 +325,74 @@
   }
 }
 
-/* The desk at a glance, above the queue: six compact figures in one row. */
+/* The desk at a glance, above the queue: one plate, the desk's figures beside Savant's. */
 .kpis {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.kpis__group {
+  display: grid;
+  gap: 8px;
+  padding: 12px 18px 14px;
+}
+
+.kpis__group + .kpis__group {
+  border-left: var(--plate-edge) solid var(--rule);
+}
+
+.kpis__head {
+  color: var(--text);
+  font-family: var(--cond);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.kpis__tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .kpi {
   display: grid;
-  gap: 1px;
-  padding: 10px 14px;
+  gap: 2px;
+  min-width: 0;
 }
 
 .kpi__label,
 .kpi__note {
-  color: var(--text-2);
-  font-size: var(--fs-xs);
-  white-space: nowrap;
   overflow: hidden;
+  color: var(--text-2);
+  font-size: 12.5px;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kpi__label {
+  font-family: var(--cond);
+  font-weight: 600;
+  letter-spacing: var(--track);
+  text-transform: uppercase;
 }
 
 .kpi__value {
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: var(--cond);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.05;
   font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 1100px) {
   .kpis {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+  }
+
+  .kpis__group + .kpis__group {
+    border-top: var(--plate-edge) solid var(--rule);
+    border-left: 0;
   }
 }
