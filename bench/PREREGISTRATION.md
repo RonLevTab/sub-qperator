@@ -334,3 +334,21 @@ Reading orders (each arm keys the customer's past orders the same way; only the 
   mail +1.9 [+0.7, +3.0], so notices cost the habit nothing. The search and parts arms left 10 and 4 orders out.
 - Orders ready: 52, 46, 43 and 16 of 92. On all 80 test mails, whole-read notices 97 of 152 against 79 for the
   search (McNemar p 0.006), habit +13.4 [+2.9, +25.3], at $0.0081 a mail against $0.0185.
+
+## The doubled mailbox (desk v2xx), registered 15 Dec 2026 before any call
+
+Ron asked whether the whole read holds on a mailbox twice the size. Registered before the mail is written and
+before the build is asked:
+
+- **Desk v2xx** (`bench/doubled.py`): desk v2x's 3,825 mails unchanged, with the same 27 notices (14 in one mail, 13
+  that need two), look-alikes, tables and truth, plus about 3,850 more routine mails written by the same writer as
+  desk v2r's (`bench/realmail.py`, seed 43, 385 batches of 10), merged by date. About 7,600 mails, about 2.7M tokens.
+  The new mail changes no order; it is twice as much mail around the same notices.
+- **One build:** the whole read, low effort, the engine and prompt of the v2x runs (`bench.rulebook --method whole
+  --effort low`), from a worktree frozen at the commit that adds this section. Scored once with `bench.rulebook
+  --score` against the 27 notices: right of 27, of the 13 linked, of the 14 single, extra rules, tokens, seconds,
+  cost. A build that returns nothing is asked again once, as on v2x, and both are recorded.
+- **Expectation:** on v2x the whole read got 18 and 22 of 27 (linked 10 and 11 of 13). It is expected to stay within
+  4 of that range on twice the mail (at least 14 of 27, linked at least 7 of 13). Whatever it gives is reported.
+- **Not run:** the 128k parts on v2xx (time); per-order reading on v2xx. Budget: under $3 at list price, inside the
+  $15 cap.
