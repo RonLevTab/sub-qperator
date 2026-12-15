@@ -357,3 +357,16 @@ before the build is asked:
   mails), the first 260 (about 6,400) and all 385 (about 7,650). Each is asked once (again once if it returns
   nothing) and scored once. The expectation above is for the full size; the two smaller ones are reported as the
   curve between v2x and v2xx.
+
+### Outcome of the doubled mailbox (15 Dec, `results/notices.json`, `results/rulebooks/v2xx-130-whole-low.json`)
+
+One round only (Ron, on a time limit): the first size was asked and the writing stopped after it, at 196 batches.
+Batch 116 was still being retried when the first 130 were in, so that desk is batches 0 to 130 without 116 (130
+batches, 1,224 mails written).
+
+- **Desk v2xx-130:** 5,049 mails, 1,758,117 tokens in one request, 340 s, about $0.19 at list price.
+- **Right: 25 of 27**, all **13 of 13** notices that need two mails, 12 of 14 in one mail (missed: the Dutch office
+  move, the Rijmans dock rule of 2027). The registered expectation (at least 14 of 27, linked at least 7) was for
+  the full size, which was not built; at this size the result is above both v2x runs (18 and 22).
+- 14 extra rules, all from the look-alike mails already in desk v2x (as on v2x: 13 and 11); none from the new mail.
+- The sizes of 260 and 385 batches were not asked.

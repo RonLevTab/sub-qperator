@@ -425,5 +425,29 @@
    "linked_kestrel_bialmax",
    "linked_kestrel_berone"
   ]
+ },
+ {
+  "build": "v2xx whole low, 5,049 mails (desk v2x + 130 written batches)",
+  "desk": "desk-v2xx-130",
+  "method": "whole",
+  "notices": 40,
+  "verified": 40,
+  "right": "25 of 27",
+  "by_group": {
+   "linked": "13 of 13",
+   "single": "12 of 14"
+  },
+  "extra": 14,
+  "error": null,
+  "calls": 1,
+  "prompt_tokens": 1758117,
+  "cached_tokens": 0,
+  "output_tokens": 33059,
+  "seconds": 340,
+  "missed": [
+   "office_nl",
+   "dock_rijmans_2027"
+  ],
+  "note": "frozen at ab23a58; the 14 extra rules all come from the look-alike mails already in desk v2x, none from the new mail; asked once"
  }
 ]
