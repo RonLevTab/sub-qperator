@@ -146,31 +146,42 @@ class DeskRules:
         previous = self.rules.current()
         started = self.clock()
         book_id = self.rules.start("whole", started)
-        try:
-            book, raw, request = build(profile, desk, self.client, gate=self.gate, budget=self.budget.guard())
-        except BudgetExceeded as exc:
-            self.rules.fail(book_id, f"Held by the budget: {exc}.", self.clock())
-            raise Held(f"Held by the budget: {exc}.") from exc
-        except Exception as exc:
-            self.rules.fail(book_id, f"{type(exc).__name__}: {exc}", self.clock())
-            raise
-        usage = book.usage
-        replayed = bool(raw.extra.get("replayed"))
-        if usage is not None:
-            self.runs.add(RunRecord(
-                order_id=None, purpose="rulebook", model=raw.model, effort="low", cache_key=request.cache_key,
-                prompt_version=request.prompt_version, est_tokens=request.est_tokens, prompt_tokens=usage.prompt_tokens,
-                cached_tokens=usage.cached_tokens, completion_tokens=usage.completion_tokens,
-                reasoning_tokens=usage.reasoning_tokens, cost_usd=float(usage.cost_usd), latency_ms=usage.latency_ms,
-                attempts=usage.attempts, finish_reason=usage.finish_reason, ok=book.error is None, error=book.error,
-                replayed=replayed, started_at=started))
-            if not replayed:
-                self.budget.record({"purpose": "rulebook", **usage.model_dump(mode="json"), "error": book.error})
+        had_notices = previous is not None and any(r.verified for r in previous.rules)
+        for attempt in (1, 2):
+            try:
+                book, raw, request = build(profile, desk, self.client, gate=self.gate, budget=self.budget.guard())
+            except BudgetExceeded as exc:
+                self.rules.fail(book_id, f"Held by the budget: {exc}.", self.clock())
+                raise Held(f"Held by the budget: {exc}.") from exc
+            except Exception as exc:
+                self.rules.fail(book_id, f"{type(exc).__name__}: {exc}", self.clock())
+                raise
+            empty = book.error is None and not any(r.verified for r in book.rules)
+            if empty and had_notices and attempt == 2:  # an empty answer never replaces notices in use
+                book.error = "No notice passed the checks, asked twice; the last build stays in use."
+            self._record(book, raw, request, started)
+            if not (empty and had_notices):
+                break
         self.rules.finish(book_id, book, self.clock())
         stored = self.rules.get(book_id)
         if stored is not None and stored.status == "ready":
             self.alert(profile, base.desk, previous, stored)
         return stored
+
+    def _record(self, book: Any, raw: Any, request: Any, started: datetime) -> None:
+        usage = book.usage
+        if usage is None:
+            return
+        replayed = bool(raw.extra.get("replayed"))
+        self.runs.add(RunRecord(
+            order_id=None, purpose="rulebook", model=raw.model, effort="low", cache_key=request.cache_key,
+            prompt_version=request.prompt_version, est_tokens=request.est_tokens, prompt_tokens=usage.prompt_tokens,
+            cached_tokens=usage.cached_tokens, completion_tokens=usage.completion_tokens,
+            reasoning_tokens=usage.reasoning_tokens, cost_usd=float(usage.cost_usd), latency_ms=usage.latency_ms,
+            attempts=usage.attempts, finish_reason=usage.finish_reason, ok=book.error is None, error=book.error,
+            replayed=replayed, started_at=started))
+        if not replayed:
+            self.budget.record({"purpose": "rulebook", **usage.model_dump(mode="json"), "error": book.error})
 
     def alert(self, profile: Profile, desk: Any, previous: StoredRulebook | None, book: StoredRulebook) -> int:
         """Mark each open order a rule new in this build would change. Returns how many were marked."""

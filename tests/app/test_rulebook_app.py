@@ -474,3 +474,97 @@ def test_rebuilding_answers_at_once_and_the_book_follows(api, services, fake) ->
         time.sleep(0.01)
     assert body["current"]["summary"] == "Nothing changes." and body["current"]["rules"] == []
 
+
+
+# --- DeskRules: an empty build never replaces notices in use ------------------------------------------
+
+EMPTY = json.dumps({"rules": [], "summary": "Nothing changes."})
+ASKED_TWICE = "No notice passed the checks, asked twice; the last build stays in use."
+
+
+def _answers(services: Services, fake: FakeClient, *answers: str) -> None:
+    """The model answers each build request with the next of ``answers`` (the last one repeats)."""
+    write_mailbox(services, NOTICE)
+    head = heading(services.rules.mailbox(services.rules.clock())[0])
+    queue = [a.replace("{head}", head) for a in answers]
+    complete = fake.complete
+
+    def next_answer(*args: Any, **kw: Any) -> Any:
+        fake.content = queue.pop(0) if len(queue) > 1 else queue[0]
+        return complete(*args, **kw)
+
+    fake.complete = next_answer  # type: ignore[method-assign]
+
+
+def _verified() -> str:
+    return json.dumps({"rules": [wire(a_mail="{head}", g_value="13.6 REEFER")], "summary": "One notice."})
+
+
+def _rulebook_runs(services: Services) -> list[Any]:
+    return [r for r in services.reader.runs.all() if r.purpose == "rulebook"]
+
+
+def test_an_empty_answer_over_notices_in_use_is_asked_again_and_the_second_lands(services, fake) -> None:
+    at(services, T0)
+    previous = kept(services.rules.rules, rule())
+    _answers(services, fake, EMPTY, _verified())
+    stored = services.rules.run()
+    assert len(fake.calls) == 2
+    assert stored.status == "ready" and stored.id != previous
+    assert [r.value for r in stored.rules] == ["13.6 REEFER"] and stored.rules[0].verified
+    assert services.rules.current().id == stored.id
+    assert len(_rulebook_runs(services)) == 2
+
+
+def test_two_empty_answers_fail_the_build_and_the_last_book_stays_in_use(api, services, fake) -> None:
+    order_id = paste_and_read(api, services)  # COIL TRAILER at S001, loading 8 December
+    at(services, T0)
+    previous = kept(services.rules.rules, rule(value="COIL TRAILER"))  # verified, changes no open order
+    _answers(services, fake, EMPTY)
+    before = len(fake.calls)
+    stored = services.rules.run()
+    assert len(fake.calls) - before == 2
+    assert stored.status == "failed" and stored.error == ASKED_TWICE and stored.rules == []
+    assert services.rules.current().id == previous
+    assert services.rules.out().last_error == ASKED_TWICE
+    assert [r.ok for r in _rulebook_runs(services)] == [True, False]
+    assert detail(api, order_id)["rule_alert"] is None
+
+
+def test_an_empty_answer_with_no_notices_in_use_lands_at_once(services, fake) -> None:
+    at(services, T0)
+    _answers(services, fake, EMPTY)
+    stored = services.rules.run()
+    assert len(fake.calls) == 1
+    assert stored.status == "ready" and stored.rules == [] and services.rules.current().id == stored.id
+    assert len(_rulebook_runs(services)) == 1
+
+
+def test_an_empty_answer_over_a_book_with_only_unchecked_rules_lands_at_once(services, fake) -> None:
+    at(services, T0)
+    kept(services.rules.rules, rule(flags=[Flag(code="quote_not_found", message="x")]))
+    _answers(services, fake, EMPTY)
+    stored = services.rules.run()
+    assert len(fake.calls) == 1 and stored.status == "ready"
+
+
+def test_a_first_answer_with_notices_is_not_asked_again(services, fake) -> None:
+    at(services, T0)
+    kept(services.rules.rules, rule())
+    _answers(services, fake, _verified(), EMPTY)
+    stored = services.rules.run()
+    assert len(fake.calls) == 1
+    assert stored.status == "ready" and [r.value for r in stored.rules] == ["13.6 REEFER"]
+    assert len(_rulebook_runs(services)) == 1
+
+
+def test_a_build_error_is_not_asked_again(services, fake) -> None:
+    at(services, T0)
+    previous = kept(services.rules.rules, rule())
+    _answers(services, fake, EMPTY)
+    fake.error = "the model is down"
+    stored = services.rules.run()
+    assert len(fake.calls) == 1
+    assert stored.status == "failed" and stored.error == "the model is down"
+    assert services.rules.current().id == previous
+    assert [r.ok for r in _rulebook_runs(services)] == [False]
