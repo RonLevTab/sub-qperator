@@ -194,10 +194,22 @@ docker compose up            # http://localhost:8000; recorded Savant answers wh
 ```
 
 Your key stays in `.env` on your machine: the static demo (`sub-qperator export-static`, then `npm run build:static` in
-`web`) shows the recorded readings only and never asks for one. With the key set, drop or paste a mail under New
-order, check the order, and download it as JSON, CSV, TMS XML or EDIFACT, or send it to an outbox folder or a
-webhook (Settings › Connectors). Add your own tables under Settings › Data and connect your mailbox under
-Settings › Connectors.
+`web`) shows the recorded readings only and never asks for one.
+
+### Set it up for your desk
+
+1. **Define your order's fields** under Settings › Fields: for each one a key, a label, its type (text, a reference, a date,
+   a time, a number, a weight, a code from one of your lists, or a choice of values), whether it is mandatory, whether it comes
+   from the mail, from the customer's habit or either, and one line on what it means. Or write them as YAML:
+   [profiles/road-freight.yaml](profiles/road-freight.yaml) is a full example, 21 fields of a road-freight order,
+   and Settings › Fields downloads yours. Savant's answer schema, the typed order and the review form all follow
+   from this list.
+2. **Add your data** under Settings › Data: your past orders and your lists (customers, sites, offices) as CSV or
+   JSONL, or copied read-only from your own database ([docs/database.md](docs/database.md)).
+3. **Connect your mail** under Settings › Connectors: Outlook, Gmail, IMAP, a forwarding webhook or a folder
+   ([docs/connect-mail.md](docs/connect-mail.md)).
+4. **Read a mail:** drop or paste one under New order, check the order, and download it as JSON, CSV, TMS XML or
+   EDIFACT, or send it to an outbox folder or a webhook (Settings › Connectors).
 
 The notices test, from the desk to the numbers:
 
