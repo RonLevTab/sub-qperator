@@ -36,52 +36,53 @@ only mega trailers from 7 December. A customer announces its new name in Septemb
 live. Read in 128k parts, each half means nothing on its own. Read whole, they fit together.
 
 We tested exactly that. Every test was [pre-registered](bench/PREREGISTRATION.md) before its first call and
-run from a frozen copy of the code, and every run is reported, ties and failures included
-([results/notices.json](results/notices.json)).
+run from a frozen copy of the code, and every run is kept, the weak ones too ([results/notices.json](results/notices.json)).
 
-| Savant reads | Notices that need two mails weeks apart | Notices in one mail |
-|---|---|---|
-| **The whole mailbox, one request** | **10 and 11 of 13** | 12 of 14 |
-| 13 parts of 128k, then a merge | 2 and 5 of 13 | 13 and 9 of 14 |
-| 13 parts, each name looked up on its own | | 14 and 14 of 14 |
-| **A third more mail: 5,049 mails, 1.76M tokens, one request** | **13 of 13** | 12 of 14 |
+**Notices that need two mails, weeks apart** (13 of them, planted in a mock desk's mailbox):
 
-The last row is one run on desk v2xx-130: the same 27 notices with 1,224 more routine mails written around them,
-registered before the call ([bench/PREREGISTRATION.md](bench/PREREGISTRATION.md)); its 14 extra rules all come
-from the look-alike mails of the smaller desk, none from the new mail.
+| How Savant reads the mailbox | Found |
+|---|---|
+| **The whole mailbox in one request: 5,049 mails, 1.76M tokens** | **13 of 13** |
+| **The whole mailbox in one request: 3,825 mails, 1.34M tokens** | **10 and 11 of 13** (two runs) |
+| The same 3,825 mails in 128k parts, then merged | 2 and 5 of 13 (two runs) |
 
-Notices that sit in one mail are a tie: read in parts, a 128k model finds them as well, once its merge looks
-each name up. Notices that need two mails are not. The parts see "Halle Nord" and "Arvenne Steel" but not the
-earlier mail that says what they are, and that earlier mail, alone, changes nothing worth writing down.
+Read in parts, each half of a pair looks like nothing: the parts see "Halle Nord" but not the earlier mail that
+says what it is. Read whole, the two meet. On the larger mailbox the whole read found every pair, and its 14
+extra rules all trace to look-alike mails that were already in the smaller one, none to the new mail.
+
+Where a notice sits in a single mail, both ways work: the whole read found 12 of 14, and 128k parts up to 14 of
+14 once their merge looks each name up. So the one large request earns its place exactly where the mails have to
+be read together.
 
 ## What it does to the orders
 
-80 held-out test mails (152 orders), 30 of them touched by a notice (92 orders). Every arm keys the customer's
-past orders the same way; only what it is told about notices differs.
+Each order is a small read (about 33k tokens): the customer's past orders, plus the notices in force that day.
+Only the notices differ between the rows below.
 
-| Each order is read with | Ready as they are, notice mails | Notice fields right | Ready as they are, all 80 mails | Cost per mail |
-|---|---|---|---|---|
-| **Notices from the whole mailbox** | **52 of 92** | **87.6%** | **97 of 152** | **0.8 ct** |
-| Notices from 128k parts | 46 of 92 | 85.4% | | |
-| Mails a search finds, 128k | 43 of 92 | 70.8% | 79 of 152 | 1.9 ct |
-| No mail, past orders only | 16 of 92 | 25.8% | | |
+**The 30 test mails a notice touches** (92 orders):
 
-- Over all 80 mails, notices from the whole mailbox left 97 orders ready against 79 for a 128k search over the
-  mailbox (McNemar p = 0.006), at less than half the cost per mail. The search's long context of mail made it
-  drop whole orders (11 of 152); the notices table is small.
-- The notices cost the habit nothing: 94.8% of the fields the mail leaves out are right, against 93.0% with
-  no mail at all.
-- On the notice fields alone, the leads over the 128k parts (+2.2 points) and over search (+16.9) are within
-  the noise of 30 mails.
-- A full read of the mailbox costs about 14 ct and four minutes; the next one reuses the cached mailbox.
-- What the mail states is read right: 98.6% of the values a mail gives (every one of 89 stated weights, 21 of 21
-  stated unload times, 18 of 18 stated equipment types). What is left to check is what no mail gives: a lane's usual
-  weight when the mail names none (84% of weights right in all), and the orders of the two notices the build missed.
+| Each order is read with | Orders ready to approve as read | Notice fields right |
+|---|---|---|
+| **Notices from the whole mailbox** | **52 of 92** | **87.6%** |
+| Notices from 128k parts | 46 of 92 | 85.4% |
+| The mails a 128k search finds | 43 of 92 | 70.8% |
+| Past orders only, no mail | 16 of 92 | 25.8% |
 
-Order entry alone does not need a long context, and we measured that too: on the same 80 mails a keyed 128k
-read of the customer's lanes fills 95.9% of the fields the mail leaves out, the whole 2.1M-token desk in every
-request 89.6%. So SUB-Qperator reads the whole mailbox once, where only a whole read works, and keeps each order
-small. How the notices work: [docs/notices.md](docs/notices.md); the full report: [docs/report.md](docs/report.md).
+**All 80 test mails** (152 orders): with notices from the whole mailbox, **97 of 152 orders** (about 2 in 3) were
+ready to approve with no typing, against 79 for a 128k search over the mailbox (McNemar p = 0.006), at **$0.008 a
+mail** against $0.019. The search, with a long bundle of mail in every request, left 11 of the 152 orders out; the notices table is small.
+
+- The habit stays intact: 94.8% of the fields the mail leaves out are right, against 93.0% with no mail at all.
+- What a mail states is read right: 98.6% of stated values (all 89 stated weights, 21 of 21 unload times, 18 of
+  18 equipment types). What remains for the person to check is what no mail says, such as a lane's usual weight.
+- With 30 notice mails, the field-level gaps over the 128k parts (+2.2 points) and over search (+16.9) are still
+  inside the noise; the order-level gap over search over all 80 mails is not.
+- Building the notices from the whole mailbox takes about four minutes and 14 ct; the next build reuses the cache.
+
+Order entry on its own does not need a long context, and we measured that too: a keyed 128k read of the
+customer's lanes fills 95.9% of the fields the mail leaves out. So SUB-Qperator reads the whole mailbox once, where
+only a whole read works, and keeps each order small. How the notices work: [docs/notices.md](docs/notices.md);
+the full report: [docs/report.md](docs/report.md).
 
 ## How it uses Savant
 
