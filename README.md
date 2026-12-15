@@ -2,7 +2,9 @@
 
 **SUB-Qperator automates a logistics desk's daily manual work, starting with order entry: customer mails in,
 finished transport orders out, a person approving each one. One SubQ Savant request reads the desk's whole
-mailbox and writes down what the desk was told; every order after that is a small, cheap read.**
+mailbox, 5,049 mails and 1.76M tokens, with no chunks and no retrieval, and finds all 13 of the 13 notices that
+only make sense when two mails weeks apart are read together (128k chunks of a smaller mailbox: 2 and 5). Every
+order after that is a small read, about 33k tokens and $0.008 a mail.**
 
 A freight forwarder's order desk turns customer mails into transport orders. The mail says where and when. The
 rest the desk knows: by habit, from the customer's past orders, and from what it was told by mail. A site takes
