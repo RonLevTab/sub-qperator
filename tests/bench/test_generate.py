@@ -442,9 +442,11 @@ def test_same_seed_gives_the_same_bytes(desk: dict[str, Any], tmp_path: Path) ->
     rebuilt = json.loads((tmp_path / "manifest.json").read_text(encoding="utf-8"))
     committed = json.loads((desk["data"] / "manifest.json").read_text(encoding="utf-8"))
     assert rebuilt["files"].keys() == committed["files"].keys()
-    for name in committed["files"]:
+    for name in list(committed["files"]):
         new, old = (tmp_path / name).read_bytes(), (desk["data"] / name).read_bytes()
         assert same_content(name, new, old), name
         if new != old:
-            del rebuilt["files"][name], committed["files"][name]
+            for entry in (rebuilt["files"][name], committed["files"][name]):
+                for key in ("sha256", "chars", "est_tokens"):
+                    entry.pop(key, None)
     assert rebuilt == committed
