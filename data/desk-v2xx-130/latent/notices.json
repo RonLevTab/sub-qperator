@@ -1,0 +1,540 @@
+{
+ "rules": [
+  {
+   "name": "dock_schelveld",
+   "kind": "dock",
+   "since": "2026-12-01",
+   "in_force": true,
+   "site": "BEANR015",
+   "countries": [],
+   "customers": [],
+   "old": "13.6 TAUTLINER",
+   "new": "13.6 MEGA",
+   "mails": [
+    "r03253"
+   ],
+   "group": "single"
+  },
+  {
+   "name": "dock_brenvliet",
+   "kind": "dock",
+   "since": "2026-12-14",
+   "in_force": true,
+   "site": "BELOM007",
+   "countries": [],
+   "customers": [],
+   "old": "13.6 TAUTLINER",
+   "new": "13.6 MEGA",
+   "mails": [
+    "r04219"
+   ],
+   "group": "single"
+  },
+  {
+   "name": "dock_waldwald",
+   "kind": "dock",
+   "since": "2026-12-01",
+   "in_force": true,
+   "site": "DEDTM004",
+   "countries": [],
+   "customers": [],
+   "old": "13.6 TAUTLINER",
+   "new": "13.6 MEGA",
+   "mails": [
+    "r03905"
+   ],
+   "group": "single"
+  },
+  {
+   "name": "office_uk",
+   "kind": "office",
+   "since": "2026-12-01",
+   "in_force": true,
+   "site": "",
+   "countries": [
+    "GB"
+   ],
+   "customers": [],
+   "old": "ANR",
+   "new": "GNT",
+   "mails": [
+    "r04567"
+   ],
+   "group": "single"
+  },
+  {
+   "name": "office_spain",
+   "kind": "office",
+   "since": "2027-02-01",
+   "in_force": true,
+   "site": "",
+   "countries": [
+    "ES"
+   ],
+   "customers": [],
+   "old": "ANR",
+   "new": "GNT",
+   "mails": [],
+   "group": "single"
+  },
+  {
+   "name": "office_nl",
+   "kind": "office",
+   "since": "2026-12-07",
+   "in_force": true,
+   "site": "",
+   "countries": [
+    "NL"
+   ],
+   "customers": [],
+   "old": "ANR",
+   "new": "GNK",
+   "mails": [
+    "r04807"
+   ],
+   "group": "single"
+  },
+  {
+   "name": "invoice_fonignac",
+   "kind": "invoice",
+   "since": "2026-12-01",
+   "in_force": true,
+   "site": "",
+   "countries": [],
+   "customers": [
+    "FONIGAGRRHE01"
+   ],
+   "old": "",
+   "new": "FONIGAGRRHE02",
+   "mails": [
+    "r04345"
+   ],
+   "group": "single"
+  },
+  {
+   "name": "invoice_ederhagen",
+   "kind": "invoice",
+   "since": "2026-12-14",
+   "in_force": true,
+   "site": "",
+   "countries": [],
+   "customers": [
+    "EDERHCONHAM01"
+   ],
+   "old": "",
+   "new": "EDERHCONHAM02",
+   "mails": [
+    "r04867"
+   ],
+   "group": "single"
+  },
+  {
+   "name": "goods_torani",
+   "kind": "goods",
+   "since": "2026-12-01",
+   "in_force": true,
+   "site": "",
+   "countries": [],
+   "customers": [
+    "TORANCHEPDV01"
+   ],
+   "old": "PET RESIN BOTTLE GRADE",
+   "new": "PET RESIN BG-80",
+   "mails": [
+    "r03959"
+   ],
+   "group": "single"
+  },
+  {
+   "name": "goods_merstede",
+   "kind": "goods",
+   "since": "2026-12-01",
+   "in_force": true,
+   "site": "",
+   "countries": [],
+   "customers": [
+    "MERSTPAPAAL01"
+   ],
+   "old": "STRETCH FILM EU",
+   "new": "STRETCH FILM ECO 23MU",
+   "mails": [
+    "r03670"
+   ],
+   "group": "single"
+  },
+  {
+   "name": "key_accounts",
+   "kind": "key_account",
+   "since": "2026-12-01",
+   "in_force": true,
+   "site": "",
+   "countries": [],
+   "customers": [
+    "FONRIAUTCRL01",
+    "KEMLACHELOM01"
+   ],
+   "old": "",
+   "new": "KA1",
+   "mails": [
+    "r04685"
+   ],
+   "group": "single"
+  },
+  {
+   "name": "dock_velvliet_postponed",
+   "kind": "dock",
+   "since": "2026-12-01",
+   "in_force": false,
+   "site": "BEANR022",
+   "countries": [],
+   "customers": [],
+   "old": "13.6 TAUTLINER",
+   "new": "13.6 MEGA",
+   "mails": [
+    "r02906",
+    "r04817"
+   ],
+   "group": "single"
+  },
+  {
+   "name": "dock_rijmans_2027",
+   "kind": "dock",
+   "since": "2027-01-11",
+   "in_force": true,
+   "site": "BEHSL002",
+   "countries": [],
+   "customers": [],
+   "old": "13.6 TAUTLINER",
+   "new": "13.6 MEGA",
+   "mails": [
+    "r04917"
+   ],
+   "group": "single"
+  },
+  {
+   "name": "invoice_adani_2027",
+   "kind": "invoice",
+   "since": "2027-01-01",
+   "in_force": true,
+   "site": "",
+   "countries": [],
+   "customers": [
+    "ADANICHENVR01"
+   ],
+   "old": "",
+   "new": "ADANICHENVR02",
+   "mails": [
+    "r04963"
+   ],
+   "group": "single"
+  },
+  {
+   "name": "linked_halle_nord",
+   "kind": "dock",
+   "since": "2026-12-07",
+   "in_force": true,
+   "site": "DEHAM010",
+   "countries": [],
+   "customers": [],
+   "old": "",
+   "new": "13.6 MEGA",
+   "mails": [
+    "r01344",
+    "r04769"
+   ],
+   "group": "linked"
+  },
+  {
+   "name": "linked_rheinhafen",
+   "kind": "dock",
+   "since": "2026-12-14",
+   "in_force": true,
+   "site": "DEDUI003",
+   "countries": [],
+   "customers": [],
+   "old": "",
+   "new": "45FT BOX",
+   "mails": [
+    "r01755",
+    "r04838"
+   ],
+   "group": "linked"
+  },
+  {
+   "name": "linked_hal_oost",
+   "kind": "dock",
+   "since": "2026-12-11",
+   "in_force": true,
+   "site": "NLEIN002",
+   "countries": [],
+   "customers": [],
+   "old": "",
+   "new": "13.6 MEGA",
+   "mails": [
+    "r01540",
+    "r04974"
+   ],
+   "group": "linked"
+  },
+  {
+   "name": "linked_neubau",
+   "kind": "dock",
+   "since": "2026-11-30",
+   "in_force": true,
+   "site": "DEMUC005",
+   "countries": [],
+   "customers": [],
+   "old": "",
+   "new": "45FT BOX",
+   "mails": [
+    "r02237",
+    "r03942"
+   ],
+   "group": "linked"
+  },
+  {
+   "name": "linked_cold_store",
+   "kind": "dock",
+   "since": "2026-12-09",
+   "in_force": true,
+   "site": "FRVAL002",
+   "countries": [],
+   "customers": [],
+   "old": "",
+   "new": "13.6 REEFER",
+   "mails": [
+    "r01914",
+    "r03632"
+   ],
+   "group": "linked"
+  },
+  {
+   "name": "linked_withdrawn",
+   "kind": "dock",
+   "since": "2026-12-01",
+   "in_force": false,
+   "site": "DELEV011",
+   "countries": [],
+   "customers": [],
+   "old": "",
+   "new": "13.6 MEGA",
+   "mails": [
+    "r02888",
+    "r03154",
+    "r04804"
+   ],
+   "group": "linked"
+  },
+  {
+   "name": "linked_letter_stands",
+   "kind": "dock",
+   "since": "2026-12-01",
+   "in_force": true,
+   "site": "DELEV012",
+   "countries": [],
+   "customers": [],
+   "old": "",
+   "new": "45FT BOX",
+   "mails": [
+    "r02888",
+    "r03154",
+    "r04804"
+   ],
+   "group": "linked"
+  },
+  {
+   "name": "linked_arvenne",
+   "kind": "invoice",
+   "since": "2026-12-01",
+   "in_force": true,
+   "site": "",
+   "countries": [],
+   "customers": [
+    "BRAVESTELEU01"
+   ],
+   "old": "",
+   "new": "BELVISTELEH01",
+   "mails": [
+    "r01466",
+    "r04872"
+   ],
+   "group": "linked"
+  },
+  {
+   "name": "linked_valcasa",
+   "kind": "invoice",
+   "since": "2027-01-01",
+   "in_force": true,
+   "site": "",
+   "countries": [],
+   "customers": [
+    "CASELFOOBLQ01"
+   ],
+   "old": "",
+   "new": "BERINFOOMIL01",
+   "mails": [
+    "r02100",
+    "r04991"
+   ],
+   "group": "linked"
+  },
+  {
+   "name": "linked_kestrel_bialmax",
+   "kind": "office",
+   "since": "2026-12-14",
+   "in_force": true,
+   "site": "",
+   "countries": [],
+   "customers": [
+    "BIALMPAPWRO01"
+   ],
+   "old": "ANR",
+   "new": "GNK",
+   "mails": [
+    "r01024",
+    "r04705"
+   ],
+   "group": "linked"
+  },
+  {
+   "name": "linked_kestrel_berone",
+   "kind": "office",
+   "since": "2026-12-14",
+   "in_force": true,
+   "site": "",
+   "countries": [],
+   "customers": [
+    "BERONFOOSAS01"
+   ],
+   "old": "ANR",
+   "new": "GNK",
+   "mails": [
+    "r01024",
+    "r04705"
+   ],
+   "group": "linked"
+  },
+  {
+   "name": "linked_delta_beauois",
+   "kind": "office",
+   "since": "2027-01-04",
+   "in_force": true,
+   "site": "",
+   "countries": [],
+   "customers": [
+    "BEAUOAUTSXB01"
+   ],
+   "old": "GNT",
+   "new": "ANR",
+   "mails": [
+    "r02140",
+    "r04911"
+   ],
+   "group": "linked"
+  },
+  {
+   "name": "linked_delta_ardoville",
+   "kind": "office",
+   "since": "2027-01-04",
+   "in_force": true,
+   "site": "",
+   "countries": [],
+   "customers": [
+    "ARDOVPAPDKK01"
+   ],
+   "old": "GNT",
+   "new": "ANR",
+   "mails": [
+    "r02140",
+    "r04911"
+   ],
+   "group": "linked"
+  }
+ ],
+ "touched": {
+  "office_nl": {
+   "dev": 7,
+   "test": 9,
+   "changed_dev": 4,
+   "changed_test": 9
+  },
+  "invoice_ederhagen": {
+   "dev": 5,
+   "test": 10,
+   "changed_dev": 0,
+   "changed_test": 3
+  },
+  "office_spain": {
+   "dev": 1,
+   "test": 3,
+   "changed_dev": 0,
+   "changed_test": 0
+  },
+  "goods_merstede": {
+   "dev": 3,
+   "test": 3,
+   "changed_dev": 3,
+   "changed_test": 3
+  },
+  "dock_brenvliet": {
+   "dev": 3,
+   "test": 4,
+   "changed_dev": 0,
+   "changed_test": 1
+  },
+  "key_accounts": {
+   "dev": 0,
+   "test": 9,
+   "changed_dev": 0,
+   "changed_test": 9
+  },
+  "dock_rijmans_2027": {
+   "dev": 0,
+   "test": 3,
+   "changed_dev": 0,
+   "changed_test": 0
+  },
+  "dock_schelveld": {
+   "dev": 0,
+   "test": 5,
+   "changed_dev": 0,
+   "changed_test": 5
+  },
+  "dock_velvliet_postponed": {
+   "dev": 0,
+   "test": 5,
+   "changed_dev": 0,
+   "changed_test": 0
+  },
+  "invoice_adani_2027": {
+   "dev": 0,
+   "test": 5,
+   "changed_dev": 0,
+   "changed_test": 0
+  },
+  "dock_waldwald": {
+   "dev": 0,
+   "test": 5,
+   "changed_dev": 0,
+   "changed_test": 5
+  },
+  "goods_torani": {
+   "dev": 0,
+   "test": 9,
+   "changed_dev": 0,
+   "changed_test": 9
+  },
+  "invoice_fonignac": {
+   "dev": 0,
+   "test": 7,
+   "changed_dev": 0,
+   "changed_test": 7
+  },
+  "office_uk": {
+   "dev": 0,
+   "test": 15,
+   "changed_dev": 0,
+   "changed_test": 15
+  }
+ }
+}
