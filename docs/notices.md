@@ -34,7 +34,7 @@ before its first call ([PREREGISTRATION.md](../bench/PREREGISTRATION.md)).
   each name up on its own.
 - **Orders read with them:** on the 30 test mails a notice touches, 52 of 92 orders ready with notices from the
   whole mailbox, 46 with notices from the parts, 43 with a 128k mail search, 16 with no mail. On all 80 test mails,
-  97 of 152 against 79 for the search (p = 0.006), at 0.8 ct a mail against 1.9.
+  97 of 152 against 79 for the search (p = 0.006), at $0.008 a mail against $0.019.
 
 Every build, ties and failures included, is in [results/notices.json](../results/notices.json); the full write-up
 is in [report.md](report.md).

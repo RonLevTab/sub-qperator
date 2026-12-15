@@ -6,7 +6,7 @@ the way an upload is. Every mail is then read against that snapshot.
 
 Why a snapshot and not a live read: the whole desk is the cached prefix of every Savant request. If each mail
 read the database again, any new row would change the prefix and every request would pay the full read
-(about 21 cents for 2M tokens) instead of the cached one (about 2 cents). Approved orders already join the
+(about $0.21 for 2M tokens) instead of the cached one (about $0.02). Approved orders already join the
 history after the cached block, so the desk stays current between copies.
 
 ## Set it up

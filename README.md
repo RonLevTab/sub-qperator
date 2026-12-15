@@ -77,7 +77,7 @@ mail** against $0.019. The search, with a long bundle of mail in every request, 
   18 equipment types). What remains for the person to check is what no mail says, such as a lane's usual weight.
 - With 30 notice mails, the field-level gaps over the 128k parts (+2.2 points) and over search (+16.9) are still
   inside the noise; the order-level gap over search over all 80 mails is not.
-- Building the notices from the whole mailbox takes about four minutes and 14 ct; the next build reuses the cache.
+- Building the notices from the whole mailbox takes about four minutes and $0.14; the next build reuses the cache.
 
 Order entry on its own does not need a long context, and we measured that too: a keyed 128k read of the
 customer's lanes fills 95.9% of the fields the mail leaves out. So SUB-Qperator reads the whole mailbox once, where

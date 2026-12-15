@@ -9,7 +9,7 @@ mailbox of 3,800 mails over three months (about 1.3M tokens) on desks v2r and v2
 
 - **One request reads the desk's whole mailbox and writes down its notices:** what the desk was told about
   sites, customers, products and offices, from which day, and whether a later mail postponed or withdrew it.
-  Code checks each notice and picks the ones in force on an order's day. About 14 ct and four minutes for a
+  Code checks each notice and picks the ones in force on an order's day. About $0.14 and four minutes for a
   full read; a refresh reuses the cached mailbox.
 - **That one request is needed when notices depend on each other.** On notices that need two mails weeks apart
   (a site named by a nickname another mail gave it, a customer under its new name, a start day set by an earlier
@@ -18,7 +18,7 @@ mailbox of 3,800 mails over three months (about 1.3M tokens) on desks v2r and v2
   its merge looks each name up, against 12 for the whole read). We report that tie.
 - **Each order is then a small read:** the mail alone to find the customer and lane, then that lane's past
   orders and the notices in force, about 33k tokens. On 80 test mails it left 97 of 152 orders ready against
-  79 for a 128k search over the mailbox (p = 0.006), at 0.8 ct a mail against 1.9.
+  79 for a 128k search over the mailbox (p = 0.006), at $0.008 a mail against $0.019.
 - **Order entry alone does not need a long context.** A keyed 128k read of the customer's lanes filled 95.9% of
   the fields a mail leaves out; the whole 2.1M-token desk in every request 89.6%.
 
@@ -74,10 +74,10 @@ orders the same way; only the notice evidence differs. 95% intervals from a pair
 
 | Each order is read with | Notice fields | Habit fields | Ready (30 mails) | Ready (80 mails) | Orders left out | Tokens a mail | Cost a mail |
 |---|---|---|---|---|---|---|---|
-| Notices from the whole mailbox | 87.6% | 94.8% | 52 of 92 | 97 of 152 | 1 of 152 | 33k | 0.81 ct |
-| Notices from 128k parts | 85.4% | 88.2% | 46 of 92 | | 4 of 92 | 42k | 1.00 ct |
-| Mails a 128k search finds | 70.8% | 77.0% | 43 of 92 | 79 of 152 | 11 of 152 | 145k | 1.85 ct |
-| No mail, past orders only | 25.8% | 93.0% | 16 of 92 | | 0 | 34k | 0.88 ct |
+| Notices from the whole mailbox | 87.6% | 94.8% | 52 of 92 | 97 of 152 | 1 of 152 | 33k | $0.0081 |
+| Notices from 128k parts | 85.4% | 88.2% | 46 of 92 | | 4 of 92 | 42k | $0.0100 |
+| Mails a 128k search finds | 70.8% | 77.0% | 43 of 92 | 79 of 152 | 11 of 152 | 145k | $0.0185 |
+| No mail, past orders only | 25.8% | 93.0% | 16 of 92 | | 0 | 34k | $0.0088 |
 
 - **The pre-registered measure, notice fields:** whole read minus parts +2.2 points [-11.4, +18.4], minus
   search +16.9 [-2.2, +41.0]: no difference beyond the noise of 30 mails.
@@ -95,12 +95,12 @@ orders the same way; only the notice evidence differs. 95% intervals from a pair
 
 | Savant sees | Tokens a mail | Fields the mail leaves out | Orders ready | Wrong fills per 100 orders | Cost a mail |
 |---|---|---|---|---|---|
-| Keyed search, 128k, version 6 | 99k | 95.9% | 99 of 152 | 48.0 | 1.14 ct |
-| The whole desk + pointer, version 6 | 2.30M | 89.6% | 86 of 152 | 52.6 | 3.56 ct |
-| Keyed search, 128k, version 5 (pre-registered) | 92k | 92.3% | 68 of 152 | 72.4 | 1.49 ct |
-| The whole desk + pointer, version 5 (pre-registered) | 2.09M | 88.9% | 66 of 152 | 73.7 | 2.77 ct |
-| Keyword search (BM25), 128k | 95k | 88.5% | 64 of 152 | 78.3 | 1.08 ct |
-| The mail only | 58k | 25.0% | 0 of 152 | 107.9 | 0.52 ct |
+| Keyed search, 128k, version 6 | 99k | 95.9% | 99 of 152 | 48.0 | $0.0114 |
+| The whole desk + pointer, version 6 | 2.30M | 89.6% | 86 of 152 | 52.6 | $0.0356 |
+| Keyed search, 128k, version 5 (pre-registered) | 92k | 92.3% | 68 of 152 | 72.4 | $0.0149 |
+| The whole desk + pointer, version 5 (pre-registered) | 2.09M | 88.9% | 66 of 152 | 73.7 | $0.0277 |
+| Keyword search (BM25), 128k | 95k | 88.5% | 64 of 152 | 78.3 | $0.0108 |
+| The mail only | 58k | 25.0% | 0 of 152 | 107.9 | $0.0052 |
 
 The pre-registered hypotheses that the whole desk beats keyed search all failed (fields the mail leaves out
 -3.4 points [-11.0, +1.7]; [results/hypotheses.json](../results/hypotheses.json)). Version 6, made after
@@ -120,10 +120,10 @@ for a long context.
 At SubQ's list price ($0.10 per M input, $0.01 per M cached, $0.50 per M output). The runs were made while the
 API was free, except two retries after 09:00 on 14 December.
 
-- **A full read of the mailbox:** 1.34M tokens, about 4 minutes, about 14 ct cold; asked again with the mailbox
-  cached, under 3 ct.
+- **A full read of the mailbox:** 1.34M tokens, about 4 minutes, about $0.14 cold; asked again with the mailbox
+  cached, under $0.03.
 - **An order, read with notices:** two calls (the mail alone, then the read), p50 145 s on 14 December, when SubQ
-  was slow for every account; 0.81 ct a mail.
+  was slow for every account; $0.0081 a mail.
 - **Snap triage:** about 1.5 s.
 
 ## What we learned about Savant
