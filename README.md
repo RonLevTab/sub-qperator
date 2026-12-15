@@ -21,7 +21,11 @@ which list: the customer list, the site list. A value read from an attachment na
 (**Attachment · planning_50.pdf**), and the PDF viewer marks it on the page, on the order's own line when one plan
 lists several loads.
 
-![Review screen](docs/screenshots/review.png)
+![Review screen: every value with its source](docs/screenshots/review.png)
+
+| Orders | Notices | A PDF plan, one order per line |
+|---|---|---|
+| ![Orders](docs/screenshots/orders.png) | ![Notices](docs/screenshots/notices.png) | ![Attachment](docs/screenshots/attachment.png) |
 
 ## Why it takes one request
 
