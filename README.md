@@ -40,6 +40,11 @@ run from a frozen copy of the code, and every run is reported, ties and failures
 | **The whole mailbox, one request** | **10 and 11 of 13** | 12 of 14 |
 | 13 parts of 128k, then a merge | 2 and 5 of 13 | 13 and 9 of 14 |
 | 13 parts, each name looked up on its own | | 14 and 14 of 14 |
+| **A third more mail: 5,049 mails, 1.76M tokens, one request** | **13 of 13** | 12 of 14 |
+
+The last row is one run on desk v2xx-130: the same 27 notices with 1,224 more routine mails written around them,
+registered before the call ([bench/PREREGISTRATION.md](bench/PREREGISTRATION.md)); its 14 extra rules all come
+from the look-alike mails of the smaller desk, none from the new mail.
 
 Notices that sit in one mail are a tie: read in parts, a 128k model finds them as well, once its merge looks
 each name up. Notices that need two mails are not. The parts see "Halle Nord" and "Arvenne Steel" but not the
