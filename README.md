@@ -27,6 +27,31 @@ lists several loads.
 |---|---|---|
 | ![Orders](docs/screenshots/orders.png) | ![Notices](docs/screenshots/notices.png) | ![Attachment](docs/screenshots/attachment.png) |
 
+## What it can do
+
+- **Takes mail from any setup:** Outlook or Gmail, IMAP, a forwarding webhook (CloudMailin, Mailgun, SendGrid,
+  Postmark), a folder, or upload, drag and paste.
+- **Sorts every mail first:** SubQ Snap says order, notice or neither in about 1.5 seconds; a doubtful mail is
+  read, never dropped.
+- **Reads the attachments:** PDFs, Word files and images go to Savant whole, spreadsheets as text. A value read
+  from a file names the file and is marked on the PDF page.
+- **Finds several orders in one mail:** a planning PDF with many loads becomes one order per load.
+- **Remembers what the desk was told:** one Savant request over the whole mailbox writes down every notice, with
+  the mail it came from, the day it starts and whether it was postponed or withdrawn; code applies the ones in
+  force on the order's day.
+- **Shows where every value came from:** this mail, the customer's past orders, a notice, or the desk's lists,
+  with the words lit in the mail or the PDF.
+- **Flags open orders a new notice changes**, with no model call.
+- **Leaves the decision to a person:** edit, approve, or send back with a note to read again. Nothing is approved
+  on its own.
+- **Fits any desk:** the fields are defined in Settings or a YAML profile, and the answer schema and the form
+  follow.
+- **Sends the order out:** JSON, CSV, a TMS order XML, EDIFACT IFTMIN or your own template, to an outbox folder or
+  a signed webhook.
+- **Learns from approvals:** an approved order joins the history and every edit is kept as a correction.
+- **Stays within SubQ's limits:** a token gate, a budget ledger at list price, and a cached mailbox prefix.
+- **Runs with no key:** recorded answers in Docker or the static demo.
+
 ## Why it takes one request
 
 A search needs a question, and a notice often answers a question no single mail asks. A warehouse writes in
@@ -125,7 +150,30 @@ the full report: [docs/report.md](docs/report.md).
 
 ## How it is built
 
-![How SUB-Qperator reads a mail](docs/architecture.svg)
+```mermaid
+flowchart TD
+    subgraph BUILD["Once a day, and when a notice arrives"]
+        MB[("The mailbox<br/>every mail ever received")] --> NB["SubQ Savant, one request<br/>whole mailbox + the desk's lists<br/>5,049 mails, 1.76M tokens"]
+        NB --> CK["Code checks every notice<br/>its mail, its codes, its days"]
+        CK --> RB[("Notices<br/>in force, scheduled, postponed, withdrawn")]
+    end
+    subgraph ORDER["Every order mail"]
+        H[("The customer's past orders<br/>on the lane")] --> RD["SubQ Savant, small read<br/>about 33k tokens"]
+        RD --> V["Typed and checked<br/>every value with its source"]
+    end
+    IN["Mail in<br/>Outlook, Gmail, IMAP, webhook, folder, upload"] --> P["One parser<br/>threads, attachments, duplicates"]
+    P --> MB
+    P --> S{"SubQ Snap<br/>order, notice or neither?"}
+    S -- neither --> X["Set aside"]
+    S -- notice --> NB
+    S -- order --> RD
+    RB -- "notices in force on the mail's day" --> RD
+    V --> RV["A person reviews<br/>edit, approve or send back"]
+    RB -. flags open orders it changes .-> RV
+    RV --> OUT["JSON, CSV, TMS XML, EDIFACT<br/>outbox folder or webhook"]
+    RV --> MEM[("Memory<br/>approved orders and corrections")]
+    MEM --> H
+```
 
 - **A pure core.** `sub_qperator/engine` (prompt, schema, notices, client, checks, triage) uses no web framework
   and no database. Shaping an answer is pure, so stored answers are checked and scored again for free.
@@ -161,13 +209,16 @@ uv run python -m bench.score --compare <run A> <run B> --data data/desk-v2r
 
 ## Honest limits
 
-- The desks and mails are mock data, written to look like a freight desk's; no client data is in this
-  repository. The linked mails were written after we saw notices in one mail tie, to test where a whole read
-  should matter; they were pre-registered before any call.
-- One or two runs per build, and SubQ's answers vary between runs: the same whole read found 8 and 11 of the 14
-  single notices on two runs, and three builds returned no notice that passed the checks until asked again.
-- The chunked rival is ours. Its first merge had a bug of our own making, reported as it ran; with each name
-  looked up on its own it beat the whole read on notices in one mail.
+- **Mock data.** The desks and mails are written to look like a freight desk's; no client data is in this
+  repository. The two-mail notices were planted to test where a whole read should matter, and every test was
+  registered before its first call.
+- **Answers vary from run to run.** The whole read found 10, 11 and, on the larger mailbox, 13 of the 13 two-mail
+  notices, and 8 to 12 of the 14 in one mail. Now and then a build comes back with no notice that passes the
+  checks, with either method; each time it was asked again, it answered in full. The app asks again on its own,
+  and an empty build never replaces the notices in use.
+- **The 128k rival is ours, built as well as we could.** Its first merge had a bug of our own, reported as it
+  ran. Once fixed, and with each name looked up on its own, it found all 14 notices that sit in one mail: there
+  the two ways tie, and the whole read earns its place on the notices that need two mails.
 
 ## Credits
 
