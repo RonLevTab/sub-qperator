@@ -6,6 +6,7 @@ import csv
 import json
 import random
 import shutil
+import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -141,5 +142,8 @@ def test_build_in_a_copy_gives_the_committed_desk(tmp_path, monkeypatch) -> None
     monkeypatch.setattr(linked, "DST", tmp_path / "desk-v2x")
     linked.build()
     for name in ("mailbox/mailbox.jsonl", "latent/notices.json", "tables/sites.csv"):
-        assert (tmp_path / "desk-v2x" / name).read_bytes() == (V2X / name).read_bytes(), name
+        new, old = (tmp_path / "desk-v2x" / name).read_bytes(), (V2X / name).read_bytes()
+        if sys.platform != "win32":  # the committed desk was built on Windows (CRLF); elsewhere a rebuild writes LF
+            new, old = new.replace(b"\r\n", b"\n"), old.replace(b"\r\n", b"\n")
+        assert new == old, name
     assert not (tmp_path / "desk-v2x" / "truth").exists()

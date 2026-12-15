@@ -7,10 +7,13 @@ import hashlib
 import json
 import os
 import re
+import sys
+import zipfile
 from collections import Counter, defaultdict
 from datetime import date
 from email import policy
 from email.parser import BytesParser
+from io import BytesIO
 from pathlib import Path
 from typing import Any
 
@@ -406,9 +409,42 @@ def test_install_never_rewrites_frozen_files(tmp_path: Path) -> None:
     assert (out / "tables" / "orders.csv").read_text(encoding="utf-8") == "b\n"
 
 
+def same_content(name: str, a: bytes, b: bytes) -> bool:
+    """The same file but for line endings and, in a mail, how its spreadsheets were deflated."""
+    a, b = a.replace(b"\r\n", b"\n"), b.replace(b"\r\n", b"\n")
+    return a == b or (name.endswith(".eml") and mail_parts(a) == mail_parts(b))
+
+
+def mail_parts(raw: bytes) -> list[Any]:
+    msg = BytesParser(policy=policy.default).parsebytes(raw)
+    out: list[Any] = [sorted(msg.items())]
+    for part in msg.walk():
+        if part.is_multipart():
+            continue
+        data = part.get_payload(decode=True)
+        if part.get_content_type() == XLSX:
+            book = zipfile.ZipFile(BytesIO(data))
+            data = [(i.filename, i.date_time, book.read(i)) for i in book.infolist()]
+        out.append((sorted(part.items()), data))
+    return out
+
+
 def test_same_seed_gives_the_same_bytes(desk: dict[str, Any], tmp_path: Path) -> None:
     manifest = desk["manifest"]
-    build(tmp_path, manifest["seed"], desk["name"], desk["setup"])
-    assert (tmp_path / "manifest.json").read_bytes() == (desk["data"] / "manifest.json").read_bytes()
     for name, entry in manifest["files"].items():
         assert entry["sha256"] == hashlib.sha256((desk["data"] / name).read_bytes()).hexdigest(), name
+    build(tmp_path, manifest["seed"], desk["name"], desk["setup"])
+    if sys.platform == "win32":
+        assert (tmp_path / "manifest.json").read_bytes() == (desk["data"] / "manifest.json").read_bytes()
+        return
+    # The committed desks were built on Windows: elsewhere line endings and zlib's deflated bytes may differ,
+    # so each file is held to the same content and the manifest to the same entries but those files' sizes and hashes.
+    rebuilt = json.loads((tmp_path / "manifest.json").read_text(encoding="utf-8"))
+    committed = json.loads((desk["data"] / "manifest.json").read_text(encoding="utf-8"))
+    assert rebuilt["files"].keys() == committed["files"].keys()
+    for name in committed["files"]:
+        new, old = (tmp_path / name).read_bytes(), (desk["data"] / name).read_bytes()
+        assert same_content(name, new, old), name
+        if new != old:
+            del rebuilt["files"][name], committed["files"][name]
+    assert rebuilt == committed
